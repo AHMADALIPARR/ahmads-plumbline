@@ -9,8 +9,8 @@ see below); Poplog remains not installed.
 ```
 REPOSITORY=AHMADALIPARR/ahmads-plumbline
 BASE_SHA=a2cbb1f43becf3e52c40fa69d707d06b97028bdc
-HEAD_SHA=a2cbb1f43becf3e52c40fa69d707d06b97028bdc
-PR_URL=NOT_OPENED
+HEAD_SHA=59bc3cd2d946d1409f216d987db7bf2011d78bb0
+PR_URL=https://github.com/AHMADALIPARR/ahmads-plumbline/pull/1
 ORIGINAL_SOURCE_SHA256=qa5-reactive.lisp 05326211c691c7f045fb0d346ac96ed862864e2542cc3936413b090f53bf5562; proof-popped.txt 32df5741026c1593f96dc9d6e04dff897d98b4b9ad0b53843b5f6809b636ce26
 ORIGINAL_SOURCE_PRESERVED=YES
 SBCL_VERSION=SBCL 2.2.9.debian
@@ -31,23 +31,20 @@ SYMBOL_INTERFACE_CHECKS=14
 FORMAL_THEOREMS_CHECKED=0
 ADMITTED_PROOFS=0
 FILES_ADDED=24
-FILES_MODIFIED=1
+FILES_MODIFIED=2
 FILES_DELETED=0
 MAIN_MODIFIED=NO
 MONARCH_MODIFIED=NO
 MERGED=NO
-UNRESOLVED_BLOCKERS=Poplog NOT_INSTALLED (no Poplog package for Ubuntu 24.04; Poplog distribution requires a pre-5.8 kernel ABI and libncurses5, neither available here); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); README not yet updated (deferred until after native verification, which is now complete -- see report)
+UNRESOLVED_BLOCKERS=Poplog NOT_INSTALLED (no Poplog package for Ubuntu 24.04; Poplog distribution requires a pre-5.8 kernel ABI and libncurses5, neither available here); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); README updated after native verification (see report)
 ```
 
 Notes on fields:
 
-- `HEAD_SHA` equals `BASE_SHA`: no commits were made on the branch.
-  No git identity is configured for the agent and the branch's last
-  commit is authored by Ahmad himself, so no authorship was invented.
-  All recovery work is uncommitted in the working tree of branch
-  `plumbline-recovery`, ready for the parent agent to commit/push
-  through its established GitHub flow. `PR_URL=NOT_OPENED`: no PR
-  was opened by this task, nothing was merged.
+- `HEAD_SHA` is the pushed head of `plumbline-recovery` after the
+  first snapshot commit (`59bc3cd2…`); `PR_URL` is PR #1, opened and
+  left unmerged. The ledger itself was updated with those values in
+  a second snapshot commit on the same branch.
 - `POPLOG_CHECKS_PASSED=0 / FAILED=0`: no Poplog check executed.
   `make check-poplog` fails nonzero with the blocker message (see
   below). SBCL results are never reported as Poplog results.
@@ -185,12 +182,14 @@ worked around by weakening a check):
 - `src/Franz/check-symbol-interface.lisp`,
   `src/Franz/check-symbol-interface.rkt`
 
-## Files modified (1)
+## Files modified (2)
 
 - `nix/flake.nix` (license header rewritten as valid Nix `#`
   comments, license text unchanged; `sbcl` and `racket` added to
   devShell; note that there is no flake.lock and Nix was not
   verified on this host)
+- `README.md` (§21A QA5 native recovery added after native
+  verification, with observed counts and the §20 Nix note updated)
 
 ## Files deleted (0)
 
