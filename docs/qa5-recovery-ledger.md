@@ -223,7 +223,11 @@ builds, except the header repairs below.
   fail only with `Could not find module 'Quipper'` — the Quipper
   library is not installed locally, not a parse or header error.
   Full `cabal build all` was not run locally (needs `liquidhaskell`
-  and `quipper` from Hackage, and CI uses GHC 9.6.6, not 9.4.7).]
+  and `quipper` from Hackage, and CI uses GHC 9.6.6, not 9.4.7).
+  CI outcome on the pushed head `b89cc4cd` (run 52619801136):
+  `c-bits` **success**, `haskell` still fails at the setup step —
+  the header fix is confirmed by CI for C, and the Haskell failure
+  remains the pre-existing environment/setup failure, not code.]
 
 ## Files modified (14)
 

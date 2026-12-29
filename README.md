@@ -561,7 +561,7 @@ CI: Haskell job (GHC 9.6.6, Cabal 3.10) and C compilation job. No artifacts.
 
 | Item | Source | Tool | Observed |
 |------|--------|------|----------|
-| C compilation | `cbits/*.c` | gcc | Not run |
+| C compilation | `cbits/*.c` | gcc | Local exit 0 (gcc 13.3.0); CI c-bits success on `b89cc4cd` |
 | Cabal build | `.cabal` | cabal | Not run |
 | Liquid refinements | `src/Liquid/*.hs` | liquid | Not run |
 | ATS linear types | `ats/*.dats` | patscc | Not run |
