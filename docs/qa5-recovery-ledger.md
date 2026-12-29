@@ -31,12 +31,12 @@ SYMBOL_INTERFACE_CHECKS=14
 FORMAL_THEOREMS_CHECKED=0
 ADMITTED_PROOFS=0
 FILES_ADDED=24
-FILES_MODIFIED=2
+FILES_MODIFIED=14
 FILES_DELETED=0
 MAIN_MODIFIED=NO
 MONARCH_MODIFIED=NO
 MERGED=NO
-UNRESOLVED_BLOCKERS=Poplog NOT_INSTALLED (no Poplog package for Ubuntu 24.04; Poplog distribution requires a pre-5.8 kernel ABI and libncurses5, neither available here); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); README updated after native verification (see report)
+UNRESOLVED_BLOCKERS=Poplog NOT_INSTALLED (no Poplog package for Ubuntu 24.04; Poplog distribution requires a pre-5.8 kernel ABI and libncurses5, neither available here); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); Haskell CI: job fails at haskell/actions/setup@v2 (GHC 9.6.6 install step), before any code compiles — same step failed on main in Nov 2026, before this PR; job logs are not accessible without admin rights (API 403), workflow untouched per mandate; the 8 cabal-built .hs files had their license headers repaired to -- comments (same bare-separator defect as the C files) so GHC will not choke on them once setup succeeds; README updated after native verification (see report)
 ```
 
 Notes on fields:
@@ -182,7 +182,50 @@ worked around by weakening a check):
 - `src/Franz/check-symbol-interface.lisp`,
   `src/Franz/check-symbol-interface.rkt`
 
-## Files modified (2)
+## CI follow-up (2026-12-29, after PR #1 opened)
+
+Both CI jobs failed on PR #1 and had already failed identically on
+main (runs 2026-11-23, before this PR), so neither failure is caused
+by the recovery diff — the PR touches no C or Haskell file that CI
+builds, except the header repairs below.
+
+- `c-bits`: `Compile C sources` failed. Root cause, reproduced
+  locally: the license header in `cbits/*.c` and `cbits/raw_gc.h`
+  is not a C comment (bare `========` line 1, `;` lines). gcc
+  parsed it as code and cascaded into `<stdlib.h>`. Stripping the
+  header made `dense_parlog.c` and `boyer_moore.c` compile (exit 0),
+  proving the header was the cause. Fix (this branch): header
+  rewritten as a `/* ... */` block comment, license text unchanged.
+  Verified locally, gcc 13.3.0: `dense_parlog.c`, `raw_gc.c`,
+  `boyer_moore.c` all compile exit 0 (`-Wall -Wextra -O2`; one
+  pre-existing unused-parameter warning in `dense_steane_correct`).
+- `haskell`: `haskell/actions/setup@v2` (GHC 9.6.6) failed after
+  2m 29s, before `cabal update`/`build` ran, so no Haskell code was
+  compiled. Same step failed on main in Nov 2026. Job logs are not
+  downloadable without admin rights (GitHub API 403), and the
+  workflow is untouched per the mandate, so the setup failure is
+  reported, not fixed: it is an environment/setup failure, not a
+  code failure. The 8 cabal-built `.hs` files
+  (`app/Main.hs`, `src/DenseMorph.hs`, `src/QuantumDSL.hs`,
+  `src/QuantumToDense.hs`, `src/Liquid/WorkBudget.hs`,
+  `src/Liquid/CNOTTheorem.hs`, `src/Quipper/DemonCycle.hs`,
+  `src/Quipper/CNOTEntangle.hs`) carried the same bare-separator
+  header defect and were repaired to `--` comments, license text
+  unchanged, so GHC will not fail on the header once setup works.
+  Local GHC verification was not possible (no GHC on host; apt
+  install blocked by the runtime's own apt replay holding the lock).
+  [Update 2026-12-29 12:18 PST: GHC 9.4.7 installed locally after the
+  lock cleared. `ghc -fno-code` typechecks 6 of the 8 files clean:
+  `app/Main.hs`, `src/DenseMorph.hs`, `src/QuantumDSL.hs`,
+  `src/QuantumToDense.hs`, `src/Liquid/WorkBudget.hs`,
+  `src/Liquid/CNOTTheorem.hs`. The other two,
+  `src/Quipper/DemonCycle.hs` and `src/Quipper/CNOTEntangle.hs`,
+  fail only with `Could not find module 'Quipper'` — the Quipper
+  library is not installed locally, not a parse or header error.
+  Full `cabal build all` was not run locally (needs `liquidhaskell`
+  and `quipper` from Hackage, and CI uses GHC 9.6.6, not 9.4.7).]
+
+## Files modified (14)
 
 - `nix/flake.nix` (license header rewritten as valid Nix `#`
   comments, license text unchanged; `sbcl` and `racket` added to
@@ -190,6 +233,14 @@ worked around by weakening a check):
   verified on this host)
 - `README.md` (§21A QA5 native recovery added after native
   verification, with observed counts and the §20 Nix note updated)
+- `cbits/dense_parlog.c`, `cbits/raw_gc.c`, `cbits/boyer_moore.c`,
+  `cbits/raw_gc.h` (license header rewritten as a `/* ... */` block
+  comment, license text unchanged; all three compile exit 0 locally)
+- `app/Main.hs`, `src/DenseMorph.hs`, `src/QuantumDSL.hs`,
+  `src/QuantumToDense.hs`, `src/Liquid/WorkBudget.hs`,
+  `src/Liquid/CNOTTheorem.hs`, `src/Quipper/DemonCycle.hs`,
+  `src/Quipper/CNOTEntangle.hs` (license header rewritten as `--`
+  comments, license text unchanged)
 
 ## Files deleted (0)
 
