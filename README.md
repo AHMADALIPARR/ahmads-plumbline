@@ -553,7 +553,7 @@ cabal run ahmads-plumbline
 
 Requires Cabal 3.0+, GHC 9.6+. Dependencies: `base`, `containers`, `liquidhaskell`, `quipper`. C sources compiled with `-O2 -Wall -Wextra`.
 
-Nix: `nix develop` provides shell with `ats2`, `gcc`, `gdb`, `opensp`. Does not pin GHC or include Quipper/Liquid.
+Nix: `nix develop` provides shell with `ats2`, `gcc`, `gdb`, `opensp`, plus `sbcl` and `racket` on the recovery branch (`nix/flake.nix`; inputs unpinned, no `flake.lock`, Nix not verified on this host).
 
 CI: Haskell job (GHC 9.6.6, Cabal 3.10) and C compilation job. No artifacts.
 
@@ -568,6 +568,62 @@ CI: Haskell job (GHC 9.6.6, Cabal 3.10) and C compilation job. No artifacts.
 | QASM syntax | `qasm/*.qasm` | manual | Inspected |
 
 No unit tests present. CI tolerates missing test suite.
+
+## 21A. QA5 native symbolic recovery (branch `plumbline-recovery`)
+
+Recovered, compiled and executed natively. Originals preserved
+byte-for-byte: `src/Franz/qa5-reactive.lisp`
+(sha256 `05326211…5562`) and `src/Franz/proof-popped.txt`
+(sha256 `32df5741…ce26`). The mixed Lisp/Racket file was split into
+`src/Franz/qa5-core.lisp` (Common Lisp) and
+`src/Franz/qa5-reactive.rkt` (`#lang racket`, line 1). The Lisp engine
+is not connected to the dense C runtime; no such connection is claimed.
+
+```
+  src/Franz/qa5-core.lisp  -- SBCL 2.2.9 --> resolution / QA5
+  src/Franz/qa5-reactive.rkt -- Racket 8.10 --> reactive engine
+        |                         |
+        +-- normalised output ----+-- diff (parity)
+  src/Franz/proof-popped.txt (preserved, historical trace invalid)
+  docs/qa5-verified-trace.txt (separate verified Socrates trace)
+```
+
+| Check | Runtime | Passed | Failed | Exit |
+|-------|---------|--------|--------|------|
+| 01-27 regression | SBCL 2.2.9.debian | 27 | 0 | 0 |
+| 01-27 regression | Racket v8.10 [cs] | 27 | 0 | 0 |
+| Proof replay (7+7) | SBCL + Racket | 14 | 0 | 0 |
+| Symbol interface v1 (7+7) | SBCL + Racket | 14 | 0 | 0 |
+| Runtime parity (diff) | SBCL vs Racket | 1 | 0 | 0 |
+| Poplog | not installed | 0 | 0 | 2* |
+
+\* `make check-poplog` fails nonzero by design: no Poplog package
+for Ubuntu 24.04, Poplog V16 requires a pre-5.8 kernel ABI and
+`libncurses5`, neither available here (host kernel 6.8, x86_64).
+SBCL results are not Poplog results.
+
+| Target | Command |
+|--------|---------|
+| `check-lisp` | `sbcl --script src/Franz/check-qa5.lisp` |
+| `check-racket` | `racket src/Franz/check-qa5.rkt` |
+| `check-qa5` | both suites above |
+| `check-proof-replay` | corrected Socrates replay, both runtimes |
+| `check-symbol-interface` | symbol contract v1, both runtimes |
+| `check-runtime-parity` | normalised-output diff |
+| `check-poplog` | fails nonzero with the blocker above |
+
+Corrected Socrates derivation (verified, both runtimes):
+`C1 {ANIMAL(SOCRATES)}`, `C2 {¬ANIMAL(X), MORTAL(X)}`,
+`C3 {¬MORTAL(SOCRATES)}` -> `R1 {¬ANIMAL(SOCRATES)} [X:=SOCRATES]`
+-> `R2 {}` (empty clause). QA5 variant answers
+`ANSWER(SOCRATES)`; ground query answers `ANSWER(YES)`.
+The historical trace's clauses 4-5 are invalid and are not
+reproduced; see `docs/qa5-verified-trace.txt` and
+`docs/qa5-recovery-ledger.md`. Formal theorems checked: 0,
+admitted proofs: 0; the suites are executable assertions, not
+machine-checked proofs. Symbol interchange contract v1 is in
+`docs/symbol-interface.md` (exact rationals, no float substitution,
+geometric equivalence does not imply semantic equivalence).
 
 ## 22. Public API and Symbol Index
 

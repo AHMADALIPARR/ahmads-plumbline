@@ -1,0 +1,41 @@
+QA5 VERIFIED TRACE (Socrates) -- corrected derivation
+===========================================================
+This trace was produced by src/Franz/check-proof-replay.lisp.
+It is a SEPARATELY IDENTIFIED verified execution trace. It does
+not overwrite or reproduce src/Franz/proof-popped.txt, whose
+recorded clauses 4-5 are invalid (see INVALIDITY NOTE below).
+
+THEORY
+C1 (id 1): {ANIMAL(SOCRATES)}
+C2 (id 2): {¬ANIMAL(X), MORTAL(X)}
+C3 (id 3): {¬MORTAL(SOCRATES)}   [negated query: MORTAL(SOCRATES)]
+
+REFUTATION DERIVATION
+R1 (id 4) = resolve(C2, C3) = {¬ANIMAL(SOCRATES)}   [X := SOCRATES]
+R2 = resolve(C1, R1) = {}   [empty clause; id 5 in the step replay,
+id 9 in the full search, whose intermediate resolvents consume ids]
+
+SERIALISED PROOF (from the search; ids are search-assigned):
+Clause 1: (POS ANIMAL (CONST SOCRATES)) <= ()
+Clause 2: (NEG ANIMAL (VAR X)) (POS MORTAL (VAR X)) <= ()
+Clause 3: (NEG MORTAL (CONST SOCRATES)) <= ()
+Clause 4: (POS MORTAL (CONST SOCRATES)) <= (1,2) ; subst X_1=(CONST SOCRATES)
+Clause 9:  <= (3,4)
+
+QA5 VARIANT (query MORTAL(X)):
+Q  = {ANSWER(X), ¬MORTAL(X)}
+R1'= {ANSWER(X), ¬ANIMAL(X)}
+R2'= {ANSWER(SOCRATES)}
+Answer: ANSWER(SOCRATES)
+
+INVALIDITY NOTE (historical proof-popped.txt, preserved unchanged):
+Its clause 4 {(POS ANSWER (CONST YES)), (NEG ANIMAL (VAR X)),
+(POS MORTAL (VAR X))} is not a resolvent of any pair of C1, C2, C3
+(it introduces ANSWER and MORTAL(X) with no parent that contains
+them), and resolving it against C1 yields
+{ANSWER(YES), MORTAL(SOCRATES)}, not the empty clause its clause 5
+claims. The historical artifact is preserved; this corrected
+derivation replaces it for verification purposes.
+
+REPLAY STATUS: PASS (7 passed, 0 failed)
+
