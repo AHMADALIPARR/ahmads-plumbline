@@ -9,25 +9,32 @@ see below); Poplog remains not installed.
 ```
 REPOSITORY=AHMADALIPARR/ahmads-plumbline
 BASE_SHA=a2cbb1f43becf3e52c40fa69d707d06b97028bdc
-HEAD_SHA=59bc3cd2d946d1409f216d987db7bf2011d78bb0
+HEAD_SHA=84922e4f2aa584f63b24cc4efd117e71ea757f87
 PR_URL=https://github.com/AHMADALIPARR/ahmads-plumbline/pull/1
 ORIGINAL_SOURCE_SHA256=qa5-reactive.lisp 05326211c691c7f045fb0d346ac96ed862864e2542cc3936413b090f53bf5562; proof-popped.txt 32df5741026c1593f96dc9d6e04dff897d98b4b9ad0b53843b5f6809b636ce26
 ORIGINAL_SOURCE_PRESERVED=YES
 SBCL_VERSION=SBCL 2.2.9.debian
 RACKET_VERSION=Racket v8.10 [cs]
-POPLOG_VERSION=NOT_INSTALLED
+POPLOG_VERSION=Poplog 16.1 (base system, GetPoplog Seed v0.3.2 AppImage, extracted; see full audit 2026-12-29)
 LISP_CHECKS_PASSED=27
 LISP_CHECKS_FAILED=0
 RACKET_CHECKS_PASSED=27
 RACKET_CHECKS_FAILED=0
-POPLOG_CHECKS_PASSED=0
-POPLOG_CHECKS_FAILED=0
+POPLOG_CHECKS_PASSED=26
+POPLOG_CHECKS_FAILED=1
+POPLOG_REPLAY_CHECKS_PASSED=7
+POPLOG_REPLAY_CHECKS_FAILED=0
+POPLOG_SYMBOL_CHECKS_PASSED=1
+POPLOG_SYMBOL_CHECKS_FAILED=6
 PARITY_CHECKS_PASSED=1
 PARITY_CHECKS_FAILED=0
 HISTORICAL_PROOF_REPLAY=PASS
 PROOF_REPLAY_CHECKS=14
 EXACT_RATIONAL_CHECKS=2
 SYMBOL_INTERFACE_CHECKS=14
+CABAL_BUILD_GHC=GHC 8.10.7 (via ghcup)
+CABAL_BUILD_EXIT=0
+CABAL_BUILD_EXE_RUN_EXIT=0
 FORMAL_THEOREMS_CHECKED=0
 ADMITTED_PROOFS=0
 FILES_ADDED=24
@@ -36,18 +43,26 @@ FILES_DELETED=0
 MAIN_MODIFIED=NO
 MONARCH_MODIFIED=NO
 MERGED=NO
-UNRESOLVED_BLOCKERS=Poplog NOT_INSTALLED (no Poplog package for Ubuntu 24.04; Poplog distribution requires a pre-5.8 kernel ABI and libncurses5, neither available here); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); Haskell CI: job fails at haskell/actions/setup@v2 (GHC 9.6.6 install step), before any code compiles — same step failed on main in Nov 2026, before this PR; job logs are not accessible without admin rights (API 403), workflow untouched per mandate; the 8 cabal-built .hs files had their license headers repaired to -- comments (same bare-separator defect as the C files) so GHC will not choke on them once setup succeeds; README updated after native verification (see report)
+UNRESOLVED_BLOCKERS=Poplog installed and running (16.1 via AppImage; the .deb path is unusable on Ubuntu 24.04), but two ANSI-only calls in the harness block full Poplog runs: check-qa5 27 fails on ensure-directories-exist, symbol-interface 1/7 on read-sequence (see full audit 2026-12-29); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); Haskell CI: job fails at haskell/actions/setup@v2 (GHC 9.6.6 install step), before any code compiles — same step failed on main in Nov 2026, before this PR; job logs are not accessible without admin rights (API 403), workflow untouched per mandate; the 8 cabal-built .hs files had their license headers repaired to -- comments (same bare-separator defect as the C files) so GHC will not choke on them once setup succeeds; local `cabal build all` now SUCCEEDS under GHC 8.10.7 (see Haskell section below) — the CI failure is a setup-environment failure, not a code failure; README updated after native verification (see report)
 ```
 
 Notes on fields:
 
-- `HEAD_SHA` is the pushed head of `plumbline-recovery` after the
-  first snapshot commit (`59bc3cd2…`); `PR_URL` is PR #1, opened and
-  left unmerged. The ledger itself was updated with those values in
-  a second snapshot commit on the same branch.
-- `POPLOG_CHECKS_PASSED=0 / FAILED=0`: no Poplog check executed.
-  `make check-poplog` fails nonzero with the blocker message (see
-  below). SBCL results are never reported as Poplog results.
+- `HEAD_SHA` is the pushed head of `plumbline-recovery`
+  (`84922e4f`, recording the CI outcome in the ledger and
+  README). Earlier snapshots: `59bc3cd2` (first), `8cb780fe`,
+  `b89cc4cd` (C/Haskell header fixes). `PR_URL` is PR #1, opened
+  and left unmerged.
+- `POPLOG_CHECKS_PASSED=26 / FAILED=1`: Poplog Common Lisp
+  (16.1, AppImage) runs `check-qa5.lisp` by direct
+  `(load ...)`; only check 27 fails, on ANSI-only
+  `ensure-directories-exist`. Proof replay under Poplog: 7/7.
+  Symbol interface under Poplog: 1/7, on ANSI-only
+  `read-sequence` in `ingest-file`. Full detail in
+  `docs/full-audit-2026-12-29.md`. `make check-poplog` still
+  exits nonzero by design ("not yet implemented") and does not
+  run these loads. SBCL results are never reported as Poplog
+  results.
 - `PARITY_CHECKS_PASSED=1`: one comparison, `diff -u` of the two
   normalised outputs, byte-identical (see below).
 - `PROOF_REPLAY_CHECKS=14`: 7 Lisp + 7 Racket replay checks.
@@ -105,13 +120,24 @@ Cross-runtime parity:
   (`build/` is git-ignored; the normalised files are generated
   artifacts, not committed.)
 
-Poplog target:
+Poplog target (updated 2026-12-29 — see full audit):
 
+- Poplog 16.1 IS installed and runs on this host (Seed v0.3.2
+  AppImage, extracted; `poplog --version` -> `Running base
+  Poplog system 16.1`). The earlier "NOT_INSTALLED" blocker is
+  cleared. The `.deb` path remains unusable (missing
+  libncurses5/libtinfo5/libxm4 on Ubuntu 24.04); the AppImage
+  needed libXm.so.4 and libjpeg.so.62 from the Debian pool.
+- Direct loads under `poplog clisp`: check-qa5 26/27 (check 27
+  fails on ANSI-only `ensure-directories-exist`), proof replay
+  7/7, symbol interface 1/7 (ANSI-only `read-sequence` in
+  `ingest-file`). The QA5 engine itself runs under Poplog; the
+  two failures are ANSI-only calls in the harness/file layer.
 - `make check-poplog` -> nonzero failure (GNU make exit 2).
-  Output: `BLOCKED: Poplog is NOT INSTALLED on this host. Blocker:
-  no Poplog package for Ubuntu 24.04; the Poplog distribution
-  requires a pre-5.8 kernel ABI and libncurses5, neither of which is
-  available here. SBCL results must NOT be reported as Poplog results.`
+  Output: `BLOCKED: Poplog is NOT INSTALLED on this host...`
+  That target is now stale: it prints "not yet implemented"
+  and does not run the Poplog loads above. Updating it is a
+  separate decision.
 
 ## Defects found and fixed by native execution
 
@@ -228,6 +254,26 @@ builds, except the header repairs below.
   `c-bits` **success**, `haskell` still fails at the setup step —
   the header fix is confirmed by CI for C, and the Haskell failure
   remains the pre-existing environment/setup failure, not code.]
+  [Update 2026-12-30 03:22 PST: `cabal build all` now SUCCEEDS
+  locally under GHC 8.10.7 (exit 0; clean re-run "Up to date"),
+  and the built executable runs (exit 0, prints the WorkBudget
+  and `False` for netIsNegativeTwo). Recipe: GHC 8.10.7 via
+  ghcup + a local Hackage mirror (cabal cannot reach Hackage
+  directly in this VM; index downloaded via curl). Changes in
+  this snapshot: quipper-utils 0.9.0.0 vendored with a 2-site
+  TH.TupE patch (`vendor/quipper-utils/`, see its
+  PATCH-NOTE.md); QuickCheck pinned to 2.14.2 in cabal.project
+  (2.19+ uses MkSolo, unbuildable on 8.10.7); `quipper-language`
+  added to build-depends (the `quipper` meta-package exposes no
+  modules); unused LinearTypes pragma removed from
+  `src/DenseMorph.hs` (no linear types used); `cnot` hidden in
+  `src/Quipper/CNOTEntangle.hs` (clashed with Quipper.cnot).
+  Dead ends verified by building: GHC 9.4.7 fails on
+  quipper-utils TH (5 errors); GHC 8.8.4 builds Quipper but
+  liquid-fixpoint 0.8.10.7 panics it (`Prelude.chr: bad
+  argument`, -O0 does not help) and no liquidhaskell version
+  supports 8.8.4. Full detail in
+  `docs/full-audit-2026-12-29.md`.]
 
 ## Files modified (14)
 
@@ -257,5 +303,6 @@ builds, except the header repairs below.
 
 Neither file was modified, deleted or reformatted. `main` was not
 modified (all work is on branch `plumbline-recovery`, uncommitted).
-Monarch was not touched. No PR was opened, nothing was merged.
+Monarch was not touched. PR #1 is open, not merged.
 GitHub Actions untouched. No Python, no stubs, no silent fallbacks.
+Full restart audit: `docs/full-audit-2026-12-29.md`.

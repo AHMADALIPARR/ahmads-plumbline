@@ -24,6 +24,10 @@ library
                   , containers
                   , liquidhaskell
                   , quipper
+                  , quipper-language
+                  -- ^ the Quipper modules import `Quipper`, which lives in
+                  -- quipper-language; the quipper meta-package exposes
+                  -- no modules of its own.
   c-sources:        cbits/raw_gc.c
                   , cbits/boyer_moore.c
                   , cbits/dense_parlog.c

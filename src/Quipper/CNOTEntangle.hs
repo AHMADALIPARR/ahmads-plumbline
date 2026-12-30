@@ -16,7 +16,9 @@
 
 module Quipper.CNOTEntangle where
 
-import Quipper
+import Quipper hiding (cnot)
+-- ^ hiding Quipper.cnot: this module defines its own cnot (below),
+-- which wraps controlled_not and returns the qubit pair.
 
 -- | CNOT circuit drawn from Ahmad's Plumbline DSL and UA Entangle
 -- UA defines CNOT matrix and Entangle = matrix-vector multiplication
