@@ -14,7 +14,6 @@
 -- Ignorantia juris non excusat.
 -- ========================================================================
 
-{-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 
 module DenseMorph where
