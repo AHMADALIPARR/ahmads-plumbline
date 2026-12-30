@@ -13,19 +13,7 @@ See [LICENSE](LICENSE) · [LICENSE-AGPL-3.0.txt](LICENSE-AGPL-3.0.txt)
 ![Qubit entanglement circuit](docs/svg/qubit-entanglement.svg)
 *H + CNOT circuit producing \( \lvert\Phi^+\rangle \). Bloch sphere inset.*
 
-## Addendum: Game of Life demo (Haskell port)
-
-The binder's `dexStepFlat` (`src/Liquid/GameOfLifeBinder.hs`) was a
-placeholder: it returned its input unchanged, so `runGenerations`
-returned the starting grid forever. It now applies the existing
-per-cell `stepCell` across the flat n-by-n grid (dead borders), and
-`runGenerations` passes the grid side length. The demo executable
-`life-demo` (`app/LifeDemo.hs`) seeds a blinker and a glider on an
-8x8 grid and prints each generation. This is the binder's Life in
-Haskell, not the `.dex` files: `GameOfLife.dex` `mooreStep` and
-`EntanglementToLife.dex` `lifeStep` are still identity placeholders,
-and there is no Dex toolchain in this VM (see
-`docs/full-audit-2026-12-29.md`).
+ Addendum: Game of Life demo (Haskell port)
 
 ```bash
 cabal build all
