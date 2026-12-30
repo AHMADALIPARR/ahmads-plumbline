@@ -13,6 +13,62 @@ See [LICENSE](LICENSE) · [LICENSE-AGPL-3.0.txt](LICENSE-AGPL-3.0.txt)
 ![Qubit entanglement circuit](docs/svg/qubit-entanglement.svg)
 *H + CNOT circuit producing \( \lvert\Phi^+\rangle \). Bloch sphere inset.*
 
+## Addendum: Game of Life demo (Haskell port)
+
+The binder's `dexStepFlat` (`src/Liquid/GameOfLifeBinder.hs`) was a
+placeholder: it returned its input unchanged, so `runGenerations`
+returned the starting grid forever. It now applies the existing
+per-cell `stepCell` across the flat n-by-n grid (dead borders), and
+`runGenerations` passes the grid side length. The demo executable
+`life-demo` (`app/LifeDemo.hs`) seeds a blinker and a glider on an
+8x8 grid and prints each generation. This is the binder's Life in
+Haskell, not the `.dex` files: `GameOfLife.dex` `mooreStep` and
+`EntanglementToLife.dex` `lifeStep` are still identity placeholders,
+and there is no Dex toolchain in this VM (see
+`docs/full-audit-2026-12-29.md`).
+
+```bash
+cabal build all
+cabal run life-demo
+```
+
+Blinker, generations 0-2 (period 2):
+
+```
+........
+........
+........
+...###..
+........
+........
+........
+........
+
+........
+........
+....#...
+....#...
+....#...
+........
+........
+........
+
+........
+........
+........
+...###..
+........
+........
+........
+........
+```
+
+| Check | Observed | Result |
+|-------|----------|--------|
+| Blinker period 2 | gen 0 == gen 2 == gen 4 | True |
+| Glider shift (1,1) after 4 gens | gen 4 == seed shifted (1,1) | True |
+| Demo exit code | `cabal run life-demo` | 0 |
+
 ## Table of contents
 
 1. [Technical Overview](#1-technical-overview)
@@ -499,6 +555,12 @@ Couplings are uniform on a scaled interval, not Gaussian. `timeEvolve` is a sing
 
 `qcaStep` does not preserve L2 norm. `measureThreshold` uses 0.5 by default.
 
+The binder's Life runs as a Haskell demo: `dexStepFlat` now applies
+the per-cell rules across the grid (it used to return its input
+unchanged) and `life-demo` prints a blinker and a glider. See
+the Addendum at the top. The Dex versions (`mooreStep`, `lifeStep`) are still identity
+placeholders and need a Dex toolchain.
+
 ## 17. LiquidHaskell Verification
 
 | Name | Source | Statement |
@@ -549,9 +611,19 @@ Boyer–Moore builds bad-character (256) and good-suffix tables. LinearTypes wra
 cabal update
 cabal build all
 cabal run ahmads-plumbline
+cabal run life-demo
 ```
 
-Requires Cabal 3.0+, GHC 9.6+. Dependencies: `base`, `containers`, `liquidhaskell`, `quipper`. C sources compiled with `-O2 -Wall -Wextra`.
+Verified build: GHC 8.10.7 (via ghcup), cabal 3.8.1.0, exit 0.
+GHC 9.6.6 cannot build this closure (quipper-utils 0.9.0.0 fails
+on Template Haskell API changes); GHC 8.8.4 builds Quipper but
+liquid-fixpoint 0.8.10.7 panics it. `quipper-utils` is vendored
+with a 2-site TH patch (`vendor/quipper-utils/`, see its
+PATCH-NOTE.md); QuickCheck is pinned to 2.14.2 in `cabal.project`.
+Cabal needs Hackage access or a local Hackage mirror (see
+`docs/full-audit-2026-12-29.md`). Dependencies: `base`,
+`containers`, `liquidhaskell`, `quipper`, `quipper-language`.
+C sources compiled with `-O2 -Wall -Wextra`.
 
 Nix: `nix develop` provides shell with `ats2`, `gcc`, `gdb`, `opensp`, plus `sbcl` and `racket` on the recovery branch (`nix/flake.nix`; inputs unpinned, no `flake.lock`, Nix not verified on this host).
 
@@ -562,7 +634,8 @@ CI: Haskell job (GHC 9.6.6, Cabal 3.10) and C compilation job. No artifacts.
 | Item | Source | Tool | Observed |
 |------|--------|------|----------|
 | C compilation | `cbits/*.c` | gcc | Local exit 0 (gcc 13.3.0); CI c-bits success on `b89cc4cd` |
-| Cabal build | `.cabal` | cabal | Not run |
+| Cabal build | `.cabal` | cabal | Local exit 0 under GHC 8.10.7; CI Haskell job fails at setup (pre-existing) |
+| Game of Life demo | `app/LifeDemo.hs` | cabal | Blinker period 2 True, glider shift True, exit 0 (see the Addendum) |
 | Liquid refinements | `src/Liquid/*.hs` | liquid | Not run |
 | ATS linear types | `ats/*.dats` | patscc | Not run |
 | QASM syntax | `qasm/*.qasm` | manual | Inspected |
