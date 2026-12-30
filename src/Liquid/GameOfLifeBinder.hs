@@ -1,18 +1,18 @@
-========================================================================
-; SOVEREIGN LEVIATHAN NODE LICENSE
-; License-ID: SL-AGPL3-001 | Covenant-Version: 1.0
-; SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
-; Copyright (C) 2026 SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust.
-; ========================================================================
-;
-; This file is a covered work under the GNU Affero General Public License,
-; version 3, together with the Sovereign Leviathan additional terms.
-;
-; Hark, though this node be but a spark,
-; Its covenant endureth through the dark.
-;
-; Ignorantia juris non excusat.
-; ========================================================================
+-- ========================================================================
+-- SOVEREIGN LEVIATHAN NODE LICENSE
+-- License-ID: SL-AGPL3-001 | Covenant-Version: 1.0
+-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+-- Copyright (C) 2026 SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust.
+-- ========================================================================
+--
+-- This file is a covered work under the GNU Affero General Public License,
+-- version 3, together with the Sovereign Leviathan additional terms.
+--
+-- Hark, though this node be but a spark,
+-- Its covenant endureth through the dark.
+--
+-- Ignorantia juris non excusat.
+-- ========================================================================
 
 {-@ LIQUID "--reflection" @-}
 {-@ LIQUID "--ple" @-}
@@ -64,18 +64,36 @@ stepCell c nw n ne w e sw s se =
 
 -- | Dex-facing interface: export a flattened step function.
 --   Dex can call this via FFI once the module is compiled.
+--   The grid is a flat n-by-n row-major list; cells outside the
+--   border count as dead. Applies the per-cell stepCell above
+--   to every cell, so one call is one synchronous generation.
 {-@ dexStepFlat :: {n:Int | n > 0} -> [Cell] -> [Cell] @-}
 dexStepFlat :: Int -> [Int] -> [Int]
-dexStepFlat n grid = grid  -- placeholder; full version indexes the Moore neighbourhood
+dexStepFlat n grid =
+  [ stepCell (at r c)
+             (at (r - 1) (c - 1)) (at (r - 1) c) (at (r - 1) (c + 1))
+             (at r (c - 1))                       (at r (c + 1))
+             (at (r + 1) (c - 1)) (at (r + 1) c) (at (r + 1) (c + 1))
+  | r <- [0 .. n - 1], c <- [0 .. n - 1] ]
+  where
+    at r c
+      | r < 0 || r >= n || c < 0 || c >= n = 0
+      | otherwise                          = grid !! (r * n + c)
 
 -- | Generation counter is non-negative.
 {-@ type Generation = {v:Int | v >= 0} @-}
 
 -- | Run a fixed number of generations.
+--   The grid is a flat square list; its side is the integer
+--   square root of its length.
 {-@ runGenerations :: Generation -> [Cell] -> [Cell] @-}
 runGenerations :: Int -> [Int] -> [Int]
 runGenerations 0 g = g
-runGenerations k g = runGenerations (k - 1) (dexStepFlat (length g) g)
+runGenerations k g = runGenerations (k - 1) (dexStepFlat (isqrt (length g)) g)
+
+-- | Integer square root (floor), for deriving a grid side from a flat length.
+isqrt :: Int -> Int
+isqrt x = floor (sqrt (fromIntegral x :: Double))
 
 -- | Still-life: next state equals current state.
 {-@ predicate IsStillLife C N = nextState C N == C @-}

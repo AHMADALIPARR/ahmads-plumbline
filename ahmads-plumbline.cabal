@@ -14,6 +14,7 @@ extra-source-files: README.md src/UA/uiee.ua
 library
   exposed-modules:  Liquid.WorkBudget
                     Liquid.CNOTTheorem
+                    Liquid.GameOfLifeBinder
                     Quipper.DemonCycle
                     Quipper.CNOTEntangle
                     QuantumDSL
@@ -38,6 +39,13 @@ library
 
 executable ahmads-plumbline
   main-is:          Main.hs
+  hs-source-dirs:   app
+  build-depends:    base
+                  , ahmads-plumbline
+  default-language: Haskell2010
+
+executable life-demo
+  main-is:          LifeDemo.hs
   hs-source-dirs:   app
   build-depends:    base
                   , ahmads-plumbline
