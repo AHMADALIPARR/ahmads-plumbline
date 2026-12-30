@@ -42,17 +42,22 @@ FILES_MODIFIED=14
 FILES_DELETED=0
 MAIN_MODIFIED=NO
 MONARCH_MODIFIED=NO
-MERGED=NO
+MERGED=YES (PR #1 merged 2026-12-29 22:21:41Z, merge commit d125368c; main now at d125368c)
 UNRESOLVED_BLOCKERS=Poplog installed and running (16.1 via AppImage; the .deb path is unusable on Ubuntu 24.04), but two ANSI-only calls in the harness block full Poplog runs: check-qa5 27 fails on ensure-directories-exist, symbol-interface 1/7 on read-sequence (see full audit 2026-12-29); Nix NOT verified (no nix runtime on host; nix/flake.nix inputs unpinned, no flake.lock); Haskell CI: job fails at haskell/actions/setup@v2 (GHC 9.6.6 install step), before any code compiles — same step failed on main in Nov 2026, before this PR; job logs are not accessible without admin rights (API 403), workflow untouched per mandate; the 8 cabal-built .hs files had their license headers repaired to -- comments (same bare-separator defect as the C files) so GHC will not choke on them once setup succeeds; local `cabal build all` now SUCCEEDS under GHC 8.10.7 (see Haskell section below) — the CI failure is a setup-environment failure, not a code failure; README updated after native verification (see report)
 ```
 
 Notes on fields:
 
-- `HEAD_SHA` is the pushed head of `plumbline-recovery`
-  (`5fdc2257`, the GHC 8.10.7 build snapshot). Earlier
-  snapshots: `59bc3cd2` (first), `8cb780fe`,
-  `b89cc4cd` (C/Haskell header fixes), `84922e4f` (CI outcome).
-  `PR_URL` is PR #1, opened and left unmerged.
+- `HEAD_SHA` is the head of the last content snapshot on
+  `plumbline-recovery` (`5fdc2257`, the GHC 8.10.7 build
+  snapshot); the ledger-only commit that carried this record
+  to the branch is `dfa6e99d`. Earlier snapshots: `59bc3cd2`
+  (first), `8cb780fe`, `b89cc4cd` (C/Haskell header fixes),
+  `84922e4f` (CI outcome). **PR #1 was merged 2026-12-29
+  22:21:41Z (merge commit `d125368c`); the build snapshot
+  `5fdc2257` and this ledger record were pushed to
+  `plumbline-recovery` after the merge, so they are on the
+  branch but NOT in main, and no PR is open for them.**
 - `POPLOG_CHECKS_PASSED=26 / FAILED=1`: Poplog Common Lisp
   (16.1, AppImage) runs `check-qa5.lisp` by direct
   `(load ...)`; only check 27 fails, on ANSI-only
