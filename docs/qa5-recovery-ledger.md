@@ -9,7 +9,7 @@ see below); Poplog remains not installed.
 ```
 REPOSITORY=AHMADALIPARR/ahmads-plumbline
 BASE_SHA=a2cbb1f43becf3e52c40fa69d707d06b97028bdc
-HEAD_SHA=84922e4f2aa584f63b24cc4efd117e71ea757f87
+HEAD_SHA=5fdc22574488152ca0da6ca371166a051bf0859d
 PR_URL=https://github.com/AHMADALIPARR/ahmads-plumbline/pull/1
 ORIGINAL_SOURCE_SHA256=qa5-reactive.lisp 05326211c691c7f045fb0d346ac96ed862864e2542cc3936413b090f53bf5562; proof-popped.txt 32df5741026c1593f96dc9d6e04dff897d98b4b9ad0b53843b5f6809b636ce26
 ORIGINAL_SOURCE_PRESERVED=YES
@@ -49,10 +49,10 @@ UNRESOLVED_BLOCKERS=Poplog installed and running (16.1 via AppImage; the .deb pa
 Notes on fields:
 
 - `HEAD_SHA` is the pushed head of `plumbline-recovery`
-  (`84922e4f`, recording the CI outcome in the ledger and
-  README). Earlier snapshots: `59bc3cd2` (first), `8cb780fe`,
-  `b89cc4cd` (C/Haskell header fixes). `PR_URL` is PR #1, opened
-  and left unmerged.
+  (`5fdc2257`, the GHC 8.10.7 build snapshot). Earlier
+  snapshots: `59bc3cd2` (first), `8cb780fe`,
+  `b89cc4cd` (C/Haskell header fixes), `84922e4f` (CI outcome).
+  `PR_URL` is PR #1, opened and left unmerged.
 - `POPLOG_CHECKS_PASSED=26 / FAILED=1`: Poplog Common Lisp
   (16.1, AppImage) runs `check-qa5.lisp` by direct
   `(load ...)`; only check 27 fails, on ANSI-only
