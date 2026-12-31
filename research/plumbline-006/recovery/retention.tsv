@@ -13,3 +13,12 @@ ghc_native_package_db_check	0 (new install; restored tree hash-checked)
 ghc_fresh_environment_execution	PENDING
 dexrt_bc_sha256	2aad34b8f9989a9a70822b533b955fa687ede099cf85783a7583bd8d9796822d
 dex_fresh_compiler	NEVER_COMPLETED at prior checkpoint; new build underway
+prior39_rebuilt_package_identities	39/39 exact previous .conf filenames
+prior39_rebuilt_regular_files	1168/1168 source, copied and Library-restored hashes
+prior39_rebuilt_bundle_sha256	510324b5221769d43d20b8dbd42b10f007b27d1639e8e907842dc049e7f6630c
+prior39_package_cache	NOT COPIED; regenerate on quiescent restore
+prior39_fresh_environment_package_db_check	PENDING
+pantry_index_cache	SQLite online backup and quick_check PASS; isolated index snapshot only
+pantry_index_sha256	a344db86b37b05d9f4f8d5546a7b31f9d3dd4f6fd2f45b551c0615bff071d684
+pantry_index_parts_manifest_sha256	200f96aebae509b7cf12267ea08c6c4f3c8503c8188008ebcc0ee3225826ee88
+pantry_library_readback	PASS (archive byte equality and zstd integrity)

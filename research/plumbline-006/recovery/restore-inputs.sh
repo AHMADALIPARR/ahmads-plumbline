@@ -39,6 +39,7 @@ for f in plumbline-006-ats2-lang-0.4.2-3.deb plumbline-006-libpng-dev.deb plumbl
  dpkg-deb -x "$saved/$f" "$prefix"
 done
 ln -sf /lib/x86_64-linux-gnu/libpng16.so.16 "$prefix/usr/lib/x86_64-linux-gnu/libpng16.so.16"
+ln -sf /lib/x86_64-linux-gnu/libtinfo.so.6 "$prefix/usr/lib/x86_64-linux-gnu/libtinfo.so"
 GHC="$prefix/ghc/bin/ghc"
 test "$("$GHC" --numeric-version)" = 8.10.7
 "$prefix/ghc/bin/ghc-pkg" check

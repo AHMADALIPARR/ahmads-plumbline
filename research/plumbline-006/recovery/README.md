@@ -32,3 +32,23 @@ checkpoints must additionally preserve the exact build roots. Native
 execution of the restored compiler and complete Dex qualification remain
 separate gates. The independent mathematical coverage lane does not
 grant native Dex execution credit.
+
+The previous 39 registered package identities have been rebuilt with the
+same configuration filenames. Their own 1,168 regular files were checked
+against the running source tree, copied and restored from the Library
+bundle. The old 1,126-file historical manifest is still unavailable; do not
+claim that these new bytes reproduce it.
+
+The package escrow omits the live `package.cache`. The separate Pantry
+index snapshot uses a consistent SQLite online backup, with
+`PRAGMA quick_check` passing, and signed-index input hashes stable across
+the copy. Neither is a quiescent full Stack checkpoint.
+
+```sh
+# After restore-inputs.sh, with exact original DEX_ROOT and no existing Stack root:
+# Retain the Pantry part and two manifests, and prior39-bundle.tar.
+sh research/plumbline-006/recovery/restore-index-prior39.sh RETENTION_DIR DEX_ROOT
+```
+
+Regenerate the package registry cache and check it before use. Full native
+Dex qualification remains uncredited until the executable runs the gate.
