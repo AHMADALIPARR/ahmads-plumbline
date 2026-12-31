@@ -20,3 +20,8 @@ restore:
 	sh kernel/knowledge/world-restoration/check-worlds.sh all
 benchmark:
 	sh verify/contracts/world-reconstruction/check-poplog.sh
+
+# Standalone imported C99 scheduler demo; not a formal release gate.
+.PHONY: check-orchestrator
+check-orchestrator:
+	sh runtime/orchestrator/check.sh
