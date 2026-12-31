@@ -60,3 +60,8 @@ check-episodic-memory:
 check-trust-episodic-memory:
 	@test -n "$(EPISODIC_OUT)" || { echo "set EPISODIC_OUT to a new directory"; exit 1; }
 	sh kernel/knowledge/episodic/check.sh "$(EPISODIC_OUT)"
+
+.PHONY: check-native-cli
+check-native-cli:
+	@test -n "$(CLI_OUT)" || { echo "set CLI_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/frontend/check.sh "$(CLI_OUT)"
