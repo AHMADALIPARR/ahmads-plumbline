@@ -2,10 +2,11 @@
   <title id="title">Native runtime qualification ledger</title>
   <desc id="desc">Qualification counts at PR 29, adf7f57. Orchestrator 84443 assertions, 290 signed generations, Dex rule parity 2048 of 2048, cellular episodic parity 2048 of 2048, trust decay 9797 of 9797, initial Vortex 38 of 38, restored Vortex 58 of 59, checkpoint archive identities 35 of 35. Different units; these are not throughput.</desc>
   <defs><style>
-    .bg{fill:#0b1420}.card{fill:#15283b;stroke:#385a71;stroke-width:1.5}.warncard{fill:#30271c;stroke:#e6b86a;stroke-width:1.5}.h{font:700 30px system-ui,sans-serif;fill:#f2f7fb}.sub{font:15px system-ui,sans-serif;fill:#abc1d2}
-    .label{font:700 16px system-ui,sans-serif;fill:#c6d7e5}.num{font:700 34px system-ui,sans-serif;fill:#67d8ce}.warnnum{font:700 34px system-ui,sans-serif;fill:#f2c77e}.note{font:13px system-ui,sans-serif;fill:#abc1d2}.warn{font:13px system-ui,sans-serif;fill:#f2c77e}
+    .bg{fill:#181713}.card{fill:#242720;stroke:#5d6650;stroke-width:1.5}.warncard{fill:#37271d;stroke:#d59460;stroke-width:1.5}.h{font:700 30px system-ui,sans-serif;fill:#f6edd7}.sub{font:15px system-ui,sans-serif;fill:#c1c4ab}
+    .label{font:700 16px system-ui,sans-serif;fill:#e6deca}.num{font:700 34px system-ui,sans-serif;fill:#b5e88c}.warnnum{font:700 34px system-ui,sans-serif;fill:#f6bd83}.note{font:13px system-ui,sans-serif;fill:#c1c4ab}.warn{font:13px system-ui,sans-serif;fill:#f6bd83}
   </style></defs>
   <rect class="bg" width="1200" height="450" rx="18"/>
+  <path d="M36 94H1164" stroke="#697451" stroke-width="1" opacity=".6"/><path d="M36 94H242" stroke="#b5e88c" stroke-width="3" stroke-linecap="round"/><path d="M1080 94H1164" stroke="#d59460" stroke-width="3" stroke-linecap="round"/>
   <text class="h" x="36" y="50">Native qualification ledger</text>
   <text class="sub" x="36" y="77">PR #29 · adf7f57 · distinct units, not performance rates</text>
   <g transform="translate(36 108)"><rect class="card" width="269" height="135" rx="12"/><text class="label" x="18" y="31">Orchestrator checks</text><text class="num" x="18" y="79">84,443</text><text class="note" x="18" y="112">Native assertions</text></g>

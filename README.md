@@ -1,6 +1,8 @@
 # Ahmad's Plumbline
 
-Deterministic symbolic and cellular runtime: native Lisp/QA5 deduction, persistent Vortex worlds, ATS lease authority, C99 generation execution, Haskell verification, exact calculus and Dex array computation.
+🌎 **A living Lisp world.** Persistent symbolic knowledge, exact mathematics and cellular evolution in a deterministic native computational environment. Lisp/QA5 provides the symbolic control plane, Vortex maintains the living Smalltalk world, ATS owns execution authority, C99 executes cellular generations, Haskell verifies their semantics, and Dex independently replays array computation. Cellular automata are the computational thread connecting the SnapKitty stack: symbolic deduction, exact PUEIR transformations, array stencils, entropy governance, episodic learning and persistent world ticks.
+
+> Evidence or silence. The optimizer may change the solution; it cannot change the definition of a valid solution.
 
 ## Production status
 
