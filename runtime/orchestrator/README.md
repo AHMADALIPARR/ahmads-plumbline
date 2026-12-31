@@ -96,3 +96,7 @@ make check-somatic-lean
 The original `make check-orchestrator-lean` remains the fail-closed gate
 for the unchanged supplied G1–G7 contract. The revised proof gate cannot
 turn that failure into credit for the original assertions.
+
+## SnapKitty LISP Machine frontend
+
+The [recovered CRT terminal](frontend/) preserves the original xterm/Tauri HTML as a reference and provides a local HTML/CSS/JavaScript entry point. Open `frontend/index.html`. Native `lisp_eval`, `lisp_stats`, and `lisp_checkpoint` handlers must be recovered and qualified before live operation. No new interpreter or fake checkpoint state is provided.
