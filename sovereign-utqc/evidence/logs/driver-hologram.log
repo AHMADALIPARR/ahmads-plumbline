@@ -1,0 +1,9 @@
+PASS: hologram: steps within budget are consumed
+PASS: hologram: exceeding the computation budget is rejected
+PASS: hologram: mandatory WORM sealing cannot be disabled
+PASS: hologram: mandatory government verification cannot be disabled
+PASS: hologram: SAVE-WORLD preserves policy version and seals
+PASS: hologram: RESTORE-WORLD with a changed policy version is rejected
+PASS: hologram: END-WORLD by a Demon worker is rejected
+PASS: hologram: END-WORLD by a Governor terminates
+checks passed: 8, failed: 0

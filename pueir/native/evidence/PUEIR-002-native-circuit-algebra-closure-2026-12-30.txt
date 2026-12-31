@@ -1,0 +1,435 @@
+================================================================
+PUEIR-002 — NATIVE CIRCUIT ALGEBRA CLOSURE
+Evidence record, 2026-12-30
+================================================================
+
+Parent authority: PUEIR-001
+Governance: SEDP-001 through SEDP-006
+Dependency authority: ZDRDG-001
+Workspace: workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/
+Repo: ~/workspace/ahmads-plumbline (NOT modified; no repo edits,
+no commits, no pushes, no merges in this turn)
+Toolchains: GHC 8.10.7 (base only), go1.22.2 (stdlib only)
+Status: ACCEPTANCE_STATUS=DEADLOCK (this is a verified tool, not
+acceptance; no independent verifier has run)
+
+Environment note (2026-12-30 ~16:13 PST): the VM was replaced
+mid-turn. /tmp logs from the first half of the turn were lost;
+the workspace (sources, binaries, evidence, fixtures) survived.
+go1.22.2 was restored by the runtime's own apt replay
+(go version go1.22.2 linux/amd64, verified after the replacement).
+No toolchain was downloaded by this turn. driver2 was recompiled
+after the replacement (-Wall clean, exit 0) and driver2 all was
+re-run: exit 0, 116/116. The Go suite was re-run: exit 0, 18/18.
+
+================================================================
+1. REPAIR DEMONSTRATED DEFECTS
+================================================================
+
+Defect (established by execution in PUEIR-001 Phase 14):
+validateCircuit in the original Circuit.hs CRASHES
+(Prelude.head: empty list) on duplicate wire ids instead of
+returning its existing typed error Left (DuplicateWireId _).
+Cause: the local (\\) swaps operand order vs Data.List, so
+ids \\ nub ids is empty when duplicates exist and head [] throws.
+
+Repair (isolated copy hs/Quipper/Circuit.hs only): the partial
+head (ids \\ nub ids) detection was replaced with a total
+findDuplicate (first id occurring twice, in wire order), returning
+the same error value the correct (\\) version returns.
+
+Re-execution: the original failing fixture now passes; the Phase 14
+driver turing mode went from 40/41 (exit 1) to 41/41 (exit 0).
+The three latent import defects found in Phase 14 (Circuit.hs
+Word16 import, Circuit.hs Gate(..) field accessors, Turing.hs
+CircuitError(..) constructors) remain repaired in isolated copies
+only; the repo originals are untouched.
+
+ORIGINAL_REGRESSION_FAILURES_RESOLVED=1 (the duplicate-wire crash)
+
+================================================================
+2. NATIVE CIRC ABSTRACTION (hs/Circ.hs)
+================================================================
+
+GHC 8.10.7, base only, -Wall clean. Reuses Gates.hs, Circuit.hs
+and Turing.hs; no second gate hierarchy.
+
+CircError: CircGate / CircCircuit / CircRegisterMismatch /
+CircUnsupported. CircState: next gate id, emitted gates, wires,
+next wire id (starts at 1, canonical contract), notes as
+(gate count, text). Circ newtype with hand-written
+Functor/Applicative/Monad. Operations: freshWire, emitGate
+(validates before recording), emitComment (metadata only),
+validateRegisters (typed error, not Haskell error), captureCirc
+(run a sub-computation, return its gates, roll back state),
+consumed gate applications gateH/gateX/gateY/gateZ/gateT/gateRZ/
+controlledPhase/cnotGate/swapGate, execCirc/buildCircuit
+(build + validate the Circuit record).
+
+Consumed Circ interface mapping (the one EXTERNAL_DEPENDENCY_REQUIRED
+symbol from Phase 14):
+  Circ monad          -> Circ newtype (Monad instance)
+  pure / fmap / (>>=) -> Circ Functor/Applicative/Monad
+  fresh wire          -> freshWire (ids from 1)
+  gate emission       -> emitGate + gateH/gateX/gateY/gateZ/gateT/
+                         gateRZ/controlledPhase/cnotGate/swapGate
+  annotation          -> emitComment (see section 3)
+  typed failure       -> CircError (no Haskell `error`)
+  register validation -> validateRegisters (unequal registers fail
+                         with CircRegisterMismatch; the source
+                         crashes with Haskell `error`)
+  deterministic order -> gates emitted in program order
+No claim of full Quipper compatibility. Compatibility is
+established only for the consumed interface above.
+
+Driver circ mode: 15 checks, all pass (pure/fmap/sequential
+composition, fresh wire allocation, typed gate-emission failure,
+comment metadata, register validation, deterministic order,
+empty-circuit rejection at finalization, consumed gate-application
+mapping).
+
+NATIVE_CIRC_COMPILED=YES
+NATIVE_CIRC_EXECUTED=YES
+
+================================================================
+3. NATIVE COMMENT SEMANTICS
+================================================================
+
+Comments are circuit metadata: (gate count at emission, text),
+stored in CircState, never emitted as gates. Verified in the
+driver circ mode: adding comments does not change the gate list,
+does not change circuitDepth, does not allocate qubits, does not
+change gate ordering, and preserves position and text. The
+DemonHole BEGIN/END comments sit at positions 0 and 26 in the
+N=2 circuit (26 gates).
+
+NATIVE_COMMENT_VERIFIED=YES
+
+================================================================
+4. NATIVE reverse_geometry SEMANTICS
+================================================================
+
+Provenance (read from the already-downloaded local Hackage mirror,
+~/.cabal/packages/local-hackage/quipper-*/0.9.0.0/*.tar.gz; no new
+download):
+  reverse_geometry does NOT exist in Quipper 0.9.0.0. Zero
+  occurrences across quipper-language, quipper-libraries,
+  quipper-utils, quipper-tools and quipper-cabal. It is an UNBOUND
+  identifier in the repo (used twice in DemonHole.hs:86-87,
+  defined nowhere).
+  The closest documented operation is reverse_generic
+  (quipper-language-0.9.0.0 Quipper/Internal/Generic.hs:1083-1086),
+  which reverses via reverse_encapsulated
+  (Quipper/Internal/Monad.hs:1800-1802: swap input/output bindings
+  and reverse_bcircuit), reverse_circuit
+  (Quipper/Internal/Circuit.hs:514-515: swap arities and
+  reverse_gatelist), reverse_gatelist (Circuit.hs:510-511:
+  reverse (map gate_reverse gates)), and reverse_gatetype
+  (Quipper/Internal/Printing.hs:1267-1272: the gate's stored
+  inverse; a gate with no inverse ERRORS
+  "reverse_gatetype: gate <n> is not reversible").
+  Documented meaning: reverse order + per-gate inversion, with a
+  typed failure for non-reversible gates. List reversal alone is
+  NOT quantum inversion. For imperative Circ () functions like
+  scramble_register the applicable Quipper form is
+  reverse_generic_imp.
+
+Native implementation (hs/Inverse.hs): invertGate (self-inverse
+H/X/Y/Z/CNOT/CZ/SWAP/Toffoli unchanged; Rx/Ry/Rz/ControlledRz
+negate the parameter; QFT <-> QFTInverse; S/T/SGate/TGate
+unrepresentable -> CircUnsupported; Measure irreversible ->
+CircUnsupported; ControlledU undefined -> CircUnsupported;
+parameterless rotation -> CircGate (MissingParameter _)),
+inverseCircuit (reverse order + invert each gate),
+reverseOnlyCircuit (plain reversal, explicitly NOT quantum
+inversion), composeCircuits (concatenation).
+
+Driver inverse mode: 22 checks, all pass. Laws verified:
+inverse(identity) = identity; inverse(inverse(U)) = U;
+inverse(U compose V) = inverse(V) compose inverse(U); and the
+negative check that a circuit containing T is not invertible.
+
+T-dagger gap (recorded, not concealed): the DemonHole scramble
+contains T gates and T-dagger has no local GateType, so a faithful
+native inverse of the scramble is UNREPRESENTABLE locally. The
+DemonHole unscramble keeps Phase 14 plain-reversal semantics via
+captureCirc + reverseOnlyCircuit, labeled as such. This is the one
+remaining MISSING_SEMANTICS consequence of reverse_geometry.
+
+NATIVE_REVERSE_GEOMETRY_VERIFIED=YES for the supported gate set
+(H/X/Y/Z/CNOT/CZ/SWAP/Toffoli/Rx/Ry/Rz/ControlledRz/QFT);
+T-dagger unrepresentable, recorded above.
+
+================================================================
+5. HASKELL AND GO VALIDATOR RECONCILIATION
+================================================================
+
+Disagreements observed in Phase 14: Go rejects wire id 0
+(Haskell accepts); Go rejects a parameter on CNOT
+(Haskell accepts). Resolution: one canonical contract, derived
+from the original format and gate contracts, not arbitrarily
+chosen:
+  * Identifier zero is invalid for every identifier (Go's
+    format-wide rule; Haskell's manifest/trace rules agree where
+    they exist). The historical Go validators already reject both
+    reconciled cases (asserted in TestCanonicalDirect).
+  * Parameters allowed only on Rx, Ry, Rz, ControlledRz,
+    ControlledU; required on Rx, Ry, Rz, ControlledRz
+    (Haskell's rule, generalized: the original Haskell rule only
+    rejected parameters on Hadamard/PauliX).
+  * Control/target arity rules are Haskell's (Go is silent on
+    control counts).
+  * Manifest/trace rules are the union of both sides (job id 0
+    and trace circuit id 0 added to Haskell, from Go).
+
+Changes (isolated copies only): Gates.hs gained InvalidGateId
+Word32; validateGate checks gate id 0 first and generalizes the
+parameter rule to all non-parameterized types. Circuit.hs gained
+InvalidWireId / InvalidCircuitId / InvalidWire; validateWire
+(id 0, type > 2, bitwidth 0, Qubit bitwidth /= 1);
+validateCircuit checks circuit id 0, then empty, gates, wires,
+duplicates (total findDuplicate). Turing.hs fromCircuitError maps
+InvalidWireId/InvalidWire -> ErrInvalidGate and
+InvalidCircuitId -> ErrInvalidMagic (matching Go's
+ValidateCircuitWithCodes mapping of CircuitID 0); validateManifest
+gained jobId == 0 -> ErrInvalidMagic; validateTrace gained
+traceCircuit == 0 -> ErrEmptyCircuit.
+
+Corpus: 38 cases (16 gate, 5 wire, 6 circuit, 5 manifest,
+5 trace) with expected TuringError codes 0/1/2/3/6/7/8, written
+by the Haskell driver (go/corpus.sexp), read back and executed
+through the Go canonical validator (go/canonical.go) in
+TestCanonicalCorpus. All 38 agree on both sides. Direct Go cases
+(wire type 99, gate type 99, control-count mismatch) pass in
+TestCanonicalDirect.
+
+CROSS_LANGUAGE_VALIDATOR_DISAGREEMENTS=0
+
+================================================================
+6. COMPLETE SERIALIZATION ACCOUNTING
+================================================================
+
+The existing Go v1 format is preserved as a documented historical
+format (go/Turing.go untouched): circuit/manifest MarshalBinary
+drops gates/wires/instructions; Compute*Hash covers only scalar
+fields; MagicHeaderQuipper/VersionQuipper are declared constants
+only (no magic/version/checksum exists in the binary path:
+all-zero header unmarshals, bit-flipped gate unmarshals).
+
+V2 (go/format_v2.go, stdlib only, explicitly versioned extension,
+isolated workspace): all big-endian. Layout: magic uint32
+0x5149505F (MagicHeaderQuipper, now actually written and checked),
+version uint16 2, circuitId/gateCount/wireCount/depth/qubitCount/
+classicalBitCount uint32, gates as gateCount x [len uint32][v1
+gate record], wires as wireCount x [len uint32][44-byte wire
+record], manifestFlag uint8, optional manifest scalars +
+instructionCount x [len uint32][v1 instruction], then CRC32
+uint32 + SHA-256 [32]byte, both covering ALL preceding bytes
+(magic through end of manifest section). CRC32 is error detection,
+not cryptographic authentication. SHA-256 without a trusted
+signature does not establish authorship. UnmarshalV2 rejects
+incorrect magic (ErrInvalidMagic), unsupported version
+(ErrUnsupportedVersion), truncated records, invalid lengths,
+trailing bytes, and checksum mismatches (ErrChecksumMismatch);
+a v1 record (no magic) is rejected as ErrInvalidMagic by design.
+
+Go tests (go/format_v2_test.go): TestV2RoundTrip (full structural
+equality, circuit + manifest, magic/version bytes checked),
+TestV2NoManifest, TestV2Rejects (7 rejections: truncated last
+byte, truncated mid-record, bad magic, bad version, bad CRC/SHA,
+bad gate count, trailing bytes), TestV2RejectsV1,
+TestV2CrossLanguage (see section 7). All pass.
+
+COMPLETE_CIRCUIT_ROUNDTRIPS=3 (RoundTrip, NoManifest, CrossLanguage)
+COMPLETE_MANIFEST_ROUNDTRIPS=2 (RoundTrip, CrossLanguage)
+CORRUPTED_RECORDS_REJECTED=8 (7 in TestV2Rejects + 1 v1 rejection)
+
+================================================================
+7. DEMONHOLE INTEGRATION (hs/DemonHoleCirc.hs)
+================================================================
+
+Binds the native Circ abstraction to the existing DemonHole
+recursive construction. Preserves gate ordering, register
+subdivision, base-case behavior, coupling coefficients,
+recursive depth, scrambling/unscrambling semantics (plain
+reversal, labeled — see section 4), and unequal-register
+rejection (typed CircRegisterMismatch, not Haskell `error`).
+Wire ids start at 1 (canonical contract); D = [1..n],
+SH = [n+1..2n]. Theta-base = g*beta, theta-cross = g/n, verified
+against source in Phase 14.
+
+Fixtures (driver2 demonhole-circ mode, 16 checks, all pass):
+  N=0: 0 gates (via demonholeGates, unvalidated gate list; the
+       validated finalization rejects the empty circuit as
+       EmptyCircuit, which is the original validateCircuit rule,
+       not a DemonHole defect — asserted as a check)
+  N=1: 4 gates
+  N=2: 26 gates; the built circuit equals the hand-derived
+       26-gate literal exactly (depth 11, qubit count 4,
+       comments at positions 0 and 26)
+  N=3: 75 gates
+  N=4: 148 gates
+  N=5: 296 gates
+  Unequal registers: typed failure. S-expr round-trip.
+  Geometry node distinct from circuit node.
+
+Gate-count recurrence, derived from the implementation (not
+fitted to the observations):
+  scrambleCount: S(0)=S(1)=0; S(n)=3+2*S(n-1) for n>=2
+    -> S = 0,0,3,9,21,45
+  demonholeCount: G(0)=0; G(1)=4;
+    G(n)=4*S(n)+G(floor(n/2))+G(ceil(n/2))+3n for n>=2
+    -> G = 0,4,26,75,148,296
+  Check: G(2)=4*3+G(1)+G(1)+6=12+4+4+6=26. G(3)=4*9+G(1)+G(2)+9
+  =36+4+26+9=75. G(4)=4*21+G(2)+G(2)+12=84+26+26+12=148.
+  G(5)=4*45+G(2)+G(3)+15=180+26+75+15=296. All match execution.
+
+Cross-language chain (section 7, full):
+  S-expression -> typed Haskell circuit algebra -> DemonHole
+  recursion -> circuit validation -> complete Go v2 serialization
+  -> binary decoding -> Haskell reconstruction -> canonical
+  expression comparison.
+  Go TestV2CrossLanguage reads go/cross-fixture-v2.sexp (written
+  by driver2 demonhole-circ), builds the N=2 circuit, validates
+  it canonically, encodes v2 with a 26-instruction manifest,
+  decodes v2, verifies full DeepEqual of circuit and manifest,
+  and writes go/cross-decoded-v2.sexp. driver2 crosscheck-v2
+  reads it: 4/4 pass (reconstructed circuit == fixture circuit,
+  canonical print matches, Go depth 11 == Haskell circuitDepth 11,
+  Go error codes 0-9 == Haskell error codes 0-9).
+
+DEMONHOLE_FIXTURES_EXECUTED=35 (16 Circ-based + 19 structural
+trace fixtures from the Phase 14 driver, re-run exit 0)
+DEMONHOLE_GATE_RECURRENCE_VERIFIED=YES
+
+================================================================
+8. NATIVE SEMANTIC VERIFICATION
+================================================================
+
+Reference: hs/Semantics.hs — Complex Double state vectors,
+qubit 0 = least significant bit, standard matrices for
+H/X/Y/Z/S/T/Rx/Ry/Rz, applySingle/applyTwo (CNOT/CZ/SWAP),
+applyToffoli, applyControlledRz, applyGate (rejects out-of-range
+indices, missing parameters, Measure/ControlledU/QFT), applyCircuit.
+Tolerance 1e-9 (recorded; 1/sqrt(2) and e^(i pi/4) are irrational,
+so exact equality is unavailable; the observed deviations are
+at the 1e-16 level, e.g. H.H on |0> gives 0.9999999999999998).
+
+Driver semantics mode: 25 checks, all pass. Basis
+transformations (X|0>, H|0>, Z|1>, S|1>, T|1>, Rx(pi)|0>,
+Rz(0.5)|0>), Bell preparation + norm, composition (H.H,
+Rz(0.3)Rz(0.2)=Rz(0.5), CNOT.CNOT), inverse composition
+(U then inverse(U) restores |00>), controlled semantics (CNOT
+on |10>/|00>, CZ on |11>/|10>, SWAP, Toffoli on |111>/|011>),
+invalid-register rejections (out-of-range target/control,
+wrong-length state, Measure).
+
+Quipper symbol accounting (13 distinct symbols, Phase 14):
+  Structurally supported: 13/13 — the 10 adapters (gate_X,
+  gate_Y, gate_Z, gate_H, gate_T, gate_RZ, controlled_phase,
+  qmultigate CNOT, swap, Qubit) plus Circ (section 2), comment
+  (section 3), reverse_geometry (section 4).
+  Semantically verified: 11/13 — gate_X, gate_Z, gate_H, gate_T,
+  gate_RZ, qmultigate CNOT, swap, Qubit, reverse_geometry
+  (inverse laws + inverse composition for the supported set),
+  comment (no amplitude change), Circ (consumed interface:
+  gate applications + deterministic order, via the N=2 literal
+  and the semantics fixtures).
+  NOT yet semantically verified: gate_Y (its matrix exists in
+  Semantics.hs but no fixture asserts it; only the self-inverse
+  identity is checked) and controlled_phase (ControlledRz
+  parameter negation is checked in inverse mode, but no
+  state-vector fixture asserts its action). Both remain
+  outstanding; they are not claimed.
+
+QUIPPER_SYMBOLS_STRUCTURALLY_SUPPORTED=13
+QUIPPER_SYMBOLS_SEMANTICALLY_VERIFIED=11
+
+================================================================
+9. SCOPE LOCK — COMPLIANCE
+================================================================
+
+New external dependencies: 0. No vendored libraries. No
+replacement quantum framework. No duplicate accounting engine
+(the SEDP-002 engine was reused, not duplicated, and not
+extended). No fabricated verification (every number above is a
+run exit code or check count from a log in evidence/logs/).
+No Python (none run in this turn). No subagents. No cron.
+No repository edits. No push. No merge. The SEDP-002 engine
+was not modified. Existing SEDP and ZDRDG debt remains
+outstanding until independently discharged.
+
+Driver bugs found and fixed in this turn (recorded, not hidden):
+  * driver2 all first run: 107 passed, 7 failed — all 7 were
+    test/driver bugs, not conceptual defects: (1) fresh-wire
+    test used execCirc on a wires-only computation (fails
+    EmptyCircuit validation); fixed to use runCirc and check
+    csWires. (2) QFT/QFTInverse expectations used the wrong gate
+    id; invertGate preserves the gate id. (3) Z/S/T basis tests
+    used target [1] in a 1-qubit system (out of range); fixed to
+    [0]. (4) N=0 fixture vs EmptyCircuit validation; fixed by
+    adding demonholeGates (unvalidated gate list) and asserting
+    the validation rejection separately.
+  * Go TestV2CrossLanguage first run: DeepEqual failed on
+    nil vs empty ControlQubits slices (the binary decoder
+    produces empty slices for absent lists). Fixed in the Go
+    S-expr parser (gateFromSExpr initializes both lists to empty
+    slices), not by weakening the comparison.
+  * One stale-binary run during the fromCircuitError edit (an
+    InvalidGateId case was wrongly added for a CircuitError;
+    caught by the compiler, fixed, modes re-run against the new
+    binary).
+  * Old driver demonhole mode exited 1 once when invoked from
+    the wrong working directory (it writes ../go/cross-fixture.sexp
+    relative to hs/); re-run from hs/: exit 0, 19/19. Not a
+    regression.
+
+================================================================
+10. COMPLETION RECORD
+================================================================
+
+ORIGINAL_REGRESSION_FAILURES_RESOLVED=1
+HASKELL_TURING_CHECKS_PASSED=41
+GO_TURING_CHECKS_PASSED=18
+NATIVE_CIRC_COMPILED=YES
+NATIVE_CIRC_EXECUTED=YES
+NATIVE_COMMENT_VERIFIED=YES
+NATIVE_REVERSE_GEOMETRY_VERIFIED=YES (supported gate set;
+  T-dagger unrepresentable, recorded in section 4)
+QUIPPER_SYMBOLS_STRUCTURALLY_SUPPORTED=13
+QUIPPER_SYMBOLS_SEMANTICALLY_VERIFIED=11
+CROSS_LANGUAGE_VALIDATOR_DISAGREEMENTS=0
+COMPLETE_CIRCUIT_ROUNDTRIPS=3
+COMPLETE_MANIFEST_ROUNDTRIPS=2
+CORRUPTED_RECORDS_REJECTED=8
+DEMONHOLE_FIXTURES_EXECUTED=35
+DEMONHOLE_GATE_RECURRENCE_VERIFIED=YES
+NEW_EXTERNAL_DEPENDENCIES=0
+REGRESSION_FAILURES=0
+INDEPENDENT_VERIFIER_EXIT=NOT RUN
+EVIDENCE_PATHS=
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/PUEIR-002-native-circuit-algebra-closure-2026-12-30.txt
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver2-all.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver2-crosscheck-v2.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver2-compile.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver-turing.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver-sexpr.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver-demonhole.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/driver-crosscheck-v1.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/pueir2-gotest.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/evidence/logs/pueir2-govet.log
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/hs/Circ.hs
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/hs/Inverse.hs
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/hs/Semantics.hs
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/hs/DemonHoleCirc.hs
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/hs/CircuitSExpr.hs
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/hs/driver/Main2.hs
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/canonical.go
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/format_v2.go
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/sexpr.go
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/canonical_test.go
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/format_v2_test.go
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/corpus.sexp
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/cross-fixture-v2.sexp
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/go/cross-decoded-v2.sexp
+ACCEPTANCE_STATUS=DEADLOCK

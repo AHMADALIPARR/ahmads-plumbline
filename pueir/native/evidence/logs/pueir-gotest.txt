@@ -1,0 +1,26 @@
+=== RUN   TestGateMarshalRoundTrip
+--- PASS: TestGateMarshalRoundTrip (0.00s)
+=== RUN   TestWireMarshalRoundTrip
+--- PASS: TestWireMarshalRoundTrip (0.00s)
+=== RUN   TestCircuitHeaderRoundTripAndLoss
+--- PASS: TestCircuitHeaderRoundTripAndLoss (0.00s)
+=== RUN   TestManifestRoundTripAndLoss
+--- PASS: TestManifestRoundTripAndLoss (0.00s)
+=== RUN   TestTraceRoundTrip
+--- PASS: TestTraceRoundTrip (0.00s)
+=== RUN   TestInstructionRoundTrip
+--- PASS: TestInstructionRoundTrip (0.00s)
+=== RUN   TestHashes
+--- PASS: TestHashes (0.00s)
+=== RUN   TestValidators
+--- PASS: TestValidators (0.00s)
+=== RUN   TestValidateCircuitWithCodes
+--- PASS: TestValidateCircuitWithCodes (0.00s)
+=== RUN   TestNoMagicVersionOrChecksumCheck
+--- PASS: TestNoMagicVersionOrChecksumCheck (0.00s)
+=== RUN   TestCrossLanguage
+    turing_test.go:674: wire 0: Go validation rejects id 0 (Haskell accepts it) — validator disagreement, recorded
+    turing_test.go:734: cross-language: 26 gates, 4 wires, 4 qubits, 0 classical, depth 11
+--- PASS: TestCrossLanguage (0.00s)
+PASS
+ok  	pueirphase14	0.004s

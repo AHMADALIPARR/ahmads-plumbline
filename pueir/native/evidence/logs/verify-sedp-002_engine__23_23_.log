@@ -1,0 +1,27 @@
+PASS SHA256-abc -- sha256(abc)=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+PASS SHA256-inventory -- sha256(debt-inventory-2026-12-30.md)=d4930b8930bf22a39f2853c09aad0045898ba44f92eac4171c8b469ae3122efb
+PASS SHA256-plan -- sha256(plan.json)=3e761b305c94e8e9f5d863caeeec2179a8239757fdc0574f6e6ea2affcf4377e
+PASS SHA256-quipper-tarball -- sha256(quipper-utils-0.9.0.0.tar.gz)=d86ffb49a10714b0ded7f8cc064216211cbcd0414a32f935097be5594ef43ac9
+PASS JSON-parser-fixture -- object/array/number/bool/null/string-escape round trip
+PASS plan-units -- units=165
+PASS plan-packages -- distinct package identities=157
+PASS plan-edges -- depends edges=862
+PASS class-direct -- DIRECT=5
+PASS class-transitive -- TRANSITIVE=121
+PASS class-boot -- BOOT=28
+PASS class-build-tool -- BUILD_TOOL=1
+PASS class-vendored -- VENDORED=1
+PASS debt-total -- debt records=156
+PASS root-not-a-debt-record -- distinct packages=157, debt records=156
+PASS vendor-files -- vendor/quipper-utils files=20
+PASS graph-acyclic -- cycles found=0
+PASS scc-trivial -- nontrivial SCCs=0, SCC count=165
+PASS ledger-validation -- violations=[]
+PASS recursion-ledger-validation -- violations=[]
+PASS negative-control-discharge-shortcut -- Discovered -> Discharged rejected
+PASS negative-control-verified-discharge -- Verified -> Discharged allowed
+PASS negative-control-unknown-not-zero -- UNKNOWN != ZERO
+wrote /tmp/pueir5-verify/sedp002/native-ledger.txt
+wrote /tmp/pueir5-verify/sedp002/recursion-ledger.txt
+wrote /tmp/pueir5-verify/sedp002/report.txt
+all harness checks passed

@@ -14,7 +14,7 @@
 -- Ignorantia juris non excusat.
 -- ========================================================================
 
-{-@ LIQUID "--reflection" @-}
+{-# LANGUAGE ScopedTypeVariables #-}
 {-@ LIQUID "--ple" @-}
 
 module Liquid.GameOfLifeBinder where
@@ -25,6 +25,18 @@ import Data.Int
 -- | Cell state: 0 dead, 1 alive.
 {-@ type Cell = {v:Int | v == 0 || v == 1} @-}
 type Cell = Int
+
+-- | The grid invariant: for a side n, the grid is a flat n-by-n
+--   row-major list of binary cells.
+--     n > 0
+--     len(grid) = n*n
+--     all cells belong to {0,1}
+--     every accessed index is valid (0 <= r*n+c < n*n for 0<=r,c<n)
+--   This invariant is established by dexStepFlat (which preserves
+--   it) and by runGenerationsN (which preserves it by induction).
+--   The public runGenerations establishes it once at the validated
+--   input boundary and then carries n explicitly.
+{-@ type Grid n = {g:[Cell] | len g == n * n} @-}
 
 -- | Grid size is a positive power of two for Dex array alignment.
 {-@ type GridSize = {v:Int | v > 0 && v <= 1024} @-}
@@ -62,38 +74,138 @@ stepCell :: Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int -> Int
 stepCell c nw n ne w e sw s se =
   nextState c (countNeighbours nw n ne w e sw s se)
 
+-- | Array lookup with dead borders, as a top-level function so its
+--   refinement type is unambiguous. Returns a Cell (0 or 1):
+--   0 outside the border, and grid !! (r*n+c) inside, which is a
+--   Cell because the grid is [Cell] and the flattened index is
+--   in bounds (0 <= r*n+c < n*n == len grid) for 0 <= r,c < n.
+{-@ gridAt :: n:{v:Int | v > 0} -> {g:[Cell] | len g == n * n} -> Int -> Int -> Cell @-}
+gridAt :: Int -> [Int] -> Int -> Int -> Int
+gridAt n grid r c
+  | r < 0 || r >= n || c < 0 || c >= n = 0
+  | otherwise                          = grid !! (r * n + c)
+
+-- | Reusable lemma: flattened indexing. For an n-by-n grid (n > 0),
+--   a row r and column c with 0 <= r < n and 0 <= c < n give a
+--   flattened row-major index r*n+c with 0 <= r*n+c < n*n.
+--   This is the mathematical contract behind gridAt's bounds check
+--   and dexStepFlat's n-by-n precondition.
+{-@ flatIndexBounds :: n:{v:Int | v > 0} -> r:{v:Int | 0 <= v && v < n} -> c:{v:Int | 0 <= v && v < n} -> {v:Int | 0 <= v && v < n * n} @-}
+flatIndexBounds :: Int -> Int -> Int -> Int
+flatIndexBounds n r c = r * n + c
+
+-- | Length-preserving enumeration constructor (PUEIR-009).
+--   Replaces the opaque [0..n-1] range, whose length Liquid Haskell
+--   cannot prove (the inferred type for [0..n-1] is only len v >= 0),
+--   with a native recursive constructor whose length is formally
+--   verified: len (buildN n f) = n. The function f is only applied
+--   to valid indices (0 <= i < n). Structural recursion; the
+--   termination measure is [n - i]. No assume.
+{-@ buildN :: forall a. n:{v:Int | v >= 0} -> (i:{v:Int | 0 <= v && v < n} -> a) -> {v:[a] | len v == n} @-}
+buildN :: forall a. Int -> (Int -> a) -> [a]
+buildN n f = go 0
+  where
+    {-@ go :: i:{v:Int | 0 <= v && v <= n} -> {v:[a] | len v == n - i} / [n - i] @-}
+    go :: Int -> [a]
+    go i
+      | i >= n    = []
+      | otherwise = f i : go (i + 1)
+
+-- | Next state for the cell at flat index i in an n-by-n grid.
+--   r = i div n, c = i mod n. For 0 <= i < n*n and n > 0, the
+--   row and column are in [0, n-1]; the neighbours at r-1, r+1,
+--   c-1, c+1 may fall outside, and gridAt returns 0 (dead border)
+--   for those. gridAt accepts any Int, so every call is valid.
+{-@ stepCellAt :: n:{v:Int | v > 0} -> {g:[Cell] | len g == n * n} -> i:{v:Int | 0 <= v && v < n * n} -> Cell @-}
+stepCellAt :: Int -> [Int] -> Int -> Int
+stepCellAt n grid i = stepCell (gridAt n grid r c)
+                                (gridAt n grid (r - 1) (c - 1)) (gridAt n grid (r - 1) c) (gridAt n grid (r - 1) (c + 1))
+                                (gridAt n grid r (c - 1))                       (gridAt n grid r (c + 1))
+                                (gridAt n grid (r + 1) (c - 1)) (gridAt n grid (r + 1) c) (gridAt n grid (r + 1) (c + 1))
+  where
+    r = i `div` n
+    c = i `mod` n
+
 -- | Dex-facing interface: export a flattened step function.
 --   Dex can call this via FFI once the module is compiled.
 --   The grid is a flat n-by-n row-major list; cells outside the
 --   border count as dead. Applies the per-cell stepCell above
 --   to every cell, so one call is one synchronous generation.
-{-@ dexStepFlat :: {n:Int | n > 0} -> [Cell] -> [Cell] @-}
+--   The n-by-n contract (len grid == n*n) is the function's real
+--   precondition: the grid is a flat square list. The output grid
+--   is likewise n-by-n, preserving the grid invariant.
+--   The output length is formally verified: buildN (n*n) f has
+--   length n*n, so len (dexStepFlat n g) == n*n == len g.
+--   (PUEIR-009: the list comprehension over [0..n-1] is replaced
+--   by buildN, whose length liquid can prove.)
+{-@ dexStepFlat :: n:{v:Int | v > 0} -> {g:[Cell] | len g == n * n} -> {v:[Cell] | len v == n * n} @-}
 dexStepFlat :: Int -> [Int] -> [Int]
-dexStepFlat n grid =
-  [ stepCell (at r c)
-             (at (r - 1) (c - 1)) (at (r - 1) c) (at (r - 1) (c + 1))
-             (at r (c - 1))                       (at r (c + 1))
-             (at (r + 1) (c - 1)) (at (r + 1) c) (at (r + 1) (c + 1))
-  | r <- [0 .. n - 1], c <- [0 .. n - 1] ]
-  where
-    at r c
-      | r < 0 || r >= n || c < 0 || c >= n = 0
-      | otherwise                          = grid !! (r * n + c)
+dexStepFlat n grid = buildN (n * n) (stepCellAt n grid)
 
 -- | Generation counter is non-negative.
 {-@ type Generation = {v:Int | v >= 0} @-}
 
--- | Run a fixed number of generations.
---   The grid is a flat square list; its side is the integer
---   square root of its length.
+-- | Internal generation composition, carrying the side n explicitly.
+--   The dimension is established once at the boundary (by
+--   runGenerations) and carried through the recursion; isqrtInt is
+--   NOT called inside the evolution loop. By induction on k:
+--   the output of dexStepFlat has length n*n (the grid invariant),
+--   so the recursive call's precondition (len g == n*n) holds, and
+--   the result has length n*n. This proves generation composition
+--   preserves the grid invariant for every admissible k.
+{-@ runGenerationsN :: Generation -> n:{v:Int | v > 0} -> {g:[Cell] | len g == n * n} -> {v:[Cell] | len v == n * n} @-}
+runGenerationsN :: Int -> Int -> [Int] -> [Int]
+runGenerationsN 0 _ g = g
+runGenerationsN k n g = runGenerationsN (k - 1) n (dexStepFlat n g)
+
+-- | Run a fixed number of generations. PRESERVED public interface:
+--   Generation -> [Cell] -> [Cell].
+--   Boundary adapter: the grid dimension is established ONCE here,
+--   at the validated input boundary, by computing n = isqrtInt
+--   (length g) and checking n > 0 and length g == n*n. A valid
+--   square grid is evolved by runGenerationsN (which carries n
+--   explicitly); an invalid grid is returned unchanged (it is not
+--   a valid n-by-n grid, so there is no generation to run).
+--   isqrtInt is used only at this boundary, never inside the loop.
+--   The original FP isqrt is preserved separately as the numerical
+--   evaluator; the corrected path uses isqrtInt.
 {-@ runGenerations :: Generation -> [Cell] -> [Cell] @-}
 runGenerations :: Int -> [Int] -> [Int]
-runGenerations 0 g = g
-runGenerations k g = runGenerations (k - 1) (dexStepFlat (isqrt (length g)) g)
+runGenerations k g
+  | n > 0 && length g == n * n = runGenerationsN k n g
+  | otherwise                  = g
+  where
+    n = isqrtInt (length g)
 
 -- | Integer square root (floor), for deriving a grid side from a flat length.
+--   PRESERVED as the numerical evaluator (floating point). The corrected
+--   implementation uses isqrtInt below; this function is kept so the
+--   original public interface and numerical path remain available.
 isqrt :: Int -> Int
 isqrt x = floor (sqrt (fromIntegral x :: Double))
+
+-- | Total integer square root (floor). No floating point, no sqrt, no floor.
+--   For n >= 0, returns the unique s with s*s <= n < (s+1)*(s+1).
+--   For n < 0, returns 0 (total; the input domain is n >= 0).
+--   Overflow: the loop only squares s+1 while (s+1)*(s+1) <= n, and
+--   for the grid use n = len g <= 1024*1024 (GridSize n <= 1024),
+--   so (s+1)*(s+1) <= ~1M, far below Int overflow (max ~9.2e18).
+--   Note: isqrtInt is recursive, so Liquid Haskell cannot reflect it
+--   into the logic (it cannot be mentioned in another refinement).
+--   Its own property (s*s <= n < (s+1)*(s+1)) is stated here as its
+--   refinement type and checked by Liquid directly (induction on go),
+--   without reflection.
+{-@ isqrtInt :: n:{v:Int | v >= 0} -> {s:Int | s >= 0 && s*s <= n && n < (s+1)*(s+1)} @-}
+isqrtInt :: Int -> Int
+isqrtInt n
+  | n <= 0    = 0
+  | otherwise = go 0
+  where
+    {-@ go :: s:{v:Int | v >= 0 && v*v <= n} -> {v:Int | v >= 0 && v*v <= n && n < (v+1)*(v+1)} / [n - s] @-}
+    go :: Int -> Int
+    go s
+      | (s + 1) * (s + 1) <= n = go (s + 1)
+      | otherwise              = s
 
 -- | Still-life: next state equals current state.
 {-@ predicate IsStillLife C N = nextState C N == C @-}

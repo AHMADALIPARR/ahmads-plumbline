@@ -3,8 +3,22 @@
 -- again here from the source files (grep -c): GameOfLifeBinder.hs
 -- 173, CNOTTheorem.hs 7, WorkBudget.hs 5. Their semantic contracts
 -- are connected to PUEIR expressions as obligations; only an actual
--- Liquid Haskell run may discharge them. Liquid is not available,
--- so 0 are discharged.
+-- Liquid Haskell run may discharge them.
+--
+-- PUEIR-009 update: Liquid Haskell IS now available (0.8.10.7.1,
+-- fixpoint 0.8.10.7, Z3 4.8.12) and has been run on the corrected
+-- modules in src/Liquid/. REF-014 (WorkBudget) and REF-015
+-- (GameOfLifeBinder) are DISCHARGED by actual Liquid runs
+-- (LIQUID: SAFE, exit 0). REF-013 (CNOTTheorem) is BLOCKED: the
+-- module is LIQUID: ERROR (calcDeg unbound in the refinement
+-- logic) and the FP equality it states is false
+-- (calcDeg bellPlus == 1.0000000000000002, not 1.0).
+-- The remaining obligations (REF-001..REF-012) are unchanged.
+-- The annotation counts below are the ORIGINAL counts (173/7/5);
+-- the corrected GameOfLifeBinder has 176 annotations (the
+-- --reflection pragma removed, buildN/stepCellAt/gridAt/
+-- flatIndexBounds/isqrtInt/runGenerationsN added); see
+-- pueir/refinement/evidence/PUEIR-009-*.txt for the audit.
 module Pueir.Refinement
   ( refinementAnnotationCount
   , kernelObligations
@@ -34,7 +48,7 @@ kernelObligations =
   , Obligation "REF-010" "PUEIR-001 §12" "resource ownership" ObligationUnverified
   , Obligation "REF-011" "PUEIR-001 §12" "valid geometry domains" ObligationUnverified
   , Obligation "REF-012" "PUEIR-001 §12" "preservation of supported invariants" ObligationUnverified
-  , Obligation "REF-013" "src/Liquid/CNOTTheorem.hs" "theorem_cnot_entangle: calcDeg bellPlus == 1.0" ObligationUnverified
-  , Obligation "REF-014" "src/Liquid/WorkBudget.hs" "netIsNegativeTwo: netInclPrep == -2 * landauer" ObligationUnverified
-  , Obligation "REF-015" "src/Liquid/GameOfLifeBinder.hs" "nextState birth/survival rules" ObligationUnverified
+  , Obligation "REF-013" "src/Liquid/CNOTTheorem.hs" "theorem_cnot_entangle: calcDeg bellPlus == 1.0" (ObligationBlocked "LIQUID: ERROR, calcDeg unbound in refinement logic; FP equality false (1.0000000000000002)")
+  , Obligation "REF-014" "src/Liquid/WorkBudget.hs" "netIsNegativeTwo: netInclPrep == -2 * landauer" ObligationDischarged
+  , Obligation "REF-015" "src/Liquid/GameOfLifeBinder.hs" "nextState birth/survival rules" ObligationDischarged
   ]

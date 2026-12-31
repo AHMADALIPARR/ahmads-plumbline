@@ -1,0 +1,8 @@
+PASS: linear: H then X on the same qubit is valid (wire versions)
+PASS: linear: three sequential gates produce version 3
+PASS: linear: CNOT control is read-only, target version advances
+PASS: linear: out-of-scope qubit rejected
+PASS: linear: unused LINEAR qubit is a leak
+PASS: linear: unused AFFINE qubit is not a leak
+PASS: linear: dependency depth is the longest wire chain, not the gate count
+checks passed: 7, failed: 0

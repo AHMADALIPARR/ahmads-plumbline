@@ -1,0 +1,237 @@
+SOVEREIGN-UTQC — VORTEX CONSTITUTIONAL GOVERNANCE PORT
+Date: 2026-12-30
+Status: DEADLOCK (verified tool, not acceptance; no independent
+verifier of the full kernel has run)
+
+SOURCE: https://github.com/SNAPKITTYWEST/sovereign-utqc
+PINNED SOURCE HEAD: 1071e10357339c28f8443c98d6c456a7d1715812
+  ("feat(qec): bit-flip code reference fixture")
+  Verified by git rev-parse after checkout. Clone is read-only
+  reference material in sovereign-utqc/repo/ (not part of the
+  port; no Rust file is copied into the Plumbline tree).
+TARGET: Ahmad's Plumbline, existing draft PR #5 (NOT pushed;
+  the port is verified in the isolated workspace only, pending
+  explicit push authorization — see §9).
+
+## Execution-risk disclosure
+
+The fetched source failed a runtime execution-risk check: the
+repository content can run code during ordinary processing
+(hooks/filters). Handling: the Rust source was read ONLY as
+plain text (muse.read, no execution, no build, no test, no
+git commands inside the clone after checkout, no copying of
+its files). The port is NEW Haskell code written from the
+read semantics; it does not import, load, or execute any Rust
+file. The clone's .git directory is not referenced by any
+build. No Rust toolchain exists on the host (no cargo/rustc),
+so the Rust fixtures are NOT RUN (recorded below), and no
+Rust install was performed (not authorized).
+
+## 1. Audit (Rust source vs existing implementations)
+
+Read (plain text, pinned head): sovereign-covenant/src/lib.rs
+(1 file), utqc-agent/src/lib.rs (1 file), utqc-linear/src/lib.rs
+(1 file), sovereign-hologram-runtime/src/lib.rs (1 file),
+utqc-bdd/src/lib.rs (1 file), plus the dependencies
+utqc-core/src/lib.rs (182 lines) and utqc-worm/src/lib.rs
+(155 lines). Dependencies: serde, thiserror, sha2 (Rust side
+only; the Haskell port is base-only and reuses the native
+SEDP-002 SHA-256 by -i, no copy).
+
+Existing implementations audited against (all in the goal
+workspace, already in PR #5 unless noted):
+- LinearObject.hs (ownership registry, borrow/lease/lifecycle;
+  ERRANT-GGML). The port's WireTracker is per-wire VERSION
+  state, not a duplicate ownership registry.
+- ErrantGGML.hs (WORM chain, length-prefixed canonical
+  framing <len>:<field>, sealTensor/verifySeal with native
+  SHA-256). The port reuses that framing.
+- snakltalk-vortex.st (VortexAgent hat/role/capabilities,
+  vote:, no self-grant, capability authorizes THAT message).
+  The port's typed Permission mirrors those capabilities.
+- Poplog world lifecycle (START/SPAWN/EXECUTE/PRUNE/SAVE/
+  RESTORE/END-WORLD, world.img). The port's HologramRuntime
+  lifecycle rules attach to it.
+- PUEIR native Circ algebra + Circuit.hs (circuitDepth is the
+  real dependency depth; the Rust Circuit::depth is the gate
+  count, not the depth).
+
+Licensing/provenance: the sovereign-utqc repo carries a
+LICENSE at its root; the port preserves provenance by citing
+the pinned head and the crate names in each module header and
+in this file. No Rust source text is copied into the port
+(the port is a reimplementation of the semantics in Haskell,
+not a translation of the files). The Plumbline repo's own
+licensing (SPDX headers on repo-derived files) is untouched.
+
+## 2. Intentional corrections (Rust semantics defective)
+
+C1. utqc-worm WormSeal::verify — HASH-LENGTH-ONLY. It
+    computes the expected hash and never compares it; it
+    returns `hash.len() == 64`. Any 64-hex string verifies.
+    Worse, seal() hashes `label:payload:steps` while verify()
+    recomputes over `label:artifact:steps` (a different
+    string), so even a comparison would fail for genuine
+    seals. NOT PORTED. The Haskell verifyCheckpoint
+    recomputes the seal from the checkpoint's own canonical
+    encoding and requires an exact match. Proven by the
+    negative control: a 64-hex forged seal is rejected.
+C2. utqc-agent collect_votes — AUTO-GENERATED APPROVALS.
+    It approves any Governor/Releaser, or anyone holding the
+    "release" string, without a cast vote. NOT PORTED. Votes
+    are never auto-generated; an agent must explicitly cast a
+    vote bound to the artifact/image/policy/epoch.
+C3. utqc-agent register — NO DUPLICATE CHECK. NOT PORTED.
+    Registration rejects a duplicate identity (DUPLICATE_AGENT).
+C4. utqc-agent add_vote — NO duplicate/unauthorized/stale
+    check. NOT PORTED. castVote rejects all three.
+C5. utqc-agent is_approved — MAJORITY ONLY. NOT PORTED as
+    the sole condition. Approval also requires the
+    mathematical obligations satisfied and no constitutional
+    restriction active (DEADLOCK_OVERRIDE).
+C6. utqc-agent permissions — UNRESTRICTED STRINGS
+    (Vec<String>). NOT PORTED. Permissions are a typed
+    enumeration (PermCompile/PermVerify/PermRelease/PermGovern/
+    PermAmendPolicy/PermSeal/PermVote).
+C7. utqc-linear ResourceTracker — REJECTS VALID SEQUENTIAL
+    GATES. It marks a qubit consumed after one use (default
+    Linear), so H then X on the same qubit is an error (its
+    own test's "violation" case). CORRECTED: a gate consumes
+    an input wire version and produces its successor; sequential
+    gates consume successive versions and are valid. Control
+    qubits are read-only (not consumed) but count as a use
+    (a control-only wire is not a leak).
+C8. utqc-linear verify_no_leaks — INVERTED. It flags unused
+    AFFINE wires as leaks and never flags unused LINEAR ones
+    (and its default kind is Linear, so the check is dead
+    code). CORRECTED: an unused LINEAR wire is a leak; an
+    unused AFFINE wire is not.
+C9. utqc-linear LinearCheck::run — ERROR SWALLOWED. It maps
+    any LinearError to CircuitError::QubitOutOfBounds(0,0).
+    CORRECTED: the typed LinearError is preserved.
+C10. utqc-bdd verify_equivalent — STRUCTURAL EQUALITY called
+    equivalence. It compares gate sequences. NOT PORTED as
+    equivalence. It is named structuralEquivalent and labeled
+    structural only; it does not establish general semantic
+    equivalence.
+C11. utqc-bdd gate_to_bdd — HADAMARD AS CONSTANT TRUE. It
+    maps Hadamard to a variable node whose branches are both
+    terminal(true). That is not a valid Boolean function for
+    Hadamard (superposition is not Boolean). NOT PORTED.
+    gateToBdd returns Nothing for non-Boolean gates.
+C12. sovereign-covenant verify — FLAGS WITHOUT EVIDENCE.
+    It ANDs five booleans; a default struct verifies True
+    with no evidence. CORRECTED: a commitment counts only
+    with a sealed compliance evidence record at the current
+    policy version. Missing evidence is a
+    CONSTITUTIONAL_VIOLATION, not a pass.
+C13. utqc-core Circuit::depth — GATE COUNT, not depth.
+    NOT PORTED as depth. wireDepth computes the longest wire
+    chain (the native Circuit.hs circuitDepth is the real
+    depth for circuits).
+C14. Repo AGENTS.md (sovereign-utqc) flags decorative HMAC
+    (computed but never verified, hardcoded fallback key
+    'dev-worm-key') in that repo's bridge/optimizer/sovereign/
+    treasury code. NOT PORTED. The port uses SHA-256 only,
+    verified by recomputation.
+
+## 3. Port (base-only Haskell, isolated workspace)
+
+Workspace: sovereign-utqc/ (hs/ + evidence/).
+Modules (all -Wall clean, GHC 8.10.7, base only):
+- SovereignCovenant.hs — the five commitments, compliance
+  evidence (SHA-256 sealed), externally controlled policy
+  (version, amendment only by the external authority token,
+  no rollback, evidence does not carry across versions).
+- Governance.hs — Compiler/Verifier/Releaser/Governor, typed
+  permissions, agent registry (duplicate rejected), votes
+  bound to artifact/image hash/policy version/world epoch,
+  obligations set only by a Verifier from actual evidence,
+  approval = majority AND obligations AND no constitutional
+  restriction.
+- LinearWire.hs — LINEAR/AFFINE/UNRESTRICTED, wire versions
+  (consume v, produce v+1), control read-only, leak check
+  corrected, dependency depth (wire chain).
+- WormGovernance.hs — 11-field governance checkpoint
+  (WORLD_IMAGE_HASH, PREVIOUS_SEAL, POLICY_VERSION,
+  AGENT_IDENTITY, CAPABILITY_STATE, PROPOSAL, VOTES,
+  EXECUTION_EVIDENCE, VERIFICATION_EVIDENCE,
+  OUTSTANDING_OBLIGATIONS, WORLD_EPOCH), ERRANT-GGML
+  canonical framing, seal by recomputation, chain binding,
+  image recoverability (hash + reference; a hash is not an
+  image).
+- HologramRuntime.hs — config (worm_seal, agent_governance,
+  max_steps, max_resources, lease_epochs), budget/resource
+  enforcement, mandatory controls cannot be disabled,
+  SAVE-WORLD preserves policy version + seals, RESTORE-WORLD
+  revalidates (policy version must match; stale capability
+  epochs listed for revocation), END-WORLD only by a Governor.
+- Bdd.hs — BDD nodes, evaluate (closed-world: unassigned =
+  False), gateToBdd for Boolean gates only (PauliX, CNOT),
+  structuralEquivalent (labeled structural), decide (Boolean
+  facts decide a proposition; QA5/Poplog-style).
+
+Driver: hs/driver/Main.hs (modes covenant, governance,
+linear, worm, hologram, bdd, negative, all). Compile:
+GHC 8.10.7, -Wall clean, 0 warnings, exit 0. Imports Sha256
+by -i from sedp-002-engine/src (no copy). No Python. No new
+dependencies. No duplicate framework, kernel, parser,
+serializer, or registry.
+
+## 4. Results (executed)
+
+Driver all: 55/55, exit 0.
+  covenant 7/7, governance 7/7, linear 7/7, worm 7/7,
+  hologram 8/8, bdd 6/6, negative 13/13.
+The 13 negative controls (each REJECTED with the expected
+error): SELF_GRANTED_CAPABILITY, DUPLICATE_AGENT,
+DUPLICATE_VOTE, UNAUTHORIZED_VOTE, SELF_CERTIFICATION,
+MODIFIED_ARTIFACT_AFTER_APPROVAL, FORGED_WORLD_IMAGE,
+TAMPERED_GOVERNANCE_RECORD, EXPIRED_AUTHORITY,
+UNAUTHORIZED_POLICY_AMENDMENT, COMPUTATION_BUDGET_EXCEEDED,
+CONSTITUTIONAL_VIOLATION, DEADLOCK_OVERRIDE.
+
+One real defect found and fixed during the run (recorded,
+not hidden): the first run was 54/55 — the CNOT control
+check failed because verifyNoLeaks flagged a control-only
+LINEAR wire as a leak. A control read is a legitimate use
+(it does not consume a version, but the wire was not left
+unused), so WireState now tracks wireRead and the leak check
+treats a read wire as used. Re-run 55/55.
+
+Regression sanity (existing suites untouched by this port,
+re-run): driver2 118/118, driver5 62/62, both exit 0.
+
+Rust fixtures: NOT RUN. No Rust toolchain on the host
+(no cargo/rustc); no install performed (not authorized).
+The Rust tests in the source crates were read, not executed.
+Equivalent Haskell fixtures are the 55 driver checks above.
+
+## 5. Integration and staging
+
+NOT PUSHED. The port lives in the isolated workspace
+sovereign-utqc/ only. Target is PR #5 (draft, head
+14e45fca, base main b53c1171, 152 files, 5 commits), but the
+instruction says "No unauthorized push", the freeze says no
+unauthorized pushes, and the main chat's SOVEREIGN NATIVE
+COMPILER REPLACEMENT (§3) also ports these same contracts
+into PR #5 — pushing from this chat now could duplicate or
+conflict with that work. The push is offered as a one-tap
+option in the delivery message, not taken unilaterally.
+Staging (when authorized): the six Haskell modules + the
+driver + this evidence file, under a sovereign-utqc/
+directory in the PR (no Rust files, no clone, no .git).
+
+## 6. Accounting
+
+GOVERNANCE_CHECKS=55
+GOVERNANCE_FAILURES=0
+NEGATIVE_CONTROLS=13
+NEGATIVE_CONTROLS_REJECTED=13
+RUST_FIXTURES_EXECUTED=0 (no toolchain; NOT RUN)
+HASKELL_FIXTURES_EXECUTED=55
+NEW_APPLICATION_DEPENDENCIES=0
+DUPLICATE_FRAMEWORKS=0
+HISTORICAL_DEBT=156
+INDEPENDENT_AUTHORITY_VERIFIED=NO
+ACCEPTANCE_STATUS=DEADLOCK

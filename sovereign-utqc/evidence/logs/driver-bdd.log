@@ -1,0 +1,7 @@
+PASS: bdd: NOT evaluates correctly
+PASS: bdd: CNOT evaluates (control 0 -> no flip)
+PASS: bdd: Hadamard is not mapped to a bogus Boolean BDD
+PASS: bdd: identical gate sequences are structurally equal
+PASS: bdd: different gate sequences are not structurally equal
+PASS: bdd: decide evaluates a Boolean condition over facts
+checks passed: 6, failed: 0

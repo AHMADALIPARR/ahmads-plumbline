@@ -1,0 +1,9 @@
+circuit id=1 gates=4 wires=2 depth=4 qubits=2 classical=0
+gate 0: id=1 type=11 controls=[0] targets=[1] hasParam=false param=0
+gate 1: id=2 type=10 controls=[] targets=[1] hasParam=true param=2
+gate 2: id=3 type=11 controls=[0] targets=[1] hasParam=false param=0
+gate 3: id=4 type=13 controls=[] targets=[0 1] hasParam=false param=0
+wire 0: id=1 type=0 bitWidth=1
+wire 1: id=2 type=0 bitWidth=1
+circuit hash sha256=ae34243d0a5c310bc0e02cd8117fd8006f4e505a2b4cc87611770794e4751aea crc32=292312229 fnv64=10459519372371847516
+GO_VERIFY_PASS

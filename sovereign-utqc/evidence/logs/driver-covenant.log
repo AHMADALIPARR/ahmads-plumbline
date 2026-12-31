@@ -1,0 +1,8 @@
+PASS: covenant: all five commitments have sealed evidence
+PASS: covenant: missing evidence does not evaluate to True
+PASS: covenant: non-externally-controlled policy rejected
+PASS: covenant: forged evidence seal rejected
+PASS: covenant: external amendment advances the version
+PASS: covenant: amendment without the external token rejected
+PASS: covenant: amendment rollback rejected
+checks passed: 7, failed: 0

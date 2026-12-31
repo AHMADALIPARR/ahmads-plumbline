@@ -1,0 +1,8 @@
+PASS sexpr: parse(print(circuit)) == circuit
+PASS sexpr: print is deterministic and idempotent
+PASS sexpr: decode(encode(circuit)) == circuit (expected Right (Circuit {circuitId = 1, gates = [Gate {gateId = 1, gateType = Hadamard, controlQubits = [], targetQubits = [0], parameter = Nothing},Gate {gateId = 2, gateType = CNOT, controlQubits = [0], targetQubits = [1], parameter = Nothing},Gate {gateId = 3, gateType = Hadamard, controlQubits = [], targetQubits = [0], parameter = Nothing}], wires = [Wire {wireId = 0, wireType = 0, bitWidth = 1, isInput = False, isOutput = False},Wire {wireId = 1, wireType = 0, bitWidth = 1, isInput = False, isOutput = False},Wire {wireId = 2, wireType = 1, bitWidth = 2, isInput = False, isOutput = False}]}), got Right (Circuit {circuitId = 1, gates = [Gate {gateId = 1, gateType = Hadamard, controlQubits = [], targetQubits = [0], parameter = Nothing},Gate {gateId = 2, gateType = CNOT, controlQubits = [0], targetQubits = [1], parameter = Nothing},Gate {gateId = 3, gateType = Hadamard, controlQubits = [], targetQubits = [0], parameter = Nothing}], wires = [Wire {wireId = 0, wireType = 0, bitWidth = 1, isInput = False, isOutput = False},Wire {wireId = 1, wireType = 0, bitWidth = 1, isInput = False, isOutput = False},Wire {wireId = 2, wireType = 1, bitWidth = 2, isInput = False, isOutput = False}]}))
+PASS sexpr: parse(print(manifest)) == manifest
+PASS sexpr: parse(print(trace)) == trace
+PASS sexpr: malformed input rejected
+PASS sexpr: unknown operator form still parses as data (no eval)
+checks passed: 7, failed: 0

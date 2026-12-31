@@ -1,0 +1,23 @@
+PASS semantics5: Y|0> = i|1>
+PASS semantics5: Y|1> = -i|0>
+PASS semantics5: Y^2 = I (matrix)
+PASS semantics5: Y-dagger Y = I (matrix, adjoint computed)
+PASS semantics5: CP(theta)|00> = |00>
+PASS semantics5: CP(theta)|01> = |01>
+PASS semantics5: CP(theta)|10> = |10>
+PASS semantics5: CP(theta)|11> = e^{i theta}|11>
+PASS semantics5: CP(theta) on (|00>+|11>)/sqrt2
+PASS semantics5: CP(theta) CP(-theta) = I on |11>
+PASS semantics5: CP(theta) CP(-theta) = I on superposition
+PASS semantics5: ControlledRz(2 theta) != ControlledPhase(theta) on |01>
+PASS semantics5: ControlledRz(theta) != ControlledPhase(theta) on |11>
+PASS semantics5: T^8 = I (matrix)
+PASS semantics5: T^8 = I on |1>
+PASS semantics5: T^8 = I on superposition
+PASS semantics5: T-dagger = T^7 (matrix)
+PASS semantics5: T-dagger = T^7 on |1>
+PASS semantics5: T^7 on |1> = e^{i 7 pi/4}|1>
+PASS semantics5: T-dagger T = I on |1>
+PASS semantics5: T-dagger T = I on superposition
+PASS semantics5: T T-dagger = I on |1>
+semantics5: checks passed: 22, failed: 0

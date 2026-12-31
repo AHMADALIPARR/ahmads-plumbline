@@ -1,0 +1,248 @@
+PUEIR-006 — DIFFERENTIAL CONSOLIDATION PR
+Date: 2026-12-30
+Status: DEADLOCK (verified tool, not acceptance; no independent
+verifier of the full kernel has run)
+
+PR4_HEAD=11ea01c6f94947e50f7270701dbaaf2b3f88505c
+PR4_FILES=49 (verified by fetch; the instruction text said 47,
+the actual count is 49)
+FILES_COMPARED=126
+DUPLICATES_EXCLUDED=29 (28 byte-identical + 1 semantically equivalent)
+UNIQUE_IMPLEMENTATIONS=37
+SUPERSEDING_IMPLEMENTATIONS=2
+CONFLICTS_RESOLVED=0 (no conflicting implementation found)
+EXHAUSTIVE_CA_CONFIGURATIONS_VERIFIED=528 (Rule30 8 + Rule90 8 + Life 512)
+REGRESSION_ASSERTIONS=351
+REGRESSION_FAILURES=0
+CLEAN_REPLAY_EXIT=0
+INDEPENDENT_AUTHORITY_VERIFIED=NO (see terminology correction below)
+NEW_APPLICATION_DEPENDENCIES=0
+HISTORICAL_DEBT=156
+DRAFT_PR_URL=(see the delivery message; stacked on PR #4's branch)
+ACCEPTANCE_STATUS=DEADLOCK
+
+## 1. Differential audit (against PR #4)
+
+Full classification in
+pueir/native/evidence/differential-audit-2026-12-30.md.
+Byte comparison (SHA-256) plus reading the implementations.
+
+BYTE_IDENTICAL (28, excluded): the PUEIR-001 kernel (20 files),
+the Sha256 module (1), the 6 Dex .dx scripts, and the phase14
+go/Turing.go (1). All already in PR #4.
+
+SEMANTICALLY_EQUIVALENT (1, excluded): pueir-001/build.sh.
+PR #4's staged version does the same build (-i../common/src,
+${GHC:-...}); PR #4's version is kept.
+
+UNIQUE_IMPLEMENTATION (37, included): the native Circ algebra
+(Circ.hs), state-vector semantics (Semantics.hs), circuit
+S-expression codec (CircuitSExpr.hs), the recovered repo Quipper
+modules (Gates/Circuit/Turing.hs), the shared Dex parser
+(DexValue.hs), the Phase 14 + PUEIR-002 drivers (Main.hs,
+Main2.hs), the Go v2 serializer + canonical validation
+(canonical.go, format_v2.go, sexpr.go, gates_ext.go, tests,
+go.mod — staged into PR #4's pueir/kernel/go/, the same
+package-main Turing implementation, so no copy of Turing.go is
+staged), the Go cross-language fixtures (9 .sexp), the PUEIR-005
+driver (Main5.hs + unified.sexp), the PUEIR-004 driver
+(Main6.hs) + 4 Dex scripts, and the Dex CAReconcile/Life2D
+scripts.
+
+SUPERSEDING_IMPLEMENTATION (2, included): Inverse.hs and
+DemonHoleCirc.hs. They supersede PR #4's flag-based T-dagger
+(Pueir3/Phase.hs + Lowering.hs, gateInverse=True on a T gate)
+FOR THE SERIALIZATION PATH ONLY: the flag has no Go GateType
+code, so a flagged gate is not Go-serializable (PR #4's own
+goSerializableGate returns False for it). The native TDagger is
+a real GateType (code 20) with a Go code, so it round-trips
+through v2 (2 complete round-trips, corrected + lowered).
+Mathematical content identical (T-dagger = T^7, lowered to 7 T;
+DemonHole N=2 logical 26 / lowered 38 on both sides). PR #4's
+kernel-side flag version is preserved untouched for the kernel
+path (different type system, no code conflict).
+ControlledPhase (code 21) is likewise a real gate, superseding
+the PUEIR-002 ControlledRz adapter (proved non-equivalent by
+execution).
+
+CONFLICTING_IMPLEMENTATION (0): none found. The two T-dagger
+representations are in different type systems and agree on
+every executed quantity. The canonical validation contract is
+the same on both sides (PR #4's Pueir3/Canonical.hs on kernel
+types; canonical.go on Go types; the total duplicate-wire fix
+exists on both sides as firstDuplicate / findDuplicate, the
+same linear-scan algorithm). The DemonHole recurrence is the
+same on both sides.
+
+UNIQUE_VERIFICATION_EVIDENCE (58, included): the kernel output
+files not in PR #4 (demonhole-n2.trace, go-verify.txt), the
+Phase 14 / PUEIR-002 / PUEIR-005 evidence files and logs, the
+PUEIR-004 driver logs and Dex outputs, and the Dex recorded
+outputs (the 6 PUEIR-003 .out files, CAReconcile.out, Life2D.out).
+
+What PR #4 has that this PR does not duplicate: Pueir3/Phase.hs
+(exact integer T-dagger phase arithmetic — this work verifies
+the same identities by state-vector simulation instead),
+Pueir3/Canonical.hs (canonical contract on kernel types),
+Pueir3/Geometry.hs, Pueir3/Liquid.hs, Pueir3/Dex.hs (the 6 Dex
+cases), closure/go/verify2.go (the Go N=2 frame verifier),
+closure/src/Main.hs (the PUEIR-003 driver, 78/78).
+
+## 2. Consolidation
+
+Prioritized (all included): total duplicate-wire validation
+(the repo Circuit.hs fix + PR #4's firstDuplicate, same
+algorithm), native Circ algebra, Pauli Y semantics,
+controlled-phase semantics, correct inverse-circuit
+construction (TDagger as a real gate), complete circuit and
+manifest serialization (v2), Haskell/Go validator
+reconciliation (0 disagreements), DemonHole N=0-5 recurrence
+(0,4,26,75,148,296), native Dex Life2D extension, state-vector
+verification, and the consolidated clean replay harness
+(pueir/native/replay.sh).
+
+The stacked draft PR targets PR #4's branch
+(pueir-003-algebraic-closure), so that no duplicate kernel,
+parser, gate hierarchy, serializer or SHA-256 implementation is
+added against main. New files: 100 (82 under pueir/native/,
+18 in pueir/kernel/go/). No existing PR #4 file is modified.
+No README inflation (one concise pueir/native/README.md).
+No generated binaries, dependency caches, VM artifacts, or
+duplicate source trees. Original copyright/licensing preserved
+(the SPDX headers on the repo-derived files are untouched;
+the new files carry the same license header where they derive
+from repo code).
+
+## 3. PUEIR-004 recovery (canonical cross-backend equivalence)
+
+Rules (from the repo's Wolfram frontend, recovered, not
+reinvented):
+  src/Dex/CellularAutomaton.dex `wolframRule` is the generic
+  bit-lookup (rule >> idx) & 1, idx = 4*l + 2*c + r.
+  Rule30 = XOR(left, OR(center, right)); Rule90 = XOR(left, right).
+  Life = OR(neighbors == 3, AND(alive, neighbors == 2)).
+  src/Dex/GameOfLife.dex `mooreStep` is an identity placeholder
+  (returns its input); the real Life transition is the Haskell
+  binder's stepCell/nextState and the Dex Life2D nextCell.
+
+Exhaustive local configurations, compared three ways
+(Haskell, native Dex, Boolean circuit):
+  Rule30 = 8, Rule90 = 8, Life = 512, TOTAL = 528.
+  Rule30/Rule90: per-config, formula == bit-lookup (wolframRule)
+  == Boolean circuit == Dex (CA8.out). Boolean circuits are
+  gate networks (Rule30: 2 gates, Rule90: 1 gate), not lookup
+  tables. No redundant lowering algorithm introduced.
+  Life: the three 512-bit result strings agree exactly (binder
+  stepCell == Boolean circuit == Dex Life512). The Boolean Life
+  circuit is a population-count (4-bit accumulator, 8 addBit
+  steps) + threshold network (71 gates). Alive count 140
+  (birth C(8,3)*2 = 112 + survival C(8,2) = 28), dead 372, on
+  all three sides.
+  The Dex Life512 script computes the neighbour count IN Dex
+  (count8), so it is an independent Dex execution, not a Haskell
+  count replayed through Dex. (A first draft with `--` comments
+  was rejected by Dex 0.1.0.0's script parser — the same
+  limitation the user's rule30.dx hit — and the comments were
+  removed; the recorded .out is from the clean run.)
+
+Boundary conditions (verified separately, 11 checks):
+  CA ring wraparound: generation 1 on an 11-cell ring, init
+  index 4 (Haskell vs recorded Dex CAReconcile, both rules),
+  plus init index 0 and init index 10 (a live cell ON the
+  boundary, so cell 10's right neighbour and cell 0's left
+  neighbour are live — exercised directly by the CABoundary
+  script, both rules). The init-index-4 generation alone does
+  NOT discriminate the wraparound (its live cell is far from
+  the boundary); that weaker check is not used.
+  Life dead borders: 5x5 grids — a corner 2x2 block is a still
+  life and a single center cell dies (Haskell binder dexStepFlat
+  == Dex Life2D lifeStep), and the neighbour counts at the
+  corner (0,0)=3, the top edge (0,2)=2, and the interior
+  (2,2)=1 (Dex Life2D countN, dead borders via the cnt* helpers).
+
+Driver6 (PUEIR-004): ca8 19/19, life512 7/7, boundary 11/11,
+all 37/37, exit 0. GHC 8.10.7, base only, -Wall clean for
+Main6.hs (the repo binder's two pre-existing warnings were not
+modified). The shared Dex parser was extracted into
+DexValue.hs (the single parser for driver5 and driver6 — no
+duplicate parsers); driver5 was recompiled and re-run after
+the refactor and still passes 62/62.
+
+## 4. Acceptance terminology (corrected)
+
+A clean replay script is reproducibility evidence. It does not
+establish independent verification authority when the
+implementation agent also controls the verifier. The replay
+harness (pueir/native/replay.sh) replays the recorded results
+from clean rebuilds under independently controlled verification
+(each exit code recorded separately), but the implementation
+agent also controls it, so INDEPENDENT_AUTHORITY_VERIFIED=NO.
+No independent verifier of the full kernel has run.
+
+The 13/13 semantic coverage applies to locally implemented
+consumed contracts, not universal equivalence to upstream
+Quipper. The 13 consumed symbols are verified against the
+matrices and conventions recovered from the repo's call sites
+and the standard meanings of the gate names. controlled_phase
+and reverse_geometry are UNBOUND in Quipper 0.9.0.0 (zero
+definitions in the 0.9.0.0 sources), so no equivalence to an
+upstream definition is claimed for them. The PUEIR-002 return
+field NATIVE_REVERSE_GEOMETRY_VERIFIED=YES overstated the
+domain; the verified domain is the documented reverse_generic
+semantics (reverse order + per-gate inversion, typed failure
+for non-reversible gates) on the supported gate set.
+
+## 5. Regression totals (replayed from clean rebuilds)
+
+ASSERTIONS_PASSED=351, ASSERTIONS_FAILED=0. Counted separately
+by category (not interchangeable): kernel 50 + Phase 14 driver
+71 (turing 41, sexpr 7, demonhole 19, crosscheck-v1 4) +
+driver2 122 (all 118 + crosscheck-v2 4) + driver5 62
+(semantics5 22, demonhole5 27, fixtures5 13) + driver5
+crosscheck5 8 + driver6 37 (ca8 19, life512 7, boundary 11)
++ Go tests 23 (go vet contributes 0). Go test count: 23
+`--- PASS` lines.
+GENERATED_CIRCUITS_VERIFIED=18 (unchanged from PUEIR-005).
+TRACES_PASSED=8 (Dex scripts re-executed against recorded
+outputs in the PUEIR-005 verify; the PUEIR-006 Dex scripts
+CA8/Life512/LifeBoundary/CABoundary were executed fresh in
+this turn and their outputs are staged).
+INTEGRATION_FIXTURES_VERIFIED=4 (v1, v2, v5 corrected, v5
+lowered). INTEGRATION_CHECKS_PASSED=8. SOLVER_PASSED=2
+(fixpoint SAFE/UNSAFE controls, replayed in PUEIR-005).
+REGRESSION_FAILURES=0. CLEAN_REPLAY_EXIT=0 (the staged
+replay.sh, run from the stacked worktree, all suites green;
+see below).
+
+## 6. Staged-tree verification (the PR tree, not the workspace)
+
+The consolidated replay harness (pueir/native/replay.sh) was
+run from the stacked worktree (branch
+pueir-006-differential-consolidation, base PR #4 head
+11ea01c6) with all paths pointing at the staged files:
+kernel 50/50, driver 41/7/19/4, driver2 118/118 + 4/4,
+driver5 62/62, Go 23/23 (go vet exit 0), crosscheck5 8/8,
+driver6 37/37. Exit 0, "replay: all OK".
+Two defects were found and fixed during staging (recorded,
+not hidden): (1) the replay harness did not create the GHC
+build directories, so the first staged compile failed
+(directory portion of -o did not exist) — fixed by mkdir -p
+in replay.sh; (2) the Go package could not compile without
+Turing.go in its own directory, so the Go v2 files were staged
+into PR #4's pueir/kernel/go/ (the same package-main Turing
+implementation) instead of a separate pueir/native/go/ with a
+duplicate Turing.go — the driver Go paths were updated
+accordingly and the audit + README record the location.
+The kernel build's own outputs (the pueir-001 binary,
+demonhole-n1.bin, and the regenerated demonhole-n2.trace in
+pueir/kernel/output/) were removed from the worktree before
+pushing; the evidence copy of demonhole-n2.trace is staged
+under pueir/native/kernel-output/.
+
+## 7. Delivery
+
+Stacked DRAFT pull request targeting PR #4's branch
+(pueir-003-algebraic-closure). Base: 11ea01c6. New files: 100
+(82 under pueir/native/, 18 in pueir/kernel/go/). No existing
+file modified. No merge. No external Quipper. No new
+application dependencies. ACCEPTANCE_STATUS=DEADLOCK.

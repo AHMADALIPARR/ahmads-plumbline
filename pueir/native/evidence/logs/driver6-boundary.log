@@ -1,0 +1,12 @@
+PASS pueir-004: boundary CA ring gen1 rule30 == Dex (wraparound cells included) (expected Just [False,False,False,True,True,True,False,False,False,False,False], got Just [False,False,False,True,True,True,False,False,False,False,False])
+PASS pueir-004: boundary CA ring gen1 rule90 == Dex (wraparound cells included) (expected Just [False,False,False,True,False,True,False,False,False,False,False], got Just [False,False,False,True,False,True,False,False,False,False,False])
+PASS pueir-004: boundary CA ring init 0 rule30 gen1 == Dex (cell 10 sees cell 0) (expected Just [True,True,False,False,False,False,False,False,False,False,True], got Just [True,True,False,False,False,False,False,False,False,False,True])
+PASS pueir-004: boundary CA ring init 0 rule90 gen1 == Dex (cell 10 sees cell 0) (expected Just [False,True,False,False,False,False,False,False,False,False,True], got Just [False,True,False,False,False,False,False,False,False,False,True])
+PASS pueir-004: boundary CA ring init 10 rule30 gen1 == Dex (cell 0 sees cell 10) (expected Just [True,False,False,False,False,False,False,False,False,True,True], got Just [True,False,False,False,False,False,False,False,False,True,True])
+PASS pueir-004: boundary CA ring init 10 rule90 gen1 == Dex (cell 0 sees cell 10) (expected Just [True,False,False,False,False,False,False,False,False,True,False], got Just [True,False,False,False,False,False,False,False,False,True,False])
+PASS pueir-004: boundary Life corner block is a still life (Haskell binder == Dex) (expected Just [[True,True,False,False,False],[True,True,False,False,False],[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False]], got Just [[True,True,False,False,False],[True,True,False,False,False],[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False]])
+PASS pueir-004: boundary Life single cell dies (Haskell binder == Dex) (expected Just [[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False]], got Just [[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False],[False,False,False,False,False]])
+PASS pueir-004: boundary Life corner (0,0) neighbour count is 3 in Dex
+PASS pueir-004: boundary Life top edge (0,2) neighbour count is 2 in Dex
+PASS pueir-004: boundary Life interior (2,2) neighbour count is 1 in Dex
+pueir-004 boundary: checks passed: 11, failed: 0

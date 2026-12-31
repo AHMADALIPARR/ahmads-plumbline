@@ -1,0 +1,56 @@
+PASS: covenant: all five commitments have sealed evidence
+PASS: covenant: missing evidence does not evaluate to True
+PASS: covenant: non-externally-controlled policy rejected
+PASS: covenant: forged evidence seal rejected
+PASS: covenant: external amendment advances the version
+PASS: covenant: amendment without the external token rejected
+PASS: covenant: amendment rollback rejected
+PASS: governance: four agents register
+PASS: governance: a bound vote is accepted
+PASS: governance: Verifier sets the obligations verdict
+PASS: governance: majority + obligations approves
+PASS: governance: majority cannot override an unsatisfied obligation
+PASS: governance: Compiler setting obligations is self-certification
+PASS: governance: vote bound to a different artifact rejected
+PASS: linear: H then X on the same qubit is valid (wire versions)
+PASS: linear: three sequential gates produce version 3
+PASS: linear: CNOT control is read-only, target version advances
+PASS: linear: out-of-scope qubit rejected
+PASS: linear: unused LINEAR qubit is a leak
+PASS: linear: unused AFFINE qubit is not a leak
+PASS: linear: dependency depth is the longest wire chain, not the gate count
+PASS: worm: a sealed checkpoint verifies
+PASS: worm: a tampered checkpoint is rejected (seal recomputed, not length-checked)
+PASS: worm: a 64-hex forged seal does not verify
+PASS: worm: a two-checkpoint chain verifies
+PASS: worm: a chain that does not bind its predecessor is rejected
+PASS: worm: a matching image hash with a reference is recoverable
+PASS: worm: a mismatched image hash is a forged world image
+PASS: hologram: steps within budget are consumed
+PASS: hologram: exceeding the computation budget is rejected
+PASS: hologram: mandatory WORM sealing cannot be disabled
+PASS: hologram: mandatory government verification cannot be disabled
+PASS: hologram: SAVE-WORLD preserves policy version and seals
+PASS: hologram: RESTORE-WORLD with a changed policy version is rejected
+PASS: hologram: END-WORLD by a Demon worker is rejected
+PASS: hologram: END-WORLD by a Governor terminates
+PASS: bdd: NOT evaluates correctly
+PASS: bdd: CNOT evaluates (control 0 -> no flip)
+PASS: bdd: Hadamard is not mapped to a bogus Boolean BDD
+PASS: bdd: identical gate sequences are structurally equal
+PASS: bdd: different gate sequences are not structurally equal
+PASS: bdd: decide evaluates a Boolean condition over facts
+PASS: negative: SELF_GRANTED_CAPABILITY
+PASS: negative: DUPLICATE_AGENT
+PASS: negative: DUPLICATE_VOTE
+PASS: negative: UNAUTHORIZED_VOTE
+PASS: negative: SELF_CERTIFICATION
+PASS: negative: MODIFIED_ARTIFACT_AFTER_APPROVAL
+PASS: negative: FORGED_WORLD_IMAGE
+PASS: negative: TAMPERED_GOVERNANCE_RECORD
+PASS: negative: EXPIRED_AUTHORITY
+PASS: negative: UNAUTHORIZED_POLICY_AMENDMENT
+PASS: negative: COMPUTATION_BUDGET_EXCEEDED
+PASS: negative: CONSTITUTIONAL_VIOLATION
+PASS: negative: DEADLOCK_OVERRIDE
+checks passed: 55, failed: 0

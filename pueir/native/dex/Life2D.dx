@@ -1,0 +1,24 @@
+def left5(i: Fin 5) -> Fin 5 = unsafe_from_ordinal(n=Fin 5, ((ordinal i) + 4) `rem` 5)
+def right5(i: Fin 5) -> Fin 5 = unsafe_from_ordinal(n=Fin 5, ((ordinal i) + 1) `rem` 5)
+def cntNW(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal i) == 0 || (ordinal j) == 0 then 0 else if grid[left5 i, left5 j] then 1 else 0
+def cntN(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal i) == 0 then 0 else if grid[left5 i, j] then 1 else 0
+def cntNE(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal i) == 0 || (ordinal j) == 4 then 0 else if grid[left5 i, right5 j] then 1 else 0
+def cntW(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal j) == 0 then 0 else if grid[i, left5 j] then 1 else 0
+def cntE(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal j) == 4 then 0 else if grid[i, right5 j] then 1 else 0
+def cntSW(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal i) == 4 || (ordinal j) == 0 then 0 else if grid[right5 i, left5 j] then 1 else 0
+def cntS(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal i) == 4 then 0 else if grid[right5 i, j] then 1 else 0
+def cntSE(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = if (ordinal i) == 4 || (ordinal j) == 4 then 0 else if grid[right5 i, right5 j] then 1 else 0
+def countN(grid: (Fin 5)=>(Fin 5)=>Bool, i: Fin 5, j: Fin 5) -> Nat = cntNW grid i j + cntN grid i j + cntNE grid i j + cntW grid i j + cntE grid i j + cntSW grid i j + cntS grid i j + cntSE grid i j
+def nextCell(alive: Bool, n: Nat) -> Bool = if n == 3 then True else if n == 2 then alive else False
+def lifeStep(grid: (Fin 5)=>(Fin 5)=>Bool) -> (Fin 5)=>(Fin 5)=>Bool =
+  for i:(Fin 5). for j:(Fin 5). nextCell (grid[i, j]) (countN grid i j)
+def applyN(f: (a) -> a, n: Nat, x: a) -> a given (a|Data) =
+  fold x (for i:(Fin n). ()) (\i _ acc. f acc)
+def runLife5(init: (Fin 5)=>(Fin 5)=>Bool) -> (Fin 5)=>(Fin 5)=>(Fin 5)=>Bool =
+  for k:(Fin 5). applyN lifeStep (ordinal k) init
+def block() -> (Fin 5)=>(Fin 5)=>Bool = for i:(Fin 5). for j:(Fin 5). ((ordinal i) == 1 || (ordinal i) == 2) && ((ordinal j) == 1 || (ordinal j) == 2)
+def blinker() -> (Fin 5)=>(Fin 5)=>Bool = for i:(Fin 5). for j:(Fin 5). (ordinal j) == 2 && ((ordinal i) == 1 || (ordinal i) == 2 || (ordinal i) == 3)
+def glider() -> (Fin 5)=>(Fin 5)=>Bool = for i:(Fin 5). for j:(Fin 5). ((ordinal i) == 0 && (ordinal j) == 1) || ((ordinal i) == 1 && (ordinal j) == 2) || ((ordinal i) == 2 && ((ordinal j) == 0 || (ordinal j) == 1 || (ordinal j) == 2))
+runLife5 (block())
+runLife5 (blinker())
+runLife5 (glider())

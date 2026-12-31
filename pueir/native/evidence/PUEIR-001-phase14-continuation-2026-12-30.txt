@@ -1,0 +1,306 @@
+PUEIR-001 — PHASE 14 CONTINUATION
+Date: 2026-12-30 (authorized in the SEDP enforcement chat)
+Repo: AHMADALIPARR/ahmads-plumbline (no repo edits; git status clean, verified)
+Workspace: workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/
+Compilers: GHC 8.10.7 (sha256 aecd0b79...d0, base-only via -hide-all-packages -package base),
+  go1.22.2 (/usr/bin/go). No downloads, no Python, no subagents, no cron.
+Status: ACCEPTANCE_STATUS=DEADLOCK (preserved).
+
+================================================================
+1. HEADER PROVENANCE (read-only git evidence)
+================================================================
+Malformed headers were introduced by the ORIGINAL author, 2026-11-22/23,
+not by any agent. Baseline a2cbb1f (2026-11-23) already contains all of
+them malformed. No later commit repaired them (PR #1 repaired OTHER files
+only: cbits, app/Main, DenseMorph, CNOTTheorem, WorkBudget, QuantumDSL,
+QuantumToDense, CNOTEntangle, DemonCycle, nix).
+
+- src/Quipper/Gates.hs   introduced b9cadd13 2026-11-23, 1 commit total.
+  Header at introduction: bare ==== line + `;` license lines. Same at baseline.
+- src/Quipper/Circuit.hs introduced 21ec1416 2026-11-23, 1 commit total. Same.
+- src/Quipper/Turing.hs  introduced 6fe83d8b 2026-11-23, 1 commit total. Same.
+- src/Quipper/SYK/{Majorana,Couplings,Hamiltonian,TimeEvolution,Scrambling,
+  ThermofieldDouble,WormholeCoupling}.hs: each introduced 2026-11-23
+  (14e27100, ef82d60a, 82dca749, 79a681dd, f2268924, 7b0d5100, 93357bc0),
+  1 commit each, all with the malformed header at introduction.
+- src/Quipper/Turing.go  introduced 14d9e76b 2026-11-23 with first line
+  `/ SPDX-License-Identifier: ...` (single slash, not a Go comment).
+  Second commit d2404b2f 2026-11-23 ("Add TuringError codes") did not
+  touch the header. 2 commits total.
+- src/AhmadsPlumbline/DemonHole.hs introduced 3597ef30 2026-11-22 with a
+  VALID header (LANGUAGE pragmas, then a {- -} block comment). The
+  malformed ==== / `;` header arrived in the second commit 3a3429a1
+  2026-11-23 ("Add full Quipper DemonHole DSL with license header").
+  2 commits total.
+
+HEADER_PROVENANCE_VERIFIED: the malformed syntax is original-author
+  content from 2026-11-22/23 in every Phase 14 file; no agent introduced
+  it and no commit has repaired it in these files.
+HEADER_SYNTAX_REPAIRS: 0 repo repairs. Syntax corrected ONLY in isolated
+  execution copies (hs/Quipper/, go/Turing.go): the 15-line header block
+  re-commented per language (-- for Haskell, // for Go), header text
+  byte-identical below the comment markers. Copyright, attribution and
+  license text preserved exactly in every copy.
+
+================================================================
+2. NATIVE HASKELL TURING RECOVERY
+================================================================
+Isolated copies: hs/Quipper/Gates.hs, Circuit.hs, Turing.hs (from the
+SEDP-006 header-fixed copies). Compilation exposed THREE latent import
+defects in the ORIGINALS (all repaired in the isolated copies only,
+each a one-line import change; repo originals untouched):
+  (a) Circuit.hs:20 `import Data.Word (Word32)` -> `(Word16, Word32)`
+      (the named repair; Wire uses Word16).
+  (b) Circuit.hs:22 `import Quipper.Gates (Gate, ...)` -> `(Gate(..), ...)`
+      (circuitDepth uses the field accessors controlQubits/targetQubits,
+      which were not in scope).
+  (c) Turing.hs:22 `import Quipper.Circuit (Circuit, validateCircuit,
+      CircuitError)` -> `(..., CircuitError(..))`
+      (fromCircuitError pattern-matches the constructors, not in scope).
+Imported packages: base only (enforced with -hide-all-packages -package base).
+Driver: hs/build/driver (GHC 8.10.7, -Wall; warnings only, see logs).
+Driver mode `turing`: exit=1, 40 passed / 1 failed.
+  Pass: gate arity 12/12 (H/CNOT/Toffoli/SWAP/Rx/Measure/no-target rules);
+    circuit validates, empty rejected, addGate valid/invalid, reversal
+    (order [3,2,1], double reversal identity), depth 3 (sample) and 0
+    (empty), qubit count 2, classical count 1, identity; manifest 4/4
+    (valid, id 0 -> ErrInvalidMagic, circuit 0 -> ErrEmptyCircuit,
+    retries 101 -> ErrUnsupportedVersion); trace 4/4 (valid, id 0 ->
+    ErrInvalidMagic, 0 shots -> ErrEmptyCircuit, success > shots ->
+    ErrChecksumMismatch); error-code mapping 10/10 (all TuringErrors
+    round-trip through codes, code 10 unknown, ErrNone=0,
+    ErrQubitCountMismatch=9, validateSemantics empty -> ErrEmptyCircuit
+    and valid -> ErrNone, fromCircuitError mapping for all three
+    constructors).
+  FAIL (1): "duplicate wire id rejected as Left (DuplicateWireId 0)".
+    The original validateCircuit CRASHES instead of returning the error:
+    its local (\\) is `filter . flip notElem`, which swaps the operand
+    order relative to Data.List (\\), so `ids \\ nub ids` is [] and
+    `head []` throws "Prelude.head: empty list". The driver caught the
+    crash (Control.Exception) and continued. This is a genuine defect in
+    the original implementation, found by execution, NOT repaired here
+    (repair would change behavior, not syntax).
+  Gate-type / wire-type code round-trips were NOT re-run (already
+  executed under SEDP-006, 11 checks; no duplicate credit).
+HASKELL_TURING_COMPILED=YES (Gates, Circuit, Turing; base only)
+HASKELL_TURING_EXECUTED=YES (driver turing mode ran; 40/41, 1 regression)
+
+================================================================
+3. NATIVE GO SERIALIZATION EXECUTION
+================================================================
+go vet exit=0. go test exit=0, 11/11 tests pass (go1.22.2, stdlib only).
+  - Gate marshal/unmarshal round-trip (incl. parameterized RZ 0.5 and a
+    CNOT with a control); big-endian field order verified on the bytes
+    (id 00 00 00 07, type 00 0A); truncated input rejected.
+  - Wire marshal/unmarshal round-trip (44 bytes; NameHash == sha256("q0"));
+    truncated input rejected.
+  - Circuit header round-trip (24 bytes, six uint32 fields).
+  - Manifest scalars round-trip; Trace full round-trip (incl.
+    Measurements); JCLInstruction full round-trip (incl. Arguments).
+  - Hashes: ComputeCircuitHash / ComputeManifestHash / ComputeTraceHash
+    deterministic; CircuitID change changes all three (sha256, CRC32,
+    FNV-1a 64).
+  - Validators: gate/wire/circuit/manifest/trace rejections all execute.
+  - ValidateCircuitWithCodes: nil/empty -> ErrEmptyCircuit, id 0 ->
+    ErrInvalidMagic, gate-count mismatch, wire-count mismatch, matching
+    -> ErrNone; codes 0..9 in the same order as Haskell TuringError.
+  FORMAT LIMITS (executed, not assumed):
+  - QuipperCircuit.MarshalBinary writes ONLY the six scalar header
+    fields. Gates and Wires are NOT in the bytes (adding them does not
+    change the bytes; decode yields 0 gates / 0 wires).
+  - JCLManifest.MarshalBinary likewise drops Instructions.
+  - Compute*Hash hashes ONLY scalar fields: changing the gate list
+    leaves all three circuit hashes unchanged.
+  - MagicHeaderQuipper (0x5149505F) and VersionQuipper (0x0001) are
+    declared constants only (grep: only lines 22-23 reference them).
+    No magic or version is written or checked anywhere: an all-zero
+    24-byte header unmarshals without error, and a bit-flipped gate
+    unmarshals without error (no stored checksum is verified).
+    Therefore "invalid magic rejection", "unsupported version
+    rejection" and "checksum mismatch rejection" do NOT exist in the
+    Go binary path. The Haskell-side mappings (manifestId 0 ->
+    ErrInvalidMagic, maxRetries > 100 -> ErrUnsupportedVersion,
+    success > shots -> ErrChecksumMismatch) are Haskell conventions,
+    not Go binary checks. Recorded as missing, not fabricated.
+GO_TURING_EXECUTED=YES (go test, 11/11; go vet is static analysis only
+  and is NOT counted as execution)
+
+================================================================
+4. CROSS-LANGUAGE SEMANTIC CONTRACT
+================================================================
+Chain executed end to end (one fixture, N=2 DemonHole circuit):
+  S-expression (Haskell, canonical print)
+    -> Haskell typed circuit (decode, validate)
+    -> Go serialization (each gate and wire MarshalBinary, then
+       UnmarshalBinary; circuit header via its 6 scalar fields)
+    -> Go decoding (cross-decoded.sexp)
+    -> Haskell circuit reconstruction (decode)
+    -> Canonical expression comparison (driver crosscheck mode).
+  driver crosscheck exit=0, 4/4: reconstructed circuit == fixture
+  circuit; canonical print identical; Go depth (11, computed by the
+  Go test's own touch-count) == Haskell circuitDepth (11); Go error
+  codes 0..9 == Haskell error codes 0..9.
+  Field widths verified: GateID/WireID/CircuitID uint32, Type/ counts
+  uint16, Parameter float64, HasParameter bool; byte order big-endian
+  (Go encoding/binary.BigEndian; verified on gate bytes). Gate
+  identifiers: Go GateType iota 0..19 == Haskell fromEnum order.
+  Wire identifiers: Go WireType 0..2 == Haskell wireTypeCode order.
+  Wire NAME is Go-only (NameHash = sha256("q<id>")); Haskell wires
+  have no names, so names are not part of the interchange.
+  VALIDATOR DISAGREEMENT (executed): Go WireDeclaration.Validate()
+  rejects WireID 0; Haskell validateCircuit accepts wire id 0. The
+  fixture's wire ids are the qubit indices 0..3, so wire 0 trips the
+  Go check (logged in the Go test; its round-trip was still verified).
+  Second disagreement (from TestValidators): Go rejects a parameter
+  on CNOT; Haskell validateGate accepts it (it only rejects parameters
+  on Hadamard/PauliX).
+  LIMIT: decode(encode(circuit)) = circuit does NOT hold for the
+  circuit record as a whole, because Go's circuit Marshal drops
+  gates/wires. The executed contract is per-record (gate, wire) plus
+  the circuit header fields.
+SERIALIZATION_ROUNDTRIPS: gate 26/26, wire 4/4 (fixture) + header,
+  manifest, trace, instruction round-trips in the Go tests.
+CROSS_LANGUAGE_FIXTURES: 1 (N=2 DemonHole circuit, 26 gates, 4 wires)
+
+================================================================
+5. SYK DEPENDENCY ISOLATION
+================================================================
+Distinct Quipper symbols referenced by the 7 files (grep-enumerated):
+  Majorana.hs: gate_X, gate_Y, gate_Z, Qubit, Circ (+ sequence_: base)
+  Hamiltonian.hs: NONE (imports Quipper, uses no Quipper symbol)
+  TimeEvolution.hs: gate_RZ, Qubit, Circ (+ sequence_: base)
+  Scrambling.hs: gate_X, gate_H, Qubit, Circ (+ mapM_: base)
+  ThermofieldDouble.hs: gate_H, controlled_phase, Qubit, Circ (+ sequence_)
+  WormholeCoupling.hs: controlled_phase, Qubit, Circ (+ sequence_)
+  DemonHole.hs: gate_H, gate_T, gate_RZ, qmultigate "CNOT", swap,
+    reverse_geometry, comment, Qubit, Circ (+ forM_: base)
+  DemonHole also imports Quipper.Libraries.Matrix and
+  Quipper.Libraries.Arith but uses NO symbol from either (grep: only
+  the import lines match) — import-only dependencies.
+  sequence_/mapM_/forM_ are base (Prelude/Control.Monad), not Quipper.
+Classification (structural record-level; quantum semantic equivalence
+is NOT claimed for any adapter):
+  COMPATIBLE_LOCAL_ADAPTER (10): gate_X (PauliX), gate_Y (PauliY),
+    gate_Z (PauliZ), gate_H (Hadamard; also QuantumDSL QH), gate_T (T),
+    gate_RZ (Rz + parameter; also QuantumDSL QRZ), controlled_phase
+    (ControlledRz + parameter, 1 control + 1 target; equivalence to
+    Quipper controlled_phase UNVERIFIED), qmultigate "CNOT" (CNOT,
+    1 control + 1 target; also QuantumDSL QCNOT), swap (SWAP, 2
+    targets), Qubit (Word32 index in Gate/Wire records, not a value).
+    QuantumDSL has no QX/QY/QZ/QT/QSwap/QControlledPhase constructors
+    (its QGate is QInit, QH, QRX, QRY, QRZ, QCNOT, QCond, QMeas,
+    QReset, QLoop, QWhile).
+  MISSING_SEMANTICS (2): reverse_geometry (local reverseCircuit reverses
+    a static gate list without gate inversion; the monadic reversal and
+    possible T -> T-dagger inversion have no local equivalent),
+    comment (no annotation field in local Gate/Circuit records; benign).
+  EXTERNAL_DEPENDENCY_REQUIRED (1): Circ (the Quipper circuit-building
+    monad; no local monad exists).
+  EXISTING_NATIVE_IMPLEMENTATION (0): no Quipper function exists natively
+    with the same meaning; the local GateType enum is a representation,
+    not the function.
+  Hamiltonian.hs: 0 symbols required (import-only).
+QUIPPER_SYMBOLS_REQUIRED=13
+QUIPPER_SYMBOLS_LOCALLY_AVAILABLE=10 (structural adapters; semantic
+  equivalence UNVERIFIED for every adapter)
+MISSING_SEMANTIC_OPERATIONS=3 (reverse_geometry, comment, Circ)
+
+================================================================
+6. DEMONHOLE INTEGRATION
+================================================================
+Fixture (driver demonhole mode, exit=0, 19/19): g=1/2, beta=1,
+eps=1/100, registers D=[0,1], SH=[2,3] (N=2). The trace mirrors
+invoke_demon_hole_rec / scramble_register / gjw_entangler step for
+step at the typed-Gate-record level. It is a STRUCTURAL trace, not a
+Quipper execution (Quipper is unavailable; the Circ monad, qmultigate,
+swap-as-circuit-op and reverse_geometry are represented structurally).
+  - N=2: 26 gates (scramble D 3, scramble SH 3, base left 4, base right
+    4, cross 6, unscramble D 3, unscramble SH 3), depth 11 (most-touched
+    qubit s1, 11 touches; per-qubit tally in the driver log), 4 RZ
+    (2 base + 2 cross), theta-base 0.5 = g*beta and theta-cross 0.25 =
+    g/n verified against the source (DemonHole.hs base case and Step 3).
+    All gates validate; circuit validates; qubit count 4; manifest
+    validates (26 instructions, 3 retries).
+  - N=1: 4 gates (CNOT, RZ 0.5, CNOT, SWAP), theta 0.5.
+  - N=0: 0 gates.
+  - N=3: 75 gates, theta-cross 1/6 present.
+  - Unequal registers (2,3): rejected with the source's own message
+    ("Topology Error: Hilbert Space Dimension Mismatch!") as an Either
+    value, not a Haskell `error` crash (the source crashes; the fixture
+    rejects).
+  - The emitted Trace is EMPTY (0 shots): no execution has occurred,
+    and validateTrace correctly rejects it as ErrEmptyCircuit. That
+    rejection is asserted; no executed shots are claimed.
+  - Geometry kept distinct: the (demonhole ...) expression carries a
+    (geometry (model morris-thorne) (throat-radius 1)) node with NO
+    b(r)/Phi(r) definitions (absent in source; Blocked obligations,
+    not invented). dz/dr and throat conditions are NOT evaluated.
+  - Open question (recorded, not resolved): Quipper's reverse_geometry
+    may invert each gate as well as reversing order (T -> T-dagger,
+    which has no local GateType). The fixture emits the reversed list
+    WITHOUT gate inversion (local reverseCircuit semantics).
+DEMONHOLE_FIXTURES_EXECUTED=1 (N=2; plus N=1, N=0, N=3 boundary traces
+  and the unequal-register rejection, all in the same driver run)
+
+================================================================
+7. EVIDENCE COLLECTION (exit codes, one per invocation)
+================================================================
+  ghc driver compile (base-only):        exit=0
+  driver turing:                          exit=1 (40/41; 1 regression)
+  driver sexpr:                           exit=0 (7/7)
+  driver demonhole:                       exit=0 (19/19; fixture written)
+    [first run OOM-killed (exit=137): my driver's N=0 case built a
+     Word32 range [0 .. 4294967295] (fromIntegral (-1) wraps). Fixed by
+     building Int ranges first; re-ran clean.]
+  go vet:                                 exit=0
+  go test:                                exit=0 (11/11)
+  driver crosscheck:                      exit=0 (4/4)
+    [first run failed 1 check: my crosscheck code used lookupField on
+     the (circuit ...) form and stripped its head. Fixed to find the
+     child form directly; re-ran clean.]
+  Compilation is NOT counted as execution. go vet is NOT counted as
+  execution. The Gates/Couplings SEDP-006 assertions were NOT re-run.
+  No grouped shell command was used to record an exit code: each
+  invocation's exit was captured with $? immediately after it.
+
+REGRESSION_FAILURES=1
+  (a) Circuit.hs validateCircuit crashes (Prelude.head: empty list) on
+      duplicate wire ids instead of returning Left (DuplicateWireId _).
+      Cause: the local (\\) swaps operand order vs Data.List (\\).
+      Found by execution; NOT repaired (a behavior fix, not a syntax
+      repair, and out of the authorized scope).
+NEW_EXTERNAL_DEPENDENCIES=0
+ORIGINAL_SOURCE_SUBSTITUTIONS=0
+EVIDENCE_PATHS=
+  workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-001-phase14/
+    hs/Quipper/{Gates,Circuit,Turing}.hs (isolated copies; Circuit.hs 2
+      import lines repaired, Turing.hs 1 import line repaired)
+    hs/SExpr.hs, hs/driver/Main.hs, hs/build/driver (GHC 8.10.7)
+    go/Turing.go (isolated copy), go/turing_test.go, go/go.mod,
+      go/cross-fixture.sexp, go/cross-decoded.sexp
+    evidence/PUEIR-001-phase14-continuation-2026-12-30.txt (this file)
+    evidence/logs/pueir-{compile,turing,sexpr,demonhole,goved?,gotest,cross}.txt
+  (run logs copied from /tmp into evidence/logs/)
+ACCEPTANCE_STATUS=DEADLOCK
+
+================================================================
+RETURN FIELDS (PUEIR-001 Phase 14 Continuation, section 7)
+================================================================
+HEADER_PROVENANCE_VERIFIED=YES
+HEADER_SYNTAX_REPAIRS=0 (repo); syntax corrected in isolated copies only
+HASKELL_TURING_COMPILED=YES (Gates, Circuit, Turing; GHC 8.10.7, base only)
+HASKELL_TURING_EXECUTED=YES (driver turing mode ran, 40/41)
+GO_TURING_EXECUTED=YES (go test 11/11, go1.22.2, stdlib only)
+SERIALIZATION_ROUNDTRIPS=gate 26/26, wire 4/4 (fixture) + gate/wire/manifest/
+  trace/instruction header round-trips in Go tests; circuit + manifest
+  records round-trip HEADER-ONLY (gates/wires/instructions dropped)
+CROSS_LANGUAGE_FIXTURES=1
+QUIPPER_SYMBOLS_REQUIRED=13
+QUIPPER_SYMBOLS_LOCALLY_AVAILABLE=10 (structural adapters only)
+MISSING_SEMANTIC_OPERATIONS=3
+DEMONHOLE_FIXTURES_EXECUTED=1
+NEW_EXTERNAL_DEPENDENCIES=0
+ORIGINAL_SOURCE_SUBSTITUTIONS=0
+REGRESSION_FAILURES=1 (duplicate-wire crash in validateCircuit)
+EVIDENCE_PATHS=pueir-001-phase14/ (see above)
+ACCEPTANCE_STATUS=DEADLOCK

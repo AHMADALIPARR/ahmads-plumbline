@@ -1,0 +1,27 @@
+def left(i: Fin 11) -> Fin 11 = unsafe_from_ordinal(n=Fin 11, ((ordinal i) + 10) `rem` 11)
+def right(i: Fin 11) -> Fin 11 = unsafe_from_ordinal(n=Fin 11, ((ordinal i) + 1) `rem` 11)
+def pow2(idx: Nat) -> Nat = fold 1 (for i:(Fin idx). ()) (\i _ acc. acc * 2)
+def bitAt(rule: Nat, idx: Nat) -> Bool = ((rule `idiv` (pow2 idx)) `rem` 2) == 1
+def wolframRule(rule: Nat, l: Bool, c: Bool, r: Bool) -> Bool =
+  bitAt rule ((if l then 4 else 0) + (if c then 2 else 0) + (if r then 1 else 0))
+def stepCA(rule: Nat, grid: (Fin 11)=>Bool) -> (Fin 11)=>Bool =
+  for i:(Fin 11). wolframRule rule (grid[left i]) (grid[i]) (grid[right i])
+def applyN(f: (a) -> a, n: Nat, x: a) -> a given (a|Data) =
+  fold x (for i:(Fin n). ()) (\i _ acc. f acc)
+def runCA5(rule: Nat, init: (Fin 11)=>Bool) -> (Fin 6)=>(Fin 11)=>Bool =
+  for k:(Fin 6). applyN (\grid. stepCA(rule, grid)) (ordinal k) init
+def initUser() -> (Fin 11)=>Bool = for i:(Fin 11). (ordinal i) == 4
+def bitList(rule: Nat) -> (Fin 8)=>Bool = for k:(Fin 8). bitAt rule (ordinal k)
+def lBit(k: Nat) -> Bool = ((k `idiv` 4) `rem` 2) == 1
+def cBit(k: Nat) -> Bool = ((k `idiv` 2) `rem` 2) == 1
+def rBit(k: Nat) -> Bool = (k `rem` 2) == 1
+def formula30(k: Nat) -> Bool = (lBit k) /= ((cBit k) || (rBit k))
+def formula90(k: Nat) -> Bool = (lBit k) /= (rBit k)
+def formula30List() -> (Fin 8)=>Bool = for k:(Fin 8). formula30 (ordinal k)
+def formula90List() -> (Fin 8)=>Bool = for k:(Fin 8). formula90 (ordinal k)
+bitList 30
+formula30List()
+bitList 90
+formula90List()
+runCA5 30 (initUser())
+runCA5 90 (initUser())

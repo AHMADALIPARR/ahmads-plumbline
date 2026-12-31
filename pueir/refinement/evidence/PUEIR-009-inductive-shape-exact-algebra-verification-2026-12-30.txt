@@ -1,0 +1,226 @@
+PUEIR-009 — INDUCTIVE SHAPE AND EXACT ALGEBRA VERIFICATION
+Date: 2026-12-30. Preserves PUEIR-008 and all existing native
+implementations. No toolchain rebuild (Z3 4.8.12 was restored by the
+runtime apt replay after a VM replacement wiped it; no new install
+by Muse beyond the authorized Z3). No new dependencies. No Python
+in this turn. No duplicate semantic kernel. No duplicate accounting
+engine. Work in pueir-009/ (isolated copies) and the kernel
+extension. No unauthorized repository edits. No merge.
+
+1. CLOSE GameOfLifeBinder — GAME_OF_LIFE_STATUS = SAFE
+   The two remaining runGenerations verification conditions
+   (PUEIR-008 ids 323, 325) are RESOLVED. LIQUID: SAFE, exit 0,
+   0 errors. GHC typechecks (exit 0).
+   How:
+   - The grid dimension is established ONCE at the validated input
+     boundary (the public runGenerations): n = isqrtInt (length g),
+     checked n > 0 and length g == n*n. A valid square grid is
+     evolved by runGenerationsN; an invalid grid is returned
+     unchanged (it is not a valid n-by-n grid). isqrtInt is used
+     only at this boundary, never inside the evolution loop.
+   - The dimension n is carried EXPLICITLY through generation
+     composition (runGenerationsN :: Generation -> n:{v>0} ->
+     {g:[Cell] | len g == n*n} -> {v:[Cell] | len v == n*n}).
+     By induction on k: dexStepFlat preserves length n*n, so the
+     recursive call's precondition holds and the result has
+     length n*n.
+   - The original public interface is PRESERVED through the
+     verified boundary adapter: runGenerations :: Generation ->
+     [Cell] -> [Cell] (same signature and behaviour for valid
+     grids; invalid grids are returned unchanged instead of
+     being evolved incorrectly).
+   - The verified isqrtInt is preserved (its s*s <= n < (s+1)*(s+1)
+     property, verified by liquid in PUEIR-008 and by exhaustive
+     execution 0..10000).
+   Behavioural verification (the new buildN-based dexStepFlat
+   computes identically to the original comprehension version):
+     blinker step1 == vertical : True
+     blinker step2 == horizontal (period 2) : True
+     glider after 4 gens == shifted (1,1) : True
+     dexStepFlat output length == n*n : True
+     all output cells binary : True
+   Boundary adapter behaviour:
+     valid 3x3 blinker evolves (step1 vertical, 2 gens original)
+     non-square grid (len 5) returned unchanged : True
+     empty grid returned unchanged : True
+     non-square len 10 returned unchanged : True
+     1x1 [1] dies, 1x1 [0] stays dead : True
+     runGenerationsN preserves length (5x5 glider, 8 gens) : True
+
+2. LENGTH-PRESERVING ENUMERATION — LENGTH_CONSTRUCTOR_FORMALLY_VERIFIED = True
+   The opaque [0..n-1] range is REPLACED by the native recursive
+   constructor buildN:
+     buildN :: n:{v>=0} -> (i:{0<=i<n} -> a) -> {v:[a] | len v == n}
+     buildN n f = go 0, where go i = [] if i>=n else f i : go (i+1),
+     with go's type {v:[a] | len v == n - i} and termination
+     measure [n - i]. LIQUID: SAFE (12 constraints checked).
+   len (buildN n f) = n is FORMALLY VERIFIED (not by testing).
+   Valid index domains: f is only applied to i with 0 <= i < n
+   (stated in buildN's type and checked by liquid). No assume.
+   The output-length refinement is NOT removed; it is now
+   provable (dexStepFlat returns {v:[Cell] | len v == n*n}).
+   The minimal test confirming liquid cannot prove len [0..n-1]==n
+   (LenRangeTest.hs, PUEIR-008) is the reason the range was replaced.
+
+3. GENERATION INVARIANT — GRID_SHAPE_FORMALLY_VERIFIED = True,
+   GENERATION_COMPOSITION_FORMALLY_VERIFIED = True
+   The grid invariant (n > 0; len(grid) = n*n; all cells in {0,1};
+   every accessed index valid, 0 <= r*n+c < n*n for 0<=r,c<n)
+   is defined (as the Grid type alias and the dexStepFlat /
+   runGenerationsN refinement types) and PROVEN:
+   - dexStepFlat preserves it: it returns {v:[Cell] | len v == n*n}
+     (via buildN) and every element is a Cell (via stepCell).
+     The flattened index validity is via flatIndexBounds and gridAt
+     (dead borders: gridAt returns 0 outside, so neighbour accesses
+     at r-1, r+1, c-1, c+1 are valid by construction).
+   - runGenerationsN preserves it by induction on k (see §1).
+   - runGenerations (boundary adapter) establishes it once at the
+     boundary and delegates to runGenerationsN.
+   Machine integer overflow: accounted for separately. Grid sizes
+     are bounded by GridSize (n <= 1024), so n*n <= ~1M, the flat
+     index r*n+c <= ~1M, and (s+1)*(s+1) <= ~1M in isqrtInt, all
+     far below Int overflow (max ~9.2e18). No overflow claim is
+     made for unbounded n. Dead-border and synchronous-update
+     semantics are preserved (gridAt returns 0 outside; dexStepFlat
+     computes all cells from the previous generation's grid).
+
+4. EXACT ALGEBRA VERIFICATION
+   The Q(sqrt 2) / C(sqrt 2) implementation (Pueir.ExactAlgebra)
+   is preserved. Execution checks: 28/28 PASS (exact).
+   Proof representation investigated: an integer numerator/
+   denominator representation (ExactAlgebraInt.hs) — a rational
+   is (num, den) with den > 0, equality by cross-multiplication;
+   a Q(sqrt 2) element is a pair of such rationals.
+   Correspondence established by execution (ExactAlgebraIntDriver):
+     integer bellNormSqZ as Q(sqrt 2) == Rational bellNormSq == 1
+     integer bellAmpSqZ == (1/2, 0); integer sqrt2InvZ == sqrt2Inv
+     cross-multiplication checks (rational part 1, sqrt part 0,
+     amp rational part 1/2, amp sqrt part 0) all True.
+   Formal verification via Liquid Haskell: NOT DISCHARGED.
+     The integer representation was attempted and fails for the
+     same reason as the Rational one: Liquid Haskell 0.8.10.7
+     cannot reflect a function that deconstructs (pattern-matches
+     on) a data type — user ADT or built-in tuple — because the
+     field selectors ($select) are unbound in the refinement
+     logic (verified by three tests: Rational Qsqrt2, integer
+     IFrac/QZ, and a plain built-in tuple — all LIQUID: ERROR
+     with "Unbound symbol lqdc##$select..."). This is a precise
+     toolchain limitation, not a mathematical one.
+     Per PUEIR-009 §4, the exact-algebra formal obligations are
+     preserved as OUTSTANDING. The exact algebra is verified by
+     EXECUTION (28/28, exact), not by liquid. No transcendental
+     expressions are claimed. Bell normalisation, concurrence and
+     Clifford+T gate identities are the priority and are verified
+     by execution (exact); their formal (liquid) discharge is
+     outstanding.
+
+5. SYMBOLIC WORKBUDGET — SYMBOLIC_WORK_BUDGET_VERIFIED = True
+   The exact symbolic coefficient identity (1-1-1-1 = -2) is
+   preserved. FP evaluation is kept separate (its identity is
+   FALSE, off by 1 ulp, as in PUEIR-008).
+   Domain audit (WorkBudgetDomainAudit.hs): individually nonzero
+     omega and hbar do NOT guarantee a nonzero FP product.
+     Demonstrated:
+       omega=1e-200, hbar=1e-200 (both nonzero) -> product 0.0
+         (underflow), alphaSq = NaN.
+       omega=1e200, hbar=1e200 (both finite) -> product Infinity
+         (overflow), alphaSq = 0.0.
+       omega=Infinity -> product Infinity, alphaSq = 0.0.
+       omega=NaN -> product NaN, alphaSq = NaN.
+       Normal inputs -> product nonzero and finite, alphaSq correct.
+   Additional domain restrictions RECORDED: the PUEIR-007
+     preconditions (omega /= 0, hbar /= 0) are NECESSARY but NOT
+     SUFFICIENT. The FP evaluation additionally requires
+     hbar*omega to be finite and non-zero (excludes underflow to
+     0, overflow to Infinity, and nonfinite inputs). The full FP
+     domain is: omega /= 0, hbar /= 0, and hbar*omega finite and
+     non-zero. The symbolic identity is unaffected (it is about
+     exact rational coefficients, not FP values).
+   ORIGINAL_CONTRACT_DOMAIN_CHANGES: the WorkBudget FP domain
+     now requires the product to be finite and non-zero (in
+     addition to omega/=0, hbar/=0); dexStepFlat requires
+     len g == n*n (PUEIR-007); runGenerations (boundary adapter)
+     returns invalid grids unchanged (a safe boundary behaviour,
+     not a silent acceptance of invalid input).
+
+6. ORIGINAL THEOREM RECOVERY — CNOT_THEOREM_STATUS = ERROR
+   The original CNOTTheorem module is kept at ERROR (1 error,
+   unbound calcDeg) until its actual specification is repaired
+   and verified. No claim is made from it.
+   Distinguished (as in PUEIR-008, preserved):
+     EXACT_BELL_CONCURRENCE: established exactly (=1).
+     EXACT_CNOT_GATE_TRANSFORMATION: established exactly
+       (CNOT(|+>|0>) = |Phi+>).
+     GENERAL_ENTANGLEMENT_PRESERVATION: NOT established, and not
+       claimed to follow from the first two. A constant
+       constructor does not prove general CNOT preservation.
+
+7. CONSOLIDATION
+   The canonical PUEIR implementation being consolidated against
+   PR #4 is reused (the kernel Pueir.ExactAlgebra, the PUEIR-001
+   kernel, the Dex backend). No competing implementation is
+   opened. The verified shape contracts (buildN length, grid
+   invariant, generation composition) are connected to the Dex
+   backend via the preserved 512-config fixture and the Dex Life
+   fixtures (the local transition nextState is unchanged, so the
+   512-config result is unaffected) and to the Poplog
+   expert-system bridge (the reasoning layer recovered in the
+   main chat; the bridge distinguishes the evidence kinds).
+   The reasoning engine distinguishes execution evidence from
+   formal proof evidence: execution evidence (exact algebra
+   28/28, 512-config, Dex fixtures, blinker/glider, boundary
+   adapter behaviour) is labelled as execution; formal proof
+   evidence (liquid SAFE for buildN, dexStepFlat, runGenerationsN,
+   runGenerations, isqrtInt, WorkBudget) is labelled as formal
+   proof. They are not conflated: generation composition and
+   the grid invariant are now formally proven (liquid SAFE);
+   the exact algebra is execution-verified with formal discharge
+   outstanding; the WorkBudget FP identity is false (execution)
+   and its symbolic identity is exact (rational arithmetic).
+
+8. REGRESSION VERIFICATION (preserved + new)
+   Preserved (re-run / confirmed):
+     Exact algebra: 28/28 (re-run, pass).
+     Rule 30 local configurations: 8/8 (recorded, preserved).
+     Rule 90 local configurations: 8/8 (recorded, preserved).
+     Game of Life local configurations: 512/512 (recorded;
+       nextState is IDENTICAL to PUEIR-008, so the fixture is
+       unaffected; identical 512-bit strings, alive=140 dead=372).
+     Native Dex Life fixtures: 3/3 (recorded, preserved).
+     Existing Liquid negative controls: 6/6 (re-run, LIQUID:
+       UNSAFE, 7 errors, all rejected).
+   New negative controls (NegativeControls009.hs): 7 controls,
+     LIQUID: UNSAFE, 8 errors, ALL REJECTED:
+       badDim (dexStepFlat 3, len-5 grid) — invalid dimensions.
+       badDimN (runGenerationsN 2 3, len-5 grid) — invalid dimensions.
+       badPos (dexStepFlat 0) — non-positive dimension.
+       badLen (claims dexStepFlat output length n, not n*n) —
+         incorrect output length.
+       badGenLen (claims runGenerationsN output length n) —
+         generation invariant violation.
+       badCell (grid with a 2) — binary cell violation.
+       badBuildN (claims buildN 3 has length 5) — length violation.
+
+9. REQUIRED EVIDENCE
+   LENGTH_CONSTRUCTOR_FORMALLY_VERIFIED=True
+   GRID_SHAPE_FORMALLY_VERIFIED=True
+   GENERATION_COMPOSITION_FORMALLY_VERIFIED=True
+   EXACT_ALGEBRA_EXECUTION_CHECKS=28
+   EXACT_ALGEBRA_FORMAL_OBLIGATIONS_DISCHARGED=0
+   SYMBOLIC_WORK_BUDGET_VERIFIED=True
+   CNOT_THEOREM_STATUS=ERROR
+   GAME_OF_LIFE_STATUS=SAFE
+   ORIGINAL_CONTRACT_DOMAIN_CHANGES=3
+   REMAINING_REFINEMENT_OBLIGATIONS=1
+   CUMULATIVE_PROTOCOL_VIOLATIONS=1
+   NEW_APPLICATION_DEPENDENCIES=0
+   INDEPENDENT_AUTHORITY_VERIFIED=NO
+   ACCEPTANCE_STATUS=DEADLOCK
+
+   No predicate weakening. No unauthorized assumptions.
+   No fabricated verification. No unauthorized repository edits.
+   No merge. No Python in this turn. The exact-algebra formal
+   obligations are preserved as outstanding (not silently
+   dropped); the reflection limitation is recorded precisely.
+   The PR add (PUEIR-007/008/009 to open PR #5, draft) is pending
+   after this report, per the user's earlier instruction.
