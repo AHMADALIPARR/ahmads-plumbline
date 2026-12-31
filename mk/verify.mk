@@ -37,3 +37,8 @@ verify: check-dex check-dex-native
 check-closure:
 	sh compiler/pueir/closure/build.sh
 verify: check-closure
+
+# Imported N-array Omega specification: independent Lean qualification.
+.PHONY: check-orchestrator-lean
+check-orchestrator-lean:
+	sh verify/orchestrator/check.sh
