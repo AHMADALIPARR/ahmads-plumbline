@@ -27,3 +27,11 @@ implementations.
 
 Compiler command selects CPU LLVM, authentic source lib/prelude, and
 DEX_ALLOW_CONTRACTIONS=0; no generated web asset placeholder is used.
+
+## Observed build status
+
+The pinned bounded build stopped with exit 124 during dependency compilation.
+39 registered packages, 1,126 registered config/library file hashes and 260
+upstream source file hashes were verified after quiescence. No fresh Dex
+executable was linked, and the native replay gate was not executed.
+The historical recorded traces are not fresh native evidence.
