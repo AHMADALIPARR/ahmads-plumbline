@@ -10,9 +10,6 @@
 --     executable, dated 2021-11-05, which cannot execute on
 --     Linux (Exec format error). It is not a working verifier.
 --   * No `liquid` executable exists anywhere in the workspace.
--- No new build is started here: the fixpoint build loop belongs
--- to the separately authorized toolchain chat, and PUEIR-003
--- section 4's no-duplicate-build rule is honoured by analogy.
 -- What this module does is enumerate the actual verification
 -- conditions from the original 185 annotations, so that when a
 -- verifier exists, the obligations are already enumerated and

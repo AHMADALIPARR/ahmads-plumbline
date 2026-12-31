@@ -122,16 +122,9 @@ linearPayload payload = do
 
 -- | S10: Linear -> Sealed, wired to OmegaSeal (native
 -- SEDP-002 SHA-256, canonical length-prefixed encoding).
--- The stage seals the Linear artifact: stage id 10, the
--- genesis previous-seal (the pipeline's earlier stages
--- are unimplemented and produce no seal, so the chain
--- starts at genesis here), evidence "linearCheck:PASS"
--- (the artifact being at phase Linear is the evidence
--- that linearCheck ran and passed), policy version 1, and
--- the native world image digest. The seal is verified by
--- recomputation before the Sealed artifact is produced.
--- The Sealed payload carries the seal and the original
--- payload.
+-- S10 has its own genesis-anchored seal over the Linear payload,
+-- including any carried S1-S8 trace. Policy 1, world digest,
+-- and linearCheck evidence are bound by recomputation.
 sealPayload :: String -> Either StageError String
 sealPayload payload =
     let sealed =

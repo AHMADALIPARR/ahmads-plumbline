@@ -1,5 +1,5 @@
 -- | PUEIR-003 harness: algebraic closure.
--- GHC and base ONLY. No Python, no subagents, no cron.
+-- GHC and base only.
 -- Modes:
 --   (no args)  run all non-Dex checks, write Dex scripts, write
 --              output/phase1.txt, and write the DemonHole N=2

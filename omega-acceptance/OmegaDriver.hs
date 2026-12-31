@@ -6,7 +6,6 @@
 -- expected to reject must actually reject; a rejection
 -- that does not happen is a FAIL.
 --
--- Base only. No new dependencies.
 module Main where
 
 import OmegaCompiler

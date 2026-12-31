@@ -13,7 +13,6 @@
 --   * negative controls (each must be rejected by a real
 --     failure path).
 -- Exits 0 only if every check passes.
--- Base only. No new dependencies.
 module Main (main) where
 
 import OmegaBoundary

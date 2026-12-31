@@ -1,5 +1,5 @@
 -- PUEIR-004 canonical cross-backend equivalence (PUEIR-006 section 3).
--- Base only. No Python. No subagents. No cron.
+-- Base only.
 --
 -- Rules (canonical, from the repo's Wolfram frontend):
 --   Rule30 = XOR(left, OR(center, right))

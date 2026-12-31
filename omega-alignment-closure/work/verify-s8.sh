@@ -1,19 +1,6 @@
 #!/bin/bash
-# Omega S8 verification: GHC build (-Wall, 0 warnings) of
-# OmegaQuantum.hs + OmegaQuantumDriver.hs, Liquid on
-# OmegaQuantum.hs, then the driver (55 checks, exit 0 only
-# if all pass). Exits 0 only if every step passes.
-#
-# REPOSITORY-SELF-CONTAINED (2026-12-30): runs from a clean
-# checkout of the repository. Every first-party source it
-# needs is in the repo (this directory, omega-acceptance/,
-# pueir/, sovereign-utqc/, errant-ggml/). The toolchain
-# (GHC 8.10.7, LiquidHaskell 0.8.10.7, fixpoint, z3 4.8.12)
-# is the build environment, found by name on PATH (override
-# with OMEGA_GHC / OMEGA_LIQUID / OMEGA_FIXPOINT_DIR /
-# OMEGA_LIBDIR); the script fails closed if any of it is
-# missing. Build dirs and verify-logs/ are created at
-# runtime and are not part of the repository.
+# GHC stage-8 regression plus Liquid verification (55 runtime checks).
+# Fail closed when tools are missing; tool overrides use OMEGA_* variables.
 set -u
 cd "$(dirname "$0")"
 

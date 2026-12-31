@@ -1,29 +1,8 @@
-# Quipper-consumer integration table — Ω-NONREC native compiler stage
+# Quipper consumer audit (historical: 2026-12-30)
 
-Audited 2026-12-30 (21:11–21:40 PST) by the Quipper-consumer audit worker.
-Read-only analysis of the PR #5 tree plus a demo wiring in this isolated
-workspace. No push, no merge, no repo edits, no worktree edits.
+HISTORICAL_RECORD; audited tree 4530900. Original: 9c6e22188fbac19635d888c9b874181ee34a8311:omega-alignment-closure/work/QUIPPER-CONSUMER-INTEGRATION-TABLE.md; SHA256=948c6986c1bfb6845e81b806ebf8f3d3ed021ebe8e17c21e1bd324662a9908aa.
 
-## Audited tree
-
-- `/home/hatch/tmp/pr5/` — branch `pueir-006-differential-consolidation`,
-  HEAD `4530900` ("PUEIR-006: differential consolidation"). NOTE: this is
-  NOT PR #5 head (`14e45fca`, later `6251d168` per memory); it is the
-  first commit of the PR #5 stack. The consumers below were verified in
-  THIS tree. Whether they differ at PR #5 head is UNVERIFIED here.
-- The tree arrived with pre-existing dirty state (`git status --short`:
-  7 modified files under `pueir/kernel/` and `src/Liquid/`, plus
-  untracked `Sha256.hi/.o`, `Pueir/Evidence.hs`, `Pueir/ExactAlgebra.hs`,
-  `pueir/refinement/`). None of it is mine; my builds wrote only into
-  this workspace (`omega-native-compiler/build/`).
-- Native replacement target: `/home/hatch/tmp/pr5/pueir/native/circuit/`
-  (`Circ.hs`, `Semantics.hs`, `Inverse.hs`, `DemonHoleCirc.hs`,
-  `Quipper/{Gates,Circuit,Turing}.hs` — the pueir copies, which EXTEND
-  `src/Quipper/Gates.hs` with `TDagger` (code 20) and `ControlledPhase`
-  (code 21); `src/Quipper/Gates.hs` has neither).
-- Ω stages: `../omega-acceptance/OmegaCompiler.hs` (frozen).
-- Prior evidence read: `../../freeze/dependency-recovery/inventory.md`
-  (Phase A patch + verification notes, main-`6af9b00a`-based).
+Current root dependency and transition status: [audit records](../../docs/evidence/omega-audit.tsv) and [root build](../../README.md).
 
 ## Count discrepancy (verified by grep, do NOT trust the remembered "11")
 
@@ -119,14 +98,7 @@ Further discrepancies vs `freeze/dependency-recovery/inventory.md`
   failure, S-expr round-trip. This is a re-run of existing wiring,
   not wiring written in this turn.
 
-## Integration table
-
-Status key: WIRED = the native wiring was actually run in this turn
-and its differential test passed. OUTSTANDING = not wired in this
-turn; the reason names the specific blocker or the remaining step.
-"Ready, unrun" means every consumed symbol has a native equivalent
-and no defect blocks it — it still needs a run before it may be
-called WIRED.
+## Historical consumer table
 
 | # | Module (audited tree) | External Quipper imports | Quipper symbols used (grep-verified) | Native equivalent | Status | Differential result |
 |---|---|---|---|---|---|---|
@@ -149,31 +121,7 @@ Not consumers (verified by grep, recorded so they are not miscounted):
 | `src/Quipper/Circuit.hs` | Imports repo-LOCAL `Quipper.Gates` only. Already native. |
 | `src/Quipper/Turing.hs` | Imports repo-LOCAL `Quipper.Circuit`, `Quipper.Gates` only. Already native. |
 
-## Counts
-
-- External Quipper consumers verified: **10 modules, 12 import lines**.
-- WIRED in this turn: **2** (DemonHole — pre-existing wiring re-run;
-  CNOTEntangle unitary part — demo wiring written this turn).
-- OUTSTANDING: **8** (of which ready-but-unrun: DemonCycle,
-  ThermofieldDouble, TimeEvolution, Scrambling, WormholeCoupling;
-  blocked: Majorana (:46 type error), Hamiltonian (downstream of
-  Majorana), GameOfLifeCirc (no testable circuit); CNOTEntangle's
-  `measureBell` additionally outstanding within an otherwise wired
-  module).
-- **EXTERNAL_QUIPPER_DEPENDENCIES = 12** (external Quipper import lines
-  still required in the repo after this turn's wiring: 10 modules).
-  The demo discharged **0** repo imports — it lives in the isolated
-  workspace and the repo files are untouched. CNOTEntangle's single
-  import is not discharged either: `measureBell` still needs Quipper
-  (`measure`, `Bit`).
-- Repo-level facts (separate, not per-consumer, NOT removed by this
-  demo): `ahmads-plumbline.cabal` still lists `quipper` +
-  `quipper-language` in library `build-depends` (lines 27–28);
-  `cabal.project` still lists `vendor/quipper-utils` and the
-  `QuickCheck ==2.14.2` constraint (lines 2, 8); `vendor/` still
-  present. Verified by grep in the audited tree.
-
-## Ω wiring result (honest scope)
+## Historical Omega wiring observations
 
 - `compileOmega` (full pipeline) on the demo circuit encoding returns
   `Left (StageUnimplemented "simdField: ...")` — the pipeline stops at
@@ -188,28 +136,3 @@ Not consumers (verified by grep, recorded so they are not miscounted):
   which `Bdd.gateToBdd` rejects. S8 (`quantumLayer`) is unimplemented:
   no BDD → Circ adapter exists. There is therefore no Ω path from a
   BDD artifact to a Circ artifact in this turn; that gap is unchanged.
-
-## What remains OUTSTANDING (per consumer, specific blocker)
-
-1. CNOTEntangle `measureBell` — `measure` has no unitary semantics
-   (executed rejection). Needs a decision on what measurement means in
-   the native model (structural-only `GateType Measure` exists; no
-   execution, no `Bit` result semantics).
-2. DemonCycle — run the wiring (freshWire/gateH/cnotGate) + gate-count
-   differential. No blocker.
-3. GameOfLifeCirc — no testable circuit; needs real gate bodies (or a
-   decision that it stays a types-only placeholder) plus a parseable
-   header before anything can be wired.
-4. Hamiltonian — unblocked only after Majorana :46 is fixed.
-5. Majorana — fix the :46 type error (candidate `applyPauli I q =
-   return q`, needs authorisation) and the unparseable header.
-6. Scrambling — wire after TimeEvolution.
-7. ThermofieldDouble — run the wiring (gateH + controlledPhase) with a
-   2-gates-per-pair differential.
-8. TimeEvolution — run the wiring (gateRZ) with a C(n,4) gate-count
-   differential; carry the `head qs'` partiality and placeholder caveats.
-9. WormholeCoupling — wire after ThermofieldDouble + TimeEvolution.
-10. Repo-level — `quipper`/`quipper-language` in `build-depends`,
-    `vendor/quipper-utils` + QuickCheck pin in `cabal.project`: removable
-    only by the corrective PR once all 10 consumers are wired (Phase B),
-    not by this demo.

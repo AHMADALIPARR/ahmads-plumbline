@@ -22,7 +22,6 @@
 -- Each kind has a canonical S-expression encoding, so the
 -- Poplog expert system can query and reason about it through
 -- the existing canonical S-expression interface (Pueir.SExpr).
--- Base only. No new dependencies.
 module Pueir.Evidence
   ( EvidenceKind (..)
   , evidenceKindSExpr

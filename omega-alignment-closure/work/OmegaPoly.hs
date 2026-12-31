@@ -1,118 +1,12 @@
 {-# LANGUAGE DataKinds #-}
--- | S2 sovereign-poly: polynomial arithmetic over the Goldilocks
--- field, base-only Haskell port of sovereign-poly.
---
--- SOURCE (read as plain text, pinned head
--- 1071e10357339c28f8443c98d6c456a7d1715812):
---   sovereign-utqc/repo/sovereign-utqc/crates/sovereign-poly/src/lib.rs
---   (131 lines). Rust fixtures NOT RUN (no cargo/rustc on the
---   host; no install authorized). The Rust #[test] vectors are
---   reproduced as Haskell checks in OmegaPolyDriver.hs and
---   compared against the expected values stated in the Rust
---   source.
---
--- RUST AUDIT (full public surface):
---   PolyError { DegreeMismatch } -- declared, never used anywhere.
---   Polynomial { coeffs: Vec<SimdGoldilocks> } -- lowest-degree first.
---   zero()        -- [ZERO] (one explicit zero coefficient)
---   new(coeffs)   -- no normalization
---   degree()      -- coeffs.len().saturating_sub(1)
---   eval(x)       -- sum_i c_i * x^i (naive powers)
---   add(other)    -- zero-padded, max length, no trim
---   mul(other)    -- convolution, length a+b-1
---   derivative()  -- (i+1)*c_{i+1}, zero() for len <= 1
---   find_roots(domain) -- domain elements with eval == 0
---   #[test] test_poly_eval: 2+3x at 0,1,2 -> 2,5,8
---   #[test] test_poly_mul: (1+x)(1+x) = 1+2x+x^2, len 3
---   #[test] test_poly_derivative: 3+2x+x^2 -> 2+2x
---   No divmod in the Rust source. No serialization in the
---   Rust source (serde derive only, no wire format defined).
---
--- DEFECTS FOUND IN THE RUST SEMANTICS (corrected, not ported):
---   D-P1 degree(): len.saturating_sub(1) overstates the degree
---     whenever trailing zero coefficients are present, and
---     reports degree 0 for the zero polynomial (zero() is [0]).
---     CORRECTED: polyDegree returns -1 for the zero polynomial
---     and otherwise the index of the highest nonzero coefficient.
---   D-P2 no canonical form: new/add/mul never strip trailing
---     zeros, so [1,1] + [-1,-1] = [0,0] (a "zero" of length 2)
---     and degree/add/mul results depend on representation.
---     CORRECTED: every operation normalizes; the canonical
---     zero polynomial is [] (see below).
---   D-P3 mul() panics on an empty coefficient vector:
---     len = a.len() + b.len() - 1 underflows (usize) when
---     either side is empty (new(vec![]) is constructible).
---     CORRECTED: polyMul of anything with the zero polynomial
---     is the zero polynomial; no panic path exists.
---   D-P4 eval() is O(n^2) field multiplications (a fresh
---     x.pow(i) per term). Mathematically correct, so the
---     VALUES are ported, but the algorithm is Horner here
---     (same values, linear multiplications).
---   (The governance-port corrections C1..C14 concern the
---   governance/linear/bdd/worm crates, not sovereign-poly;
---   none of them applies to this crate. The decorative-HMAC
---   finding (C14) does not apply either: this crate uses no
---   hashing. Seals here use native SHA-256 verified by
---   recomputation, via OmegaSeal.)
---
--- CANONICAL FORM (this module's choice, enforced everywhere):
---   A polynomial is [FieldElem] lowest-degree first. The
---   canonical form has NO trailing fieldZero coefficients.
---   The zero polynomial is [] (empty list). polyFromCoeffs /
---   polyNormalize enforce this; every exported operation
---   returns a canonical result. polyToCoeffs of the zero
---   polynomial is []. Note this differs from the Rust zero()
---   ([ZERO]); the difference is recorded, not hidden, and
---   the driver checks the Rust test vectors against values,
---   not against the Rust representation.
---
--- ENCODINGS:
---   Field input (S1 output): "F:<n>:<e1>,...,<en>" decoded
---     by OmegaField.fieldListDecode; the elements are the
---     coefficients lowest-degree first.
---   Polynomial payload: "P:<n>:<e1>,...,<en>" with the same
---     decimal field elements, normalized (no trailing zeros);
---     the zero polynomial encodes as "P:0:".
---     polyEncode / polyDecode implement this. polyDecode
---     range-checks every coefficient itself (0 <= e < p)
---     and rejects trailing zeros, a count mismatch, and any
---     malformed text, so rejection does not depend on the
---     S1 field module's decode behaviour.
---
--- LIQUID: annotations below cover the degree bound
---   (polyDegree >= -1) and the normalizer length bound
---   (len (polyNormalize xs) <= len xs). Verified:
---   LIQUID: SAFE, 506 constraints checked, exit 0.
---   The no-trailing-zero invariant itself is enforced by
---   construction (all constructors go through
---   polyNormalize) and checked by the driver on every
---   operation; it is NOT claimed as Liquid-verified. A
---   measure-based refinement of it was attempted on a
---   scratch copy (/tmp/s2-measure/OmegaPoly.hs, not
---   delivered): a measure noTrailingZero over [FieldElem]
---   using unFieldElem and null, with polyNormalize refined
---   to {v | noTrailingZero v}. Liquid 0.8.10.7 rejects it
---   at elaboration (LIQUID: ERROR, not UNSAFE): "Bad
---   Measure Specification ... Unbound symbol
---   Data.Foldable.null" (measures cannot use null) plus a
---   sort error unifying the measure over the list type
---   ("Cannot unify int with a##11"). The attempt was
---   abandoned, not worked around: no refinement was
---   weakened, no `assume` was used, and the delivered
---   annotations are exactly the ones that verify.
---   Eval determinism is purity (polyEval is a total pure
---   function of its arguments); it is checked by the
---   driver running the same evaluation twice, not by a
---   refinement.
---
--- RECURSION: this module defines NO directly-recursive
---   function, top-level or local. Normalization uses
---   library combinators (reverse/dropWhile/reverse);
---   arithmetic uses foldr/foldl'/zipWith/map/filter;
---   splitting uses foldr. See the driver audit.
---
--- Base only. Imports OmegaField (S1) and OmegaCompiler
--- (stage interface / Artifact type).
+-- | S2 canonical polynomials over Goldilocks, coefficients lowest-degree first, zero=[], degree zero polynomial=-1.
+-- Source: sovereign-utqc/repo/sovereign-utqc/crates/sovereign-poly/src/lib.rs at 1071e10357339c28f8443c98d6c456a7d1715812; Rust tests not executed.
+-- Canonical normalization removes trailing zeros; Horner evaluation, convolution, formal derivative; zero multiplication is total.
+-- HISTORICAL_RECORD D-P1..D-P4: raw-length degree, no normalization, empty-vector multiplication underflow, repeated power evaluation. DegreeMismatch unused; no divmod or wire format.
+-- F:<n>:<coefficients> -> P:<n>:<coefficients>; strict decoder rejects out-of-range entries, trailing zeros, count/syntax mismatches; zero P:0:.
+-- Historical Liquid result: degree >= -1 and normalization length bound, 506 constraints; no-trailing-zero property is construction/runtime evidence, not Liquid proof.
+-- Attempted noTrailingZero measure failed elaboration (unbound Data.Foldable.null and Cannot unify int with a##11); no assume or weakened proof.
+-- Determinism is tested by repeated evaluation; no directly recursive functions (base combinators).
 module OmegaPoly
   ( Poly
   , polyZero

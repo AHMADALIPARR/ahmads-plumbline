@@ -1,4 +1,4 @@
--- PUEIR-001 Phase 14 continuation driver (isolated workspace).
+-- PUEIR-001 native circuit verification driver.
 -- Base only. No Quipper, no external packages. Tests the EXISTING
 -- implementations in Quipper.Gates / Quipper.Circuit / Quipper.Turing
 -- (copies with re-commented headers; Circuit.hs has the one-line

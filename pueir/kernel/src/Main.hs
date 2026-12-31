@@ -1,5 +1,5 @@
 -- | PUEIR-001 harness and first vertical integration fixture.
--- GHC and base ONLY. No Python, no subagents, no cron.
+-- GHC and base only.
 -- Reads fixtures/*.pueir, runs the deterministic regression
 -- harness (PUEIR-001 section 15), builds the DemonHole n=1
 -- integration fixture (section 14), and writes output/report.txt

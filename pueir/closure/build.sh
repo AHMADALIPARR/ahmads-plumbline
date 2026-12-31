@@ -1,17 +1,6 @@
 #!/bin/sh
-# PUEIR-003 build and execution (repo layout).
-# 1. Clean replay of the preserved PUEIR-001 kernel (no cached .o).
-# 2. Build the PUEIR-003 harness (base only, reuses the PUEIR-001
-#    kernel and the SEDP-002 Sha256 via include paths, no copies).
-# 3. Run the harness (writes Dex scripts, N=2 frame, phase1.txt).
-# 4. Run the native Dex compiler on the six canonical scripts.
-# 5. Run the Go verifier on the N=2 frame.
-# 6. Check Dex + Go results and write output/report.txt.
-# No Python, no subagents, no cron, no repo edits.
-#
-# Toolchains: GHC 8.10.7 (GHC env var, default ghc on PATH),
-# Go 1.22 (go on PATH), Dex executable (DEX env var; default dex on PATH).
-# Set DEX to a working native executable.
+# PUEIR-003: build native harness, execute Dex examples, verify N=2 frame in Go.
+# GHC and DEX may be supplied via environment; default to executables on PATH.
 set -u
 GHC="${GHC:-ghc}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

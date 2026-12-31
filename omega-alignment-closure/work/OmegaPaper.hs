@@ -1,172 +1,12 @@
 {-# LANGUAGE DataKinds #-}
--- | S12 utqc-paper: paper export / sealed theorem export (V_12).
---
--- SOURCE AUDIT (Rust, pinned head 1071e10357339c28f8443c98d6c456a7d1715812,
--- read as plain text only; no cargo/rustc on the host, Rust NOT executed):
---   crates/utqc-paper/src/lib.rs (140 lines).
---   Public surface: PaperError::Serialization(String);
---   Theorem { name, statement, proof, circuit_hash };
---   LatexDocument { title, authors: Vec<String>, theorems: Vec<Theorem>,
---                     seal: WormSeal };
---   LatexDocument::new(title, authors) -- seal = WormSeal::seal("PAPER", title, 0);
---   add_theorem; to_latex(); export_circuit_theorem(circuit);
---   PaperExport (Pass "paper-export").
---   One #[test]: test_export -- Circuit::new(2,2), Hadamard on Qubit(0),
---   PauliX on Qubit(1); doc "Test"/["Author"]; asserts the LaTeX
---   contains "\\title{Test}" and "Circuit Equivalence". No test of
---   the seal, no test of the circuit_hash value, no test of the
---   statement text.
---
--- PAPER FORMAT (Rust, ported exactly for the LaTeX skeleton):
---   \documentclass{article}
---   \usepackage{amsmath,amsthm}
---   \newtheorem{theorem}{Theorem}
---   <blank>
---   \title{<title>}
---   \author{<authors joined " and ">}
---   \begin{document}
---   \maketitle
---   <blank>
---   per theorem:
---   \begin{theorem}[<name>]
---   <statement>
---   \end{theorem}
---   <blank>
---   \begin{proof}
---   <proof>
---   \end{proof}
---   <blank>
---   \end{document}
---   Rust export_circuit_theorem: name "Circuit Equivalence";
---   statement "Circuit with <num_qubits> qubits and <gates.len()>
---   gates compiles correctly."; proof "Verified by BDD equivalence
---   check and WORM sealing."; circuit_hash = sha256 hex of the
---   Rust Debug format ({:?}) of the Circuit.
---   Rust PaperExport title: "sovereign-utqc: Non-Recursive Universal
---   Trusted Quantum Compiler", authors ["SnapKitty Collective"].
---
--- DEFECTS FOUND IN THE RUST PAPER SEMANTICS (documented, corrected):
---   D1 (utqc-worm WormSeal::verify, see governance evidence C1):
---   verify() computes the expected hash and NEVER compares it; it
---   returns hash.len() == 64, so any 64-hex string verifies. Worse,
---   seal() hashes "label:payload:steps" while verify() recomputes
---   over "label:artifact:steps" (a different string), so even a
---   comparison would fail for genuine seals. seal() also embeds a
---   wall-clock timestamp (non-deterministic), and
---   LatexDocument::new seals BEFORE any theorem is added, so the
---   seal binds only the title, never the document content.
---   CORRECTION: the paper seal is OmegaSeal.sealStage (stage 12,
---   canonical length-prefixed encoding, verified by recomputation,
---   no timestamp), computed AFTER the document body is fixed, and
---   chained to the S10 seal via prev. Applied (governance C1).
---   D2: to_latex() NEVER emits the seal. The exported document
---   carries no seal, no vote, no verdict. CORRECTION: the Haskell
---   paper carries a "\section*{Sealed Evidence}" section with the
---   S10 seal hash, the paper seal hash, the governance vote, the
---   circuit hash, the policy version, the world digest, and the
---   release verdict. Applied.
---   D3: export_circuit_theorem asserts "compiles correctly" and
---   "Verified by BDD equivalence check and WORM sealing", but the
---   Rust BDD check is structural gate-sequence equality (governance
---   C10) that maps Hadamard to constant-True (C11), and the seal
---   is unverifiable (D1). The paper asserts a proof it does not
---   contain. CORRECTION: the Haskell theorem statement CITES the
---   evidence (S10 seal, S11 vote, S9 evidence bound into the S10
---   seal) and the proof field states it is a citation, not a
---   proof; the paper does NOT claim "compiles correctly". Applied.
---   D4: circuit_hash is sha256 of the Rust Debug format, which is
---   Rust-specific and not reproducible outside Rust. CORRECTION:
---   circuit_hash is the native SHA-256 of the canonical governed
---   artifact payload bytes. Same role (content binding), different
---   bytes; the Rust hash value is NOT comparable. Recorded.
---   D5: PaperError::Serialization exists but no serialization path
---   in the crate can fail (to_latex is infallible string building).
---   In Haskell, paperEncode is total; decode failures are
---   StageFailed. Recorded.
---
--- WHAT THE PAPER PROVES AND DOES NOT PROVE:
---   The paper is a SEALED EXPORT of the compiled artifact and its
---   evidence. It is NOT itself a proof of the artifact's
---   correctness. The correctness evidence is the stage seals plus
---   the Liquid verdicts, which the paper CITES, not re-proves.
---   The paper proves (by recomputation): the S10 seal verifies,
---   the S11 vote re-verifies, the paper seal verifies and chains
---   to the S10 seal, and the release verdict is core && paper.
---   Since the closure (2026-12-30, item 5) the S1-S8 evidence
---   CAN be verified at S12: the pipeline carries the S1-S8 seal
---   chain in the Quantum payload (see EVIDENCE-CHAIN below),
---   through frozen S9/S10/S11 which pass the payload unchanged,
---   and paperStage verifies each seal by recomputation plus
---   the chain linkage and the S8-artifact tie. The S1-S8 flags
---   are then derived from that verified chain, never hardcoded
---   True. Without a carried chain the flags stay False and the
---   paper is NOT-ACCEPTED, exactly as before.
---   It does NOT prove: circuit correctness, BDD semantic
---   equivalence (the BDD step is structural lowering only), or
---   the full 11-stage core from a payload with no chain.
---
--- EVIDENCE-CHAIN (closure item 5, 2026-12-30):
---   A Linear payload may carry the S1-S8 seal chain in front
---   of the circuit payload:
---     "EVIDENCE-CHAIN:<len>:<chain><circ>"
---   where <chain> is 8 seals x 7 length-prefixed fields
---   (stage id, prev seal, artifact, evidence, policy, world
---   digest, hash -- the same six seal fields plus the stage
---   id, in the OmegaSeal canonical framing), <len> is the
---   decimal length of <chain>, and <circ> is the Quantum
---   (Circ) payload. splitEvidenceChain separates them;
---   chainFlags verifies each seal by recomputation, the
---   genesis->S8 linkage, stage ids 1..8, and that the S8
---   seal's artifact IS the circuit payload that follows.
---   A malformed chain is Left (no paper from malformed
---   evidence). A well-formed chain that does not verify
---   yields a NOT-ACCEPTED paper (all eight flags False),
---   never an ACCEPTED one. The chain is built by the
---   integration adapter (NativeCompiler.wrapEvidenceChain)
---   from the actual stage payloads; the frozen S9/S10/S11
---   stages carry it unchanged and are NOT modified.
---
--- GOVERNED PAYLOAD ENCODING (input, the output of S11
--- agentGovernance, which passes the Sealed payload unchanged):
---   "seal:<64 lowercase hex>|payload:<inner payload>"
---   where <inner payload> is the Linear artifact payload (the
---   original artifact bytes, single line, no newline) and the
---   seal is the S10 worm seal: sealStage 10 genesisSeal <inner>
---   "linearCheck:PASS" 1 <world digest>. A payload not matching
---   this shape, or whose seal does not verify by recomputation,
---   is rejected (Left StageFailed).
---   The <inner payload> is the Quantum payload, which in the
---   full pipeline carries the S1-S8 evidence chain in front
---   of the circuit payload (see EVIDENCE-CHAIN above). In
---   isolation (gate-sequence inputs, no chain) the inner
---   payload is a bare circuit payload and the S1-S8 flags
---   stay False.
---   NOTE: S11 does NOT persist the vote in the payload. The paper
---   therefore reconstructs the canonical S11 vote deterministically
---   from the payload (governor "omega-governor", approved True,
---   reason "omega-seal-verified", artifact = the full Governed
---   payload, image = world digest, policy 1, epoch 1) and
---   RE-VERIFIES it through Governance.castVote; it does not invent
---   approval (governance C2: votes are never auto-generated).
---
--- EXPORTED PAYLOAD ENCODING (output): the paper document in the
--- Rust LaTeX format above, plus the Sealed Evidence section.
--- paperEncode / paperDecode round-trip on that text.
---
--- PAPER SEAL BINDING: sealStage 12, prev = S10 seal hash,
--- artifact = canonical length-prefixed encoding of
--- (title, authors, theorem name, statement, proof, circuit hash,
--- artifact payload, S10 seal hash, vote encoding, release word,
--- release reason, scope), evidence =
--- "paperExport:PASS;governance:omega-governor;release:<word>",
--- policy 1, world digest. The seal therefore binds the paper
--- content + the S10 stage seal (as prev and as content) + the
--- governance vote (as content). Verified by recomputation.
---
--- The canonical compiler wraps only successfully validated payloads.
---
--- Base only. No new dependencies. No recursion in this module
--- (see the recursion audit in the evidence file).
+-- | S12 sealed export (not a correctness proof); source crates/utqc-paper/src/lib.rs at 1071e10357339c28f8443c98d6c456a7d1715812; source-reference checks, Rust not executed.
+-- HISTORICAL_RECORD: prior Rust source audit, test checks title and theorem name only, no seal/hash/statement; WormSeal verifies length, uses inconsistent framing/time, seals title before theorems (D1).
+-- D2..D5: Rust export omits evidence, asserts unsupported equivalence, hashes Debug format, serialization error unused. Native export binds canonical payload bytes and labels citations as citations.
+-- EVIDENCE-CHAIN:<len>:<chain><circ> includes raw input and eight seals; actual canonical stage replay validates each payload, seal, linkage and S8 circuit binding.
+-- Governed input seal:<64 lowercase hex>|payload:<inner>; standalone S10 seal verifies by recomputation, S9 linear payload and S11 governance are revalidated. No chain implies false stage flags.
+-- Canonical governor omega-governor / reason omega-seal-verified / policy 1 / epoch 1 is reconstructed and checked; not independent external approval.
+-- LaTeX paper includes Sealed Evidence; stage-12 seal links S10 and binds title/authors/theorem/proof/circuit hash/artifact/vote/release/scope, no timestamp.
+-- paperDecode/verifyPaper reject malformed, forged or resealed false release; semantic linkage not established; execution evidence cannot imply semantic correctness or ACCEPTED.
 module OmegaPaper
   ( PaperTheorem (..)
   , PaperDraft (..)
@@ -463,17 +303,7 @@ paperTheoremFromPayload payload = do
 stageEvidenceOK :: Bool -> Bool -> Bool -> Bool
 stageEvidenceOK linear seal vote = linear && seal && vote
 
--- | The eleven stage-evidence flags as observable at S12
--- WITHOUT a carried chain. S1-S6, S8: no seal exists for
--- these stages in the Governed payload -- the S10 seal
--- chains from genesis because the earlier stages are
--- unimplemented (OmegaCompiler.wormSeal), so their flags
--- are False. S7: no BDD evidence is carried in the
--- Governed payload, so its flag is False. S9-S11 come
--- from the verified evidence. When the pipeline carries
--- the S1-S8 chain (see EVIDENCE-CHAIN above), paperStage
--- uses chainStageFlags instead; this function is the
--- no-chain path and is unchanged.
+-- | Evidence for the standalone S12 path without a carried raw-linked trace.
 stageFlags :: StageEvidence -> [Bool]
 stageFlags = stageFlagsWithTrace Nothing ""
 
@@ -483,12 +313,7 @@ stageFlagsWithTrace trace circ ev =
     maybe (replicate 8 False) (\(raw,seals) -> chainFlags raw seals circ) trace
         ++ [evLinear ev, evSeal ev, evVote ev]
 
--- | The full 11-stage core verdict as observable at S12.
--- False in this environment: stages S1-S6 and S8 are
--- unimplemented and S7 evidence is not carried, so the core
--- cannot be established here. This is derived (the flags
--- above), not a hardcoded verdict: if a later stage carries
--- its evidence into the payload, its flag becomes True.
+-- | Conjunction of the standalone evidence flags; missing trace fails closed.
 coreVerdict :: StageEvidence -> Bool
 coreVerdict ev = and (stageFlags ev)
 

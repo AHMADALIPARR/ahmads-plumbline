@@ -1,119 +1,12 @@
 {-# LANGUAGE DataKinds #-}
--- | S3 sovereign-resonance-word: native base-only Haskell port.
---
--- SOURCE PROVENANCE
---   Rust authority (read-only, pinned head
---   1071e10357339c28f8443c98d6c456a7d1715812):
---     sovereign-utqc/repo/sovereign-utqc/crates/
---       sovereign-resonance-word/src/lib.rs (105 lines)
---     plus its field dependency
---       sovereign-field-simd/src/lib.rs (SimdGoldilocks,
---       P = 2^64 - 2^32 + 1 = 18446744069414558421)
---   No Rust file is copied; no cargo/rustc exists on the
---   host, so the Rust #[test] cases were READ, not executed.
---   The Haskell differential tests below are equivalents
---   run against the documented expected values.
---
---   Clojure resonance math (read-only):
---     sedp-006-execution/errant-ggml/resonance.clj
---     (sovereign.resonance) and ResonanceVerify.hs.
---   The established values TRS = 174.4φ + 106.8
---   ≈ 388.985128 and norm N(TRS) = -1916/5 = -383.2 are
---   RECOMPUTED here in exact Rational arithmetic and
---   checked by the driver.
---
--- RUST vs CLOJURE — AGREEMENT / DIFFERENCE (documented)
---   The two sources define DIFFERENT "resonance" objects
---   that share only the name and the golden-ratio theme:
---   * Rust: a 64-bit packed WORD. Bits 0..6 = class
---     (0..95, the R96 resonance class), bits 7..63 =
---     57-bit payload. It maps lattice elements to
---     Goldilocks field elements (to_field / from_field).
---     It defines NO phi algebra, NO TRS, NO ME/AN/KI/
---     DINGIR components, NO norm, NO Galois shadow.
---   * Clojure: a symbolic TRS over Q(√5). φ-weights
---     φ^d reduce via φ² = φ + 1; ME/AN/KI/DINGIR bias
---     arrays over 8 node depths give
---     TRS = 174.4φ + 106.8, norm -1916/5.
---   The RUST crate is the stage authority for the word
---   (pack/unpack/class/payload/R96/field conversion).
---   The CLOJURE math is ported alongside as the
---   resonance-VALUE algebra (exact Q(√5) arithmetic,
---   Galois shadow, norm, TRS recomputation), because the
---   stage's polynomial input is evaluated at φ to produce
---   the resonance value carried with the word. Where the
---   two agree (φ² = φ + 1 reduction; the golden ratio as
---   the resonance constant) this module cites the Clojure
---   values; where they differ, the Rust semantics win
---   for the word and the difference is stated here, not
---   papered over.
---
--- RUST DEFECTS FOUND (governance-port §2 corrections
--- applied where the same defect class appears)
---   D1. R96::from_lattice takes p: u8 with NO bound check.
---       p in 48..127 yields class 96..255, violating the
---       documented 0..95 range; p >= 128 overflows u8 in
---       debug (p*2 panics) or wraps in release. CORRECTED:
---       fromLattice validates p in 0..47 and b in 0..255
---       and returns Either; out-of-range is rejected.
---   D2. ResonanceWord::to_field calls
---       SimdGoldilocks::from_canonical, which is
---       UNCHECKED: a word >= P is not a canonical field
---       element yet is accepted silently. Conversely
---       from_field wraps ANY canonical field value into
---       a word, so it can produce words whose class bits
---       are 96..127, violating the class invariant.
---       CORRECTED: wordToField rejects words >= P;
---       wordFromField rejects values >= P and values
---       whose low 7 bits are >= 96.
---   D3. ResonanceWord::pack uses assert! (panic, not an
---       error). CORRECTED: packWord returns Either.
---   (The governance-port §2 defects C1..C14 concern the
---   covenant/agent/linear/worm/bdd crates, not this
---   crate; none of them is ported here. The seal used by
---   the driver is OmegaSeal, which verifies by exact
---   recomputation — the C1 correction, not the Rust
---   hash-length-only verify.)
---
--- EXACT vs APPROXIMATE (kept separate)
---   Exact symbolic calculation uses QPair throughout: an exact
---   rational as an integer pair (numerator, denominator) with
---   denominator > 0 and reduced (canonical) form, enforced by
---   construction through mkQPair (gcd normalization) and
---   checked by the driver. Liquid 0.8.10.7 cannot elaborate
---   the Rational sort ("The sort (GHC.Real.Ratio int) is not
---   numeric"), so Rational does not appear in this module at
---   all (closure item 6, 2026-12-30): PhiVal = a*φ + b with
---   a, b :: QPair, canonical by construction. Double is used
---   ONLY for the displayed decimal approximation (phiApprox)
---   and for the tolerance check |num - canon| < 1e-6. The
---   approximation is labelled "approx=" in the payload and is
---   never mixed into the exact value.
---
--- STAGE MAPPING (Polynomial -> Resonance)
---   Input payload (S2 encoding): "P:<n>:<e1>,...,<en>"
---   with n >= 1 integer coefficients. A malformed
---   payload returns Left StageFailed.
---   * Resonance word: class = e1 mod 96 (first
---     coefficient); payload = (Σ_{i>=2} |e_i| * 96^(i-2))
---     mod 2^57 (base-96 positional accumulation of the
---     remaining coefficients, reduced mod 2^57).
---   * Resonance value: the polynomial evaluated at φ,
---     P(φ) = Σ e_i * φ^(i-1), reduced exactly via
---     φ^n = F(n)φ + F(n-1).
---   Output payload (canonical encoding):
---     "R:<word>:<aNum>/<aDen>:<bNum>/<bDen>:approx=<dec>"
---   where <word> is the decimal u64 word, a/b are the
---   exact reduced Rationals of P(φ) = aφ + b, and the
---   approx field is the Double display only.
---   resEncode/resDecode round-trip; resDecode rejects a
---   non-canonical encoding (unreduced rational, bad
---   denominator, leading-zero decimal, approx field that
---   does not match the exact value).
---
--- The canonical compiler wraps only successfully validated payloads.
---
--- Base only. No new dependencies.
+-- | S3 packed R96 word plus exact Q(sqrt(5)) polynomial evaluation.
+-- Sources: sovereign-utqc/repo/sovereign-utqc/crates/{sovereign-resonance-word,sovereign-field-simd}/src/lib.rs at 1071e10357339c28f8443c98d6c456a7d1715812; Rust tests not executed.
+-- Value algebra: sedp-006-execution/errant-ggml/resonance.clj and ResonanceVerify.hs; TRS=174.4 phi+106.8, norm=-1916/5. Rust word and Clojure value are distinct.
+-- Word class low 7 bits (0..95), payload high 57; fromLattice requires p=0..47,b=0..255. Reject invalid class and field words >= Goldilocks prime.
+-- HISTORICAL_RECORD D1..D3 (prior source audit): unchecked lattice class/overflow, noncanonical field and invalid class conversions, panic on invalid pack.
+-- QPair canonical reduced numerator/positive denominator; Liquid 0.8.10.7 cannot elaborate Rational sort. Double only for display/decoder tolerance 1e-9.
+-- P:<n>:<coefficients> -> class=e1 mod 96, payload=(sum_{i>=2} |ei|*96^(i-2)) mod 2^57, exact value=sum ei*phi^(i-1), phi^2=phi+1.
+-- R:<word>:<aNum>/<aDen>:<bNum>/<bDen>:approx=<dec>; strict canonical roundtrip verifies the approximation and rational representation.
 module OmegaResonance
   ( QPair (..)
   , mkQPair

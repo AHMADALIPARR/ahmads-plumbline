@@ -7,7 +7,6 @@
 -- controls. Prints explicit PASS/FAIL counts and exits 0
 -- only if every check passes.
 --
--- Base only. No new dependencies.
 module Main where
 import OmegaKernel (bddPayload, linearPayload)
 

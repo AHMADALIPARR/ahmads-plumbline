@@ -1,21 +1,7 @@
 #!/bin/sh
-# PUEIR-006 consolidated clean replay harness.
-# Rebuilds and reruns the PUEIR native work from a fresh checkout of
-# this PR (stacked on PR #4). No workspace paths, no $HOME absolute
-# paths except the GHC default (overridable with GHC=...). No Python.
-# No Dex executable required: the drivers verify against the RECORDED
-# Dex outputs staged in pueir/native/dex/ and pueir/native/equivalence/dex/.
-# The SEDP-002 engine is not replayed here (it needs the repo's
-# dist-newstyle plan and vendor tree, which are repo state, not PR
-# content); its 23/23 result is recorded in the evidence files.
-#
-# Order follows the PUEIR-005 verify.sh: the cross-language checks
-# (crosscheck, crosscheck-v2) run against the STAGED decoded files,
-# then the Go tests regenerate those files, then crosscheck5 runs
-# against the fresh decoded files.
-#
+# Native PUEIR replay against recorded Dex fixtures; no live Dex execution.
 # Usage: sh pueir/native/replay.sh [kernel|driver|driver2|driver5|driver6|go|all]
-# Default: all. Exit 0 only if every selected suite passes.
+# Crosschecks use staged decoded fixtures before regeneration and fresh fixtures afterward.
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 NATIVE="$ROOT/pueir/native"

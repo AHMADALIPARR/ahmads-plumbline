@@ -266,7 +266,7 @@ func TestValidators(t *testing.T) {
 	if err := NewParameterizedGate(1, GateTypeRx, []uint32{0}, 0.5).Validate(); err != nil {
 		t.Fatalf("parameterized Rx rejected: %v", err)
 	}
-	// Validator disagreement (recorded, not hidden): Haskell validateGate
+	// Validator disagreement: Haskell validateGate
 	// accepts a parameter on CNOT; Go rejects it.
 	if err := NewParameterizedGate(1, GateTypeCNOT, []uint32{1}, 0.5).Validate(); err == nil {
 		t.Fatalf("parameterized CNOT accepted by Go (expected rejection; Haskell accepts it)")
