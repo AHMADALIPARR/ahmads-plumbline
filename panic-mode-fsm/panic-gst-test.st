@@ -1,4 +1,6 @@
 "PANIC-MODE FSM — GNU SMALLTALK TEST DRIVER"
+"Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io"
+"Released under Sovereign Source License v1.0 (see LICENSE-SOVEREIGN-1.0)."
 "Run via panic-gst-loader.st (GST 3.2.5). Checks the supplied"
 "StateMachine.st against spec/transitions.md: the example trace,"
 "the deferred buffer + drain, both escalation paths, the ESCALATE"

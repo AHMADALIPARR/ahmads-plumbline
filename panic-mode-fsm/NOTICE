@@ -1,0 +1,34 @@
+PANIC-MODE FSM — NOTICE
+=======================
+
+This directory contains material from the panic-mode-fsm source
+repository (SNAPKITTYWEST/panic-mode-fsm, pinned head
+302a51d10612d37596338cc4594424f8296147d6), dual-licensed under the
+Functional Source License v1.1 (FSL-1.1) and the Sovereign Source
+License v1.0. The full texts are in LICENSE-FSL-1.1 and
+LICENSE-SOVEREIGN-1.0 in this directory.
+
+Required notice (Sovereign Source License v1.0, section 1 —
+reproduced verbatim, without alteration):
+
+Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io
+
+Copyright holders:
+  FSL-1.1: Copyright (c) 2026 SnapKittyWest. Ahmad Ali Parr,
+           Bel Esprit D'Accord Irrevocable Trust.
+  Sovereign Source License v1.0: Copyright (c) 2026 Ahmad Ali
+           Parr -- Bel Esprit D'Accord Trust / SnapKitty
+           Collective -- All Sovereign Rights Reserved.
+
+Supplied files (unmodified, byte-identical to the pinned source):
+  - smalltalk/StateMachine.st
+  - spec/transitions.md
+
+Derivative port files (released under Sovereign Source License
+v1.0; see LICENSE-SOVEREIGN-1.0):
+  - StateMachine.hs, PanicDriver.hs, PanicRefinements.hs,
+    PanicRefinementCheck.hs, verify-liquid.sh,
+    panic-gst-loader.st, panic-gst-test.st
+
+Attribution chain and SHA-256 hashes of the supplied files are
+recorded in PANIC-MODE-FSM-2026-12-30.md.

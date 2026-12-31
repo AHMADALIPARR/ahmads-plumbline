@@ -38,6 +38,18 @@ No Python. No new dependencies.
   not executed).
 - `spec/transitions.md` — the SUPPLIED formal spec (the authority
   the checks are verified against), included with provenance.
+- `PanicRefinements.hs` — Liquid Haskell refinements for the FSM
+  (pre-merge work; see "Liquid Haskell refinements" below)
+- `PanicRefinementCheck.hs` — execution check connecting the
+  Liquid-proved restructured drain to the actual `drain`
+- `verify-liquid.sh` — runs both Liquid checks, the driver, and the
+  refinement check; exit 0 only on full pass
+- `LICENSE-FSL-1.1` — verbatim copy of the source FSL-1.1 license
+  text (see "License verification" below)
+- `LICENSE-SOVEREIGN-1.0` — cover statement + verbatim copy of the
+  source Sovereign Source License v1.0 text
+- `NOTICE` — required Sovereign Source License v1.0 section 1
+  notice, verbatim, plus copyright holders and attribution chain
 - `logs/GST-MISSING-2026-12-30.txt` — the earlier GST blocker note,
   superseded by the run above; retained in the workspace as the
   record of the blocker, NOT staged in the PR
@@ -55,12 +67,29 @@ Supplied originals (unchanged):
 - `repo/quipper/StateMachine.hs`:
   `c8136e944a4c2a807fa7555f04f2fac1c147aa0c5f988151156923192a5befe2`
 
+Supplied spec (unchanged):
+
+- `repo/spec/transitions.md`:
+  `266ce64cbf7b5a699b0d2458fe9d5f97384ee9dc9ba28e5743c1545a2e3222ad`
+
 Port files:
 
-- `StateMachine.hs`:
-  `710b4f3c88938c3bf7957558d05d047a968217caf7cd4a88c9cd8aee48d25178`
-- `PanicDriver.hs`:
-  `145f37acd3245e200581299dd04c5f7bf461828389c0954c819a6474bc5ad290`
+- `StateMachine.hs` (updated: Liquid refinements + license header):
+  `a9fbb4122ca1b93614a7476f9b99eea72f26ba982e5dd16e51502f472c0cdd6a`
+- `PanicDriver.hs` (license header added):
+  `cf0fec2458a9340da3e2de7995b2c898e19b0e6f9110792f012ca03618b5d816`
+- `PanicRefinements.hs` (new):
+  `1ad4e787c1f91049ed0ba62bc9a85b4f412f22c1b9ace5d306c55b3df04ea719`
+- `PanicRefinementCheck.hs` (new):
+  `9ee28ed227a24a7fc4e73050f315e4194eb923d54b77481f547a5a5858fb6293`
+- `verify-liquid.sh` (new):
+  `f2b457674155664511ce69b50533e89a3eece7c8e3cf28a4bed81ec6f29b377d`
+- `LICENSE-FSL-1.1` (new; verbatim copy of `repo/LICENSE`):
+  `e8ecc2ad745f875ae13d71468022e9c214ef0ad7cc79e7f97cbc5a8e0390115e`
+- `LICENSE-SOVEREIGN-1.0` (new; cover + verbatim `repo/dual-license`):
+  `d0842fe0475ee324a120248dd9fd2bbc2aad3f889f51cdce8b43f27a838939ff`
+- `NOTICE` (new):
+  `1d301c0e67bfaa1decb20286902cf7c76ee1a5350df78f12655790ea661d56de`
 - `build.sh`:
   `a85afc8efb43cdf82f67864d867f8f312eae0e54f6180b2444678ce9a3be4338`
 - `PORT-NOTES-2026-12-30.md`:
@@ -70,10 +99,10 @@ Port files:
 - `logs/GST-MISSING-2026-12-30.txt`:
   `dde19ec397918474c465cfa55412b2e83a1ae6210b6115170d139655aeae965e`
   (superseded blocker note; workspace record only)
-- `panic-gst-loader.st`:
-  `429faf2f3ee6bfba690151daef785c051cb61ff3e136f8f1e39ac9c7f98164aa`
-- `panic-gst-test.st`:
-  `a3cd494d8860628b179dad395e5e2efd2599a27bde037d2dffe857fba2af25e8`
+- `panic-gst-loader.st` (license header added):
+  `863b3da1d376249f77d158252adc7c92d829fb4817134d5beef86aa21539bdb2`
+- `panic-gst-test.st` (license header added):
+  `61231381e7d2f6090ed2c5771caa70999d3836f511afd7afedc568a68861051a`
 - `logs/panic-gst-run-2026-12-30.log`:
   `f20bc288430c2fbe55cb9e2dffd6db8dde713f0c62ad0c6420dadaa97c71a626`
 
@@ -279,6 +308,154 @@ shared behavior, each executed independently:
 - `deferLast` (GST only) returns the first buffered token (FIFO);
   the port exposes the buffer directly and does not port it.
 
+## Liquid Haskell refinements (pre-merge work, 2026-12-30)
+
+Ahmad's pre-merge direction (2026-12-30 22:04 PST): add Liquid
+Haskell refinements for the FSM's totality, terminal-state
+absorption, FIFO preservation and bounded recovery. Toolchain:
+LiquidHaskell 0.8.10.7, GHC 8.10.7, z3 4.8.12, fixpoint 0.8.10.7
+(the same toolchain as the Omega work). `--ple` is required to
+unfold the reflected spec tables. No `assume` is used anywhere.
+No refinement was weakened to force a pass. Full runner:
+`verify-liquid.sh` (exit 0 only on full pass).
+
+### (a) Totality — VERIFIED by Liquid
+
+`nextState :: s:State -> e:Event -> {v:State | stateCode v ==
+specNextCode (stateCode s) (eventCode e)}`. The 24-case
+`specNextCode` table (a reflected Int function) is total by
+construction, and Liquid confirms `nextState` agrees with it on
+every (State, Event) pair. Formulation: measures `stateCode` /
+`eventCode` (Normal=0, Overload=1, Recovery=2, Escalate=3;
+Shift=0, Reduce=1, NoAction=2, Sync=3, EscalateReq=4,
+Timeout=5) plus reflected `specNextCode` / `specDefinedCode`.
+`definedTransition` agrees with `specDefinedCode` (same
+refinement). Verdict: **LIQUID: SAFE (451 constraints checked),
+exit 0** (`--ple --no-termination`; see the termination note
+below). Negative control: none needed — the refinement is the
+totality statement itself.
+
+### (b) Terminal-state absorption — VERIFIED by Liquid + execution
+
+- `nextState`-level: follows from (a) — `specNextCode 3 _ = 3`,
+  so `nextState Escalate _ = Escalate` is in the SAFE verdict
+  above (451 constraints, exit 0).
+- `step`-level: `step :: m:Machine -> e:Event -> {v:Machine |
+  machineStateCode m == 3 => machineStateCode v == 3}`, and the
+  explicit theorem `stepEscalate :: m:{Machine |
+  machineStateCode m == 3} -> e:Event -> {v:Machine |
+  machineStateCode v == 3}`. Both in the same SAFE verdict.
+  `step` was restructured to pattern-match the `Machine`
+  constructor directly (behaviour-identical; driver 86/86
+  re-verified) because a `let s = machineState m` indirection
+  blocks Liquid from connecting the `machineStateCode` measure
+  to the bound state. Record selectors are not usable in
+  refinements; `machineStateCode` is a measure by pattern
+  matching.
+- By execution: `PanicRefinementCheck.hs` verifies `step` in
+  ESCALATE stays ESCALATE for all 6 events, and
+  `escalateAbsorbs` (= `nextState Escalate e`) for all 6 events.
+  **15/15 PASS, exit 0.**
+
+### (c) FIFO preservation — NOT Liquid-verifiable in this setup; verified by execution
+
+Liquid 0.8.10.7 cannot state a subsequence predicate in a
+refinement here. Established by minimal reproductions
+(`/tmp/panic-liquid-test/`): `reflect` on a function over a
+user-defined ADT fails (generated refinement references the
+datatype testers `is$State.Normal` etc., which are unbound);
+`reflect` AND `measure` on a recursive predicate over lists
+fail the same way (the list testers `is$GHC.Types.[]` are
+unbound). So FIFO order cannot be expressed as a Liquid
+refinement in this setup. It is verified by execution instead:
+- The Haskell driver drain checks (5) verify the log order is
+  FIFO (the drained events' log lines appear in buffer order).
+- The GST run (27/27) verifies the buffer + drain order and
+  `deferLast` FIFO.
+- `PanicRefinementCheck.hs` verifies the restructured
+  `drainSimBuffer` agrees with the real `drain` on the driver's
+  drain buffers (`[Shift,Reduce,NoAction]`, `[Shift,Reduce]`).
+  **15/15 PASS, exit 0** (see (d) for the scope note).
+
+### (d) Bounded recovery — VERIFIED by Liquid (restructured single-pass drain)
+
+- Termination + length bound: `drainSimBuffer :: s:Int ->
+  buf:[Int] -> {v:[Int] | len v <= len buf}` in
+  `PanicRefinements.hs`. `drainSimBuffer` is a structural
+  recursion on the buffer list (the re-buffered output is no
+  longer than the input: each input event is buffered at most
+  once in a single pass). Verdict: **LIQUID: SAFE (10
+  constraints checked), exit 0** (`--ple`, WITHOUT
+  --no-termination — Liquid verifies `drainSimBuffer`'s
+  termination itself). Negative control: the deliberately false
+  bound `len v <= len buf - 1` is reported **LIQUID: UNSAFE,
+  exit 1**, confirming the SAFE verdict is a real check.
+- Scope (stated explicitly): `drainSimBuffer` is a
+  RESTRUCTURED, single-pass formulation over integer event
+  codes. During a drain it does NOT re-enter `drain` when a
+  (Recovery, Sync) pair is met; it continues the single pass.
+  It therefore differs from the real `drain` exactly when a
+  nested drain occurs. The refinement check pins this boundary
+  by execution: on `[NoAction,NoAction,Shift,Sync,Reduce]` the
+  single-pass formulation leaves `[Shift]` buffered while the
+  real drain (whose nested drain processes it) empties the
+  buffer — the predicted difference, reported as the scope
+  boundary, not a failure. On the single-pass buffers the two
+  agree exactly.
+- The real `step`/`drain` pair's termination is NOT
+  Liquid-checked (see below).
+
+### Termination note (the known complication)
+
+`step` calls `drain` and `drain` invokes `step` through a fold
+— an indirect recursive call relationship. Liquid reports
+**LIQUID: UNSAFE, exit 1, exactly 2 errors, both Termination
+Errors** (`drain` "No decreasing parameter", `step` "No
+decreasing parameter") when run WITHOUT --no-termination, with
+**zero refinement errors** — i.e. the (a)/(b) refinements check
+out; the module is UNSAFE only because of the step/drain
+mutual-recursion termination. Hence `StateMachine.hs` is run
+with `--no-termination` (451 constraints, SAFE, exit 0). The
+flag is needed solely because of step/drain and does not weaken
+the (a)/(b) proofs. The mutual recursion belongs in the
+persistent world controller, outside the nonrecursive Omega
+compiler DAG (Ahmad's architectural ruling). Termination of the
+step/drain pair is not Liquid-checked; it is bounded by
+execution (the driver + refinement check exercise drains to
+completion).
+
+## License verification (pre-merge work, 2026-12-30)
+
+Source licenses read from the read-only clone
+(`repo/LICENSE`, `repo/dual-license`, `repo/README.md`).
+Copyright holders: FSL-1.1 — "Copyright (c) 2026
+SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable
+Trust." Sovereign Source License v1.0 — "Copyright (c) 2026
+Ahmad Ali Parr -- Bel Esprit D'Accord Trust / SnapKitty
+Collective -- All Sovereign Rights Reserved". The README has no
+license section (nothing to satisfy there). The two licenses do
+not state whether a licensee may choose one or must satisfy
+both; the strictest reading (satisfy both) is applied.
+
+| Requirement | As staged before | Fix applied |
+|---|---|---|
+| FSL-1.1 §5(a) — give recipients a copy of this License | FAILED: no copy of the FSL-1.1 text anywhere in the staged PR tree | FIXED: `LICENSE-FSL-1.1` added — verbatim copy of `repo/LICENSE` (SHA-256 `e8ecc2ad…0115e`, identical) |
+| FSL-1.1 §5(b) — modified files carry change notices | SATISFIED for the derivative port: `StateMachine.hs` header lists the 4 corrections; N/A for supplied files (unmodified) | none needed |
+| FSL-1.1 §5(c) — retain copyright/patent/trademark/attribution notices in derivative Source form | SATISFIED vacuously inside the files (neither supplied file contains an in-file notice); NOT satisfied at distribution level (the only copyright notice lives in the LICENSE header, which was not included) | FIXED by `LICENSE-FSL-1.1` (same as §5(a)) |
+| FSL-1.1 §5(d) — NOTICE file | N/A: no NOTICE file exists in the source | none needed |
+| FSL-1.1 §3 — converts to Apache 2.0 after 2 years | Informational (~2028); no action now; do not redistribute under Apache yet | none |
+| Sovereign §1 — all copies/modifications/derivatives must carry, visibly and without alteration: "Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io" | FAILED: the string appeared nowhere in `panic-mode-fsm/` | FIXED: `NOTICE` added with the verbatim notice, and the same verbatim notice added to the header of every derivative port file (`StateMachine.hs`, `PanicDriver.hs`, `PanicRefinements.hs`, `PanicRefinementCheck.hs`, `verify-liquid.sh`, `panic-gst-loader.st`, `panic-gst-test.st`) and to this evidence file's license section. Ambiguity flagged (needs Ahmad's call): §1 "all copies … must carry" literally could require the notice inside/on each supplied file, but adding it would break the supplied files' byte-identity; the colocated `NOTICE` + port-file headers are the fix applied, and whether that satisfies "carry" is his decision. The supplied `.st` and spec were NOT altered. |
+| Sovereign §2 non-commercial / §3 training-data restriction | No violation evidenced by the PR | none; scope flagged (a public repo is crawlable downstream, which binds downstream users; whether Ahmad intends the public PR to carry files given §§2–3 is his decision, not a verdict) |
+| Sovereign §4 — derivative work distributed publicly must be released under Sovereign Source License v1.0 or later, with full attribution chain preserved | FAILED: no file stated the port was released under Sovereign v1.0 (destination repo root license is AGPL-3.0); attribution chain partially preserved | FIXED: `LICENSE-SOVEREIGN-1.0` added (cover statement declaring the port released under Sovereign Source License v1.0, listing the covered files, + verbatim `repo/dual-license` text) and the release declaration added to each port file header; attribution chain (source + pinned head + SHA-256s) recorded in this evidence file |
+| Sovereign §5 — preserve WORM chain seals, hashes, audit entries | SATISFIED to the extent applicable (no WORM seals/hashes/audit entries alongside the supplied files in the original) | spec SHA-256 (`266ce64c…2ad`) now recorded in this evidence file (it was missing) |
+| Sovereign §6 — no institutional capture | SATISFIED / N/A | none |
+
+Supplied files were NOT altered: `smalltalk/StateMachine.st`
+SHA-256 `bff35011…03ef` and `spec/transitions.md` SHA-256
+`266ce64c…2ad` are unchanged (byte-identical to the pinned
+source). License files added: `LICENSE-FSL-1.1`,
+`LICENSE-SOVEREIGN-1.0`, `NOTICE`.
+
 ## Out of scope (recorded, not implemented)
 
 The post-Anchor grammar production (`YAN STATE ANCHOR_BREATH ->
@@ -300,7 +477,26 @@ ATMANEPADA / ANCHOR_BREATH events exist in the port.
   86/86, shared behaviors identical — see (c))
 - ORIGINAL_SOURCE_UNCHANGED: YES — reference clone `git status`
   clean, HEAD = pinned `302a51d1`; supplied `.st` SHA-256 re-verified
-  identical to the Smalltalk worker's value
+  identical to the Smalltalk worker's value; supplied spec
+  SHA-256 `266ce64c…2ad` recorded
+- LIQUID_REFINEMENTS: (a) TOTALITY — VERIFIED (SAFE, 451
+  constraints, exit 0, --ple --no-termination); (b) TERMINAL
+  ABSORPTION — VERIFIED (same SAFE verdict + stepEscalate theorem
+  + 15/15 execution check); (c) FIFO PRESERVATION — NOT
+  Liquid-verifiable in this setup (no expressible subsequence
+  predicate; `is$[]` testers unbound) — verified by execution
+  (driver drain log order + GST 27/27 + refinement check 15/15);
+  (d) BOUNDED RECOVERY — VERIFIED on the restructured
+  single-pass drain (SAFE, 10 constraints, exit 0, --ple, no
+  --no-termination; negative control UNSAFE). Real step/drain
+  termination NOT Liquid-checked (--no-termination, mutual
+  recursion in the world controller).
+- LICENSE_VERIFICATION: FSL-1.1 §5(a) + Sovereign §1 + §4 gaps
+  FIXED (`LICENSE-FSL-1.1`, `LICENSE-SOVEREIGN-1.0`, `NOTICE`,
+  port-file headers); supplied files unaltered. Ambiguities
+  needing Ahmad's call: Sovereign §1 colocated notice vs
+  in-file notice; both-licenses vs either/or; §§2–3 public-PR
+  scope.
 - NEW_DEPENDENCIES: 0
 - ACCEPTANCE_STATUS: DEADLOCK
 

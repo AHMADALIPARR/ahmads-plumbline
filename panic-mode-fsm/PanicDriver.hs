@@ -1,5 +1,8 @@
 -- | Check driver for the base-only panic-mode FSM port.
 -- Exits 0 only if every check passes; prints PASS/FAIL counts.
+--
+-- Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io
+-- Released under Sovereign Source License v1.0 (see LICENSE-SOVEREIGN-1.0).
 module Main where
 
 import Data.IORef

@@ -1,4 +1,6 @@
 "PANIC-MODE FSM — GNU SMALLTALK LOADER"
+"Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io"
+"Released under Sovereign Source License v1.0 (see LICENSE-SOVEREIGN-1.0)."
 "Run from the panic-mode-fsm directory: gst panic-gst-loader.st"
 ""
 "GST 3.2.5 files in methods only in the !Class methodsFor: 'category'!"
