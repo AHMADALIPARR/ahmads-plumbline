@@ -1,0 +1,85 @@
+ARTIFACT	CLASSIFICATION	SHA256_OR_REFERENCE
+pueir/closure/dex/bell.dx	PRESENT_VERIFIED	20a407db45653e6a4c2fa59065fc2d63587de9639613364000aff0070ac08a98
+pueir/closure/dex/compose.dx	PRESENT_VERIFIED	11fe0e68416a270ec6f7a21ee8f242900eb08f089ecdefdd8c5bb4fd4d4d3b7b
+pueir/closure/dex/kronecker.dx	PRESENT_VERIFIED	410a854201d05d223405a9f5647109f193e0d16badc7ae9d7bdeb10153d18e06
+pueir/closure/dex/life.dx	PRESENT_VERIFIED	e500969b459cb9e37ada9775f553e4a904a2f9b01a59d8d5ed328ade7e27f748
+pueir/closure/dex/rule30.dx	PRESENT_VERIFIED	35c10ae9ceb280e99b49c82f3b9960fd3d7672440b125d2178d16eb5de7f2301
+pueir/closure/dex/rule90.dx	PRESENT_VERIFIED	3a17cd6c1f851160e8812000e537a154d448ed86811ed50d7b0dbf60102008b7
+pueir/native/dex/CAReconcile.dx	PRESENT_VERIFIED	e827f9fc7dec62ad31810975d8d3c0a8859246810deed7c1a2c7c2530344145b
+pueir/native/dex/CAReconcile.out	PRESENT_VERIFIED	f831c657017a135a1d2923ac74346f005c7c031b4f160dc6e82a00d84de9d357
+pueir/native/dex/Life2D.dx	PRESENT_VERIFIED	5f9037af3de720a22465c7d739410b806b22753700d13e4d4fdabba6d4dab167
+pueir/native/dex/Life2D.out	PRESENT_VERIFIED	cfe11f5184a2250c0229f393932e01da2f0bb3a3d5cb69544ad92553e2a6393b
+pueir/native/dex/bell.out	PRESENT_VERIFIED	c1ad446bcf7fafa5d5ecf9bcf5ed20db39b9cdcab399050217e48dc0edda365d
+pueir/native/dex/compose.out	PRESENT_VERIFIED	442ebcf13243f397adfba336315c7b70eb2282f05140f2e5d3d7f1a40bdb223b
+pueir/native/dex/kronecker.out	PRESENT_VERIFIED	434b0715fab7759e28da52f03e0b24c66699b7d4d17404e6dabccc219d1c57a4
+pueir/native/dex/life.out	PRESENT_VERIFIED	e01eeb3298bbfedd4c7d4622d55b07a24e41e225bcfec681921a2fa16258f06c
+pueir/native/dex/rule30.out	PRESENT_VERIFIED	23686f69bd08e67cd2adfc1143620c41565f1864242fa0b3060128b262c56bad
+pueir/native/dex/rule90.out	PRESENT_VERIFIED	392eeefd58ae44e5b7ee9c70dd00ec882118894ea1dbe47e1c861d81e03bed46
+pueir/native/equivalence/dex/CA8.dx	PRESENT_VERIFIED	58aa42480fda4d15bddd351384e3fae9688b7c9eda981f798654c0f7df4fc3fd
+pueir/native/equivalence/dex/CA8.out	PRESENT_VERIFIED	84daa6f028288162672b8d44c7f863473b901e80e92ccf9ca1d0f46e64a26d07
+pueir/native/equivalence/dex/CABoundary.dx	PRESENT_VERIFIED	afd80d50397527014c72b933c9e729ad2bdcd2e9bf8a0d2040755d9db56dd2bf
+pueir/native/equivalence/dex/CABoundary.out	PRESENT_VERIFIED	49ad7e62fb4ef54bcf6eb4c2d4dba19e374650ff7ac82f2647e887dd920839e9
+pueir/native/equivalence/dex/Life512.dx	PRESENT_VERIFIED	9264cd09031c3146a2193dcec5d3f6bb8a53c816a9cde127ad20d998138130e3
+pueir/native/equivalence/dex/Life512.out	PRESENT_VERIFIED	be33c2b773fd14136be499cae52858caded4d46e72334005e7802966bcbc75b1
+pueir/native/equivalence/dex/LifeBoundary.dx	PRESENT_VERIFIED	56d5e8bd8af36b637648ea5fad962c0093c72f624c761b554ec9ae371bcfbbc7
+pueir/native/equivalence/dex/LifeBoundary.out	PRESENT_VERIFIED	413fc0fd0618493d81037ef55589e7e8c578883c8bc2ea85de14910776a86f8a
+src/Dex/CategoryTheory.dex	PRESENT_VERIFIED	23da89ec1009c9909729aad654fc962d689ce3c819f78261ce77c332dbb468f4
+src/Dex/CellularAutomaton.dex	PRESENT_VERIFIED	b24859dab6eadcba6ecb5c4eccc031518138960b632bb0759f876121ecce93b8
+src/Dex/EntanglementToLife.dex	PRESENT_VERIFIED	2dcc126bc41944b5f027ec2cf616efa8de6bcd3bad2679cefc1bb3704e8187ed
+src/Dex/GameOfLife.dex	PRESENT_VERIFIED	2835c28c2ef0d071f62ab986c31990bcccbe51f6d5f775a7c74b21a3215ea5d3
+src/Dex/LSystem.dex	PRESENT_VERIFIED	98f2f230956b078b94dba9eebde960f9f16577d3b56ebdf1ed70f94ef6735ac9
+src/Dex/QuantumCA_APL.dex	PRESENT_VERIFIED	3986f7a4cba54f10cb466e6fbac35881ea75ec401b9ba192e40118243ec41fec
+src/Dex/QuantumEntanglement.dex	PRESENT_VERIFIED	466aa17b864678fba5c3a9ede4964e0bfe38b7f55fa647de2346c3f28b8dfe70
+historical-dex-binary	LOST_REBUILD_REQUIRED	f3a8a88e1b087bbe4046928e72e699cf8b6ad2d358a1ea0e03fdb735d55d491a (reported historical digest, not present)
+fresh-dex-binary-at-75410e6	NEVER_COMPLETED	previous build exit=124
+fresh-native-qualification-at-75410e6	NEVER_COMPLETED	0 fresh native runs
+prior-registered-artifact-manifest	LOST_REBUILD_REQUIRED	60615cd70f3b0b73fc7fcee7bc6ca03fb18e930c0bd0c91809c497420d17ad82 (1126 hashes; list not retained in Git)
+prior-ghc-installed-tree	LOST_REBUILD_REQUIRED	ced12dcaa0d16246f9e7f6c44bd2ab3de70a993e8e4bfc9f1eae369feb9d5df7 (8311 hashes; list not retained in Git)
+prior-ghc-install-symlinks	LOST_REBUILD_REQUIRED	c0698e0747b60601f894a9cbed858f2daa2f4c8b462b3f087d367ff53cfc2400 (six links; manifest not retained in Git)
+prior-build-log	LOST_REBUILD_REQUIRED	1ebfced62578f650ef754d7b4fb41407a1889b1f85ee9ea4c7263b955ccec5f3
+prior-upstream-source-manifest	PRESENT_VERIFIED	47e8f20f36bf91cb5e6add36178d9e9080b7e8d8a216b6da6b43fa73051f72fd (260 source file identities)
+plumbline-006-dex-25e2e389.tar.gz	PRESENT_VERIFIED	fa3cdd55d1f14ad1f1cd52d52d665aac6bee1c8ef8420724f6bf71f866d8bb9b
+plumbline-006-ghc-8.10.7-bindist.tar.xz	PRESENT_VERIFIED	a13719bca87a0d3ac0c7d4157a4e60887009a7f1a8dbe95c4759ec413e086d30
+plumbline-006-llvm-12.0.0.tar.xz	PRESENT_VERIFIED	a9ff205eb0b73ca7c86afc6432eed1c2d49133bd0d49e47b15be59bbf0dd292e
+plumbline-006-stack-3.11.1.tar.gz	PRESENT_VERIFIED	1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952
+prior-stack-package/HUnit-1.6.2.0-pZ2DzHy81437nxk32y5Fo.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/StateVar-1.2.2-E5VfLD39xuSBKKtL6sMcfd.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/ansi-terminal-0.11.1-7Ay3GOLqEx054eLPVC3r8i.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/ansi-wl-pprint-0.6.9-84j7xkMFlNYBG1zxksVI1T.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/appar-0.1.8-72W6N9gXvhIB0sBNca9XOC.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/async-2.2.4-B4xxtVOPdOz6OKTj0mT3eQ.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/auto-update-0.1.6-2g1r3hKPpMALEmPisJGOCh.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/base-compat-0.11.2-64avUlpGAIHCFD33W605el.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/base-compat-batteries-0.11.2-HPR8QMODFI5Gebhw95qXlx.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/base-orphans-0.8.6-8jdORGUoOgxDxHbvgXV8Fx.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/base64-bytestring-1.1.0.0-HDz0kgl0nD2AMCL7uo2RNp.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/basement-0.0.12-CTZ777ail2hHOrDOpE5nxE.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/blaze-builder-0.4.2.2-9YgzN2pqYG4eorbcqWPzo.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/blaze-html-0.9.1.2-DSu6cYCOj6a1GInTQYGYKR.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/blaze-markup-0.8.2.8-1XfQBWgbs6b1ZUMC642PoS.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/bsb-http-chunked-0.0.0.4-DO9pgRVQotG85nmYSufpO5.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/byteable-0.1.1-9wXy4BSvfFTBOLEIrkxw17.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/byteorder-1.0.4-KBzJQZ64OHx2ZXVS18pBq5.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/call-stack-0.3.0-7pVkO7EyIfwF2lorHgBZ1Z.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/case-insensitive-1.2.1.0-Aud1dYUx3VRxPvqIHL8VT.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/clock-0.8.2-EVVH8cIbwqh2hnz6tgzXsf.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/cmark-0.6-9io5nEJRUGR7Up735jlv4s.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/colour-2.3.6-2cl6zeh1tuv4LM4jVThjAx.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/contravariant-1.5.5-23upgW3VytRAJTNj9lwrwr.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/data-fix-0.3.2-76ZOVqlzfd36ysdLOvsMiH.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/dlist-1.0-Q0EloVGbxo56qRCXLrvwb.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/fail-4.9.0.0-BAHmj60kS5K7NVhhKpm9J5.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/floating-bits-0.3.0.0-3DNkg2IW4ZYevI5yVFIVO.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/hashable-1.3.0.0-48nQGhB14xmEiMcOs1PHxb.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/hourglass-0.2.12-B9iviRsd5fJAvtJ32CsOFG.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/hspec-discover-2.7.10-3LwQypLGw3GL4mCgTTC0gJ.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/hspec-expectations-0.8.2-KhCBXXgLrJop2wmDTFmAN.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/http-types-0.12.3-E1oA8uft96c5PHWwTqfwVU.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/indexed-traversable-0.1.2-Eo535BQju5EJMNNLLeinJ3.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/integer-logarithms-1.0.3.1-B2X6TI3td2TBvYGtMbi9Tl.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/logict-0.7.1.0-LbEQSuVDp53Fv83TiLeWFY.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/memory-0.15.0-12G9mJuoNajBX4ohDjVYqb.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/network-byte-order-0.1.6-d9EhRH83lj35CAIc966k7.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+prior-stack-package/old-locale-1.0.0.7-Imy8BjOomMC1ZfvTA3Dz4y.conf	LOST_REBUILD_REQUIRED	previous registered package identity
+new-ghc-installed-checkpoint	PRESENT_VERIFIED	1e92adfbde9e622f45965b29749b141c8bb871bee2edb240caccf361a71ef25e (new install, 8320 files and 6 symlinks verified on Library readback)
+new-dexrt.bc	PRESENT_VERIFIED	2aad34b8f9989a9a70822b533b955fa687ede099cf85783a7583bd8d9796822d

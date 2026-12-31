@@ -1,0 +1,38 @@
+source	definition	archived_fixture	independent_fixture	scope
+CategoryTheory	compose	compose	compose-rectangular	PUEIR exact matrix multiplication
+CategoryTheory	id	NONE	id-shape,id-left,id-right	PUEIR exact identity
+CategoryTheory	tensor	kronecker	tensor-flattened-order,tensor-transpose-control	2D flattened source vs archived 4D representation
+CellularAutomaton	neighborhood	CAReconcile/CABoundary	neighborhood-ring-left,neighborhood-ring-right	ring convention chosen by translation; source Fin boundary unspecified
+CellularAutomaton	wolframRule	rule30/rule90/CA8/CAReconcile	wolfram-all-2048-local	all 256 elementary rules x 8 inputs
+CellularAutomaton	stepCA	CAReconcile/CABoundary	stepCA-rule0,stepCA-rule255	ring convention explicit
+CellularAutomaton	runCA	CAReconcile	runCA-zero,runCA-rule90-ring	inclusive initial state
+CellularAutomaton	rule30	rule30/CA8/CAReconcile/CABoundary	rule30	8 inputs
+CellularAutomaton	rule90	rule90/CA8/CAReconcile/CABoundary	rule90	8 inputs
+EntanglementToLife	measureThreshold	NONE	measureThreshold-strict-abs	absolute value strict threshold; not Born sampling
+EntanglementToLife	seedFromEntanglement	NONE	seedFromEntanglement	threshold 1/2
+EntanglementToLife	lifeStep	NONE	lifeStep-source-identity	identity source body
+EntanglementToLife	entangleThenLive	NONE	entangleThenLive-identity	fixed four inputs; iterate terminal state interpretation; original output n unbound
+GameOfLife	mooreStep	life	mooreStep-source-identity,identity-is-not-Life	identity source not Life; separate native extension not source
+GameOfLife	runLife	NONE	runLife-identity-three-generations	inclusive initial state; identity only
+LSystem	applyRule	NONE	applyRule-parallel	parallel per-character substitution
+LSystem	treeRule	NONE	treeRule,treeRule-passthrough	exact strings
+LSystem	iterateTree	NONE	iterateTree-zero,iterateTree-two-count	terminal string; bounded iterations
+LSystem	kochRule	NONE	kochRule,kochRule-passthrough	exact strings
+LSystem	iterateKoch	NONE	iterateKoch-two-count	terminal string; bounded iterations
+LSystem	dragonRule	NONE	dragonRule-X,dragonRule-Y,dragonRule-passthrough	exact strings
+LSystem	iterateDragon	NONE	iterateDragon-two	terminal string; bounded iterations
+QuantumCA_APL	outer	NONE	outer-noncommutative	noncommutative function order
+QuantumCA_APL	scan	NONE	scan-identity,scan-padding-nonneutral	source pads suffix with z; not general prefix scan unless z right-neutral
+QuantumCA_APL	sum1	NONE	sum1	exact rational fixture
+QuantumCA_APL	stencil3	NONE	stencil3-ring	ring convention chosen; source Fin boundary unspecified
+QuantumCA_APL	qcaStep	NONE	qcaStep-center-excitation,qcaStep-strict-threshold,qcaStep-norm-counterexample	8x2 table, scalar affine mixture; no unitarity claim
+QuantumCA_APL	runQCA	NONE	runQCA-zero,runQCA-two	inclusive initial state, ring choice
+QuantumCA_APL	rule30Amp	NONE	rule30Amp-table,rule30Amp-not-Wolfram-local	literal bit of neighborhood index; effective local map differs from rule30 on 4/8 Boolean cases
+QuantumCA_APL	singleExcitation	NONE	singleExcitation-odd,singleExcitation-even	floor midpoint, odd/even widths
+QuantumEntanglement	bellPhiPlus	bell	bellPhiPlus-literal	literal rational distinct from exact normalized ideal
+QuantumEntanglement	bellPsiPlus	NONE	bellPsiPlus-literal	literal rational
+QuantumEntanglement	ghz	NONE	ghz-3,ghz-zero-source-edge,ghz-zero-norm-not-one	bounded n=0,3; zero-qubit source norm not one
+QuantumEntanglement	cnot	NONE	cnot-msb-control,cnot-involution	existing Semantics; original uses MSB control; not PUEIR LSB naming
+QuantumEntanglement	hadamard0	NONE	hadamard0-exact,hadamard0-literal	existing exact algebra and Kronecker; normalized ideal and literal MSB
+QuantumEntanglement	prepareBell	NONE	prepareBell-exact-ideal,prepareBell-float64-reference,prepareBell-literal	exact ideal and numerical reference; not Float32 Dex
+QuantumEntanglement	concurrence	NONE	concurrence-product,concurrence-exact-literal,concurrence-ideal,concurrence-negative-determinant	real 4-amplitude determinant; normalization assumed only ideal
