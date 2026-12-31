@@ -1,0 +1,22 @@
+RECORD	VALUE
+BASELINE	898f21f19ac99680809f091b8e86d2917a8d966f
+GHC	8.10.7
+ATS	0.4.2
+ROOT_NATIVE_REFERENCE_GATE_EXIT	0
+NUMERICAL_CONTROLS	33/33
+ARCHIVED_COMPARISONS	7/7 expectations; 5 math matches, Life mismatch, identity translation match
+PUEIR_MAIN6	37/37
+PUEIR_MAIN5_FIXTURES	13/13
+LOCAL_TRANSITION_CASES	528 archived
+ATS_SYNTHETIC_GATES	32/32; 1 accepted
+FORGED_POSITIVE_CONTROLS	31/31 rejected
+ARCHIVED_ADMISSION	0/6
+HISTORICAL_DEX_COMMIT	25e2e389b90403ae2f8d67fb6d52f47d23c439ee
+HISTORICAL_DEX_BINARY_SHA256_REPORTED	f3a8a88e1b087bbe4046928e72e699cf8b6ad2d358a1ea0e03fdb735d55d491a
+FRESH_NATIVE_DEX_EXECUTED	0; rebuild in progress
+RELEASE_AUTHORITY	WITHHELD
+SHA256:research/plumbline-006/evidence/numerical-controls.tsv	f8e0407dc26f3f85e2eab2784bc1a8c8d0e30cabb43402a3d1fb320526abede0
+SHA256:research/plumbline-006/evidence/archived-mathematics.tsv	50fd2a7dd3c7d163719f8b5ed89711ef50599c41453a43b313f37ac6df656cdd
+SHA256:research/plumbline-006/evidence/admission-controls.tsv	d936dc5f1f4ca6d842b32e9aa477dcd8514f78b550eae81223b782e258fd4c8e
+SHA256:research/plumbline-006/evidence/archived-admission.tsv	1ec8cdbd51bc5e15aab748c63e4b5e5feef952792df53e5cbeba4821ee0890f4
+SHA256:research/plumbline-006/evidence/toolchain-checkpoint.tsv	c0aaadc02856d724457039fb3f3d10d20b035af67fafef02dccd973ded14a478

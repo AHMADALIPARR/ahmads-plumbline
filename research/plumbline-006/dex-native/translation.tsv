@@ -1,0 +1,13 @@
+fixture	original_definition_or_basis	dialect_or_domain	qualification
+rule30	src/Dex/CellularAutomaton.dex:wolframRule	Boolean XOR/OR specialization	all 8 local cases
+rule90	src/Dex/CellularAutomaton.dex:wolframRule	Boolean XOR specialization	all 8 local cases
+compose	src/Dex/CategoryTheory.dex:compose	Fin2 typed Float matrices, 3-index summation	exact 2x2 fixture
+kronecker	src/Dex/CategoryTheory.dex:tensor	Fin2 typed Float matrices, 4-index product	exact 16 entries
+bell	src/Dex/QuantumEntanglement.dex:bellPhiPlus	Float32 constant on Fin4	amplitude fixture, not arbitrary entanglement
+life	src/Dex/GameOfLife.dex:mooreStep	Fin9 identity placeholder	expected actual Life mismatch
+CAReconcile	src/Dex/CellularAutomaton.dex:wolframRule	ordinal and modulo wrap; pow2/fold bit lookup	6 generations x 11 cells x 2 rules
+Life2D	src/Liquid/GameOfLifeBinder.hs:nextState	Fin5xFin5 dead-border independent Dex extension	3 seeds x 5 generations
+CA8	Pueir3.Dex canonical rule expressions	Boolean local transition tuples	8 cases per rule
+CABoundary	CAReconcile wrapped boundary	seed at 0 and 10, one generation	both edges
+Life512	Life2D nextCell	8-neighbor Boolean count plus alive flag	all 512 local configurations
+LifeBoundary	Life2D countN and lifeStep	5x5 dead border	control grids and counts
