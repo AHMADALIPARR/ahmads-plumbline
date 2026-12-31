@@ -60,3 +60,13 @@ the existing Plumbline components: `kernel/symbolic/`, `kernel/calculus/`,
 the existing SHA-256 implementation with the imported FNV construction.
 
 Native smoke execution and formal qualification are not credited at import.
+
+## N-array formal completion gates
+
+The supplied G1–G7 Lean specification and independent check are in
+[verify/orchestrator](../../verify/orchestrator/). Run
+`make check-orchestrator-lean` inside the restored pinned Mathlib
+environment. This is distinct from `make check-orchestrator` (native
+C99 smoke replay). No formal completion or C-to-Lean correspondence
+is credited at import; see the verification directory for the original
+contract and review findings.
