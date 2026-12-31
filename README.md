@@ -1,4 +1,4 @@
-# Ahmad's Plumbline
+# Ahmad’s Plumbline — Sovereign Symbolic Computational Foundation
 
 🌎 **A living Lisp world.**
 
@@ -9,13 +9,14 @@ Plumbline reconstructs and qualifies our distributed architecture; it is not a n
 > **Evidence or Silence.** The optimizer may change the solution; it cannot change the definition of a valid solution.
 
 **Maintainers:** Ahmad Ali Parr · Jessica Westerhoff · SnapKitty Research Lab.<br>
-**Development version:** [1.0.0-dev](VERSION) · [License](LICENSE) · [AGPLv3](LICENSE-AGPL-3.0.txt).
+**Development version:** [1.0.0-dev](VERSION) · [License](LICENSE) · [AGPLv3](LICENSE-AGPL-3.0.txt).<br>
+**Copyright:** 2026 SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust.
 
 ## Production qualification summary
 
 ![Native qualification ledger](docs/svg/native-qualification.svg)
 
-Connected-runtime baseline [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-plumbline/commit/adf7f578c2f977abf75b7b9c3a3c42d363a041f0); documentation and measured-performance baseline `c2bb8f3`. These are independently scoped native and formal results, **not a blanket release certification**.
+Connected-runtime baseline [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-plumbline/commit/adf7f578c2f977abf75b7b9c3a3c42d363a041f0); documentation and measured-performance baseline `c2bb8f3`; frozen production documentation baseline [`29dce6b`](https://github.com/AHMADALIPARR/ahmads-plumbline/tree/29dce6b5476802d29cf08cae21375c11845461e6). These are independently scoped native and formal results, **not a blanket release certification**.
 
 | Subsystem | Observed qualification |
 |---|---|
@@ -36,6 +37,20 @@ Connected-runtime baseline [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-pl
 | Browser rendering | UNVERIFIED; actual HTTP replay passed, visual loopback unavailable |
 
 [Native CLI ledger](evidence/native-cli/qualification.tsv) · [Entropy and cellular evidence](evidence/entropy-controller/qualification.tsv) · [Deed](evidence/deed-contract/qualification.tsv) · [Lease gate](evidence/plasma-gate/qualification.tsv) · [Tier 4](evidence/episodic-memory/qualification.tsv).
+
+## Development roadmap
+
+| Phase | Objective | Status |
+|---|---|---|
+| I | Historical architecture recovery | Completed |
+| II | Connected native execution | Qualified within tested scope |
+| III | Production documentation | Merged (baseline `29dce6b`) |
+| IV | Licensed symbolic CAS integration | Next |
+| V | Go serialization and data sterilization | Planned |
+| VI | Cellular training environments | Planned |
+| VII | Bio-Symbolic agents | Research |
+
+Phases IV–VII are development directions, not implemented or qualified capabilities. Private CAS integration remains subject to licensing and source-access boundaries.
 
 ## Engineering history and source recovery
 
@@ -311,7 +326,18 @@ docs/                         contracts, SVGs, history
 mk/                           responsibility-specific Make targets
 ```
 
-Two Go implementations remain independent under `compiler/pueir/closure/go` and `compiler/pueir/kernel/go`. The [complete V1 map](#2-v1-computational-architecture) retains the original package inventory and migration details.
+Two Go implementations remain independent under `compiler/pueir/closure/go` and `compiler/pueir/kernel/go`. The [V1 migration inventory](#2-v1-computational-architecture) retains historical measurements; the [historical reference](docs/historical-reference.md) preserves the original detailed topology and source inventory.
+
+### Documentation hierarchy
+
+| Location | Responsibility |
+|---|---|
+| [README.md](README.md) | Public product, architecture, measured benchmarks and quick start |
+| [docs/](docs/) | Detailed subsystem specifications and contracts |
+| [docs/svg/](docs/svg/) | Architecture and benchmark visualizations |
+| [evidence/](evidence/) | Native execution and qualification records |
+| [Historical appendix](docs/historical-reference.md) | Original architecture, source inventory and recovered reference material |
+| [LICENSE](LICENSE) | Licensing terms and intellectual property boundaries |
 
 ## Reproduction commands
 
@@ -337,6 +363,49 @@ node runtime/orchestrator/frontend/host.js serve /tmp/plumbline-native-cli /tmp/
 
 The local HTTP transport exposes the supplied bounded command contract, not a general-purpose Lisp evaluator or an external API. For measurements, see the [native benchmark harness](runtime/orchestrator/frontend/benchmark/) and [methodology](evidence/native-cli/performance/README.md). For formal tools, see [original/revised Lean gates](verify/orchestrator/README.md), [entropy verification](verify/entropy-controller/README.md), [semantic verification](#6-semantic-verification) and [Dex qualification](#7-native-dex-qualification).
 
+### General Make targets and subsystem gate index
+
+```sh
+make build
+make test
+make verify
+make save
+make restore
+make benchmark
+make release-check
+```
+
+Each target invokes the existing native implementation with its required runtime. Missing runtimes fail closed. The responsibility-specific includes are in [mk](mk/).
+
+
+| Target | Actual entry point / scope |
+|---|---|
+| `make check-symbolic` | [Lisp/Smalltalk symbolic gate](kernel/symbolic/check.sh) |
+| `make check-calculus` | [Exact polynomial gate](kernel/calculus/check.sh) |
+| `make check-knowledge`, `check-inhibition`, `check-fitness` | Native canonical knowledge, truth maintenance and fitness gates |
+| `make check-pueir` | [Native compiler replay](compiler/pueir/native/replay.sh) |
+| `make check-closure` | [Independent closure build](compiler/pueir/closure/build.sh) |
+| `make check-omega-go` | Go kernel tests and vet |
+| `make check-omega-native` | [Native typed stage replay](compiler/pueir/stages/verify-native.sh) |
+| `make check-contracts` | [ATS and boundary contracts](verify/contracts/check.sh) |
+| `make check-dex`, `check-dex-coverage`, `check-dex-native` | Archived comparison, coverage and fresh compiler execution; fresh gate requires pinned Dex inputs and DEX_VALIDATION_OUT |
+| `make check-worlds`, `check-poplog`, `check-panic` | Native lifecycle, world restoration and FSM gates |
+| `make save`, `restore`, `benchmark` | Native world gate, independent restoration gate and Poplog measurement gate (not general-purpose image management) |
+| `make release-check` | Test + verify + authority integration check; currently expects `verify/authority/check.sh`, while the merged lane remains at `research/plumbline-005/authority/check.sh` |
+
+Build definitions: [kernel.mk](mk/kernel.mk) · [runtime.mk](mk/runtime.mk) · [verify.mk](mk/verify.mk). The release integration path mismatch is not repaired by this documentation update. The current tree is not certified for release.
+
+Value, provenance and execution authority remain distinct. ATS handles linear ownership; Liquid Haskell checks semantic refinements; native replay checks operational equivalence; Omega composes acceptance conditions.
+
+### Offline Cabal
+
+```bash
+cabal --config-file=/dev/null build all --offline
+cabal --config-file=/dev/null test native-circuits --offline --test-show-details=direct
+cabal --config-file=/dev/null run ahmads-plumbline --offline
+cabal --config-file=/dev/null run life-demo --offline
+```
+
 ## Verified contracts and preserved counterexamples
 
 | Classification | Evidence |
@@ -351,69 +420,11 @@ Frozen invariants: original CA episodic sources and Dex sources unchanged; faile
 
 ## Source provenance and license
 
-The [original WorldDump](runtime/orchestrator/ticks/reference-world-dump.rs), [CA memory source lock](runtime/orchestrator/memory/source.sha256), [Dex source](array/dex/original/), [upstream entropy source lock](verify/entropy-controller/upstream.sha256), [plasma authority source lock](runtime/orchestrator/resonance/plasma/authority-source.sha256), [original Lean source lock](verify/orchestrator/original-sources.sha256), [archival inventory](archive/) and [V1 migration evidence](evidence/manifests/) record distinct implementation history. Original sources and their licenses are preserved; root [LICENSE](LICENSE) and [AGPL-3.0](LICENSE-AGPL-3.0.txt) remain unchanged. The detailed technical reference below preserves the original mathematical, compiler and runtime material.
+The [original WorldDump](runtime/orchestrator/ticks/reference-world-dump.rs), [CA memory source lock](runtime/orchestrator/memory/source.sha256), [Dex source](array/dex/original/), [upstream entropy source lock](verify/entropy-controller/upstream.sha256), [plasma authority source lock](runtime/orchestrator/resonance/plasma/authority-source.sha256), [original Lean source lock](verify/orchestrator/original-sources.sha256), [archival inventory](archive/) and [V1 migration evidence](evidence/manifests/) record distinct implementation history. Original sources and their licenses are preserved; root [LICENSE](LICENSE) and [AGPL-3.0](LICENSE-AGPL-3.0.txt) remain unchanged. The technical reference below and [historical appendix](docs/historical-reference.md) preserve the original mathematical, compiler and runtime material. The earlier documentation is frozen at [`29dce6b`](https://github.com/AHMADALIPARR/ahmads-plumbline/blob/29dce6b5476802d29cf08cae21375c11845461e6/README.md); evidence and artifact source hashes are retained at their recorded revisions. The [performance source manifest](evidence/native-cli/performance/source.sha256) includes the README and SVG identities from the frozen baseline; verify that manifest at `29dce6b`, not against this later documentation-only README.
 
 ## Detailed technical reference
 
-
-Persistent symbolic kernel · exact polynomial calculus · PUEIR/Omega compiler · ATS / Liquid Haskell verification · native Lisp, Smalltalk and Poplog worlds
-
-Dense committed-choice parallel-logic runtime · symbolic quantum-circuit DSL · Liquid Haskell refinements · Quipper circuits · SYK/wormhole module
-
-**Maintainers.** Ahmad Ali Parr, Jessica Westerhoff, SnapKitty Research Lab.<br>
-**Copyright.** 2026 SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust.<br>
-**Dual license.** SNAPKITTY OPAQUE SOURCE LICENSE v1.0 or GNU Affero General Public License v3.0.<br>
-See [LICENSE](LICENSE) · [LICENSE-AGPL-3.0.txt](LICENSE-AGPL-3.0.txt)
-
-![Wormhole spatial geometry](docs/svg/wormhole-geometry.svg)
-*Morris–Thorne embedding diagram. Labels `r`, `r_0`, `z(r)`. Theoretical geometry only.*
-
-![Qubit entanglement circuit](docs/svg/qubit-entanglement.svg)
-*H + CNOT circuit producing `∣Φ+⟩`. Bloch sphere inset.*
-
- Addendum: Game of Life demo (Haskell port)
-
-```bash
-cabal --config-file=/dev/null build all --offline
-cabal --config-file=/dev/null run life-demo --offline
-```
-
-Blinker, generations 0-2 (period 2):
-
-```
-........
-........
-........
-...###..
-........
-........
-........
-........
-
-........
-........
-....#...
-....#...
-....#...
-........
-........
-........
-
-........
-........
-........
-...###..
-........
-........
-........
-........
-```
-
-| Check | Observed | Result |
-|-------|----------|--------|
-| Blinker period 2 | gen 0 == gen 2 == gen 4 | True |
-| Glider shift (1,1) after 4 gens | gen 4 == seed shifted (1,1) | True |
-| Demo exit code | `cabal run life-demo` | 0 |
+[Historical reference and original inventory](docs/historical-reference.md). The original compiler, mathematics, memory, circuit and runtime sections follow.
 
 ## Table of contents
 
@@ -480,31 +491,8 @@ No machine-checked proof of fault tolerance is present. Refinements, linear type
 
 **Current development version:** `1.0.0-dev` ([VERSION](VERSION)). This is a repository organization milestone, not a release certification. The production-facing source paths are named by computational responsibility; the retained numbered authority lane is explicitly identified below.
 
-```text
-ahmads-plumbline/
-├── kernel/             logic, knowledge, inhibition, fitness,
-│                       world, symbolic, calculus
-├── compiler/           pueir/{frontend,kernel,closure,native,stages,common}
-│                       omega, scala
-├── verify/             linear, contracts, refinement, omega, governance
-├── runtime/            cli, native, orchestrator, panic, poplog, vortex
-├── array/dex/          original sources and validation
-├── quantum/            circuits, qasm, utqc
-├── research/           plumbline-005 (persistent authority)
-├── tests/              native regression and fixtures
-├── evidence/           native results, manifests, historical records
-├── archive/            original sources and milestone snapshots
-├── docs/               architecture, mathematics, diagrams and FFI
-├── mk/                 kernel.mk, runtime.mk, verify.mk
-├── nix/                optional development shell
-├── .github/            existing workflow
-├── Makefile
-├── VERSION
-├── ahmads-plumbline.cabal
-├── cabal.project
-├── README.md
-└── LICENSE / LICENSE-AGPL-3.0.txt
-```
+The [canonical repository map](#repository-topology) lists the current computational responsibilities; the [original V1 path tree](docs/historical-reference.md#v1-directory-tree) remains in the historical reference.
+
 
 The audited tree at `76709a8` contained 767 tracked files. The merged authority lane was added after the earlier 671-path migration baseline; these counts describe different snapshots.
 
@@ -562,37 +550,7 @@ These are path counts, not distinct implementations or proof counts. The retaine
 
 ### Build and verification
 
-```sh
-make build
-make test
-make verify
-make save
-make restore
-make benchmark
-make release-check
-```
-
-Each target invokes the existing native implementation with its required runtime. Missing runtimes fail closed. The responsibility-specific includes are in [mk](mk/).
-
-
-| Target | Actual entry point / scope |
-|---|---|
-| `make check-symbolic` | [Lisp/Smalltalk symbolic gate](kernel/symbolic/check.sh) |
-| `make check-calculus` | [Exact polynomial gate](kernel/calculus/check.sh) |
-| `make check-knowledge`, `check-inhibition`, `check-fitness` | Native canonical knowledge, truth maintenance and fitness gates |
-| `make check-pueir` | [Native compiler replay](compiler/pueir/native/replay.sh) |
-| `make check-closure` | [Independent closure build](compiler/pueir/closure/build.sh) |
-| `make check-omega-go` | Go kernel tests and vet |
-| `make check-omega-native` | [Native typed stage replay](compiler/pueir/stages/verify-native.sh) |
-| `make check-contracts` | [ATS and boundary contracts](verify/contracts/check.sh) |
-| `make check-dex`, `check-dex-coverage`, `check-dex-native` | Archived comparison, coverage and fresh compiler execution; fresh gate requires pinned Dex inputs and DEX_VALIDATION_OUT |
-| `make check-worlds`, `check-poplog`, `check-panic` | Native lifecycle, world restoration and FSM gates |
-| `make save`, `restore`, `benchmark` | Native world gate, independent restoration gate and Poplog measurement gate (not general-purpose image management) |
-| `make release-check` | Test + verify + authority integration check; currently expects `verify/authority/check.sh`, while the merged lane remains at `research/plumbline-005/authority/check.sh` |
-
-Build definitions: [kernel.mk](mk/kernel.mk) · [runtime.mk](mk/runtime.mk) · [verify.mk](mk/verify.mk). The release integration path mismatch is not repaired by this documentation update. The current tree is not certified for release.
-
-Value, provenance and execution authority remain distinct. ATS handles linear ownership; Liquid Haskell checks semantic refinements; native replay checks operational equivalence; Omega composes acceptance conditions.
+See the [unified reproduction command index](#reproduction-commands) for the original Make targets, Cabal paths and explicit release-gate boundary.
 
 ### Migration and evidence
 
@@ -1148,68 +1106,7 @@ under the sign conventions of `coherentDemonWorkPerBit`.
 
 ## 10. Complete Source Inventory
 
-The original source inventory is preserved below with relocated paths. The complete current V1 inventory and source-lock ledger are linked in Section 2.
-
-| Path | Language | Role |
-|------|----------|------|
-| `.github/workflows/ci.yml` | YAML | Build and compile jobs |
-| `LICENSE` | text | Opaque license |
-| `LICENSE-AGPL-3.0.txt` | text | AGPLv3 |
-| `ahmads-plumbline.cabal` | Cabal | Package definition |
-| `cabal.project` | Cabal | Project configuration |
-| `runtime/cli/Main.hs` | Haskell | Executable entry |
-| `verify/linear/affine_stack.dats` | ATS | Affine stack |
-| `verify/linear/linear_proofs.dats` | ATS | Linear stack, arena, goal |
-| `verify/linear/linear_proofs.sats` | ATS | Static signatures |
-| `runtime/native/boyer_moore.c` | C | Boyer–Moore |
-| `runtime/native/dense_parlog.c` | C | Arena and scheduler |
-| `runtime/native/raw_gc.c` | C | Mark-sweep |
-| `runtime/native/raw_gc.h` | C | Term type |
-| `docs/architecture.md` | Markdown | Boundaries |
-| `docs/art/ready_mask_wave.py` | Python | ASCII generator |
-| `docs/art/ready_mask_wave.txt` | text | Generated art |
-| `docs/ffi-contracts.md` | Markdown | FFI matrix |
-| `docs/svg/qubit-entanglement.svg` | SVG | Bell circuit |
-| `docs/svg/wormhole-geometry.svg` | SVG | Wormhole embedding |
-| `docs/theorems.md` | Markdown | Theorem index |
-| `nix/flake.nix` | Nix | Dev shell |
-| `quantum/qasm/manifold_colorcode_qec.qasm` | OpenQASM | Color-code library |
-| `quantum/qasm/manifold_steane_qec.qasm` | OpenQASM | Steane manifold |
-| `quantum/qasm/manifold_surface17_qec.qasm` | OpenQASM | Surface-17 manifold |
-| `compiler/scala/QiskitTranspiler.scala` | Scala | Header processor |
-| `archive/upstream/haskell/AhmadsPlumbline/DemonHole.hs` | Quipper | DemonHole circuit |
-| `archive/upstream/haskell/DenseFFI.curry` | Curry | External declarations |
-| `compiler/pueir/frontend/DenseMorph.hs` | Haskell | Linear morph |
-| `archive/upstream/haskell/DenseParlog.curry` | Curry | Dense-word sketch |
-| `array/dex/original/CategoryTheory.dex` | Dex | Compose, id, tensor |
-| `array/dex/original/CellularAutomaton.dex` | Dex | Elementary CA |
-| `array/dex/original/EntanglementToLife.dex` | Dex | Measurement to Life |
-| `array/dex/original/GameOfLife.dex` | Dex | Life front-end |
-| `array/dex/original/LSystem.dex` | Dex | L-system rewrites |
-| `array/dex/original/QuantumCA_APL.dex` | Dex | APL-style quantum CA |
-| `array/dex/original/QuantumEntanglement.dex` | Dex | Bell, GHZ, CNOT |
-| `archive/upstream/haskell/External_DenseFFI.hs` | Haskell | KiCS2 glue |
-| `kernel/logic/qa5/proof-popped.txt` | text | Recorded output |
-| `kernel/logic/qa5/qa5-reactive.lisp` | Lisp | Reactive sketch |
-| `archive/upstream/haskell/LinearSGML.hs` | Haskell | Linear Boyer–Moore |
-| `verify/refinement/Liquid/CNOTTheorem.hs` | Liquid | Concurrence refinement |
-| `verify/refinement/Liquid/GameOfLifeBinder.hs` | Liquid | Life rules |
-| `verify/refinement/Liquid/WorkBudget.hs` | Liquid | Landauer identity |
-| `archive/upstream/haskell/Main.hs` | Haskell | Library demo |
-| `kernel/logic/parlog/parlog.dtd` | DTD | Document structure |
-| `compiler/pueir/frontend/QuantumDSL.hs` | Haskell | DSL and emitters |
-| `compiler/pueir/frontend/QuantumToDense.hs` | Haskell | Gate to dense |
-| `quantum/circuits/PUEIR/Circuits.hs` | Haskell + PUEIR | Native Bell and register-battery circuits |
-| `archive/upstream/quipper-demos/` | Quipper | Preserved upstream-dependent drafts; not built |
-| `archive/upstream/quipper/GameOfLifeCirc.hs` | Quipper | Life skeleton |
-| `archive/upstream/quipper/SYK/Couplings.hs` | Quipper | Seeded couplings |
-| `archive/upstream/quipper/SYK/Hamiltonian.hs` | Quipper | SYK Hamiltonian |
-| `archive/upstream/quipper/SYK/Majorana.hs` | Quipper | Majorana algebra |
-| `archive/upstream/quipper/SYK/Scrambling.hs` | Quipper | Operator growth |
-| `archive/upstream/quipper/SYK/ThermofieldDouble.hs` | Quipper | TFD preparation |
-| `archive/upstream/quipper/SYK/TimeEvolution.hs` | Quipper | Trotter stub |
-| `archive/upstream/quipper/SYK/WormholeCoupling.hs` | Quipper | Double-trace |
-| `compiler/pueir/frontend/UA/uiee.ua` | UA | Source pipeline |
+The [original source inventory](docs/historical-reference.md#original-source-inventory) is preserved in full with its relocated paths. The historic V1 counts, migration and source-lock ledger remain in [Section 2](#2-v1-computational-architecture).
 
 ## 11. Parallel Logic Programming
 
@@ -1447,6 +1344,8 @@ Circuits emitted: `Pipeline_Entangle_Collapse`, `Fibonacci_Cantor_Phase_Oracle`,
 
 ## 18. Quipper Circuit Architecture
 
+![Qubit entanglement circuit](docs/svg/qubit-entanglement.svg)
+*H + CNOT circuit producing `∣Φ+⟩`. Bloch sphere inset.*
 | Module | Path | Role |
 |--------|------|------|
 | Native circuits | `quantum/circuits/PUEIR/Circuits.hs` | Bell, measurement instructions, controlled register-battery coupling |
@@ -1457,6 +1356,8 @@ The native Bell circuit uses H then control-first CNOT. See [the archival notes]
 
 ## 19. DemonHole Geometry
 
+![Wormhole spatial geometry](docs/svg/wormhole-geometry.svg)
+*Morris–Thorne embedding diagram. Labels `r`, `r_0`, `z(r)`. Theoretical geometry only.*
 **Source.** `archive/upstream/haskell/AhmadsPlumbline/DemonHole.hs`
 
 ### Types
@@ -1514,7 +1415,51 @@ Couplings are uniform on a scaled interval, not Gaussian. `timeEvolve` is a sing
 The binder's Life runs as a Haskell demo: `dexStepFlat` now applies
 the per-cell rules across the grid (it used to return its input
 unchanged) and `life-demo` prints a blinker and a glider. See
-the Addendum at the top. The original Dex `mooreStep` and `lifeStep` are identity placeholders. Native Dex 25e2e389 was recovered and executed: Rule 30/90 and all six elementary CA definitions have translated finite native coverage; the identity-versus-Life discrepancy is explicitly rejected. See Sections 21 and 7.
+the [Game of Life demo](#game-of-life-demo-haskell-port) below. The original Dex `mooreStep` and `lifeStep` are identity placeholders. Native Dex 25e2e389 was recovered and executed: Rule 30/90 and all six elementary CA definitions have translated finite native coverage; the identity-versus-Life discrepancy is explicitly rejected. See Sections 21 and 7.
+
+### Game of Life demo (Haskell port)
+
+```bash
+cabal --config-file=/dev/null build all --offline
+cabal --config-file=/dev/null run life-demo --offline
+```
+
+Blinker, generations 0-2 (period 2):
+
+```
+........
+........
+........
+...###..
+........
+........
+........
+........
+
+........
+........
+....#...
+....#...
+....#...
+........
+........
+........
+
+........
+........
+........
+...###..
+........
+........
+........
+........
+```
+
+| Check | Observed | Result |
+|-------|----------|--------|
+| Blinker period 2 | gen 0 == gen 2 == gen 4 | True |
+| Glider shift (1,1) after 4 gens | gen 4 == seed shifted (1,1) | True |
+| Demo exit code | `cabal run life-demo` | 0 |
 
 ## 23. LiquidHaskell Verification
 
@@ -1570,12 +1515,7 @@ CPU time from System.CPUTime (GHC 8.10.7, -O2; forces the length of the emitted 
 
 ## 26. Build and Dependencies
 
-```bash
-cabal --config-file=/dev/null build all --offline
-cabal --config-file=/dev/null test native-circuits --offline --test-show-details=direct
-cabal --config-file=/dev/null run ahmads-plumbline --offline
-cabal --config-file=/dev/null run life-demo --offline
-```
+See the [offline Cabal commands](#offline-cabal) in Reproduction commands.
 
 The empty Cabal configuration prevents repository bootstrap on a fresh machine. The root Cabal library uses only GHC's `base` plus local C sources, compiled with `-O2 -Wall -Wextra`. Its `Quipper.Circuit` and `Quipper.Gates` module names resolve to the repository-owned PUEIR definitions. The Cabal project does not depend on upstream Quipper packages, the former `vendor/quipper-utils` tree (preserved at `5fdc225`), QuickCheck, or Liquid Haskell; the Liquid refinements remain available for separate verification.
 
@@ -1591,7 +1531,7 @@ Historical verification snapshot with current native and formal results in the t
 |------|--------|------|----------|
 | C compilation | `runtime/native/*.c` | gcc | Local exit 0 (gcc 13.3.0); CI c-bits success on `b89cc4cd` |
 | Cabal build | `.cabal` | cabal | Offline build uses the GHC boot package database; V1 old/new build and test exit 0 |
-| Game of Life demo | `runtime/cli/LifeDemo.hs` | cabal | Blinker period 2 True, glider shift True, exit 0 (see the Addendum) |
+| Game of Life demo | `runtime/cli/LifeDemo.hs` | cabal | Blinker period 2 True, glider shift True, exit 0 (see [Game of Life demo](#game-of-life-demo-haskell-port)) |
 | Liquid refinements | `verify/refinement/Liquid/*.hs` | Liquid 0.8.10.7.1 | Original snapshot not run; PR #14 verified 192 signature records across required gates, 925 reported constraints (Section 6) |
 | ATS linear types | `verify/linear/*.dats` | ATS/Postiats 0.4.2 | Original snapshot not run; 3/3 indexed typechecks, 6/6 negative controls; relocated ATS gate passed |
 | QASM syntax | `quantum/qasm/*.qasm` | manual | Inspected |
@@ -1681,231 +1621,7 @@ Dual-licensed under SNAPKITTY OPAQUE SOURCE LICENSE v1.0 and GNU Affero General 
 
 SPDX identifier `LicenseRef-Sovereign-Leviathan-SL-AGPL3-001` is a local reference. Additional terms text is not in the repository.
 
----
-
-
-
-### Dense runtime contracts
-
-`dense_alloc_var` increments `arena_top` and stores a `D_UNBOUND` word. No bound check is performed. The caller must remain below `MAX_TERMS`.
-
-`dense_spawn` dereferences each input-mode argument. If the result is unbound and its index is less than 64, the corresponding bit is set in the wait mask. The slot is marked active and, if the mask is empty, ready.
-
-`dense_bind` stores a `D_VAR` word. If the variable index is at least 64 the function returns. Otherwise it clears the bit in every waiting goal and promotes goals whose masks become zero.
-
-`dense_next_ready` returns the lowest set bit of `ready_mask` or `-1` and clears that bit from both masks.
-
-### Example bind trace
-
-```text
-Initial: ready_mask = 0b0001, active_mask = 0b0011
-Bind var 2 on slot 1
-  wait_mask[1] &= ~(1<<2) → 0
-  ready_mask |= (1<<1)
-Result: ready_mask = 0b0011
-```
-
-### Term word layout
-
-```text
-63                          3 2 0
-┌───────────────────────────┬───┐
-│         payload (61)      │tag│
-└───────────────────────────┴───┘
-```
-
-Tag 0 = `D_INT`, 1 = `D_VAR`, 2 = `D_UNBOUND`.
-
-### Goal slot layout
-
-```text
-┌──────────┬──────────────────┬───────┬────────────┐
-│ pred_id  │ args[0..3]       │ arity │ wait_mask  │
-│ 32 bit   │ 4 × 32 bit       │ 8 bit │ 64 bit     │
-└──────────┴──────────────────┴───────┴────────────┘
-```
-
-Arity is at most 4. The wait mask tracks only variables with index less than 64.
-
-### Scheduler transitions
-
-```text
-SPAWN ──► ACTIVE
-  │
-  ├─ wait_mask = 0 ──► READY
-  │
-  └─ wait_mask ≠ 0 ──► WAITING
-         │
-         │ bind clears bit
-         ▼
-      wait_mask = 0 ──► READY
-         │
-         │ next_ready
-         ▼
-      INACTIVE
-```
-
-### Quantum DSL algorithms
-
-`partitionSections` scans for the first occurrence of `FibSeq`, then `include`, then `namespace`. The four slices are passed to `lowerSec`. The algorithm is linear in the number of lines.
-
-`unrollGate` expands a `QLoop` by applying the function to every integer in the closed range and concatenating the results. The expansion is recursive. Output size is proportional to the product of the loop bounds.
-
-`QInit` of four equal amplitudes emits two Hadamard gates. Other initializations become comments.
-
-### OpenQASM emission example
-
-```qasm
-// Circuit: Pipeline_Entangle_Collapse
-OPENQASM 3.0;
-include "stdgates.inc";
-qubit[2] q;
-bit[2] c;
-
-h q[0];
-h q[1];
-cx q[0], q[1];
-if (deg > 0.707) {
-  c[0] = measure q[0];
-  c[1] = measure q[1];
-}
-```
-
-### DemonHole derivation
-
-Base-case angle: `θ = g β`.<br>
-Cross-coupling angle: `θ = g / N`.
-
-At level `ℓ` the cross-coupling applies `N / 2^ℓ` GJW gates. The sum over levels is `O(N)`. Scrambling adds a further linear term.
-
-```text
-invoke_demon_hole_rec(N)
-  ├─ scramble(N)
-  ├─ invoke(N/2 left)
-  ├─ invoke(N/2 right)
-  ├─ cross-couple(N)
-  └─ unscramble(N)
-```
-
-### Liquid expansions
-
-```text
-L = k_B T ln(2)
-W_prep = L
-W_sort = −L
-W_erase = −L
-α² = L / (ℏω)
-W_battery_extract = −L
-W_net_incl_prep = −2L
-```
-
-For the Bell state:
-
-```text
-a00 × a11 − a01 × a10 = 1/2  ⇒  C = 1
-```
-
-The source uses the decimal approximation `0.7071067811865476`.
-
-A cell is born with exactly three live neighbours. A live cell survives with two or three. All other cases die. The neighbour count is the sum of eight cells.
-
-### ATS resource transitions
-
-```text
-lin_stack(n) ──lin_push──► lin_stack(n+1)
-lin_stack(n+1) ──lin_pop──► (int, lin_stack(n))
-lin_stack(n) ──lin_drop──► void
-```
-
-`theorem_push_pop` composes push and pop. The type checker verifies length restoration.
-
-### Dex algorithms
-
-The outer product applies a binary operator to every pair of elements. The scan computes the prefix reduction by re-folding on every step and is therefore quadratic. The array-parallel CNOT swaps amplitudes at indices 2 and 3. `prepareBell` starts from the zero state, applies `hadamard0`, then `cnot`, and yields `bellPhiPlus`.
-
-### Memory ownership
-
-| Resource | Owner | Lifetime | Free |
-|----------|-------|----------|------|
-| Dense arena | C static | Process | Never |
-| Raw GC heap | C | Until collect | Sweep |
-| Linear buffer | Haskell `LinBuf` | `withLinBuf` | Exact once |
-| Curry indices | Caller | Until bind | N/A |
-
-### FFI call graph
-
-```text
-morphGoalsDense
-  └─ c_dense_spawn
-       └─ dense_spawn (C)
-
-cDenseAllocVar (Curry)
-  └─ external_d_C_cDenseAllocVar
-       └─ c_dense_alloc_var (C)
-```
-
-### QEC slices
-
-Steane logical `i`: `q[7i:7i+6]`.<br>
-Surface-17 logical `i`: `q[9i:9i+8]`.
-
-Named gates wrap the slice. A syndrome call is appended for CNOT.
-
-### SYK coupling
-
-```text
-Majorana i ──J_{ijkl}── Majorana j,k,l
-     │
-     └── seed → linear congruential → uniform[-0.5,0.5] × scale
-```
-
-The values are uniform, not Gaussian. The same seed always produces the same list.
-
-### Parser flow
-
-```text
-INPUT ──stripProlog──► TOKENS
-  │
-  ▼
-parseNodes ──► SNode forest
-  │
-  ▼
-lowerProgram ──► Program (modes + clauses)
-```
-
-Empty elements are `arg` and `var`. Unexpected forms raise errors.
-
-### Complexity
-
-| Component | Time | Space |
-|-----------|------|-------|
-| `dense_next_ready` | `O(1)` | `O(1)` |
-| `dense_bind` | `O(w)` | `O(1)` |
-| Emitter unroll | `O(output)` | `O(output)` |
-| Parser | `O(input)` | `O(depth)` |
-| L-system iterate | `O(length × steps)` | `O(length)` |
-
-### Failure modes
-
-| Component | Failure | Detection |
-|-----------|---------|-----------|
-| Dense | Out-of-range index | None |
-| Parser | Missing program | Error string |
-| Emitter | Large loop | Large output |
-| Liquid | Undischarged refinement | Solver fail |
-| ATS | Unconsumed linear | Type error |
-
-### Platform
-
-| Toolchain | Version | Status |
-|-----------|---------|--------|
-| GHC | 9.6+ | Required |
-| Cabal | 3.0+ | Required |
-| GCC | any | C sources |
-| patscc | optional | ATS |
-| Upstream Quipper | not required | Archival drafts only |
-| Liquid | optional | Refinements |
-
+The original dense runtime, QASM, DemonHole, Liquid, ATS, Dex, memory ownership, FFI, QEC, SYK, parser, complexity, failure and platform reference is retained in the [historical technical appendix](docs/historical-reference.md#legacy-subsystem-reference).
 
 
 ## 32. Quipper Turing directory
