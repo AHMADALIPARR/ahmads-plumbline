@@ -1,13 +1,14 @@
 /* SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 */
 #include "sovereign_orchestrator.h"
 #include "narray.h"
+#include "generation/gate_internal.h"
 #include "crypto/sha256.h"
 #include "crypto/vendor/monocypher.h"
 #include "crypto/vendor/monocypher-ed25519.h"
 #include <limits.h>
 #include <string.h>
 
-enum {EV_INIT=1, EV_AGENT=2, EV_SUBMIT=3, EV_TRANSITION=4,EV_GENERATION=5,EV_SHADOW_RECEIPT=6};
+enum {EV_INIT=1, EV_AGENT=2, EV_SUBMIT=3, EV_TRANSITION=4,EV_GENERATION=5,EV_SHADOW_RECEIPT=6,EV_LEASE_COMMIT=7};
 struct so_engine {
     uint8_t live, started, generation_open, generation_failed, secret[64], public_key[32];
     uint32_t tick,agents,tasks,records,entropy,generation;
@@ -263,9 +264,18 @@ int so_verify_log(const so_record *log,uint32_t count,const so_anchor *trusted){
     if(!log||!trusted||!count||count>SO_LOG_MAX||count!=trusted->count)return 0;
     for(i=0;i<count;i++){
         const so_record *r=&log[i];
-        if(r->sequence!=(uint64_t)i+1||r->tick<tick||r->tick>SO_MAX_ITERATIONS||r->event<EV_INIT||r->event>EV_SHADOW_RECEIPT||
+        if(r->sequence!=(uint64_t)i+1||r->tick<tick||r->tick>SO_MAX_ITERATIONS||r->event<EV_INIT||r->event>EV_LEASE_COMMIT||
             (i==0?(r->event!=EV_INIT||r->tick!=0||memcmp(r->payload,trusted->public_key,32)!=0):r->event==EV_INIT)||
             memcmp(r->prev_hash,previous,32))return 0;
+        if(r->event==EV_LEASE_COMMIT){
+            static const uint8_t zero[32]={0};
+            if(i+1>=count||log[i+1].event!=EV_GENERATION||log[i+1].task!=r->task||
+               log[i+1].tick!=r->tick||!memcmp(r->payload+32,zero,32)||
+               r->payload[64]||r->payload[65]||r->payload[66]||
+               !r->payload[67]||r->payload[67]>SO_MAX_AGENTS)return 0;
+            so_sha256(log[i+1].payload,96,digest);
+            if(memcmp(digest,r->payload,32))return 0;
+        }
         record_digest(r,digest);
         if(memcmp(digest,r->curr_hash,32)||crypto_ed25519_check(r->signature,trusted->public_key,digest,32))return 0;
         memcpy(previous,digest,32);tick=r->tick;
@@ -289,10 +299,11 @@ static unsigned stencil(enum so_ca_mode mode,uint32_t w,uint32_t h,const uint8_t
     }
 }
 uint32_t so_generation_count(const so_engine *e){return valid(e)?e->generation:0;}
-enum so_status so_ca_generation(so_engine *e,enum so_ca_mode mode,uint32_t w,uint32_t h,
+static enum so_status generation_impl(so_engine *e,enum so_ca_mode mode,uint32_t w,uint32_t h,
     const uint8_t *table,size_t table_len,const uint8_t *snapshot,const uint8_t *reference,
-    uint32_t frustration,uint32_t margin,uint8_t *next,so_cooling *cert){
-    uint8_t candidate[SO_CA_MAX_CELLS],payload[96],config[548]={0};
+    uint32_t frustration,uint32_t margin,uint8_t *next,so_cooling *cert,
+    so_generation_gate gate,void *context){
+    uint8_t candidate[SO_CA_MAX_CELLS],payload[96],config[548]={0},receipt[32]={0},lease_payload[96]={0};
     size_t n,i,a,begin,end,base;unsigned blocks;enum so_status status;
     if(!valid(e)||e->generation_failed||!e->agents||!cert||!snapshot||!reference||!next||!table||
        !w||!h||w>SO_CA_MAX_CELLS/h||
@@ -310,6 +321,12 @@ enum so_status so_ca_generation(so_engine *e,enum so_ca_mode mode,uint32_t w,uin
     blocks=n>=e->agents?e->agents:1;
     if((n+blocks-1)/blocks>256u||blocks>SO_MAX_TASKS-e->tasks||
        e->records>=SO_LOG_MAX)return SO_LIMIT;
+    so_sha256(reference,n,payload+32);
+    put(config,e->generation+1,4);put(config+4,mode,4);put(config+8,w,4);put(config+12,h,4);
+    put(config+16,frustration,4);put(config+20,margin,4);put(config+24,cert->temperature_lo,4);
+    put(config+28,cert->temperature_hi,4);put(config+32,cert->decision_entropy_upper,4);
+    memcpy(config+36,table,table_len);so_sha256(config,36+table_len,payload+64);
+    if(gate&&!gate(context,0,e->generation+1,e->agents,payload,receipt))return SO_BLOCKED_AUTHORITY;
     base=e->tasks;e->table_len=(uint16_t)table_len;memcpy(e->table,table,table_len);
     e->generation_open=1;
     for(a=0;a<blocks;a++){
@@ -318,28 +335,47 @@ enum so_status so_ca_generation(so_engine *e,enum so_ca_mode mode,uint32_t w,uin
         begin=n*a/blocks;end=n*(a+1)/blocks;s.payload_len=(uint16_t)(2*(end-begin));
         for(i=begin;i<end;i++){unsigned idx=stencil(mode,w,h,snapshot,i);
             s.payload[2*(i-begin)]=(uint8_t)(idx>>8);s.payload[2*(i-begin)+1]=(uint8_t)idx;}
-        status=so_submit(e,&s);if(status!=SO_OK){e->generation_failed=1;e->generation_open=0;return status;}
+        status=so_submit(e,&s);if(status!=SO_OK){e->generation_failed=1;e->generation_open=0;if(gate)gate(context,2,e->generation+1,e->agents,payload,receipt);return status;}
     }
     e->generation_open=0;
-    status=so_run(e);if(status!=SO_FINISHED){e->generation_failed=1;return status;}
+    status=so_run(e);if(status!=SO_FINISHED){e->generation_failed=1;if(gate)gate(context,2,e->generation+1,e->agents,payload,receipt);return status;}
     for(a=0;a<blocks;a++){
         const so_task *t=&e->task[base+a];begin=n*a/blocks;end=n*(a+1)/blocks;
         if(t->state!=SO_DONE||t->result!=(int64_t)(end-begin)||t->offset>e->used||
-           end-begin>e->used-t->offset){e->generation_failed=1;return SO_INVALID;}
+           end-begin>e->used-t->offset){e->generation_failed=1;if(gate)gate(context,2,e->generation+1,e->agents,payload,receipt);return SO_INVALID;}
         memcpy(candidate+begin,e->arena.bytes+t->offset,end-begin);
     }
-    if(memcmp(candidate,reference,n)){e->generation_failed=1;return SO_BLOCKED_REFERENCE;}
-    if(e->records==SO_LOG_MAX){e->generation_failed=1;return SO_LIMIT;}
+    if(memcmp(candidate,reference,n)){e->generation_failed=1;if(gate)gate(context,2,e->generation+1,e->agents,payload,receipt);return SO_BLOCKED_REFERENCE;}
+    if((gate?2u:1u)>SO_LOG_MAX-e->records){e->generation_failed=1;if(gate)gate(context,2,e->generation+1,e->agents,payload,receipt);return SO_LIMIT;}
     /* The signed generation binds both snapshots and exact configuration.
        No caller boolean or entropy value can replace the independent result. */
     so_sha256(candidate,n,payload+32);
-    put(config,e->generation+1,4);put(config+4,mode,4);put(config+8,w,4);put(config+12,h,4);
-    put(config+16,frustration,4);put(config+20,margin,4);put(config+24,cert->temperature_lo,4);
-    put(config+28,cert->temperature_hi,4);put(config+32,cert->decision_entropy_upper,4);
-    memcpy(config+36,table,table_len);so_sha256(config,36+table_len,payload+64);
+    if(gate){
+        static const uint8_t zero[32]={0};
+        memset(receipt,0,sizeof receipt);
+        if(!gate(context,1,e->generation+1,e->agents,payload,receipt)||!memcmp(receipt,zero,32)){
+            e->generation_failed=1;gate(context,2,e->generation+1,e->agents,payload,receipt);return SO_BLOCKED_AUTHORITY;
+        }
+        so_sha256(payload,sizeof payload,lease_payload);memcpy(lease_payload+32,receipt,32);
+        put(lease_payload+64,e->agents,4);
+        append(e,EV_LEASE_COMMIT,SO_NONE,e->generation+1,lease_payload);
+    }
     e->generation++;append(e,EV_GENERATION,SO_NONE,e->generation,payload);
     memcpy(e->generation_state_hash,payload+32,32);
     memcpy(next,candidate,n);return SO_OK;
+}
+
+enum so_status so_ca_generation(so_engine *e,enum so_ca_mode mode,uint32_t w,uint32_t h,
+    const uint8_t *table,size_t table_len,const uint8_t *snapshot,const uint8_t *reference,
+    uint32_t frustration,uint32_t margin,uint8_t *next,so_cooling *cert){
+    return generation_impl(e,mode,w,h,table,table_len,snapshot,reference,frustration,margin,next,cert,NULL,NULL);
+}
+enum so_status so_ca_generation_gated(so_engine *e,enum so_ca_mode mode,uint32_t w,uint32_t h,
+    const uint8_t *table,size_t table_len,const uint8_t *snapshot,const uint8_t *reference,
+    uint32_t frustration,uint32_t margin,uint8_t *next,so_cooling *cert,
+    so_generation_gate gate,void *context){
+    if(!gate)return SO_BLOCKED_AUTHORITY;
+    return generation_impl(e,mode,w,h,table,table_len,snapshot,reference,frustration,margin,next,cert,gate,context);
 }
 
 enum so_status so_shadow_receipt(so_engine *e,const uint8_t *receipt,size_t length,const uint8_t expected[32]){
