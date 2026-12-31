@@ -1,0 +1,1207 @@
+================================================================
+OMEGA FORMAL ACCEPTANCE THEOREM — EVIDENCE
+Plumbline, 2026-12-30
+Workspace (isolated, NOT in the repo):
+  sedp-006-execution/omega-acceptance/
+No repo edits. No push. No merge. No new PUEIR version.
+Base-only Haskell. No Python. No new dependencies.
+ACCEPTANCE_STATUS=DEADLOCK (unchanged; only the user lifts it).
+================================================================
+
+0. THE CORRECTED MATHEMATICAL STATEMENT
+----------------------------------------
+The symbolic equation has ELEVEN computational/governance
+stages; the formal pipeline has TWELVE, including Paper
+Export. Both are preserved as distinct predicates:
+
+  Omega_core    = AND_{i=1}^{11} V_i
+  Omega_release = Omega_core AND V_12
+
+where each V_i means: stage i completed successfully, its
+output passed the required verification, and its seal was
+validated.
+
+  Core acceptance    = all 11 pass (simd, poly, resonance,
+                       prime, lattice, pirtm, bdd, quantum,
+                       linear, worm, governance).
+  Release acceptance = core acceptance + sealed theorem
+                       export (paper, V_12).
+
+The 12th stage is NOT dropped. The 11 omegaCore arguments
+are, in order: simd, poly, resonance, prime, lattice,
+pirtm, bdd, quantum, linear, worm, governance. The 12th
+(paper) is the V_12 in omegaRelease.
+
+Required evidence fields
+------------------------
+OMEGA_CORE_STAGES=11
+OMEGA_RELEASE_STAGES=12
+LIQUID_OMEGA_CORE=SAFE (3 constraints checked)
+LIQUID_OMEGA_RANK=SAFE (14 constraints checked)
+LIQUID_NEGATIVE_CONTROLS_VERIFIED_SAFE=5/5
+LIQUID_NEGATIVE_CONTROLS_UNSAFE=0/5
+  (see section 6 for the discrepancy with the expectation
+  that the controls be UNSAFE; the controls are verified
+  SAFE because the bad values ARE False, as asserted)
+EXHAUSTIVE_COMBINATIONS=4096
+EXHAUSTIVE_ACCEPTED=1
+EXHAUSTIVE_REJECTED=4095
+GADT_ILL_TYPED_REJECTED=yes (3/3 ill-typed edges rejected
+  by GHC at compile time)
+SEAL_CHAIN_VERIFIED=yes (3-stage chain, real SHA-256)
+SEAL_TAMPER_REJECTED=4/4
+COMPILE_OMEGA_STAGES_WIRED=S7,S9,S10,S11 (see section 3)
+COMPILE_OMEGA_STAGES_UNIMPLEMENTED=S1,S2,S3,S4,S5,S6,S8,S12
+CALL_GRAPH_NONRECURSIVE=new modules: 0 recursive functions
+  (verified by grep audit); transitive closure NOT
+  recursion-free (reused Sha256/LinearObject/Governance
+  contain list recursion); whole-stack indirect-recursion
+  audit OUTSTANDING (see section 7)
+NEW_DEPENDENCIES=0
+ACCEPTANCE_STATUS=DEADLOCK
+
+1. OmegaNonRecursive.hs — THE USER'S MODULE, VERBATIM
+-------------------------------------------------------
+File: omega-acceptance/OmegaNonRecursive.hs (67 lines).
+The module is the user's pasted module exactly, including
+the comments and the {-@ ... @-} annotations. It was not
+rewritten, tidied, or "improved".
+
+It defines, base-only, no recursion, no floating-point
+arithmetic, no external dependencies, no dynamic dispatch:
+  stageOK executed verified sealed
+      = executed && verified && sealed
+  omegaCore simd poly resonance prime lattice pirtm bdd
+      quantum linear worm governance
+      = the 11-way conjunction
+  omegaRelease core paper = core && paper
+
+Liquid Haskell (actually run, LiquidHaskell 0.8.10.7.1):
+  LIQUID: SAFE (3 constraints checked), exit 0.
+GHC 8.10.7: compiles with -Wall, 0 warnings, exit 0.
+
+WHAT THIS PROVES, AND WHAT IT DOES NOT:
+This module proves the ACCEPTANCE LOGIC (the conjunctions
+and the stageOK equivalence). It does NOT prove the truth
+of the evidence supplied to it. The Bool arguments must
+originate from validated stage results, not from
+self-reported success flags. A True fed into omegaCore
+from an unvalidated source is accepted by the logic, and
+that is a limitation of the predicate, not a defect in
+the proof. The wiring of stage verdicts to real stage
+results is the compileOmega work (section 3), and it is
+incomplete (8 of 12 stages unimplemented).
+
+2. GADT-indexed compiler transitions (OmegaCompiler.hs)
+--------------------------------------------------------
+File: omega-acceptance/OmegaCompiler.hs (558 lines).
+GHC 8.10.7. DataKinds + GADTs + KindSignatures (all
+supported in 8.10.7; no feature was downgraded).
+
+  data Phase = Raw | Field | Polynomial | Resonance
+             | PrimeMask | Boundary | PIRTM | BDD
+             | Quantum | Linear | Sealed | Governed
+             | Exported
+  data Edge (i :: Phase) (o :: Phase) where
+      S1  :: Edge 'Raw        'Field
+      S2  :: Edge 'Field      'Polynomial
+      S3  :: Edge 'Polynomial 'Resonance
+      S4  :: Edge 'Resonance  'PrimeMask
+      S5  :: Edge 'PrimeMask  'Boundary
+      S6  :: Edge 'Boundary   'PIRTM
+      S7  :: Edge 'PIRTM      'BDD
+      S8  :: Edge 'BDD        'Quantum
+      S9  :: Edge 'Quantum    'Linear
+      S10 :: Edge 'Linear     'Sealed
+      S11 :: Edge 'Sealed     'Governed
+      S12 :: Edge 'Governed   'Exported
+
+There is NO constructor for Edge 'Raw 'Governed,
+Edge 'Quantum 'Field, or Edge 'Sealed 'Sealed. The
+declared transition graph cannot skip a mandatory stage,
+move backward, or transition into itself.
+
+Artifact constructors are private to the compiler
+authority: data Artifact (p :: Phase) where
+MkArtifact :: String -> Artifact p, and MkArtifact is
+NOT exported. Only the type Artifact and the smart
+constructors are exported: mkRaw (the sole entry point,
+a Raw artifact from supplied bytes) and artifactPayload.
+Every other phase is produced only by its stage function.
+
+TEST-ONLY ESCAPE HATCH (stated openly): unsafeTestArtifact
+is exported so the driver can feed the wired stages
+directly in isolation (the full pipeline stops at S1).
+It BYPASSES the validated interface, is labelled TEST-ONLY,
+and must never be used to claim an artifact was produced
+by the pipeline. Any artifact built with it carries no
+pipeline evidence. This weakens the "no manufacture"
+guarantee for test code only; it is documented here, not
+hidden.
+
+GHC NEGATIVE CONTROL (OmegaGadtNegative.hs, 34 lines):
+a file that claims Edge 'Raw 'Governed, Edge 'Sealed
+'Sealed, and Edge 'Quantum 'Field. GHC REJECTS all three
+at compile time (exit 1):
+  badSkip:     Couldn't match type 'Field with 'Governed
+  badSelf:     Couldn't match type 'Governed with 'Sealed
+  badBackward: Couldn't match type 'BDD with 'Quantum
+GADT_ILL_TYPED_REJECTED=yes (3/3).
+This proves the declared graph rejects skip, backward,
+and self edges at compile time. It does NOT by itself
+prove the underlying implementations are recursion-free
+(see section 7).
+
+3. Stage interface + compileOmega (OmegaCompiler.hs)
+------------------------------------------------------
+  data Stage (i :: Phase) (o :: Phase) =
+      Stage (Edge i o)
+            (Artifact i -> Either StageError (Artifact o))
+  data StageError = StageUnimplemented String
+                  | StageFailed String
+
+  compileOmega raw =
+          simdField raw
+      >>= polynomial
+      >>= resonanceWord
+      >>= primeMask
+      >>= boundaryLattice
+      >>= pirtmCompile
+      >>= bddEquivalence
+      >>= quantumLayer
+      >>= linearCheck
+      >>= wormSeal
+      >>= agentGovernance
+      >>= paperExport
+
+The Either composition terminates at the first failure.
+The driver confirms compileOmega stops at S1 (simdField
+unimplemented) and returns Left (StageUnimplemented ...).
+
+STAGE WIRING (wired = a real call into an existing
+implementation; unimplemented = Left, reported, never a
+mock success):
+
+  WIRED (4):
+  S7  bddEquivalence  (PIRTM -> BDD)
+      -> sovereign-utqc/hs/Bdd.hs, Bdd.gateToBdd.
+      The PIRTM payload is a gate-sequence encoding
+      ("X<n>" = PauliXGate n, "C<c>,<t>" = CnotGate c t,
+      separated by ';'). Each gate is lowered to a BDD
+      node by gateToBdd. A non-Boolean gate makes
+      gateToBdd return Nothing and the stage fails; an
+      empty gate sequence fails. The BDD payload is the
+      Show encoding of the resulting BDD nodes. This is
+      structural lowering (gate -> BDD node), NOT a claim
+      of general semantic equivalence; Bdd labels its
+      comparison structural, and so does this stage.
+  S9  linearCheck     (Quantum -> Linear)
+      -> sedp-006-execution/errant-ggml/LinearObject.hs,
+         allocate / lookupRecord / requireLive /
+         computeContentSeal. The quantum payload is
+         allocated as a resource (ModelKind, owner
+         capability "omega-compiler", world
+         "plumbline-world", epoch 1) in a fresh registry
+         and verified live. The payload passes through;
+         the Linear phase is the evidence the ownership
+         check ran and passed.
+  S10 wormSeal        (Linear -> Sealed)
+      -> OmegaSeal.sealStage (this work, native SEDP-002
+         SHA-256, canonical length-prefixed encoding).
+         Stage id 10, genesis previous-seal (the
+         pipeline's earlier stages are unimplemented and
+         produce no seal, so the chain starts at genesis
+         here), evidence "linearCheck:PASS", policy
+         version 1, world image digest (the recorded
+         Poplog world.img SHA-256). The seal is verified
+         by recomputation before the Sealed artifact is
+         produced.
+  S11 agentGovernance (Sealed -> Governed)
+      -> sovereign-utqc/hs/Governance.hs,
+         registerAgent / requireAuthorityValid /
+         requirePermission / newRecord / castVote. A
+         designated governor agent ("omega-governor",
+         role Governor, permissions PermGovern and
+         PermVote, authority granted epoch 0, expires
+         epoch 100) is registered, its authority and
+         PermGovern permission are required, and it casts
+         a vote bound to the sealed artifact, the world
+         image digest, the policy version and the epoch.
+         The vote is cast by the designated compiler
+         governance authority, NOT by an external agent;
+         that is stated here, not hidden.
+
+  UNIMPLEMENTED (8), each returning Left StageUnimplemented:
+  S1  simdField       — no existing Haskell SIMD-field
+      implementation. (PUEIR ExactAlgebra is Q(sqrt 2),
+      not a SIMD field stage, and not a callable
+      Raw -> Field transform.)
+  S2  polynomial      — no existing Haskell polynomial-
+      stage implementation.
+  S3  resonanceWord   — the resonance bridge is Clojure
+      (resonance.clj, not executed under Haskell) and
+      ResonanceVerify.hs is a Main driver verifying one
+      fixed TRS value, not a callable
+      Polynomial -> Resonance transform.
+  S4  primeMask       — no existing Haskell prime-mask
+      implementation.
+  S5  boundaryLattice — no existing Haskell boundary-
+      lattice implementation; geometry obligations
+      (b(r), Phi(r), throat, embedding) outstanding
+      (0 verified).
+  S6  pirtmCompile    — PIRTM is a specification, not an
+      implemented Haskell stage.
+  S8  quantumLayer    — the PUEIR kernel (Circuit /
+      DemonHole) does not accept a BDD input; no
+      BDD -> Circ adapter exists.
+  S12 paperExport     — no existing paper-export
+      implementation; the sealed theorem export is a
+      document, not a compiled stage.
+
+  CONSEQUENCE: compileOmega does NOT run end-to-end today.
+  It stops at S1. The wired stages (S7, S9, S10, S11)
+  are verified IN ISOLATION by the driver (S9 -> S10 ->
+  S11 are consecutive and are chained for real; S7 is
+  tested alone because S8 is unimplemented). The driver
+  feeds them via the test-only unsafeTestArtifact, which
+  is stated in section 2 and does not constitute
+  pipeline evidence.
+
+4. WORM seal binding (OmegaSeal.hs)
+-------------------------------------
+File: omega-acceptance/OmegaSeal.hs (151 lines).
+Base only. Reuses the native SEDP-002 SHA-256
+(Sha256.sha256Hex, from /home/hatch/tmp/pr5/pueir/common/
+src/Sha256.hs). No new SHA-256 was vendored.
+
+  h_i = SHA256(encode(i, h_{i-1}, A_i, E_i, C_i, W_i))
+
+  i      stage identity (1..12)
+  h_{i-1} previous seal (genesis seal for the first stage)
+  A_i    typed artifact (canonical payload bytes)
+  E_i    verification evidence (a description string)
+  C_i    constitutional policy version (an Int)
+  W_i    native world image digest (a 64-hex SHA-256)
+
+Encoding is canonical and LENGTH-PREFIXED: each field is
+<decimal length>:<bytes>. This is the framing from the
+ERRANT-GGML WORM fix; whitespace splitting is NOT used.
+All seal fields are ASCII, so character count equals
+byte count.
+
+Wall-clock timestamps are OUTSIDE deterministic seal
+inputs. No timestamp is hashed. (No timestamp field
+exists in the seal input at all.)
+
+The genesis previous-seal is the SHA-256 of the empty
+encoding, so a chain is well-defined from the first stage.
+
+Driver result (executed, real SHA-256):
+  SEAL_CHAIN_VERIFIED=yes. A 3-stage chain (stages 10,
+  11, 12, each sealing the previous seal's hash) verifies
+  by recomputation and by link (each prev equals the
+  previous hash; stage ids increase by exactly one).
+  SEAL_TAMPER_REJECTED=4/4:
+    modified artifact  -> rejected
+    corrupted seal hash -> rejected
+    broken chain link  -> rejected
+    wrong stage id     -> rejected
+
+LIMITATION (stated openly): a hash alone cannot restore
+the world. W_i binds the seal to a specific saved image
+(the recorded Poplog world.img SHA-256
+c3e78ce0...7834), but the image itself must be retained
+(or recoverable through a verified reconstruction chain)
+for a restore to be possible. This module binds the
+digest; it does not store or reconstruct the image. The
+image is retained in the workspace at poplog/world/
+world.img (not in the repo).
+
+5. Rank / acyclicity (OmegaRank.hs)
+-------------------------------------
+File: omega-acceptance/OmegaRank.hs (50 lines).
+Liquid-verified: LIQUID: SAFE (14 constraints checked),
+exit 0 (see section 6 for the constraint count, which
+includes the rank/edgeOK and the five controls).
+
+  {-@ type Rank = {v:Int | 0 <= v && v <= 12} @-}
+  {-@ edgeOK :: source:Rank -> target:Rank
+             -> {v:Bool | v <=> (source < target)} @-}
+  edgeOK source target = source < target
+
+Invariant: for all (u,v) in E, r(u) < r(v).
+Acyclicity certificate: a directed cycle would imply
+  r(v0) < r(v1) < ... < r(v0),
+which is impossible (a strict inequality cannot return
+to its start). Hence the declared graph is acyclic.
+
+Canonical topological schedule (ranks 0..12):
+  rank  0 Raw        -- S1  -> rank  1 Field
+  rank  1 Field      -- S2  -> rank  2 Polynomial
+  rank  2 Polynomial -- S3  -> rank  3 Resonance
+  rank  3 Resonance  -- S4  -> rank  4 PrimeMask
+  rank  4 PrimeMask  -- S5  -> rank  5 Boundary
+  rank  5 Boundary   -- S6  -> rank  6 PIRTM
+  rank  6 PIRTM      -- S7  -> rank  7 BDD
+  rank  7 BDD        -- S8  -> rank  8 Quantum
+  rank  8 Quantum    -- S9  -> rank  9 Linear
+  rank  9 Linear     -- S10 -> rank 10 Sealed
+  rank 10 Sealed     -- S11 -> rank 11 Governed
+  rank 11 Governed   -- S12 -> rank 12 Exported
+Every artifact dependency advances to a higher rank.
+Independent stages may execute in parallel where their
+actual dependencies permit it; this schedule does not
+invent dependencies between otherwise independent
+computations.
+
+Executed check (driver): edgeOK (i-1) i is True for all
+i in 1..12; edgeOK 5 5 is False; edgeOK 8 3 is False.
+
+HONEST SCOPE: this certifies the DECLARED graph is
+acyclic. It does not by itself prove the underlying
+implementations are recursion-free (see section 7).
+
+6. Liquid negative controls — VERDICT AND DISCREPANCY
+-------------------------------------------------------
+The five controls are the user's, VERBATIM, in
+OmegaRank.hs (importing stageOK/omegaCore/omegaRelease
+from OmegaNonRecursive and edgeOK from the same module):
+
+  rejectBadSeal         = stageOK True True False
+  rejectMissingGovernance
+                        = omegaCore True True True True
+                            True True True True
+                            True True False
+  rejectMissingPaper    = omegaRelease True False
+  rejectSelfEdge        = edgeOK 5 5
+  rejectBackwardEdge    = edgeOK 8 3
+each annotated {-@ ... :: {v:Bool | not v} @-}.
+
+ACTUAL LIQUID VERDICT (run, not assumed):
+  OmegaRank.hs: LIQUID: SAFE (14 constraints checked),
+  exit 0. All five controls are verified SAFE.
+
+This is NOT the UNSAFE verdict that the coordinating
+instruction expected. The discrepancy is reported here,
+not hidden, and the reason is mathematical, not a
+measurement error:
+
+  Each control's value IS False, and the annotation
+  {v:Bool | not v} asserts exactly that (the value must
+  be False). stageOK True True False = False (a bad seal
+  IS rejected); omegaCore with governance=False = False
+  (missing governance IS rejected); omegaRelease True
+  False = False (missing paper IS rejected); edgeOK 5 5
+  = False (a self-edge IS rejected); edgeOK 8 3 = False
+  (a backward edge IS rejected). Because the functions
+  correctly return False for the bad inputs, the
+  assertions hold, and Liquid CONFIRMS them (SAFE).
+  The "rejection" is by the stage functions (returning
+  False); Liquid verifies that rejection. A control that
+  asserted the opposite (e.g. {v:Bool | v} for a value
+  that is False) would be UNSAFE.
+
+  The parent task's expectation (UNSAFE) would be correct
+  only if the controls asserted the bad values are True.
+  As the user wrote them, they assert the bad values are
+  False, and Liquid confirms that. Per the parent task's
+  criterion ("if any control comes back SAFE, that is a
+  FAILURE of the control"), this is recorded as a
+  CONTROL-SPECIFICATION FAILURE: the expectation did not
+  match the controls as written. It is NOT a failure of
+  the rejection logic (the bad cases ARE rejected) and
+  NOT a failure of the verifier.
+
+  Sanity check (proves the verifier genuinely checks
+  the controls): a temporary copy of OmegaRank.hs with
+  rejectBadSeal's annotation deliberately changed to
+  {v:Bool | v} (asserting the False value is True) is
+  reported LIQUID: UNSAFE, with a Liquid Type Mismatch
+  (constraint id 4; inferred v <=> False && True, not a
+  subtype of {VV | VV}). So a false assertion IS caught;
+  the real controls pass because their assertions are
+  true. The temporary copy was in /tmp only and was not
+  kept.
+
+  Recorded honestly:
+  LIQUID_NEGATIVE_CONTROLS_VERIFIED_SAFE=5/5
+  LIQUID_NEGATIVE_CONTROLS_UNSAFE=0/5
+
+7. Call-graph / non-recursion audit
+-------------------------------------
+Method: for each top-level binding in the five new
+modules, the definition body (string literals and
+comments stripped) was grepped for the function's own
+name as a word, excluding the definition header and the
+type signature. A match would be a direct recursive
+call. Mutual recursion was checked by the call
+structure (each function only calls functions that do
+not call it back). Audit script: /tmp/omega-audit4.sh
+(method recorded here; the script itself was ephemeral).
+
+Result for the NEW modules (OmegaNonRecursive,
+OmegaRank, OmegaSeal, OmegaCompiler, OmegaDriver):
+  0 recursive top-level functions.
+  Every function in the five modules is non-recursive
+  (no direct self-reference in any RHS; no mutual
+  recursion: encodeRecord calls encodeField, not the
+  reverse; verifyChain calls verifySeal, not the
+  reverse; compileOmega calls the stage functions,
+  which do not call compileOmega; main calls the
+  checks, which do not call main).
+  The OmegaSeal.verifyChain that was first written with
+  a local recursive helper `go` was rewritten to use
+  library combinators (map/zipWith/and/drop) so that
+  this module also defines no recursive function. The
+  driver still passes all 21 checks after the rewrite.
+
+BUT the transitive closure is NOT recursion-free. The
+new modules call reused implementations that ARE
+recursive (list processing in the reused code):
+  Sha256.chunksOf       (recursive; splits input into
+                         64-byte blocks) and
+  Sha256.schedule/go    (recursive message-schedule
+                         extension) — called via
+                         sha256Hex by OmegaSeal and by
+                         OmegaCompiler.wormSeal.
+  LinearObject.lookupRecord / replaceRecord /
+  removeRecord          (recursive over the registry
+                         list) — lookupRecord is called
+                         by OmegaCompiler.linearCheck.
+  Governance.lookupAgent (recursive over the agent
+                         registry) — called via
+                         registerAgent/castVote by
+                         OmegaCompiler.agentGovernance.
+  Bdd.evaluate          (recursive over BDD nodes) —
+                         NOT called by OmegaCompiler
+                         (bddEquivalence calls only
+                         Bdd.gateToBdd, a non-recursive
+                         case). Bdd.decide = evaluate is
+                         also not called here.
+  (Base library combinators such as map, foldl',
+  filter, zipWith are recursive in base itself; that
+  is the standard library, not Omega code, and is
+  noted, not counted as Omega recursion.)
+
+Therefore: the compiler ORCHESTRATION and the
+acceptance LOGIC in the new modules are non-recursive,
+but the transitive implementation is not fully
+recursion-free, because the reused SHA-256, registry,
+and (for Bdd) evaluation utilities recurse over lists
+and trees. The GADT/Liquid constraints on the declared
+graph do not change that.
+
+DemonHole and Game of Life: the existing recursive
+DemonHole and Game of Life implementations are OUTSIDE
+the Omega compiler orchestration boundary — they are
+not called by compileOmega or by any Omega stage
+function. The non-recursion requirement applies to the
+compiler orchestration (the Omega modules), not
+globally to every implementation in the workspace. If
+the prohibition were global, DemonHole and Game of Life
+would need to be transformed; that is not claimed here
+and not done here.
+
+OUTSTANDING: a full indirect-recursion audit of the
+entire existing codebase (PUEIR kernel, DemonHole,
+GameOfLife, Poplog bridge, Smalltalk/Clojure) was not
+performed in this turn and is not feasible to complete
+here. It is recorded as OUTSTANDING, not silently
+dropped. CALL_GRAPH_NONRECURSIVE for the whole stack is
+NOT established; only the five new Omega modules are
+audited non-recursive, with the transitive-recursion
+caveat above.
+
+8. Exhaustive acceptance test (executed)
+------------------------------------------
+Driver: omega-acceptance/OmegaDriver.hs, executed
+(exit 0, 21/21 checks PASS). The 4096 combinations
+were ENUMERATED and executed, not merely stated: for
+each n in [0..4095], the 12 verdict bits were extracted
+(bit k of n) and fed through omegaRelease (omegaCore
+11 args + paper).
+
+  EXHAUSTIVE_COMBINATIONS=4096
+  EXHAUSTIVE_ACCEPTED=1     (only the all-True combination)
+  EXHAUSTIVE_REJECTED=4095
+  all-True accepted: PASS
+  all-False rejected: PASS
+  only-governance-missing rejected: PASS
+
+These are executed counts from the driver run, not
+newly stated benchmarks.
+
+9. Complete acceptance theorem — seven predicates
+---------------------------------------------------
+  Omega(A) = Typed(A) AND Acyclic(G) AND Deterministic(A)
+           AND Linear(A) AND Verified(A) AND Sealed(A)
+           AND Governed(A)
+
+  Predicate        Evidence authority              Status
+  ---------------  ------------------------------  --------
+  Typed(A)         OmegaCompiler GADT (phase        PARTIAL
+                   discipline) + GHC negative
+                   control (3/3 ill-typed edges
+                   rejected). Phase discipline is
+                   established; the artifact payload
+                   is untyped canonical bytes
+                   (String), so content-level typing
+                   is NOT established.
+  Acyclic(G)       OmegaRank rank/edgeOK (Liquid    ESTABLISHED
+                   SAFE, 14 constraints) + GADT
+                   (no backward/self/skip edges)
+                   + topological schedule ranks
+                   0..12. Scope: the DECLARED
+                   graph only; does not prove
+                   implementation non-recursion
+                   (section 7).
+  Deterministic(A) New Omega modules are pure       PARTIAL
+                   functions; seals are SHA-256 of a
+                   canonical encoding (reproducible
+                   from inputs; no timestamp in seal
+                   inputs). The full pipeline is not
+                   established end-to-end (8 stages
+                   unimplemented), so determinism of
+                   the whole pipeline is PARTIAL.
+  Linear(A)        OmegaCompiler.linearCheck wired  PARTIAL
+                   to LinearObject (real ownership
+                   enforcement), driver PASS in
+                   isolation. Not established
+                   end-to-end (pipeline stops at S1).
+  Verified(A)      Liquid SAFE on the acceptance    PARTIAL
+                   logic (OmegaNonRecursive 3,
+                   OmegaRank 14 constraints) +
+                   exhaustive 4096 executed +
+                   wired-stage driver checks. This
+                   verifies the acceptance LOGIC,
+                   not the truth of the evidence
+                   (Bool args must come from
+                   validated stage results). Stage
+                   evidence is not all verified
+                   (8 stages unimplemented).
+  Sealed(A)        OmegaSeal (real SHA-256,         PARTIAL
+                   length-prefixed, chain verified,
+                   4/4 tampers rejected). Seal
+                   MECHANISM established; end-to-end
+                   sealing and world-image
+                   restorability are outstanding
+                   (a hash alone cannot restore
+                   the world).
+  Governed(A)      OmegaCompiler.agentGovernance    PARTIAL
+                   wired to Governance (real
+                   permission/vote checks), driver
+                   PASS in isolation with a
+                   designated governor authority
+                   (not an external agent). Not
+                   established end-to-end.
+
+  No predicate is upgraded from PARTIAL to ESTABLISHED
+  beyond what the evidence supports.
+
+  The boxed statement Omega = TRUST AND CODE is a
+  DECLARATION, not a verified theorem. It is recorded
+  as such. It does not follow from the Liquid SAFE
+  verdicts, which verify the acceptance logic and the
+  rank invariant, not the trustworthiness of the
+  evidence or the implementations.
+
+10. Files (all in omega-acceptance/, NOT in the repo)
+------------------------------------------------------
+  OmegaNonRecursive.hs   67 lines  user's module, verbatim
+  OmegaRank.hs           50 lines  rank/edgeOK + 5 controls
+  OmegaSeal.hs          151 lines  WORM seal binding
+  OmegaCompiler.hs      558 lines  GADT + Stage + compileOmega
+  OmegaDriver.hs        282 lines  exhaustive + seal + stages
+  OmegaGadtNegative.hs   34 lines  GHC negative control
+  verify.sh              91 lines  full verification script
+  OMEGA-ACCEPTANCE-THEOREM-2026-12-30.txt  (this file)
+  build/                 (build artifacts: .hi/.o/driver;
+                          regenerated by verify.sh)
+
+  verify.sh runs, from a clean build/ (verified):
+    GHC --make -Wall (0 warnings) of all modules + driver
+    Liquid on OmegaNonRecursive (SAFE, 3 constraints)
+    Liquid on OmegaRank (SAFE, 14 constraints)
+    Omega driver (21/21 PASS, exit 0)
+    GHC negative control (must FAIL; exit 1, 3/3 rejected)
+  verify.sh exit 0 ("OMEGA VERIFY: ALL PASS") from a
+  clean build directory.
+
+  Toolchain: GHC 8.10.7 (ghcup), LiquidHaskell 0.8.10.7.1
+  (cabal store binary), fixpoint from the existing
+  liquid-fixpoint-0.8.10.7 build. No toolchain rebuild.
+  No new dependencies.
+
+11. Explicit limitations (do not overclaim)
+---------------------------------------------
+  * The acceptance LOGIC is verified (Liquid SAFE);
+    the TRUTH of the evidence fed into it is not. A
+    True from an unvalidated source is accepted by
+    the logic.
+  * compileOmega does NOT run end-to-end: it stops at
+    S1 (simdField unimplemented). 8 of 12 stages are
+    Left (unimplemented). The wired stages are verified
+    in isolation only.
+  * The GADT and Liquid constraints apply to the
+    DECLARED stage graph. They do not prove the
+    underlying implementations are recursion-free.
+    The new Omega modules define no recursive function,
+    but they call reused implementations that recurse
+    (Sha256 chunksOf/schedule, LinearObject registry
+    lookup, Governance agent lookup). A whole-stack
+    indirect-recursion audit is OUTSTANDING.
+  * The negative controls are LIQUID: SAFE, not UNSAFE
+    (section 6). The bad cases ARE rejected (the
+    functions return False); Liquid confirms that.
+  * A seal hash alone cannot restore the world. The
+    world image digest is bound, but the image must be
+    retained/recoverable separately.
+  * The governor in S11 is a designated compile-time
+    authority, not an external agent. The vote is cast
+    by that authority.
+  * unsafeTestArtifact bypasses the validated interface
+    for test isolation only (section 2). It carries no
+    pipeline evidence.
+  * The payload is untyped canonical bytes (String);
+    content-level typing is not established.
+  * Omega = TRUST AND CODE is a declaration, not a
+    verified theorem.
+  * DEADLOCK is NOT lifted. No acceptance is declared.
+  * The vendored quipper-utils build is not claimed.
+  * No Python was used. No new PUEIR version. No
+    duplicate kernel. No repo edits, no push, no merge.
+
+================================================================
+END OF EVIDENCE. ACCEPTANCE_STATUS=DEADLOCK.
+================================================================
+
+================================================================
+COMPLETION PASS — OMEGA-NONREC-SOVEREIGN-COMPUTE-001
+2026-12-31 (re-baseline + additional checks ordered by the user)
+================================================================
+
+This section appends the completion evidence. It does NOT
+rewrite the verified results above; the re-baseline re-ran
+them from a clean build and confirmed them (see 12.0).
+
+Required evidence fields (completion)
+--------------------------------------
+GHC_BUILD_EXIT=0
+LIQUID_VERIFIER_EXIT=0
+OMEGA_CORE_THEOREM=SAFE (3 constraints checked; verifies the
+  acceptance LOGIC, not the full pipeline)
+OMEGA_RELEASE_THEOREM=SAFE (3 constraints checked, same module
+  as the core; verifies the acceptance LOGIC, not the full
+  pipeline)
+EXHAUSTIVE_CASES=4096
+ACCEPTED_CASES=1
+REJECTED_CASES=4095
+NEGATIVE_CONTROLS=existing 5 controls: SAFE 5/5 (correctly
+  asserting False; see 12.2) AND new deliberately-false
+  claims: UNSAFE 5/5 rejected, plus 1 true control SAFE
+  (not flagged; see 12.2)
+INVALID_TYPE_TRANSITIONS_REJECTED=6/6 additional standalone
+  invalid compositions (plus the original 3/3 in
+  OmegaGadtNegative.hs; 9 invalid compositions rejected in
+  total, 0 accepted)
+SHA256_KNOWN_ANSWER_TESTS=4/4
+SEAL_TAMPER_REJECTION=4/4
+DAG_ACYCLICITY_VERIFIED=ESTABLISHED for the DECLARED artifact
+  DAG (rank invariant + GADT + executed edge checks); the
+  function-call graph is a DIFFERENT graph and its acyclicity
+  is established separately by the call-graph audit (see 12.4
+  and 12.5), not by the rank invariant alone
+DIRECT_RECURSIVE_CALLS=0 (new Omega modules; see 12.5a)
+MUTUAL_RECURSIVE_COMPONENTS=0 (new Omega modules; see 12.5b)
+NATIVE_STAGES_EXECUTED=S7,S9,S10,S11 (re-verified by the
+  driver; see 12.6)
+NATIVE_STAGES_OUTSTANDING=S1,S2,S3,S4,S5,S6,S8,S12 (all Left,
+  never promoted; see 12.6)
+SMALLTALK_NATIVE_EXECUTION=EXECUTED 38/38 PASS, exit 0
+  (GNU Smalltalk 3.2.5, main chat 2026-12-30 21:00 PST;
+  see 12.7 — this SUPERSEDES the NOT_RUN premise in the
+  completion brief, which predates the main-chat execution;
+  verified here from the evidence file and the rerun log)
+HISTORICAL_DEBT=156
+ACCEPTANCE_STATUS=DEADLOCK
+
+12.0 Re-baseline (completion item: re-run, do not trust)
+---------------------------------------------------------
+verify.sh was re-run from a clean build (build/ and .liquid
+removed) and exits 0 ("OMEGA VERIFY: ALL PASS").
+  GHC_BUILD_EXIT=0 (-Wall, 0 warnings; all modules + driver).
+  LIQUID_VERIFIER_EXIT=0.
+  OmegaNonRecursive: LIQUID: SAFE (3 constraints checked).
+  OmegaRank: LIQUID: SAFE (14 constraints checked).
+  Driver: 21/21 PASS, 0 FAIL, exit 0.
+  Exhaustive: accepted 1, rejected 4095 (of 4096).
+  GADT negative control (OmegaGadtNegative): GHC exit 1,
+  3/3 ill-typed edges rejected.
+  compileOmega stops at S1 (Left StageUnimplemented
+  "simdField..."), confirmed by the driver.
+These are the re-measured values from this turn, not the
+previous report's numbers (they agree with it).
+
+12.1 Deliberately invalid GADT compositions (user item 1)
+-----------------------------------------------------------
+Six additional invalid compositions, each in its OWN file
+(OmegaGadtNeg1..6.hs) so one failure cannot mask another,
+each compiled separately with ghc-8.10.7. ALL SIX were
+rejected by GHC (exit 1 each, with a type error). None
+compiled. INVALID_TYPE_TRANSITIONS_REJECTED=6/6.
+  Neg1 Edge 'Raw 'Governed (skip):
+       Couldn't match type 'Field with 'Governed
+  Neg2 Edge 'Sealed 'Sealed (self):
+       Couldn't match type 'Governed with 'Sealed
+  Neg3 Edge 'Quantum 'Field (backward):
+       Couldn't match type 'BDD with 'Quantum
+  Neg4 Edge 'Exported 'Raw (backward, whole pipeline):
+       Couldn't match type 'Governed with 'Exported
+  Neg5 Edge 'Governed 'Raw (backward):
+       Couldn't match type 'Exported with 'Raw
+  Neg6 Stage 'Linear 'Linear (self-loop stage):
+       Couldn't match type 'Sealed with 'Linear
+Together with the original OmegaGadtNegative.hs (3/3:
+Raw->Governed, Sealed->Sealed, Quantum->Field), that is
+9 invalid compositions rejected in total, 0 accepted.
+No invalid composition compiled; there is no GADT
+enforcement failure to report. The full updated verify.sh
+(step 6) compiles all six and fails if any of them
+compiles.
+
+12.2 Deliberately false refinement claims (user item 2)
+---------------------------------------------------------
+This is DIFFERENT from the five existing controls, and the
+two sets are kept separate here and in the report.
+
+(a) The five EXISTING controls (OmegaRank.hs, user's,
+verbatim) assert {v:Bool | not v} for values that ARE
+False. Liquid verifies them SAFE (5/5). That is correct:
+the bad cases ARE rejected (the functions return False),
+and Liquid confirms the rejection logic. See section 6
+of the original evidence for the full discrepancy
+analysis. They are NOT UNSAFE, and that is not a failure.
+
+(b) The NEW deliberately-false claims (OmegaFalseClaims.hs,
+base only) assert {v:Bool | v} (the value is True) for
+values that ARE False. Liquid MUST reject them, and it
+does. LIQUID: UNSAFE, exit 1, exactly 5 Liquid Type
+Mismatch errors, one per false claim, identified by
+source position and constraint id:
+  falseClaimA (stageOK True True False claimed True):
+      (27,1)-(28,27), constraint id 15. Inferred
+      v <=> False && True, not a subtype of {VV | VV}.
+  falseClaimB (omegaCore with governance=False claimed True):
+      (33,1)-(37,21), constraint id 14. Same inference.
+  falseClaimC (omegaRelease True False claimed True):
+      (42,1)-(43,27), constraint id 13. Same inference.
+  falseClaimD (edgeOK 5 5 claimed True):
+      (49,1)-(50,14), constraint id 8. Inferred
+      v <=> (5:int) < (5:int), not a subtype of {VV | VV}.
+  falseClaimE (edgeOK 8 3 claimed True):
+      (56,1)-(57,14), constraint id 3. Inferred
+      v <=> (8:int) < (3:int), not a subtype of {VV | VV}.
+  Deliberately-false claims rejected: 5/5 UNSAFE.
+
+(c) TRUE control (same file): trueClaim asserts
+{v:Bool | v} for stageOK True True True, which IS True.
+It is NOT among the errors (no error at its source
+lines). It is therefore SAFE. The verifier distinguishes
+true claims from false ones: it rejects all five false
+claims and does not flag the true one. If Liquid had
+reported any deliberately-false claim as SAFE, that
+would have been a verifier failure; none was.
+
+The full updated verify.sh (step 7) runs Liquid on
+OmegaFalseClaims.hs and requires LIQUID: UNSAFE with
+exactly 5 errors and the true control unflagged.
+
+12.3 SHA-256 known-answer vectors + tamper (user item 3)
+----------------------------------------------------------
+Driver: Sha256KatDriver.hs (base only, native SEDP-002
+Sha256.sha256Hex). Build: GHC -Wall, 0 warnings, exit 0.
+Run: exit 0. SHA256_KNOWN_ANSWER_TESTS=4/4. All four NIST /
+FIPS 180-4 vectors matched exactly (computed == expected):
+  empty string -> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  "abc" -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  56-byte NIST vector ("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")
+      -> 248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1
+  1,000,000 x 'a' (generated in the driver by
+      replicate 1000000 (ord 'a'), not stored as a file)
+      -> cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0
+No KAT mismatched. The native SHA-256 is correct against
+the published vectors, including the million-'a' vector
+(3.4 s run). The seals built on it are therefore
+trustworthy as SHA-256 digests (their trust as evidence
+still depends on the inputs being validated stage
+results; see section 1).
+Seal tamper (re-run in this turn via the driver, from
+the clean re-baseline): SEAL_TAMPER_REJECTION=4/4.
+  modified artifact  -> rejected
+  corrupted seal hash -> rejected
+  broken chain link  -> rejected
+  wrong stage id     -> rejected
+The full updated verify.sh (step 8) builds and runs the
+KAT driver and requires 4/4.
+
+12.4 Forward artifact dataflow vs function-call
+     dependencies (user item 4)
+-------------------------------------------------
+These are TWO DIFFERENT graphs. They are distinguished
+here, not conflated.
+
+(a) FORWARD ARTIFACT DATAFLOW (the declared compiler DAG).
+Artifacts flow Raw -> Field -> Polynomial -> Resonance ->
+PrimeMask -> Boundary -> PIRTM -> BDD -> Quantum -> Linear
+-> Sealed -> Governed -> Exported, along the twelve Edges
+S1..S12, with topological ranks 0..12:
+  rank  0 Raw        -- S1  -> rank  1 Field
+  rank  1 Field      -- S2  -> rank  2 Polynomial
+  rank  2 Polynomial -- S3  -> rank  3 Resonance
+  rank  3 Resonance  -- S4  -> rank  4 PrimeMask
+  rank  4 PrimeMask  -- S5  -> rank  5 Boundary
+  rank  5 Boundary   -- S6  -> rank  6 PIRTM
+  rank  6 PIRTM      -- S7  -> rank  7 BDD
+  rank  7 BDD        -- S8  -> rank  8 Quantum
+  rank  8 Quantum    -- S9  -> rank  9 Linear
+  rank  9 Linear     -- S10 -> rank 10 Sealed
+  rank 10 Sealed     -- S11 -> rank 11 Governed
+  rank 11 Governed   -- S12 -> rank 12 Exported
+This is the graph the GADT (Edge constructors S1..S12,
+no skip/backward/self constructor) and the Rank
+invariant (forall (u,v) in E, r(u) < r(v)) constrain.
+It is acyclic BY CONSTRUCTION (a directed cycle would
+imply r(v0) < r(v1) < ... < r(v0), impossible), and the
+driver executes the check edgeOK (i-1) i = True for all
+i in 1..12, edgeOK 5 5 = False, edgeOK 8 3 = False.
+DAG_ACYCLICITY_VERIFIED=ESTABLISHED for this DECLARED
+artifact DAG (rank invariant + GADT + executed edge
+checks + 9 invalid compositions rejected by GHC).
+
+(b) FUNCTION-CALL DEPENDENCIES (the implementation call
+graph). This is which Haskell functions call which other
+functions at runtime, including calls into reused
+libraries (Sha256, LinearObject, Governance, Bdd, base).
+It is a different graph from (a):
+  * A function may call a helper that is NOT an artifact
+    edge. Example: bddEquivalence calls parseGates and
+    parseGate (payload parsing helpers); parseGates calls
+    parseGate and digitsToInt. None of those is an
+    artifact edge S1..S12; they are implementation
+    helpers inside stage S7.
+  * An artifact edge does NOT imply a direct function
+    call. Example: the edge S9 (Quantum -> Linear) is
+    realised by linearCheck, which calls artifactPayload,
+    computeContentSeal, allocate, lookupRecord and
+    requireLive; the edge itself is a type-level fact
+    (Edge 'Quantum 'Linear), not a single call.
+  * The call graph includes the reused libraries:
+    wormSeal calls OmegaSeal.sealStage, which calls
+    Sha256.sha256Hex, which calls sha256Bytes, which
+    calls chunksOf (recursive) and foldl' compress
+    (which calls schedule, whose local go is recursive);
+    linearCheck calls LinearObject.lookupRecord
+    (recursive over the registry); agentGovernance calls
+    Governance.registerAgent/castVote, which call
+    lookupAgent (recursive over the agent registry).
+    These library calls are function-call dependencies,
+    not artifact edges.
+  * The call graph's acyclicity is a SEPARATE claim from
+    the artifact DAG's acyclicity. The artifact DAG is
+    acyclic by the rank invariant (above). The call graph
+    is acyclic as established by the audit in 12.5
+    (tsort produces a full topological order, no cycle).
+    The rank invariant does NOT by itself prove the call
+    graph acyclic, and this section does not claim it
+    does.
+
+12.5 Recursion audit — three separate audits (user item 5)
+-------------------------------------------------------------
+Method (all three): source-level audit of the NEW Omega
+modules. Scripts kept in the workspace:
+omega-audit-direct.awk (direct recursion) and
+omega-callgraph2.awk + /tmp/omega-names2.txt (call graph).
+Method recorded here; the scripts are the method, not a
+black box. The direct audit finds top-level definitions,
+extracts each definition body span (including the RHS on
+the definition line itself), strips -- comments, "..."
+strings and {- ... -} Liquid annotations, and checks
+whether the function's own name appears as a whole word
+in its own body. The call-graph audit extracts, for each
+top-level function, which other top-level Omega functions
+it calls, then checks the resulting graph with tsort
+(topological sort; a cycle is reported as an error) and
+an explicit 2-cycle check. Local where/let helpers were
+checked separately by grep. Base library combinators
+(map, filter, length, foldl', zipWith, and, drop) are
+recursive in base itself; that is the standard library,
+not Omega code, and is noted, not counted as Omega
+recursion.
+
+(a) DIRECT RECURSION. Audited modules (7): OmegaNonRecursive,
+OmegaRank, OmegaSeal, OmegaCompiler, OmegaDriver,
+OmegaFalseClaims, Sha256KatDriver. (The last two are new
+in this completion turn; the original five were
+re-audited with the fixed script, which now also checks
+the RHS on the definition line itself.)
+  DIRECT_RECURSIVE_CALLS=0. No top-level function in any
+  of the seven new modules calls itself by name.
+  Local where/let helpers: links (OmegaSeal.verifyChain),
+  toSpace (OmegaCompiler.parseGates), step
+  (OmegaCompiler.digitsToInt) — none calls itself; there
+  is no `go` helper anywhere (the recursive `go` in the
+  first OmegaSeal.verifyChain was removed in the rewrite
+  to library combinators).
+  REUSED functions the Omega code calls that ARE directly
+  recursive (separate from the new modules; they are the
+  transitive closure, not Omega code):
+    Sha256.chunksOf — recursive (h : chunksOf n t).
+    Sha256.schedule's local go — recursive (go ... (i+1)).
+    LinearObject.lookupRecord / replaceRecord /
+      removeRecord — recursive over the registry list.
+    Governance.lookupAgent — recursive over the agent
+      registry.
+    Bdd.evaluate — recursive over BDD nodes; NOT called
+      by OmegaCompiler (bddEquivalence calls only
+      Bdd.gateToBdd, a non-recursive case), so it is not
+      in the Omega transitive closure, but it is recorded
+      here for completeness.
+  Therefore the new modules define no directly-recursive
+  function, but the transitive closure IS directly
+  recursive through the reused SHA-256, registry, and
+  governance list utilities.
+
+(b) MUTUAL RECURSION. Call graph extracted for the seven
+new modules (module-qualified callers; 84 nodes).
+Edges include, among others:
+  compileOmega -> all 12 stage functions (simdField,
+    polynomial, resonanceWord, primeMask, boundaryLattice,
+    pirtmCompile, bddEquivalence, quantumLayer, linearCheck,
+    wormSeal, agentGovernance, paperExport);
+  accepts -> verdictList -> bit; exhaustiveCount -> accepts;
+  verifyChain -> verifySeal -> encodeRecord -> encodeField;
+  sealStage -> encodeRecord; parseGates -> parseGate ->
+    digitsToInt; linearCheck/wormSeal/agentGovernance ->
+    their helpers and constants; main -> (the checks);
+  stageSimdField -> simdField (and the other stage* values
+    -> their stage functions); testChain -> genesisSeal,
+    sealStage, testWorldDigest.
+  tsort on the full edge set exits 0 with no error and
+  produces a topological order of all 84 nodes: the graph
+  is acyclic. The explicit 2-cycle check (f->g AND g->f)
+  finds none.
+  MUTUAL_RECURSIVE_COMPONENTS=0. No strongly-connected
+  component of size >= 2 exists among the new modules'
+  functions. In particular: the stage functions do not
+  call compileOmega back; accepts does not call
+  exhaustiveCount back; verifySeal does not call
+  verifyChain back; parseGate does not call parseGates
+  back; the predicates (stageOK, omegaCore, omegaRelease,
+  edgeOK) do not call the controls/claims that call them.
+  Caveat: this audit covers the NEW Omega modules and
+  their calls into the named reused functions. It does
+  NOT cover mutual recursion inside the reused libraries
+  themselves (Sha256, LinearObject, Governance, Bdd) or
+  the wider codebase; a whole-stack indirect-recursion
+  audit remains OUTSTANDING (see section 7 of the
+  original evidence, unchanged).
+
+(c) RECURSIVE PROOF COMPOSITION. No Liquid refinement in
+the new modules is established by induction or by a
+recursive lemma. The OmegaNonRecursive refinements are
+direct Boolean equalities (stageOK: v <=> executed &&
+verified && sealed; omegaCore: v <=> the 11-way
+conjunction; omegaRelease: v <=> core && paper). The
+OmegaRank refinements are direct integer comparisons
+(edgeOK: v <=> source < target; Rank: 0 <= v <= 12).
+Each is discharged by the SMT solver from the
+definition alone; no lemma calls itself and no induction
+principle is invoked. The five existing controls and the
+five new false claims are the same kind of direct
+equality/comparison assertion, not inductive proofs.
+  The exhaustive 4096 test is NOT recursive proof
+  composition. It is a bounded finite enumeration:
+  exhaustiveCount = length (filter accepts [0..4095]),
+  where accepts extracts the 12 verdict bits with
+  integer division/remainder (bit n k) and feeds them
+  through omegaRelease (omegaCore + paper). The driver
+  defines NO recursive helper to generate the
+  combinations; the enumeration is over the finite list
+  [0..4095] using the library functions filter and
+  length (which are recursive in base itself — the
+  standard-library caveat from (a), not Omega
+  recursion). A finite enumeration proves the predicate
+  only for the 4096 cases enumerated; it is not an
+  inductive proof of a general statement, and it is not
+  claimed to be one.
+
+  No blanket "the code is non-recursive" claim is made.
+  The three audits are separate: direct recursion 0 in
+  the new modules (transitive closure recursive via
+  reused list utilities); mutual recursion 0 components
+  in the new modules; recursive proof composition none
+  (no induction, no recursive lemma; the exhaustive test
+  is a bounded enumeration).
+
+12.6 Never promote an unavailable stage (user item 6)
+-------------------------------------------------------
+Re-verified by the driver in this turn (clean
+re-baseline, 21/21 PASS). Every unimplemented stage
+returns Left StageUnimplemented, never Right:
+  S1 simdField, S2 polynomial, S3 resonanceWord,
+  S4 primeMask, S5 boundaryLattice, S6 pirtmCompile,
+  S8 quantumLayer, S12 paperExport — all Left.
+compileOmega stops at the first Left, which is S1
+(driver check "compileOmega stops at S1 (simdField
+unimplemented)" PASS; the returned Left carries
+"simdField" in its message). No Right (success) is
+produced for a stage that has no implementation.
+NATIVE_STAGES_EXECUTED=S7,S9,S10,S11 (each actually ran
+and returned Right in the driver, in isolation):
+  S7 bddEquivalence (Boolean gates lower to a BDD; the
+    non-Boolean and empty-sequence negatives are also
+    rejected);
+  S9 linearCheck (ownership check passes);
+  S10 wormSeal (seal produced and verified);
+  S11 agentGovernance (governor vote accepted).
+  S9 -> S10 -> S11 are chained for real (consecutive and
+  wired); S7 is tested alone because S8 is unimplemented.
+NATIVE_STAGES_OUTSTANDING=S1,S2,S3,S4,S5,S6,S8,S12.
+No promotion bug was found: no unimplemented stage
+returned Right. If one had, it would have been reported
+here as a failure; none was.
+
+12.7 Smalltalk native execution (user item 7)
+-----------------------------------------------
+CORRECTION TO THE COMPLETION BRIEF: the brief for this
+turn recorded SMALLTALK_NATIVE_EXECUTION=NOT_RUN, on the
+premise that no authentic Smalltalk runtime had yet
+executed snakltalk.st / snakltalk-vortex.st /
+snakltalk-test.st (GNU Smalltalk installed but the files
+in a fileout format it does not accept; the Pharo loader
+hit a bug). That premise is SUPERSEDED. The main chat
+executed SNAKLTALK under GNU Smalltalk 3.2.5 on
+2026-12-30 21:00 PST, after the brief was written.
+Verified in this turn from the evidence file and the
+rerun log (not taken on trust from the summary):
+  Evidence: sedp-006-execution/errant-ggml/
+    SNAKLTALK-GST-EXECUTION-2026-12-30.md
+  Rerun log: /tmp/gst-verify-rerun.log, which ends
+    "SNAKLTALK_CHECKS: 38/38" (all checks PASS, exit 0).
+  Loader: errant-ggml/snakltalk-gst-loader.st, which
+    converts the Squeak-style `Class >> method` sources
+    to GST `methodsFor` chunks in /tmp and files them
+    in (97 + 74 methods). The supplied snakltalk.st
+    stayed byte-for-byte (SHA-256 80f38db7...034a);
+    fixes were only in Bot's files.
+  SHA256 verified against `sha256sum` for 23 input
+    lengths (0-1000 bytes), all match. VortexAgent cycle
+    verified: #continue, #continue, #deadlock. Checkpoint
+    verified: all 10 fields, imageHash d68beb20...99a4
+    == sha256sum of the saved image
+    vortex-agent-2-epoch-1.im (exact match).
+  SMALLTALK_NATIVE_EXECUTION=EXECUTED 38/38 PASS, exit 0
+  (GNU Smalltalk 3.2.5, main chat, 2026-12-30 21:00 PST).
+  Image restore is UNRUN (gst -I timed out at 150 s
+  reading stdin; not claimed).
+The obligation is therefore discharged as EXECUTED (38/38),
+not preserved as NOT_RUN. It is recorded here with the
+supersession stated, not silently overwritten: the brief's
+NOT_RUN was true when written and is no longer true.
+No Smalltalk work was done in THIS completion turn; the
+execution is the main chat's, verified here from its
+evidence and log.
+
+12.8 Do not conflate (user item 9)
+-------------------------------------
+(i) THEOREM VERIFICATION: Liquid SAFE on
+OmegaNonRecursive (3 constraints) and OmegaRank
+(14 constraints) verifies the ACCEPTANCE LOGIC — the
+stageOK equivalence, the 11-way omegaCore conjunction,
+the omegaRelease conjunction, and the rank/edgeOK
+invariant. That is what is established, and it is
+established by actual Liquid runs in this turn.
+(ii) FULL PIPELINE VERIFICATION: compileOmega end-to-end
+does NOT run. It stops at S1 (simdField unimplemented);
+8 of 12 stages are Left (unimplemented). The wired
+stages (S7, S9, S10, S11) are verified in isolation
+only. The exhaustive 4096 test verifies the acceptance
+PREDICATE over all Boolean combinations; it does not
+verify that the pipeline produces those verdicts from
+real stage executions, because 8 stages have no
+implementation to execute.
+These two are different claims and are kept separate.
+The seven predicates keep their previous status
+(Typed PARTIAL, Acyclic ESTABLISHED for the declared
+graph only, Deterministic PARTIAL, Linear PARTIAL,
+Verified PARTIAL, Sealed PARTIAL, Governed PARTIAL);
+no run in this turn changed any of them. In particular
+the SHA-256 KAT (4/4) establishes the SHA-256
+IMPLEMENTATION against published vectors; it does not
+upgrade Sealed(A) to ESTABLISHED, because end-to-end
+sealing and world-image restorability remain
+outstanding. The GADT negatives (9 rejected) and the
+false-claim rejections (5/5 UNSAFE) establish that the
+declared graph and the verifier reject bad inputs; they
+do not establish that the pipeline runs end-to-end.
+
+12.9 Files added/changed in this completion turn
+--------------------------------------------------
+  OmegaGadtNeg1.hs .. OmegaGadtNeg6.hs (new, 6 files)
+      six additional invalid GADT compositions, each in
+      its own file (see 12.1).
+  OmegaFalseClaims.hs (new)
+      five deliberately false refinement claims + one
+      true control (see 12.2).
+  Sha256KatDriver.hs (new)
+      four NIST/FIPS 180-4 SHA-256 known-answer tests
+      (see 12.3).
+  omega-audit-direct.awk (new)
+      direct-recursion audit script (see 12.5a).
+  omega-callgraph2.awk (new)
+      call-graph extraction script (see 12.5b).
+  verify.sh (updated)
+      steps 6 (six GADT negatives), 7 (false claims),
+      8 (SHA-256 KAT). Exits 0 only if every check
+      produces its expected outcome, including the
+      deliberately-invalid/false cases being correctly
+      rejected. Verified: full run from a clean build
+      exits 0 ("OMEGA VERIFY: ALL PASS").
+  OMEGA-ACCEPTANCE-THEOREM-2026-12-30.txt (this file)
+      this completion section appended; the original
+      verified results above were not rewritten.
+  build/ (regenerated by verify.sh; now also contains
+      sha256-kat and the six negative-control .hi/.o
+      attempts, which GHC correctly refuses to produce
+      as successful objects).
+
+12.10 Completion limitations (do not overclaim)
+--------------------------------------------------
+  * The acceptance LOGIC is verified (Liquid SAFE); the
+    TRUTH of the evidence fed into it is not.
+  * compileOmega does NOT run end-to-end (stops at S1).
+  * The GADT/Liquid constraints apply to the DECLARED
+    stage graph. The new modules define no recursive
+    function, but they call reused implementations that
+    recurse (Sha256 chunksOf/schedule-go, LinearObject
+    registry lookup, Governance agent lookup). A
+    whole-stack indirect-recursion audit is OUTSTANDING.
+  * The five existing negative controls are LIQUID: SAFE
+    (the bad cases ARE rejected); the five NEW false
+    claims are LIQUID: UNSAFE (5/5 rejected). These are
+    different sets; do not conflate them.
+  * A seal hash alone cannot restore the world. The
+    world image digest is bound, but the image must be
+    retained/recoverable separately.
+  * The Smalltalk execution (38/38) is the main chat's
+    work, verified here from its evidence and log; the
+    image restore is UNRUN.
+  * Omega = TRUST AND CODE is a declaration, not a
+    verified theorem.
+  * DEADLOCK is NOT lifted. No acceptance is declared.
+  * No Python was used. No new dependencies. No repo
+    edits, no push, no merge.
+
+================================================================
+END OF COMPLETION EVIDENCE. ACCEPTANCE_STATUS=DEADLOCK.
+================================================================

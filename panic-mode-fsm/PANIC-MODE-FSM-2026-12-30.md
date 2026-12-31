@@ -14,9 +14,14 @@ No Python. No new dependencies.
 - Originals:
   - `repo/smalltalk/StateMachine.st` — 124 lines
   - `repo/quipper/StateMachine.hs` — 119 lines
-- License: Functional Source License v1.1 (FSL-1.1) + Sovereign Source
-  License v1.0 (SnapKittyWest / Ahmad Ali Parr, Bel Esprit D'Accord
-  Irrevocable Trust). Files: `repo/LICENSE`, `repo/dual-license`.
+- License of the SOURCE (HISTORICAL — OBSOLETE, see "License
+  verification" and "Final consolidation"): Functional Source License
+  v1.1 (FSL-1.1) + Sovereign Source License v1.0 (SnapKittyWest /
+  Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust). Files:
+  `repo/LICENSE`, `repo/dual-license`. The CURRENT authorized
+  distribution framework is GNU AGPL v3 + SNAPKITTY OPAQUE SOURCE
+  LICENSE v1.0 (Ahmad's licensing authority correction, 2026-12-30
+  22:24 PST). The historical combination is recorded, not active.
 
 ## Port (workspace files)
 
@@ -43,13 +48,23 @@ No Python. No new dependencies.
 - `PanicRefinementCheck.hs` — execution check connecting the
   Liquid-proved restructured drain to the actual `drain`
 - `verify-liquid.sh` — runs both Liquid checks, the driver, and the
-  refinement check; exit 0 only on full pass
-- `LICENSE-FSL-1.1` — verbatim copy of the source FSL-1.1 license
-  text (see "License verification" below)
-- `LICENSE-SOVEREIGN-1.0` — cover statement + verbatim copy of the
-  source Sovereign Source License v1.0 text
-- `NOTICE` — required Sovereign Source License v1.0 section 1
-  notice, verbatim, plus copyright holders and attribution chain
+  refinement check; exit 0 only on full pass. Toolchain paths are
+  configurable by environment variable (`PANIC_LIQUID_BIN`,
+  `PANIC_FIXPOINT_DIR`, `PANIC_GHC_BIN`, `PANIC_TMPDIR`,
+  `PANIC_LIB_DIR`); fail-closed when a required verifier is
+  unavailable (see "Final consolidation").
+- `LICENSE-AGPL-3.0.txt` — verbatim GNU Affero General Public
+  License v3 (current framework; see "Final consolidation" for the
+  source and the one-URL normalization)
+- `LICENSE-SNAPKITTY-OPAQUE-1.0` — verbatim SNAPKITTY OPAQUE SOURCE
+  LICENSE v1.0 (current framework; recovered from
+  SNAPKITTYWEST/sovereign-mimo-4b — see "Final consolidation")
+- HISTORICAL (removed from the PR tree in the final consolidation;
+  hashes preserved below): `LICENSE-FSL-1.1`,
+  `LICENSE-SOVEREIGN-1.0`, `NOTICE` — the obsolete FSL-1.1 +
+  Sovereign combination's files. Their content is preserved in the
+  record (this evidence file + the source repo's `LICENSE` /
+  `dual-license`), not deleted from the record.
 - `logs/GST-MISSING-2026-12-30.txt` — the earlier GST blocker note,
   superseded by the run above; retained in the workspace as the
   record of the blocker, NOT staged in the PR
@@ -72,24 +87,35 @@ Supplied spec (unchanged):
 - `repo/spec/transitions.md`:
   `266ce64cbf7b5a699b0d2458fe9d5f97384ee9dc9ba28e5743c1545a2e3222ad`
 
-Port files:
+Port files (hashes recomputed after the final consolidation,
+2026-12-30):
 
-- `StateMachine.hs` (updated: Liquid refinements + license header):
-  `a9fbb4122ca1b93614a7476f9b99eea72f26ba982e5dd16e51502f472c0cdd6a`
-- `PanicDriver.hs` (license header added):
-  `cf0fec2458a9340da3e2de7995b2c898e19b0e6f9110792f012ca03618b5d816`
-- `PanicRefinements.hs` (new):
-  `1ad4e787c1f91049ed0ba62bc9a85b4f412f22c1b9ace5d306c55b3df04ea719`
-- `PanicRefinementCheck.hs` (new):
-  `9ee28ed227a24a7fc4e73050f315e4194eb923d54b77481f547a5a5858fb6293`
-- `verify-liquid.sh` (new):
-  `f2b457674155664511ce69b50533e89a3eece7c8e3cf28a4bed81ec6f29b377d`
-- `LICENSE-FSL-1.1` (new; verbatim copy of `repo/LICENSE`):
-  `e8ecc2ad745f875ae13d71468022e9c214ef0ad7cc79e7f97cbc5a8e0390115e`
-- `LICENSE-SOVEREIGN-1.0` (new; cover + verbatim `repo/dual-license`):
-  `d0842fe0475ee324a120248dd9fd2bbc2aad3f889f51cdce8b43f27a838939ff`
-- `NOTICE` (new):
-  `1d301c0e67bfaa1decb20286902cf7c76ee1a5350df78f12655790ea661d56de`
+- `StateMachine.hs` (Liquid refinements + current-framework header):
+  `4f1108b2ab17f2bc5da03cfd194ffb91996b426acbc621e955d68476daa98a28`
+- `PanicDriver.hs` (current-framework header):
+  `7055934f5fd2dbffc5028c7509f3d18e32b8a6fcd017b274582ee40029f458f8`
+- `PanicRefinements.hs` (current-framework header):
+  `3f7172bec451abf18e6f9b16c1d1f5107d57330fcddce6b1ebbe40d12f92edba`
+- `PanicRefinementCheck.hs` (current-framework header):
+  `a9e54fdcd205ff1fe10fa4dbc4c71f2f00fac651e00dc14f38ae9dd89ca86a8a`
+- `verify-liquid.sh` (configurable toolchain paths + fail-closed +
+  current-framework header):
+  `ffb86a76193558304080564e496b803565cca3f5537a10d103be75932de6cc73`
+- `LICENSE-AGPL-3.0.txt` (verbatim AGPLv3; see "Final consolidation"
+  for the source and the one-URL normalization):
+  `86c25dae3a5652669f8e8f947ace44298bac902668949f0e51ae4098850355b5`
+- `LICENSE-SNAPKITTY-OPAQUE-1.0` (verbatim Opaque v1.0; recovered
+  from SNAPKITTYWEST/sovereign-mimo-4b):
+  `a5b98026f59c9ac59acec6dac2e1f5e741295b505a4acb551ad04c7f78bd0b23`
+- HISTORICAL — removed from the PR tree in the final consolidation
+  (obsolete FSL-1.1 + Sovereign combination; hashes preserved):
+  - `LICENSE-FSL-1.1` (was a verbatim copy of `repo/LICENSE`):
+    `e8ecc2ad745f875ae13d71468022e9c214ef0ad7cc79e7f97cbc5a8e0390115e`
+  - `LICENSE-SOVEREIGN-1.0` (was a cover + verbatim
+    `repo/dual-license`):
+    `d0842fe0475ee324a120248dd9fd2bbc2aad3f889f51cdce8b43f27a838939ff`
+  - `NOTICE` (was the Sovereign §1 verbatim notice):
+    `1d301c0e67bfaa1decb20286902cf7c76ee1a5350df78f12655790ea661d56de`
 - `build.sh`:
   `a85afc8efb43cdf82f67864d867f8f312eae0e54f6180b2444678ce9a3be4338`
 - `PORT-NOTES-2026-12-30.md`:
@@ -99,10 +125,10 @@ Port files:
 - `logs/GST-MISSING-2026-12-30.txt`:
   `dde19ec397918474c465cfa55412b2e83a1ae6210b6115170d139655aeae965e`
   (superseded blocker note; workspace record only)
-- `panic-gst-loader.st` (license header added):
-  `863b3da1d376249f77d158252adc7c92d829fb4817134d5beef86aa21539bdb2`
-- `panic-gst-test.st` (license header added):
-  `61231381e7d2f6090ed2c5771caa70999d3836f511afd7afedc568a68861051a`
+- `panic-gst-loader.st` (current-framework header):
+  `559963500102b9e02980a84ff95a1468b602dba509bf69d9a23a2e04b5b9cb7c`
+- `panic-gst-test.st` (current-framework header):
+  `f319a130ffcb2521f5648446e1d90740e4de6e577ed59290158c112794d0dbf0`
 - `logs/panic-gst-run-2026-12-30.log`:
   `f20bc288430c2fbe55cb9e2dffd6db8dde713f0c62ad0c6420dadaa97c71a626`
 
@@ -424,7 +450,22 @@ step/drain pair is not Liquid-checked; it is bounded by
 execution (the driver + refinement check exercise drains to
 completion).
 
-## License verification (pre-merge work, 2026-12-30)
+## License verification — HISTORICAL (obsolete combination, 2026-12-30)
+
+**This section is the record of the OBSOLETE licensing combination
+(FSL-1.1 + Sovereign Source License v1.0). It is preserved as
+history, not as the active terms.** Ahmad's licensing authority
+correction (2026-12-30 22:24 PST) supersedes it: the current
+framework is GNU AGPL v3 + SNAPKITTY OPAQUE SOURCE LICENSE v1.0
+(see "Current licensing framework" below and "Final
+consolidation"). The three license files this section added
+(`LICENSE-FSL-1.1`, `LICENSE-SOVEREIGN-1.0`, `NOTICE`) were
+removed from the PR tree in the final consolidation; their
+SHA-256s are preserved in the SHA-256 section above. The three
+ambiguities this section flagged for Ahmad's call (Sovereign §1
+colocated notice vs in-file notice; both-licenses vs either/or;
+§§2–3 public-PR scope) are SUPERSEDED by the correction — they
+concerned the obsolete combination and are not decided here.
 
 Source licenses read from the read-only clone
 (`repo/LICENSE`, `repo/dual-license`, `repo/README.md`).
@@ -453,8 +494,189 @@ both; the strictest reading (satisfy both) is applied.
 Supplied files were NOT altered: `smalltalk/StateMachine.st`
 SHA-256 `bff35011…03ef` and `spec/transitions.md` SHA-256
 `266ce64c…2ad` are unchanged (byte-identical to the pinned
-source). License files added: `LICENSE-FSL-1.1`,
-`LICENSE-SOVEREIGN-1.0`, `NOTICE`.
+source). License files added by this (now historical) work:
+`LICENSE-FSL-1.1`, `LICENSE-SOVEREIGN-1.0`, `NOTICE` — all three
+removed from the PR tree in the final consolidation (see above).
+
+## Current licensing framework (AGPLv3 + SNAPKITTY OPAQUE)
+
+Ahmad's licensing authority correction (2026-12-30 22:24 PST):
+the historical custom FSL + Sovereign Source License combination
+is obsolete. The current licensing framework is **GNU AGPL v3 +
+SNAPKITTY OPAQUE SOURCE LICENSE v1.0**. No license text below
+was invented, paraphrased, or generated; both texts were
+recovered verbatim from authoritative sources.
+
+### SNAPKITTY OPAQUE SOURCE LICENSE v1.0 — recovered verbatim
+
+- Authoritative source: GitHub repo
+  `SNAPKITTYWEST/sovereign-mimo-4b`
+  (https://github.com/SNAPKITTYWEST/sovereign-mimo-4b), HEAD
+  commit `bc634aecbc8b1b7abb0afda8afba4de96702a1cc`, file
+  `**SNAPKITTY OPAQUE SOURCE LICENSE v1.0**` (the filename
+  literally begins and ends with `**`; blob
+  `cdbab708e88599dfad8e0220974bf44493c37891`).
+- Size 19,920 bytes; SHA-256
+  `a5b98026f59c9ac59acec6dac2e1f5e741295b505a4acb551ad04c7f78bd0b23`.
+  The file is staged in the PR as `LICENSE-SNAPKITTY-OPAQUE-1.0`
+  (same bytes; the PR filename drops the literal `**` markers,
+  which are glob-hostile — the source filename is recorded here).
+- The Hugging Face dataset `Snapkitty/sovereign-mimo-4b` (which
+  states "Source: github.com/SNAPKITTYWEST/sovereign-mimo-4b")
+  lists the same file at 19.9 kB — corroboration only; the GitHub
+  repo is the authority.
+- The pinned panic-mode-fsm repo (302a51d1) does NOT contain the
+  Opaque text (grep finds no "opaque" there); its LICENSE /
+  dual-license are the obsolete historical combination.
+- The Opaque text's own closing line (verbatim): "This document
+  is a custom draft and should be reviewed for
+  jurisdiction-specific enforceability before being used as the
+  governing license for a distributed project." — see the
+  rights-holder flags below.
+- The repo's `LICENSE` file (474 bytes, SHA-256
+  `e0375bf8e8a85621867de27c7cef6b1d7b2f6509a64eae2da999b67b66723e8e`)
+  is a separate Sovereign Source License v1.0 header (tri-license
+  AGPL-3.0 / BSL-1.1 / MIT pointer); it is NOT the Opaque text
+  and is not staged in the PR.
+
+### GNU AGPL v3 — source and one normalization
+
+- The destination repo root's `LICENSE-AGPL-3.0.txt` (9,349
+  bytes, SHA-256
+  `f08288306f4aa091cd38acab8c41173bae0e3d80058d3e0b154527cf234706db`)
+  is ABRIDGED, not the full AGPLv3 text: it contains the
+  preamble + sections 0–3 only, then the line "[Full AGPLv3 text
+  continues. For the complete license, see
+  https://www.gnu.org/licenses/agpl-3.0.txt ]" and a
+  dual-license closing line. It does NOT contain section 7 — the
+  section the audit turns on. It was therefore NOT used as the
+  PR's AGPLv3 text.
+- The PR's `LICENSE-AGPL-3.0.txt` is the full canonical AGPLv3
+  text (661 lines, 34,521 bytes, SHA-256
+  `86c25dae3a5652669f8e8f947ace44298bac902668949f0e51ae4098850355b5`),
+  taken from the `LICENSE` file of the Mastodon repository
+  (`mastodon/mastodon`, HEAD `aa681189f3ef03f319cdb8674c3bdb623f6da4f1`,
+  blob `dba13ed2ddf783ee8118c6a581dbf75305f816a3`, original SHA-256
+  `57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6`,
+  34,520 bytes), verified against the canonical text at
+  https://www.gnu.org/licenses/agpl-3.0.txt (read in full) and
+  against the in-repo abridged file's verbatim opening.
+- ONE normalization, recorded here (not hidden): the mastodon
+  copy's copyright line reads `<http://fsf.org/>`; the current
+  canonical text (gnu.org, and the in-repo file's own verbatim
+  opening) reads `<https://fsf.org/>`. Exactly one line was
+  changed (http → https in that URL) to match the current
+  canonical text; every other byte is the mastodon source
+  verbatim (verified: the only diff between the mastodon file
+  and the staged file is that one line). The `www.gnu.org`
+  URL in the "How to Apply" section was left as `http://` (as
+  in the source; no canonical witness for a change there).
+- The repo root's `LICENSE` file (8,914 bytes) is an ABRIDGED
+  rendering of the Opaque text, not the full canonical text:
+  English section verbatim; Chinese section with two character
+  corruptions (§9 拓撲→拓擒, 削弱→剔弱) and truncated at §12
+  ("來源識別..." + a "[Full text continues...]" placeholder);
+  NO Arabic section and NO boolean model. Recorded here; the PR
+  stages the full canonical Opaque text, not the root file.
+
+### Opaque §2 requirements — how the PR satisfies them
+
+The Opaque text has no separate NOTICE-file requirement. Its
+§2 requires every redistribution / derivative to preserve: the
+copyright notice; this license; the original repository or
+artifact identifier; applicable provenance information;
+attribution to the original author or Licensor. The PR satisfies
+these by: the Opaque text itself (`LICENSE-SNAPKITTY-OPAQUE-1.0`,
+which carries its own "Copyright © 2026 SnapKitty West" line);
+the AGPLv3 text (`LICENSE-AGPL-3.0.txt`); the uniform header in
+every derivative port file (copyright line, both license files
+named, provenance pointer to this evidence file); and this
+evidence file (source + pinned head + SHA-256s + attribution
+chain). The supplied files are NOT altered and are NOT
+relicensed (see below).
+
+### AGPLv3 section 7 audit — term by term
+
+AGPLv3 §7 permits "additional permissions" and the six listed
+additional-term kinds in §7(a)–(f) (warranty/liability
+disclaimer; preservation of reasonable legal notices / author
+attributions; anti-misrepresentation / modified-version marking;
+publicity-name limits; trademark non-grant; indemnification).
+"All other non-permissive additional terms are considered
+'further restrictions' within the meaning of section 10" —
+and §10 forbids imposing any further restriction on the
+exercise of the rights AGPLv3 grants. §7 also provides that if
+the Program as received contains a notice that it is governed
+by this License along with a further-restriction term, the
+recipient may REMOVE that term. §12 provides that if the work
+cannot be conveyed so as to satisfy both this License and other
+obligations, it may not be conveyed at all.
+
+| Opaque term | Verdict against AGPLv3 §7 |
+|---|---|
+| §1 Grant — limited, NON-TRANSFERABLE; reproduction / modification only for INTERNAL research; experimental derivatives only; no general conveyance | FURTHER RESTRICTION. AGPLv3 §2 grants unlimited permission to run and to make/run/propagate, and §§4–5 grant conveyance of verbatim and modified versions (including for a price). Withholding conveyance and transfer conflicts with §10's automatic downstream licensing. |
+| §2 Attribution — preserve copyright notice, license, repo/artifact identifier, provenance, attribution | COMPATIBLE in part (§7(b): preservation of reasonable legal notices / author attributions). AMBIGUOUS in part: "original repository or artifact identifier" and "provenance information" go beyond §7(b)'s "reasonable legal notices or author attributions" — plausibly a §7(b) notice, plausibly a further restriction. Flagged. |
+| §3 Commercial boundary — commercial exploitation requires separate written authorization (sale, paid licensing, commercial embedding, paid service, monetized derivatives, commercial computation) | FURTHER RESTRICTION — the direct conflict. AGPLv3 §4 expressly permits charging any price for conveyed copies and offering support/warranty for a fee; nothing in AGPLv3 requires the licensor's separate written authorization for commercial use. |
+| §4 Research/security — permitted if not unauthorized commercial exploitation; conclusions must distinguish implemented behavior from conjecture | Inherits §3's restriction for commercial research. The conclusions-distinction rule is a conduct requirement on publications, not a restriction on the exercise of AGPL rights (not a §7 further restriction, but an extra obligation). Flagged as such. |
+| §5 Reverse engineering — permitted for interoperability / verification / security / reproducibility / academic purposes | COMPATIBLE (an additional permission; AGPLv3 does not restrict reverse engineering). The "no commercial reproduction" tail restates §3. |
+| §6 Derivative works — preserve attribution/provenance; do not misrepresent as original; identify material modifications | COMPATIBLE — within §7(b) and §7(c) (and AGPLv3 §5(a) already requires modification notices + date). The "provenance" element carries the same §2 ambiguity. |
+| §7 Automated systems — agent use permitted for research/evaluation only; no unauthorized commercial substitute | FURTHER RESTRICTION. AGPLv3 §2 places no restriction on who or what may run the Program. |
+| §8 Hardware — research implementations permitted; fabrication / commercial deployment / distribution require separate authorization where commercial | Research permission compatible; the commercial-authorization requirement inherits §3 (further restriction). |
+| §9 Crypto/math research — study/testing permitted; no representation that experimental crypto defeats established systems | COMPATIBLE (permission + a disclaimer statement, not a restriction on AGPL rights). |
+| §10 No patent grant — "No patent rights are granted except those expressly required by applicable law" | FURTHER RESTRICTION / direct conflict with AGPLv3 §11. §11 provides "Each contributor grants you a non-exclusive, worldwide, royalty-free patent license under the contributor's essential patent claims..." The Opaque term withholds the patent license §11 grants. |
+| §11 No trademark grant | COMPATIBLE — expressly permitted by §7(e) (declining to grant trademark rights). |
+| §12 Provenance — "should preserve" source id / version / commit id / hash / modification record / build info; removal must not falsely represent origin | COMPATIBLE as written ("should" is recommendatory; the anti-false-origin rule is within §7(c)). AMBIGUITY: the boolean model (§IV) makes PROVENANCE_VALID (all four fields preserved) a condition of DISTRIBUTION_VALID — stricter than the English "should". Internal inconsistency, flagged. |
+| §13 Termination — automatic on material violation; restoration at the Licensor's SOLE DISCRETION after cure | FURTHER RESTRICTION. AGPLv3 §8 provides automatic reinstatement (provisional unless the holder explicitly terminates; permanent if the holder fails to notify within 60 days; permanent on first-notice cure within 30 days). The Opaque's sole-discretion restoration withholds the recipient's §8 reinstatement right. |
+| §§14–15 Disclaimer / limitation of liability | COMPATIBLE — AGPLv3 §§15–16 are the same; §7(a) permits this. |
+| §16 No implied authorization (silence / publication / access ≠ commercial authorization) | COMPATIBLE (a statement, not a restriction on AGPL rights). |
+| §17 Conflict (English controls) | COMPATIBLE (a choice-of-language rule). |
+| §IV Boolean model — restates the same terms formally | Inherits the verdicts above (§3 commercial condition as a validity condition; provenance as a distribution condition). |
+
+**Audit conclusion — CONFLICT, flagged for rights-holder review,
+not resolved here.** The Opaque license contains multiple terms
+that are "further restrictions" under AGPLv3 §7 (§3 commercial
+bar, §1 non-transferable + withheld conveyance, §7 agent-use
+restriction, §10 withheld patent grant, §13 sole-discretion
+restoration). Satisfying the Opaque's commercial / patent /
+transfer / termination terms violates AGPLv3 §§7/10/11;
+satisfying AGPLv3's unrestricted conveyance, patent grant, and
+automatic reinstatement violates the Opaque §§3/10/13. Under
+§7 a recipient of an AGPLv3-governed work may REMOVE a
+further-restriction term, and under §12 the work may not be
+conveyed at all if both cannot be satisfied together. The two
+licenses as co-governing terms for the same work therefore
+conflict. Both texts are staged verbatim as Ahmad directed
+(the framework is AGPLv3 + Opaque); the conflict is flagged
+here for the rights holder, not resolved by this work.
+
+**Rights-holder review flags (open, not resolved):**
+1. The AGPLv3 §7 conflict above (further restrictions in the
+   Opaque terms vs AGPLv3 §§7/10/11; §12 non-conveyance
+   consequence).
+2. The Opaque text's own closing line: "This document is a
+   custom draft and should be reviewed for
+   jurisdiction-specific enforceability before being used as the
+   governing license for a distributed project." A public PR is
+   a distributed project; the text itself requires review before
+   such use.
+3. The repo root `LICENSE` file is an abridged, partially
+   corrupted rendering of the Opaque text (two Chinese character
+   corruptions; Arabic + boolean model absent). Whether the root
+   file should be replaced with the full canonical text is the
+   rights holder's call — this PR does not touch the repo root.
+4. The earlier "custom FSL text" flag is now HISTORICAL: the
+   FSL-1.1 + Sovereign combination is obsolete; no action on it
+   is needed unless the rights holder wants the historical
+   record reviewed.
+
+**Supplied files are NOT relicensed.** `smalltalk/StateMachine.st`
+(SHA-256 `bff35011…03ef`) and `spec/transitions.md` (SHA-256
+`266ce64c…2ad`) stay byte-for-byte; their historical license was
+FSL-1.1 + Sovereign (recorded above as historical) and no
+replacement header was inserted into them. Only the derivative
+port files' headers were updated to the current framework, as
+the Opaque §2 / AGPLv3 §5 notice requirements require. No
+third-party contribution was retroactively relicensed.
 
 ## Out of scope (recorded, not implemented)
 
@@ -463,6 +685,146 @@ The post-Anchor grammar production (`YAN STATE ANCHOR_BREATH ->
 `spec/transitions.md` and `repo/README.md`, not an FSM transition.
 The FSM has no such events and none were invented. No YAN /
 ATMANEPADA / ANCHOR_BREATH events exist in the port.
+
+## Final consolidation (2026-12-30)
+
+Ahmad's consolidation direction (2026-12-30 22:23 PST) as amended
+by the licensing authority correction (2026-12-30 22:24 PST).
+The verified FSM implementation is preserved; no computational
+semantics, refinement proof, or runtime behavior changed.
+
+### Architectural boundary (verbatim, Ahmad 2026-12-30 22:23 PST)
+
+OMEGA = ARTIFACT ACCEPTANCE
+PLUMBLINE = WORLD ALIGNMENT
+PANIC_FSM = WORLD RECOVERY
+VORTEX = SYMBOLIC EXECUTION
+
+`step` calls `drain` and `drain` invokes `step` through a fold
+— an indirect recursive call relationship (bounded in practice:
+the buffer holds no SYNC, so a drain cannot re-enter itself).
+That belongs in the persistent world controller, outside the
+nonrecursive Ω compiler DAG. Ω determines whether computation
+is lawful; the Plumbline FSM determines whether the world is
+stable enough to continue computing. The Ω compiler
+replacement stays in its separate worktree; no compiler
+dependency migration is mixed into this PR.
+
+### Licensing resolutions
+
+- The historical FSL-1.1 + Sovereign Source License combination
+  is OBSOLETE (licensing authority correction, 2026-12-30 22:24
+  PST). The current authorized distribution framework is GNU
+  AGPL v3 + SNAPKITTY OPAQUE SOURCE LICENSE v1.0.
+- The earlier either/or ambiguity is SUPERSEDED (it concerned
+  the obsolete combination). The earlier Sovereign §1 ambiguity
+  (colocated NOTICE vs in-file notice) is SUPERSEDED (the
+  Sovereign license is obsolete; the colocated NOTICE file was
+  removed with it). The supplied files were NOT altered.
+- The PR's active license files are now `LICENSE-AGPL-3.0.txt`
+  (verbatim AGPLv3) and `LICENSE-SNAPKITTY-OPAQUE-1.0` (verbatim
+  Opaque v1.0). The obsolete active files (`LICENSE-FSL-1.1`,
+  `LICENSE-SOVEREIGN-1.0`, `NOTICE`) were removed from the staged
+  tree; their hashes and content are preserved in this evidence
+  file (see the SHA-256 section and "License verification —
+  HISTORICAL"), not deleted from the record.
+- The Opaque text requires no separate NOTICE file; its §2
+  preservation duty is satisfied by the license files themselves
+  plus the uniform header in every derivative port file plus this
+  evidence file (see "Current licensing framework").
+- Rights-holder review flags (open, not resolved): (1) the
+  AGPLv3 §7 conflict (Opaque further restrictions vs AGPLv3
+  §§7/10/11; §12 non-conveyance consequence); (2) the Opaque
+  text's own "custom draft — review before use as the governing
+  license for a distributed project" line; (3) the repo root
+  `LICENSE` file is an abridged, partially corrupted rendering
+  of the Opaque text (this PR does not touch the repo root);
+  (4) the "custom FSL text" flag is now HISTORICAL (no action
+  unless the rights holder wants the historical record reviewed).
+- Do not independently relicense source; do not change
+  repository visibility. The supplied files are not relicensed.
+
+### Engineering
+
+- The Liquid refinements and ALL negative controls are
+  preserved: the false-bound UNSAFE control for bounded
+  recovery (`len v <= len buf - 1` → LIQUID: UNSAFE, exit 1)
+  and the 2 termination errors without `--no-termination`
+  (drain + step, zero refinement errors). No refinement was
+  weakened.
+- `verify-liquid.sh` now takes configurable toolchain paths:
+  `PANIC_LIQUID_BIN`, `PANIC_FIXPOINT_DIR`, `PANIC_GHC_BIN`,
+  `PANIC_TMPDIR`, `PANIC_LIB_DIR`, each with the current VM path
+  as the default. All Liquid flags are unchanged (`--ple
+  --no-termination` for `StateMachine.hs` only; `--ple` for
+  `PanicRefinements.hs`; the same `--ghc-option` flags; the same
+  expected verdicts: SAFE 451 constraints, SAFE 10 constraints,
+  driver 86/86, refinement check 15/15).
+- Fail-closed: the script checks `liquid`, `fixpoint`, `ghc`,
+  `z3`, and `build.sh` for existence/executability before
+  running anything; a missing verifier prints the missing
+  tool's name and exits non-zero. Negative control verified:
+  `PANIC_LIQUID_BIN=/nonexistent` exits non-zero with the
+  missing-tool message and no false PASS (see below).
+- Single-pass vs nested recovery termination, preserved
+  exactly: `drainSimBuffer` (single-pass, structural recursion)
+  is Liquid-verified for termination and the length bound; the
+  real `step`/`drain` pair's termination is NOT Liquid-checked
+  (bounded by execution). The scope difference (nested drain)
+  is pinned by the refinement check, not blurred.
+- FIFO preservation is NOT claimed formally: it is
+  execution-verified only (driver drain log order + GST 27/27
+  + refinement check 15/15). Liquid cannot state a subsequence
+  predicate in this setup (see "(c) FIFO preservation").
+
+### Verification from the actual PR head (fresh-clone baseline)
+
+Fresh clone of branch `panic-mode-fsm-pr6` at head `ce36e396`
+(`/tmp/panic-pr6-baseline`, HEAD verified by `git rev-parse`;
+2 commits on main `8b4eada0`; supplied files byte-identical:
+`bff35011…03ef`, `266ce64c…2ad`):
+- `verify-liquid.sh` CONTENT: ALL PASS (LIQUID SAFE 451 +
+  SAFE 10, driver 86/86, refinement check 15/15), exit 0 —
+  after a local `chmod +x` in the clone only (see the mode
+  finding below).
+- GST test: 27/27 PASS, exit 0 (`PANIC_CHECKS: 27/27`).
+- MODE FINDING (defect in the PR head as pushed): the two
+  scripts are mode 644 in the pushed blobs, so
+  `./verify-liquid.sh` from a fresh clone fails with
+  "Permission denied" (exit 126) and `./build.sh` would fail
+  the same way. The snapshot-push procedure records no file
+  modes ("without ... file modes" in the snapshot-push guide),
+  so the executable bit cannot be fixed through that push.
+  The push must restore mode 100755 on `build.sh` and
+  `verify-liquid.sh` by another mechanism, or the scripts must
+  be invoked via `sh`. Flagged here; not fixed by this work
+  (no push is made by this task).
+
+### Worktree re-runs after the consolidation (defaults + override + fail-closed + GST)
+
+All run from the worktree
+`~/workspace/ahmads-plumbline-panic-pr6/panic-mode-fsm` after
+staging (2026-12-30):
+- Defaults (`./verify-liquid.sh`): ALL PASS, exit 0 — LIQUID
+  SAFE (451 constraints), LIQUID SAFE (10 constraints), driver
+  86/86, refinement check 15/15.
+- Env-override (`PANIC_TMPDIR=/tmp/panic-tmpdir-override`):
+  ALL PASS, exit 0 — the same verdicts (SAFE 451, SAFE 10,
+  86/86, 15/15). The configurable path works without editing
+  the script.
+- Fail-closed negative control
+  (`PANIC_LIQUID_BIN=/nonexistent`): exit 1 with
+  "verify-liquid.sh: FAIL-CLOSED: required verifier
+  unavailable: liquid binary (/nonexistent; set
+  PANIC_LIQUID_BIN)" and no PASS reported (no "ALL PASS" in
+  the output).
+- GST re-run: 27/27 PASS, exit 0 (`PANIC_CHECKS: 27/27`).
+- Negative controls re-confirmed after the consolidation:
+  the false bound (`len v <= len buf - 1`) → LIQUID: UNSAFE,
+  exit 1 (the SAFE verdict is a real check). The 2 termination
+  errors without `--no-termination` are recorded in the
+  "Termination note" above (not re-run here — the flag is
+  unchanged and the code is unchanged except header comments).
 
 ## Report fields
 
@@ -491,12 +853,22 @@ ATMANEPADA / ANCHOR_BREATH events exist in the port.
   --no-termination; negative control UNSAFE). Real step/drain
   termination NOT Liquid-checked (--no-termination, mutual
   recursion in the world controller).
-- LICENSE_VERIFICATION: FSL-1.1 §5(a) + Sovereign §1 + §4 gaps
-  FIXED (`LICENSE-FSL-1.1`, `LICENSE-SOVEREIGN-1.0`, `NOTICE`,
-  port-file headers); supplied files unaltered. Ambiguities
-  needing Ahmad's call: Sovereign §1 colocated notice vs
-  in-file notice; both-licenses vs either/or; §§2–3 public-PR
-  scope.
+- LICENSE_VERIFICATION: HISTORICAL FSL-1.1 + Sovereign work
+  superseded (obsolete; files removed from the PR tree, hashes
+  preserved). CURRENT framework AGPLv3 + SNAPKITTY OPAQUE v1.0:
+  Opaque recovered verbatim from SNAPKITTYWEST/sovereign-mimo-4b
+  (`bc634aec`, SHA-256 `a5b98026…`); AGPLv3 full canonical text
+  (SHA-256 `86c25dae…`, one-URL normalization recorded); §7
+  audit finds a CONFLICT (Opaque further restrictions vs AGPLv3
+  §§7/10/11) FLAGGED for rights-holder review, not resolved;
+  supplied files unaltered and not relicensed.
+- FINAL_CONSOLIDATION: verify-liquid.sh configurable
+  (PANIC_* vars) + fail-closed (negative control verified);
+  Liquid refinements + negative controls preserved; single-pass
+  vs nested recovery distinction preserved; FIFO execution-only;
+  fresh-clone PR-head baseline ALL PASS (content) + GST 27/27;
+  PR-head mode defect found (scripts 644, exit 126 from a fresh
+  clone) — flagged, not fixable via snapshot push.
 - NEW_DEPENDENCIES: 0
 - ACCEPTANCE_STATUS: DEADLOCK
 

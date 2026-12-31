@@ -1,0 +1,26 @@
+=== FSM BOUNDARY AUDIT — SEPARATE, WORLD-CONTROLLER ONLY, NOT PART OF OMEGA DAG ACCOUNTING ===
+--- direct-recursion audit (omega-audit-direct.awk) on StateMachine.hs ---
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+nextState: non-recursive
+drain: non-recursive
+step: non-recursive
+runEvents: non-recursive
+--- call-graph edges involving step/drain/runEvents ---
+.drain -> step
+.step -> bufferLog
+.step -> definedTransition
+.step -> drain
+.step -> nextState
+.step -> transitionLog
+.runEvents -> step
+--- full FSM call-graph edge count ---
+16
+--- tsort on FSM call graph (a cycle is EXPECTED here: step<->drain) ---
+TSORT_EXIT=0

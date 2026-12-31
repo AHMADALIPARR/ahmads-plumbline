@@ -1,0 +1,15 @@
+=== FSM call graph, leading-dot artifact stripped (same nodes, no splitting) ===
+drain step
+step bufferLog
+step definedTransition
+step drain
+step nextState
+step transitionLog
+runEvents step
+--- tsort on cleaned FSM graph ---
+TSORT_EXIT=1
+tsort: -: input contains a loop:
+tsort: drain
+tsort: step
+--- same cleaning applied to the OMEGA NativeCompiler graph (control: still acyclic) ---
+TSORT_EXIT=0

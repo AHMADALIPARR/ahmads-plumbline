@@ -1,0 +1,80 @@
+SNAKLTALK GST loader: converting sources to GST methodsFor format
+"Global garbage collection... done"
+loader: converted snakltalk.st -> /tmp/snakltalk-gst.st (97 methods)
+loader: converted snakltalk-vortex.st -> /tmp/snakltalk-vortex-gst.st (75 methods)
+loader: filing in converted snakltalk.st
+Forth is the metal.
+Prolog is the law.
+Linear types are the vow.
+WORM is the memory.
+Objects are linear. Messages are capabilities. The image is WORM-sealed.
+Ω
+Ω
+loader: filing in converted snakltalk-vortex.st
+loader: LinearObject instance=4 class=0
+loader: KernelCap instance=10 class=0
+loader: Tensor instance=10 class=0
+loader: Seal instance=6 class=0
+loader: Verdict instance=3 class=2
+loader: WormChain instance=5 class=1
+loader: Expert instance=6 class=0
+loader: Router instance=5 class=0
+loader: Model instance=8 class=0
+loader: VortexAgent instance=37 class=0
+loader: VortexCivilization instance=10 class=1
+loader: SealedImage instance=5 class=4
+loader: TensorOps instance=0 class=11
+loader: MoEOps instance=0 class=4
+loader: ModelOps instance=0 class=8
+loader: SnaklCanonical instance=0 class=4
+loader: SHA256 instance=0 class=9
+loader: filing in snakltalk-test.st
+SNAKLTALK — vortex corrections test
+  PASS  SHA256 empty
+  PASS  SHA256 abc
+  PASS  SHA256 abc is 64 hex
+  PASS  Tensor seal = SHA256([2,3]|f32) = 4b101ed0...
+  PASS  Tensor size = 6
+  PASS  Tensor not consumed at alloc
+  PASS  WormChain length = 3
+  PASS  WormChain lastSeal = third seal
+  PASS  WormChain verify untampered
+  PASS  WormChain verify rejects tampered payload
+  PASS  cap authorizes observe
+  PASS  cap does not authorize sealState
+  PASS  execute observe with authorized cap
+  PASS  execute sealState with unauthorized cap rejected
+  PASS  execute with cap the agent does not hold rejected
+  PASS  addCapability: by the agent itself rejected
+  PASS  grant with disallowed operation rejected
+  PASS  grant to non-member rejected
+  PASS  vote for authorized proposal
+  PASS  vote against unauthorized proposal
+  PASS  civilization vote collects agent votes
+  PASS  matmul [2,3]x[3,4] -> [2,4]
+  PASS  matmul incompatible inner dims rejected
+  PASS  sealTensor returns evidence
+  PASS  verifySeal accepts the real seal
+  PASS  verifySeal rejects a forged seal
+"Global garbage collection... done"
+"Global garbage collection... done, heap grown"
+"Global garbage collection... done, heap grown"
+"Global garbage collection... done, heap grown"
+  PASS  inference cycle 1 continues
+"Global garbage collection... done"
+"Global garbage collection... done, heap compacted"
+  PASS  inference cycle 2 continues
+  PASS  inference cycle 3 completes (goals exhausted)
+"Global garbage collection... done"
+"Global garbage collection... done, heap compacted"
+  PASS  checkpoint has worldImage
+  PASS  checkpoint imageHash is 64 hex
+  PASS  checkpoint agentIdentity
+  PASS  checkpoint worldEpoch = 1
+  PASS  checkpoint outstandingGoals = 0
+  PASS  checkpoint outstandingDebt = 156
+  PASS  checkpoint previousSeal is 64 hex
+  PASS  checkpoint reasoningTrace non-empty
+  PASS  checkpoint executionEvidence non-empty
+SNAKLTALK_CHECKS: 38/38
+== snakltalk test: DONE ==
