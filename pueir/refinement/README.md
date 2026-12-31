@@ -152,9 +152,10 @@ Int overflow; no overflow claim is made for unbounded n).
 
 ## Protocol violations (cumulative)
 
-CUMULATIVE_PROTOCOL_VIOLATIONS=4. The two historical events
+CUMULATIVE_PROTOCOL_VIOLATIONS=5. The two historical events
 (Dex driver modification, PUEIR-007 test-file modification)
-plus two utility `python3 -c` JSON-parsing invocations made
-during this PUEIR-009 consolidation turn. No Python is used
-for the engineering work in this consolidation. Historical
-debt is not reset.
+plus three utility `python3 -c` JSON-parsing invocations made
+during this PUEIR-009 consolidation turn (two while reading
+the connector tool list/schema, one while JSON-encoding the
+PR body). No Python is used for the engineering work in this
+consolidation. Historical debt is not reset.
