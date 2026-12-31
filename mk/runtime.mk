@@ -37,3 +37,8 @@ check-orchestrator-resonance:
 check-entropy-generations:
 	@test -n "$(ENTROPY_GENERATION_OUT)" || { echo "set ENTROPY_GENERATION_OUT to a new directory"; exit 1; }
 	sh runtime/orchestrator/resonance/generation/check.sh "$(ENTROPY_GENERATION_OUT)"
+
+.PHONY: check-deed-contract
+check-deed-contract:
+	@test -n "$(DEED_OUT)" || { echo "set DEED_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/resonance/deed/check.sh "$(DEED_OUT)"

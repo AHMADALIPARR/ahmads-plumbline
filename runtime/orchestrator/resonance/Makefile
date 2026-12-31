@@ -1,7 +1,7 @@
 CC ?= cc
 CFLAGS ?= -O2
 BASE = -std=c99 -Wall -Wextra -Werror -pedantic -I.
-SRC = sovereign_orchestrator.c narray.c generation/cooling.c crypto/sha256.c crypto/vendor/monocypher.c crypto/vendor/monocypher-ed25519.c
+SRC = sovereign_orchestrator.c narray.c deed/deed.c generation/cooling.c crypto/sha256.c crypto/vendor/monocypher.c crypto/vendor/monocypher-ed25519.c
 BUILD ?= build
 LEAN ?= lean
 .PHONY: all debug verify test lean-verify clean replay
