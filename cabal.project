@@ -1,8 +1,2 @@
 packages: .
-          vendor/quipper-utils
-
--- quipper-utils is vendored (patched for GHC >= 8.10 TH.TupE);
--- see vendor/quipper-utils/PATCH-NOTE.md.
--- QuickCheck 2.19+ uses MkSolo (base >= 4.18) and does not build
--- on GHC 8.10.7; pin the last 8.10-compatible release.
-constraints: QuickCheck ==2.14.2
+active-repositories: :none

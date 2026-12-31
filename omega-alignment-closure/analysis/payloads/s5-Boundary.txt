@@ -1,0 +1,1 @@
+boundary:v1|seed=31,255|anchor=3|orbit=2047|total=12288|orbits=[2048,2048,2048,2048,2048,2048]|free=true

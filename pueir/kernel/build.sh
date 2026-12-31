@@ -5,7 +5,7 @@
 # Hackage, no downloads.
 set -e
 cd "$(dirname "$0")"
-GHC="${GHC:-$HOME/.ghcup/ghc/8.10.7/bin/ghc}"
+GHC="${GHC:-ghc}"
 "$GHC" -Wall -O2 -isrc -i../common/src src/Main.hs -o pueir-001
 echo "build exit: $?"
 ./pueir-001

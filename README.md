@@ -16,8 +16,8 @@ See [LICENSE](LICENSE) · [LICENSE-AGPL-3.0.txt](LICENSE-AGPL-3.0.txt)
  Addendum: Game of Life demo (Haskell port)
 
 ```bash
-cabal build all
-cabal run life-demo
+cabal --config-file=/dev/null build all --offline
+cabal --config-file=/dev/null run life-demo --offline
 ```
 
 Blinker, generations 0-2 (period 2):
@@ -244,8 +244,8 @@ under the sign conventions of `coherentDemonWorkPerBit`.
 | `src/Parlog/parlog.dtd` | DTD | Document structure |
 | `src/QuantumDSL.hs` | Haskell | DSL and emitters |
 | `src/QuantumToDense.hs` | Haskell | Gate to dense |
-| `src/Quipper/CNOTEntangle.hs` | Quipper | Bell pair |
-| `src/Quipper/DemonCycle.hs` | Quipper | Coherent demon |
+| `src/PUEIR/Circuits.hs` | Haskell + PUEIR | Native Bell and register-battery circuits |
+| `archive/quipper-demos/` | Quipper | Preserved upstream-dependent drafts; not built |
 | `src/Quipper/GameOfLifeCirc.hs` | Quipper | Life skeleton |
 | `src/Quipper/SYK/Couplings.hs` | Quipper | Seeded couplings |
 | `src/Quipper/SYK/Hamiltonian.hs` | Quipper | SYK Hamiltonian |
@@ -481,11 +481,11 @@ Circuits emitted: `Pipeline_Entangle_Collapse`, `Fibonacci_Cantor_Phase_Oracle`,
 
 | Module | Path | Role |
 |--------|------|------|
-| CNOTEntangle | `src/Quipper/CNOTEntangle.hs` | Bell pair |
-| DemonCycle | `src/Quipper/DemonCycle.hs` | Coherent demon |
-| GameOfLifeCirc | `src/Quipper/GameOfLifeCirc.hs` | Life skeleton |
+| Native circuits | `src/PUEIR/Circuits.hs` | Bell, measurement instructions, controlled register-battery coupling |
+| Local PUEIR circuit algebra | `pueir/native/circuit/` | Checked gate construction and state-vector reference |
+| Original drafts | `archive/quipper-demos/` and `src/Quipper/GameOfLifeCirc.hs` | Archival; not built |
 
-Bell pair produces \( \lvert\Phi^+\rangle \). Life module establishes type signatures; implementations are stubs.
+The native Bell circuit uses H then control-first CNOT. See [the archival notes](archive/quipper-demos/README.md) for the old argument-order mismatch and the scope of the new operations.
 
 ## 13. DemonHole Geometry
 
@@ -596,22 +596,13 @@ Boyer–Moore builds bad-character (256) and good-suffix tables. LinearTypes wra
 ## 20. Build and Dependencies
 
 ```bash
-cabal update
-cabal build all
-cabal run ahmads-plumbline
-cabal run life-demo
+cabal --config-file=/dev/null build all --offline
+cabal --config-file=/dev/null test native-circuits --offline --test-show-details=direct
+cabal --config-file=/dev/null run ahmads-plumbline --offline
+cabal --config-file=/dev/null run life-demo --offline
 ```
 
-Verified build: GHC 8.10.7 (via ghcup), cabal 3.8.1.0, exit 0.
-GHC 9.6.6 cannot build this closure (quipper-utils 0.9.0.0 fails
-on Template Haskell API changes); GHC 8.8.4 builds Quipper but
-liquid-fixpoint 0.8.10.7 panics it. `quipper-utils` is vendored
-with a 2-site TH patch (`vendor/quipper-utils/`, see its
-PATCH-NOTE.md); QuickCheck is pinned to 2.14.2 in `cabal.project`.
-Cabal needs Hackage access or a local Hackage mirror (see
-`docs/full-audit-2026-12-29.md`). Dependencies: `base`,
-`containers`, `liquidhaskell`, `quipper`, `quipper-language`.
-C sources compiled with `-O2 -Wall -Wextra`.
+The empty Cabal configuration prevents repository bootstrap on a fresh machine. The root Cabal library uses only GHC's `base` plus local C sources, compiled with `-O2 -Wall -Wextra`. Its `Quipper.Circuit` and `Quipper.Gates` module names resolve to the repository-owned PUEIR definitions. The Cabal project does not depend on upstream Quipper packages, the former `vendor/quipper-utils` tree (preserved at `5fdc225`), QuickCheck, or Liquid Haskell; the Liquid refinements remain available for separate verification.
 
 Nix: `nix develop` provides shell with `ats2`, `gcc`, `gdb`, `opensp`, plus `sbcl` and `racket` on the recovery branch (`nix/flake.nix`; inputs unpinned, no `flake.lock`, Nix not verified on this host).
 
@@ -622,13 +613,13 @@ CI: Haskell job (GHC 9.6.6, Cabal 3.10) and C compilation job. No artifacts.
 | Item | Source | Tool | Observed |
 |------|--------|------|----------|
 | C compilation | `cbits/*.c` | gcc | Local exit 0 (gcc 13.3.0); CI c-bits success on `b89cc4cd` |
-| Cabal build | `.cabal` | cabal | Local exit 0 under GHC 8.10.7; CI Haskell job fails at setup (pre-existing) |
+| Cabal build | `.cabal` | cabal | Offline build uses the GHC boot package database |
 | Game of Life demo | `app/LifeDemo.hs` | cabal | Blinker period 2 True, glider shift True, exit 0 (see the Addendum) |
 | Liquid refinements | `src/Liquid/*.hs` | liquid | Not run |
 | ATS linear types | `ats/*.dats` | patscc | Not run |
 | QASM syntax | `qasm/*.qasm` | manual | Inspected |
 
-No unit tests present. CI tolerates missing test suite.
+The `native-circuits` suite exercises Bell amplitudes, measurement instructions, register-battery coupling and rejection of invalid circuit inputs.
 
 ## 21A. QA5 native symbolic recovery (branch `plumbline-recovery`)
 
@@ -937,7 +928,7 @@ Empty elements are `arg` and `var`. Unexpected forms raise errors.
 | Cabal | 3.0+ | Required |
 | GCC | any | C sources |
 | patscc | optional | ATS |
-| Quipper | optional | Circuits |
+| Upstream Quipper | not required | Archival drafts only |
 | Liquid | optional | Refinements |
 
 

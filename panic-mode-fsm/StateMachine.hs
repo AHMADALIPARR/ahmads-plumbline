@@ -1,7 +1,10 @@
 -- | Panic-Mode State Machine — base-only Haskell port.
 --
--- Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io
--- Released under Sovereign Source License v1.0 (see LICENSE-SOVEREIGN-1.0).
+-- Licensed under the GNU Affero General Public License v3 and the
+-- SNAPKITTY OPAQUE SOURCE LICENSE v1.0 (see LICENSE-AGPL-3.0.txt
+-- and LICENSE-SNAPKITTY-OPAQUE-1.0). Copyright (C) 2026 SnapKitty
+-- West. Part of the panic-mode FSM port (PR #6); provenance and
+-- the license audit are in PANIC-MODE-FSM-2026-12-30.md.
 --
 -- Ported from @repo\/quipper\/StateMachine.hs@ (pinned head
 -- @302a51d10612d37596338cc4594424f8296147d6@) against the authority

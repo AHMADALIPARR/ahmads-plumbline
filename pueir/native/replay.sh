@@ -19,7 +19,7 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 NATIVE="$ROOT/pueir/native"
-GHC="${GHC:-$HOME/.ghcup/ghc/8.10.7/bin/ghc}"
+GHC="${GHC:-ghc}"
 MODE="${1:-all}"
 mkdir -p "$NATIVE/circuit/build/hi" "$NATIVE/circuit/build/o" \
   "$NATIVE/circuit/build/hi2" "$NATIVE/circuit/build/o2" \

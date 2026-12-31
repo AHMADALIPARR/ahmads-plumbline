@@ -65,3 +65,12 @@ check-runtime-parity: check-qa5
 		echo "BLOCKED: build/qa5-normalised-racket.txt missing (run make check-racket)."; exit 1; }
 	diff -u build/qa5-normalised-lisp.txt build/qa5-normalised-racket.txt \
 		&& echo "PARITY OK: Lisp and Racket normalised outputs are identical."
+
+.PHONY: check-omega-native
+check-omega-native:
+	sh omega-alignment-closure/work/verify-native.sh
+
+.PHONY: check-omega-go
+check-omega-go:
+	cd pueir/kernel/go && GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off $(or $(OMEGA_GO),go) test -count=1 ./...
+	cd pueir/kernel/go && GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off $(or $(OMEGA_GO),go) vet ./...

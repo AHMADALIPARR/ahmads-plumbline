@@ -1,7 +1,7 @@
 cabal-version:      3.0
 name:               ahmads-plumbline
 version:            0.1.0.0
-synopsis:           Quantum-Coherent Maxwell Demon Work Budget — Liquid Haskell + Quipper
+synopsis:           Quantum-Coherent Maxwell Demon Work Budget — native PUEIR circuits
 description:        Dual-licensed port of the coherent demon work budget analysis.
 license:            AGPL-3.0-only
 license-file:       LICENSE
@@ -10,25 +10,23 @@ maintainer:         A.parr@belespritdaccord.uk
 copyright:          2026 SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust
 build-type:         Simple
 extra-source-files: README.md src/UA/uiee.ua
+                    archive/quipper-demos/*.hs
+                    archive/quipper-demos/README.md
 
 library
   exposed-modules:  Liquid.WorkBudget
                     Liquid.CNOTTheorem
                     Liquid.GameOfLifeBinder
-                    Quipper.DemonCycle
-                    Quipper.CNOTEntangle
+                    PUEIR.Circuits
+                    Circ
+                    Semantics
+                    Quipper.Circuit
+                    Quipper.Gates
                     QuantumDSL
                     QuantumToDense
                     DenseMorph
-  hs-source-dirs:   src
+  hs-source-dirs:   pueir/native/circuit src
   build-depends:    base >=4.14 && <5
-                  , containers
-                  , liquidhaskell
-                  , quipper
-                  , quipper-language
-                  -- ^ the Quipper modules import `Quipper`, which lives in
-                  -- quipper-language; the quipper meta-package exposes
-                  -- no modules of its own.
   c-sources:        cbits/raw_gc.c
                   , cbits/boyer_moore.c
                   , cbits/dense_parlog.c
@@ -50,3 +48,12 @@ executable life-demo
   build-depends:    base
                   , ahmads-plumbline
   default-language: Haskell2010
+
+test-suite native-circuits
+  type:             exitcode-stdio-1.0
+  main-is:          NativeCircuits.hs
+  hs-source-dirs:   test
+  build-depends:    base
+                  , ahmads-plumbline
+  default-language: Haskell2010
+  ghc-options:      -Wall

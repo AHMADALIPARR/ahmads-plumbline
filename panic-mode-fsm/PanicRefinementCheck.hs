@@ -2,8 +2,11 @@
 -- drain (`drainSimBuffer`, PanicRefinements.hs) to the actual
 -- `drain` in StateMachine.hs.
 --
--- Built on Sovereign Source -- Bel Esprit D'Accord Trust (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io
--- Released under Sovereign Source License v1.0 (see LICENSE-SOVEREIGN-1.0).
+-- Licensed under the GNU Affero General Public License v3 and the
+-- SNAPKITTY OPAQUE SOURCE LICENSE v1.0 (see LICENSE-AGPL-3.0.txt
+-- and LICENSE-SNAPKITTY-OPAQUE-1.0). Copyright (C) 2026 SnapKitty
+-- West. Part of the panic-mode FSM port (PR #6); provenance and
+-- the license audit are in PANIC-MODE-FSM-2026-12-30.md.
 --
 -- The Liquid proof covers the SINGLE-PASS drain (no nested drain).
 -- This program verifies by execution that the single-pass

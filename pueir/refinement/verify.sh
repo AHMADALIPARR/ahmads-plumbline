@@ -10,9 +10,9 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 REF="$ROOT/pueir/refinement"
-GHC="${GHC:-$HOME/.ghcup/ghc/8.10.7/bin/ghc}"
-LIQUID="${LIQUID:-$HOME/.cabal/bin/liquid}"
-export TMPDIR="${TMPDIR:-/home/hatch/tmp}"
+GHC="${GHC:-ghc}"
+LIQUID="${LIQUID:-liquid}"
+export TMPDIR="${TMPDIR:-/tmp}"
 export LANG=C.utf8 LC_ALL=C.utf8
 mkdir -p "$REF/build/hi" "$REF/build/o"
 MODE="${1:-all}"
@@ -63,8 +63,8 @@ esac
 
 case "$MODE" in
   liquid|all)
-    if [ ! -x "$LIQUID" ] && ! command -v liquid >/dev/null 2>&1; then
-      echo "=== refinement: liquid SKIPPED (liquid not installed) ==="
+    if [ ! -x "$LIQUID" ] && ! command -v "$LIQUID" >/dev/null 2>&1; then
+      echo "=== refinement: FAIL liquid not installed ==="; FAIL=1
       echo "Install Liquid Haskell 0.8.10.7.1 to run the formal checks."
     else
       LIQ="${LIQUID:-liquid}"
