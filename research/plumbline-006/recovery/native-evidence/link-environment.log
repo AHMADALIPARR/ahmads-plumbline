@@ -1,0 +1,13 @@
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       736Mi       5.5Gi        17Mi       3.8Gi       9.0Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         20G   12G  6.7G  65% /workspace/scratch/ad7fe78a16e8
+tmpfs           4.9G   18M  4.9G   1% /tmp
+MemTotal:       10206444 kB
+MemAvailable:    9451388 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+PRELINK_OBJECTS=62
+PRELINK_INTERFACES=61
+PRIOR_ZERO_BYTE_EXECUTABLE=INCOMPLETE_OUTPUT (archived then removed)

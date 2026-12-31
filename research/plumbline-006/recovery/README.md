@@ -67,3 +67,27 @@ before resuming. See `link-stage.tsv` and `dependency-inventory.tsv`.
 sh research/plumbline-006/recovery/restore-quiescent.sh RETENTION_DIR \
   eb239f53f60055a565ff2ceeda44f533b3401e4fe68f0bf36add809a76c7b992 DEX_ROOT
 ```
+
+## Linked compiler and qualification
+
+The complete quiescent checkpoint was retrieved from Library and reconstructed
+into an absent local package registry/build directory and restored GHC prefix.
+3,769/3,769 file hashes, 121/121 registrations and the native GHC smoke passed.
+The measured subsequent link reused 121 precompiled packages and rebuilt only
+generated `Paths_dex`. The executable linked (134,410,944 bytes); the later
+Cabal asset copy failed on the historical missing `static/index.js`.
+The compiler and sanitized link log are retained in Library archive
+`plumbline-006-linked-dex-a00c6e98.tar.zst` and verified on readback.
+
+The full native qualification gate exited 0: 12/12 trace matches, three
+input perturbations, strict comparison, Main5 13/13, Main6 37/37, and
+11 accepted/one rejected local ATS verdicts. The restored executable
+also reproduced the perturbed matrix result with a fresh prelude cache.
+The original identity Life implementation remains explicitly rejected
+as true Life. No production authority was granted.
+
+See `native-evidence/qualification.tsv`, `coverage-boundary.tsv`, and
+the existing `../coverage/operations.tsv` for the separation of fresh
+native translations (10 of 37 original definitions) from independently
+reproduced mathematics (all 37). The remaining 27 are independent-only;
+no universal source equivalence or quantum hardware claim.

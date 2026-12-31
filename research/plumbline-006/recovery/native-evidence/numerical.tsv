@@ -1,0 +1,7 @@
+FRESH:rule90	True	PASS
+FRESH:rule30	True	PASS
+FRESH:compose	True	PASS
+FRESH:kronecker	True	PASS
+FRESH:bell	True	PASS
+FRESH:life	False	PASS
+FRESH:identity-translation	True	PASS

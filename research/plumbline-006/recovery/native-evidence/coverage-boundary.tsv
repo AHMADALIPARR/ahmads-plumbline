@@ -1,0 +1,9 @@
+MODULE	ORIGINAL_DEFINITIONS	NATIVE_TRANSLATED_FINITE_COVERAGE	INDEPENDENT_ONLY	RESIDUAL_SCOPE
+CategoryTheory	3	2	1	id only independent; arbitrary dimensions not formally proved
+CellularAutomaton	6	6	0	all 256 local rules independently swept; native subset Rule30/90; boundary convention explicit
+EntanglementToLife	4	0	4	real-amplitude threshold and identity evolution; free output dimension unresolved
+GameOfLife	2	1	1	original identity explicitly rejected as Life; separate Life native fixtures
+LSystem	7	0	7	finite exact parallel substitutions and terminal words; unbounded iterations not proved
+QuantumCA_APL	8	0	8	real array operations and nonunitary controls; not a physical quantum walk
+QuantumEntanglement	7	1	6	exact ideals distinct from literal decimals; finite GHZ,CNOT,H,concurrence references
+TOTAL	37	10	27	37/37 independently inventoried and tested; 27 without native translated fixture

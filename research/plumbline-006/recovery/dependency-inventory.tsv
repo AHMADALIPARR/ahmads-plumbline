@@ -42,7 +42,7 @@ cryptohash	0.11.9	PRESENT_VERIFIED	Stack snapshot	cryptohash-0.11.9-JXy5Rc8hFddL
 cryptonite	0.29	PRESENT_VERIFIED	Stack snapshot	cryptonite-0.29-GFd644B6YUCBdIzFt3KBX0.conf
 data-fix	0.3.2	PRESENT_VERIFIED	Stack snapshot	data-fix-0.3.2-76ZOVqlzfd36ysdLOvsMiH.conf
 deepseq	1.4.4.0	PRESENT_VERIFIED	GHC-8.10.7	deepseq-1.4.4.0
-dex	0.1.0.0	NEVER_COMPLETED	local project	executable link interrupted
+dex	0.1.0.0	PRESENT_VERIFIED	local project executable	a00c6e98ee5d5cecf8a87f7b3dea1c17cc562d96d47982879ddf123fde6002ab
 directory	1.3.6.0	PRESENT_VERIFIED	GHC-8.10.7	directory-1.3.6.0
 distributive	0.6.2.1	PRESENT_VERIFIED	Stack snapshot	distributive-0.6.2.1-DxrgkOXBeDJ6nqGkynKF9s.conf
 dlist	1.0	PRESENT_VERIFIED	Stack snapshot	dlist-1.0-Q0EloVGbxo56qRCXLrvwb.conf

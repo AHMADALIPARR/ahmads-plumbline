@@ -1,0 +1,12 @@
+def count8(n0: Bool, n1: Bool, n2: Bool, n3: Bool, n4: Bool, n5: Bool, n6: Bool, n7: Bool) -> Nat =
+  (if n0 then 1 else 0) + (if n1 then 1 else 0) + (if n2 then 1 else 0) + (if n3 then 1 else 0) + (if n4 then 1 else 0) + (if n5 then 1 else 0) + (if n6 then 1 else 0) + (if n7 then 1 else 0)
+
+def nextCell(alive: Bool, n: Nat) -> Bool = if n == 3 then True else if n == 2 then alive else False
+
+def lifeLocal(a: Bool, n0: Bool, n1: Bool, n2: Bool, n3: Bool, n4: Bool, n5: Bool, n6: Bool, n7: Bool) -> Bool =
+  nextCell a (count8 n0 n1 n2 n3 n4 n5 n6 n7)
+
+lifeLocal False True True False False False False False False
+> False
+lifeLocal True True True False False False False False False
+> True
