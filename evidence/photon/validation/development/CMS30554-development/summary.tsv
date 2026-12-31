@@ -1,0 +1,2 @@
+dataset	split	file	tree_entries	scanned	certified_or_mc	triggered	paired	selected	file_bytes_read	https_range_bytes
+CMS30554	development	https://opendata.cern.ch/eos/opendata/cms/Run2016H/DoubleEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/100000/2AD46B56-E1CA-CD44-B30D-C57FE1C35D15.root	843234	50000	50000	3751	4	3	2764020	41304822
