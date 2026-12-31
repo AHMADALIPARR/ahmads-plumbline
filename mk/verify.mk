@@ -1,0 +1,39 @@
+.PHONY: check-omega-native
+check-omega-native:
+	sh compiler/pueir/stages/verify-native.sh
+
+.PHONY: check-omega-go
+check-omega-go:
+	cd compiler/pueir/kernel/go && GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off $(or $(OMEGA_GO),go) test -count=1 ./...
+	cd compiler/pueir/kernel/go && GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off $(or $(OMEGA_GO),go) vet ./...
+
+.PHONY: check-contracts check-pueir check-dex check-dex-coverage verify release-check
+check-contracts:
+	sh verify/contracts/check.sh
+check-pueir:
+	sh compiler/pueir/native/replay.sh all
+check-dex:
+	sh array/dex/validation/check.sh
+check-dex-coverage:
+	sh array/dex/validation/coverage/check.sh
+verify: check-omega-native check-omega-go check-contracts check-dex-coverage
+	sh verify/refinement/pueir/verify.sh liquid
+	bash verify/omega/verify.sh
+	(cd compiler/pueir/stages && bash verify.sh)
+	(cd runtime/panic && sh verify-liquid.sh)
+release-check: test verify
+	@test -f verify/authority/check.sh || { echo "BLOCKED: persistent authority lane not integrated"; exit 1; }
+	sh verify/authority/check.sh
+
+.PHONY: check-dex-native
+check-dex-native:
+	@test -n "$(DEX_VALIDATION_OUT)" || { echo "BLOCKED: set DEX_VALIDATION_OUT and the pinned Dex toolchain inputs"; exit 1; }
+	sh array/dex/validation/check-fresh.sh "$(DEX_VALIDATION_OUT)"
+
+# Native and independent replay are distinct qualification obligations.
+verify: check-dex check-dex-native
+
+.PHONY: check-closure
+check-closure:
+	sh compiler/pueir/closure/build.sh
+verify: check-closure

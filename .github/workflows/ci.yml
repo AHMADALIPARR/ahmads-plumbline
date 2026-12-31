@@ -20,7 +20,7 @@ jobs:
       - name: Build
         run: cabal build all
       - name: Test
-        run: cabal test --enable-tests || echo "Tests unavailable or failed"
+        run: cabal test --enable-tests
 
   c-bits:
     runs-on: ubuntu-latest
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile C sources
         run: |
-          gcc -c -Wall -Wextra -O2 cbits/dense_parlog.c -o /tmp/dense.o
-          gcc -c -Wall -Wextra -O2 cbits/raw_gc.c -o /tmp/gc.o
-          gcc -c -Wall -Wextra -O2 cbits/boyer_moore.c -o /tmp/bm.o
+          gcc -c -Wall -Wextra -O2 runtime/native/dense_parlog.c -o /tmp/dense.o
+          gcc -c -Wall -Wextra -O2 runtime/native/raw_gc.c -o /tmp/gc.o
+          gcc -c -Wall -Wextra -O2 runtime/native/boyer_moore.c -o /tmp/bm.o
           echo "C compilation succeeded"
