@@ -79,3 +79,20 @@ uses exact PUEIR algebra and the independent numerical reference.
 Run `make check-orchestrator-shadow` to check the frozen circuit.
 This is a pure circuit calculation, not a scheduler action, OS signal,
 or new authority gate. Native execution is pending.
+
+## Entropy-admitted resonance reference
+
+The original import above is retained without edits. The separate
+[resonance implementation](resonance/) uses actual population entropy,
+bounded task kernels, Cartesian priority partitioning, checked arithmetic
+and SHA-256/Ed25519 signed in-memory journals.
+
+```sh
+make check-orchestrator-resonance
+make check-orchestrator-revised-lean
+make check-somatic-lean
+```
+
+The original `make check-orchestrator-lean` remains the fail-closed gate
+for the unchanged supplied G1–G7 contract. The revised proof gate cannot
+turn that failure into credit for the original assertions.

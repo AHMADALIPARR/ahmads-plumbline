@@ -47,3 +47,11 @@ check-orchestrator-lean:
 .PHONY: check-orchestrator-shadow
 check-orchestrator-shadow:
 	sh runtime/orchestrator/shadow/check.sh
+# Revised constructive contracts; does not grant the original G7 seal.
+.PHONY: check-orchestrator-revised-lean
+check-orchestrator-revised-lean:
+	sh verify/orchestrator/check-revised.sh
+
+.PHONY: check-somatic-lean
+check-somatic-lean:
+	sh verify/orchestrator/somatic/check.sh

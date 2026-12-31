@@ -25,3 +25,10 @@ benchmark:
 .PHONY: check-orchestrator
 check-orchestrator:
 	sh runtime/orchestrator/check.sh
+# Qualified resonance experiment; original imported smoke gate stays independent.
+.PHONY: check-orchestrator-resonance
+check-orchestrator-resonance:
+	sha256sum -c runtime/orchestrator/resonance/crypto/vendor.sha256
+	$(MAKE) -C runtime/orchestrator/resonance test all
+	$(MAKE) -C runtime/orchestrator/resonance original-probe
+	runtime/orchestrator/resonance/build/sovereign_orchestrator

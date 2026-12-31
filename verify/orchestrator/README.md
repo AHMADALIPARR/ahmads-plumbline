@@ -89,3 +89,43 @@ linkage check or a Lean Boolean as an authenticated WORM seal.
 
 No native Lean pass, theorem discharge, counterexample execution or
 seal is credited by this import.
+
+## Revised constructive contracts
+
+The supplied `CompletionGates.lean` and imported C source remain hash-locked.
+Native replay of the original smoke gate passes; the original Lean gate
+fails immediately because the module documentation precedes imports.
+A temporary mechanical import normalization also exposes incompatible
+LinearOrder fields and false mathematical obligations. These are not
+successful discharges.
+
+| Original claim | Separate revised obligation |
+|---|---|
+| Unique owner from copied labels | Explicit owner function, independent of zero-valued data; prove completeness/disjointness/reconstruction. |
+| Entropy terms nonpositive on [0,1] | Term is nonnegative; prove nonlinearity, one-outlier histogram shape and actual 0.20-nat upper certificate. |
+| Signed composition bound using absolute total sums | Cancellation witness refutes it; prove bound with L1 norm (sum of absolute cell values). |
+| Pipeline terminal value with discarded stages | Store all eight stages, prove reconstruction, self-difference zero and terminal invariant. |
+| Hardcoded proof/counterexample audit | Run Lean and audit every named theorem; native exhaustive finite tests and exact Lean/C fixture replay. |
+| SEALED from hardcoded booleans | Signed journal verification is operational; authenticated durable authority and full C-to-Lean refinement are outstanding. |
+
+`NArrayOperatorSystem.lean` and `OrchestratorProofs.lean` are revised,
+independent modules. `somatic/` preserves both later supplied sources and
+executes their typed, conditional theorem contracts separately.
+
+Pinned verifier: Lean 4.19.0 (6caaee842e94), Mathlib v4.19.0
+(c44e0c8ee63ca166450922a373c7409c5d26b00b). In a restored Mathlib checkout,
+obtain an absolute search path (Lake's paths may be relative):
+
+```sh
+export PATH=/path/to/lean-4.19.0/bin:$PATH
+cd /path/to/mathlib4
+export LEAN_PATH="$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r p; do realpath -m "$p"; done | paste -sd ':')"
+cd /path/to/ahmads-plumbline
+make check-orchestrator-revised-lean
+make check-somatic-lean
+```
+
+The audit permits only standard Lean/Mathlib foundations (propext,
+Classical.choice, Quot.sound), not `sorryAx` or newly declared global
+axioms. Logical somatic hypotheses are explicit premises, not claims about
+physical, psychological or topological systems. G7 stays UNSEALED.
