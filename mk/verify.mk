@@ -42,3 +42,8 @@ verify: check-closure
 .PHONY: check-orchestrator-lean
 check-orchestrator-lean:
 	sh verify/orchestrator/check.sh
+
+# Shadow circuit: exact algebra and independent numerical reference.
+.PHONY: check-orchestrator-shadow
+check-orchestrator-shadow:
+	sh runtime/orchestrator/shadow/check.sh
