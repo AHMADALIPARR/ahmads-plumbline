@@ -3,6 +3,7 @@
 #define SOVEREIGN_ORCHESTRATOR_H
 #include <stddef.h>
 #include <stdint.h>
+#include "generation/cooling.h"
 #define SO_MAX_AGENTS 32u
 #define SO_MAX_TASKS 256u
 #define SO_MAX_ITERATIONS 10000u
@@ -14,9 +15,9 @@
 enum so_cap {SO_COMPUTE=1,SO_REASON=2,SO_MEMORY=4,SO_VERIFY=8,SO_PERSIST=16,SO_ROUTE=32,SO_AUDIT=64};
 enum so_state {SO_IDLE,SO_READY,SO_EXECUTING,SO_COMPLETE,SO_WAITING,SO_FAILED,SO_SUSPENDED,SO_STATES};
 enum so_priority {SO_CRITICAL,SO_HIGH,SO_NORMAL,SO_LOW};
-enum so_operation {SO_ADD,SO_EXPECT_EQ,SO_NORM,SO_STORE};
+enum so_operation {SO_ADD,SO_EXPECT_EQ,SO_NORM,SO_STORE,SO_TABLE_BLOCK};
 enum so_task_state {SO_PENDING,SO_ASSIGNED,SO_DONE,SO_TASK_FAILED,SO_TASK_WAITING};
-enum so_status {SO_OK,SO_FINISHED,SO_BLOCKED_ENTROPY,SO_BLOCKED_CAPABILITY,SO_BLOCKED_RESOURCE,SO_FAILED_TASKS,SO_LIMIT,SO_INVALID};
+enum so_status {SO_OK,SO_FINISHED,SO_BLOCKED_ENTROPY,SO_BLOCKED_CAPABILITY,SO_BLOCKED_RESOURCE,SO_FAILED_TASKS,SO_BLOCKED_DECISION,SO_BLOCKED_REFERENCE,SO_LIMIT,SO_INVALID};
 typedef struct {
     uint32_t caps; uint8_t priority, resonance_class, op;
     int64_t x,y; uint16_t payload_len; uint8_t payload[512];
@@ -60,4 +61,12 @@ int so_fixed_mul(int64_t a,int64_t b,int64_t *out);
 int so_fixed_div(int64_t a,int64_t b,int64_t *out);
 /* Exact comparison of (a phi + b) pairs; bounded argument contract. */
 int so_resonance_cmp(int64_t a,int64_t b,int64_t c,int64_t d,int *order);
+#define SO_CA_MAX_CELLS 8192u
+enum so_ca_mode {SO_CA_RING,SO_CA_LIFE_DEAD};
+/* Rule tables and reference generation produced by the existing mathematical backend. */
+enum so_status so_ca_generation(so_engine *e,enum so_ca_mode mode,uint32_t width,uint32_t height,
+    const uint8_t *table,size_t table_len,const uint8_t *snapshot,const uint8_t *reference,
+    uint32_t frustration,uint32_t margin_micro,uint8_t *next,so_cooling *certificate);
+uint32_t so_generation_count(const so_engine *e);
+enum so_status so_shadow_receipt(so_engine *e,const uint8_t *receipt,size_t length,const uint8_t expected_digest[32]);
 #endif

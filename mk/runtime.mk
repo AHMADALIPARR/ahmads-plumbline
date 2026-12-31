@@ -32,3 +32,8 @@ check-orchestrator-resonance:
 	$(MAKE) -C runtime/orchestrator/resonance test all
 	$(MAKE) -C runtime/orchestrator/resonance original-probe
 	runtime/orchestrator/resonance/build/sovereign_orchestrator
+
+.PHONY: check-entropy-generations
+check-entropy-generations:
+	@test -n "$(ENTROPY_GENERATION_OUT)" || { echo "set ENTROPY_GENERATION_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/resonance/generation/check.sh "$(ENTROPY_GENERATION_OUT)"

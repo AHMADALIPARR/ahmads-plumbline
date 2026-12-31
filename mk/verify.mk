@@ -55,3 +55,9 @@ check-orchestrator-revised-lean:
 .PHONY: check-somatic-lean
 check-somatic-lean:
 	sh verify/orchestrator/somatic/check.sh
+
+.PHONY: check-entropy-original check-entropy-revised
+check-entropy-original:
+	sh verify/entropy-controller/check-original.sh
+check-entropy-revised:
+	sh verify/entropy-controller/check-revised.sh

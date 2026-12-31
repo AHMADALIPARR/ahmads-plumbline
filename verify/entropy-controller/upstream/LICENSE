@@ -1,0 +1,115 @@
+SOVEREIGN SOURCE LICENSE v1.0
+=============================
+
+Copyright (C) 2026 Bel Esprit D'Accord Irrevocable Trust (EIN 42-697643)
+Author: Ahmad Ali Parr
+
+PATENT PENDING — Sovereign Entropy Theorem and applications:
+  (1) General entropy bound theorem for discrete minimization systems
+  (2) Bipartite Ising frustration → guaranteed H ≤ 0.20 nats
+  (3) Temperature-scheduled softmax entropy bound derivation
+  (4) Lean 4 zero-sorry formal proof of entropy invariant
+  (5) Applications: ICP governance, ORTHO-32, ELIZA-IIT, sovereign agents
+  (6) Sovereign anchor: θ = 89/2462
+
+TERMS AND CONDITIONS
+====================
+
+1. DEFINITIONS
+
+"Software" means the source code, documentation, and associated materials
+in this repository, including but not limited to formal proofs, quantum
+kernels, numerical verification, and infrastructure code.
+
+"Trust" means Bel Esprit D'Accord Irrevocable Trust (EIN 42-697643).
+
+"License" means this Sovereign Source License v1.0.
+
+2. PERMITTED USES
+
+a) RESEARCH AND EVALUATION: You may use, copy, modify, and distribute
+   the Software for non-commercial research, academic study, and personal
+   evaluation purposes, provided this License notice is included in all
+   copies.
+
+b) CONTRIBUTION: You may contribute modifications back to the Trust for
+   inclusion in official releases.
+
+3. RESTRICTIONS
+
+a) COMMERCIAL USE: Commercial use requires a separate written license
+   from the Trust. Contact: licensing@snapkittywest.dev
+
+b) NETWORK DEPLOYMENT: Deploying the Software as a network service
+   requires either (i) full source disclosure under AGPL-3.0, or
+   (ii) a commercial license from the Trust.
+
+c) PATENT USE: This License does not grant any patent rights. Patent
+   rights are reserved by the Trust.
+
+4. DUAL LICENSE
+
+The Software is simultaneously licensed under:
+
+a) This Sovereign Source License v1.0 (for non-commercial use)
+b) AGPL-3.0 (for network deployment with source disclosure)
+c) MPL-2.0 + Commercial (for file-level integration)
+
+5. DISCLAIMER
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE TRUST BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. TERMINATION
+
+This License terminates automatically if you breach any term. Upon
+termination, you must cease all use and destroy all copies.
+
+---
+
+PRIOR ART AND RELATED WORK
+===========================
+
+This Software builds upon and connects to the following repositories:
+
+SNAPKITTYWEST/quantumap
+  QuantumAP — quantum entropy monitor, phase coupling, T²_θ torus
+  The entropy theorem provides the mathematical foundation for
+  QuantumAP's entropy monitoring and θ-coupling mechanism.
+
+SNAPKITTYWEST/perplexity-macro-vm
+  Perplexity Macro VM — deterministic research VM
+  The entropy bound H < 0.20 nats governs the planning/synthesis cycle.
+
+SNAPKITTYWEST/historical-linguistics-agda
+  Historical Linguistics in Agda — formalization of sound laws
+  Connected via the Agda invariant extraction layer.
+
+SNAPKITTYWEST/nvidia-stack
+  NVIDIA Stack — reverse-engineered GPU stack, CuTe layouts, SASS ISA
+  The CUDA-Q runtime engine builds on sovereign GPU compute primitives.
+
+SNAPKITTYWEST/clay-institute-p-vs-np
+  P vs NP — Lean 4 formalization
+  Shared formal verification methodology and zero-sorry discipline.
+
+BEL-ESPRIT-D-ACCORD-TRUST-HOLDINGS/sovereign-cuda-kernels
+  Sovereign CUDA Kernels — HyperKitty pipeline, Mamba-2 SSD backbone
+  The GPU compute layer underneath the CUDA-Q runtime.
+
+BEL-ESPRIT-D-ACCORD-TRUST-HOLDINGS/snapkitty-research-labs
+  SnapKitty Research Labs — sovereign quantum computing,
+  formal verification, AI architecture
+
+BEL-ESPRIT-D-ACCORD-TRUST-HOLDINGS/ortho32-sdk-java
+  ORTHO-32 Java SDK — device/fabric/trace/verification API
+  The entropy bound is enforced at the ORTHO-32 governance layer.
+
+---
+
+Contact: licensing@snapkittywest.dev
+Omega = TRUST AND CODE AND ABZU

@@ -7,10 +7,11 @@
 #include <limits.h>
 #include <string.h>
 
-enum {EV_INIT=1, EV_AGENT=2, EV_SUBMIT=3, EV_TRANSITION=4};
+enum {EV_INIT=1, EV_AGENT=2, EV_SUBMIT=3, EV_TRANSITION=4,EV_GENERATION=5,EV_SHADOW_RECEIPT=6};
 struct so_engine {
-    uint8_t live, started, secret[64], public_key[32];
-    uint32_t tick,agents,tasks,records,entropy;
+    uint8_t live, started, generation_open, generation_failed, secret[64], public_key[32];
+    uint32_t tick,agents,tasks,records,entropy,generation;
+    uint16_t table_len;uint8_t table[512],generation_state_hash[32];
     size_t used;
     so_agent agent[SO_MAX_AGENTS];
     so_task task[SO_MAX_TASKS];
@@ -117,19 +118,19 @@ enum so_status so_add_agent(so_engine *e,uint32_t caps,uint8_t cls){
 }
 static uint32_t op_caps(uint8_t op){
     switch(op){case SO_ADD:return SO_COMPUTE;case SO_EXPECT_EQ:return SO_VERIFY;
-        case SO_NORM:return SO_REASON|SO_COMPUTE;case SO_STORE:return SO_MEMORY;default:return 0;}
+        case SO_NORM:return SO_REASON|SO_COMPUTE;case SO_STORE:return SO_MEMORY;case SO_TABLE_BLOCK:return SO_COMPUTE|SO_MEMORY|SO_VERIFY;default:return 0;}
 }
 enum so_status so_submit(so_engine *e,const so_task_spec *s){
     uint8_t p[96]={0};uint32_t required;
-    if(!valid(e)||e->started||!s||s->priority>SO_LOW||s->resonance_class>=96||s->payload_len>512||
+    if(!valid(e)||(e->started&&!e->generation_open)||!s||s->priority>SO_LOW||s->resonance_class>=96||s->payload_len>512||
         !(required=op_caps(s->op))||(s->caps&required)!=required||(s->caps&~127u)||
-        (s->op==SO_STORE?!s->payload_len:s->payload_len!=0))return SO_INVALID;
+        (s->op==SO_STORE?!s->payload_len:s->op==SO_TABLE_BLOCK?(!e->generation_open||!s->payload_len||(s->payload_len&1u)):s->payload_len!=0))return SO_INVALID;
     if(e->tasks==SO_MAX_TASKS||e->records==SO_LOG_MAX)return SO_LIMIT;
     e->task[e->tasks].spec=*s;e->task[e->tasks].state=SO_PENDING;
     spec_hash(s,p);append(e,EV_SUBMIT,SO_NONE,e->tasks,p);e->tasks++;return SO_OK;
 }
 typedef struct {uint8_t state[SO_MAX_AGENTS];uint16_t assign[SO_MAX_AGENTS];int64_t result[SO_MAX_AGENTS];
-    size_t offset[SO_MAX_AGENTS],used;uint32_t bound;} plan;
+    uint8_t bytes[SO_MAX_AGENTS][256];size_t offset[SO_MAX_AGENTS],used;uint32_t bound;} plan;
 static void init_plan(const so_engine *e,plan *p){
     unsigned i;memset(p,0,sizeof *p);p->used=e->used;
     for(i=0;i<e->agents;i++){p->state[i]=e->agent[i].state;p->assign[i]=e->agent[i].task;}
@@ -159,7 +160,7 @@ int so_assignment_matrix(const so_engine *e,so_narray *out){
 static unsigned changes(const so_engine *e,const plan *p){
     unsigned i,n=0;for(i=0;i<e->agents;i++)if(p->state[i]!=e->agent[i].state)n++;return n;
 }
-static int evaluate(const so_task_spec *s,int64_t *result,size_t *offset,size_t *used){
+static int evaluate(const so_engine *e,const so_task_spec *s,int64_t *result,size_t *offset,size_t *used,uint8_t *bytes){
     int64_t x=s->x,y=s->y;size_t next;
     switch(s->op){
         case SO_ADD:return so_checked_add(x,y,result)?SO_COMPLETE:SO_FAILED;
@@ -170,6 +171,14 @@ static int evaluate(const so_task_spec *s,int64_t *result,size_t *offset,size_t 
         case SO_STORE:
             if(!so_arena_reserve(*used,s->payload_len,&next))return SO_WAITING;
             *offset=*used;*used=next;*result=s->payload_len;return SO_COMPLETE;
+        case SO_TABLE_BLOCK:{
+            unsigned j,n=s->payload_len/2u;
+            for(j=0;j<n;j++){unsigned idx=(unsigned)s->payload[2*j]*256u+s->payload[2*j+1];
+                if(idx>=e->table_len)return SO_FAILED;
+                bytes[j]=e->table[idx];}
+            if(!so_arena_reserve(*used,n,&next))return SO_WAITING;
+            *offset=*used;*used=next;*result=n;return SO_COMPLETE;
+        }
         default:return SO_FAILED;
     }
 }
@@ -197,7 +206,8 @@ static void commit(so_engine *e,const plan *p){
         if(prev==SO_EXECUTING){
             so_task *task=&e->task[t];task->result=p->result[i];task->offset=p->offset[i];
             if(next==SO_COMPLETE){task->state=SO_DONE;a->completed++;
-                if(task->spec.op==SO_STORE)memcpy(e->arena.bytes+task->offset,task->spec.payload,task->spec.payload_len);}
+                if(task->spec.op==SO_STORE)memcpy(e->arena.bytes+task->offset,task->spec.payload,task->spec.payload_len);
+                if(task->spec.op==SO_TABLE_BLOCK)memcpy(e->arena.bytes+task->offset,p->bytes[i],(size_t)task->result);}
             else if(next==SO_FAILED){task->state=SO_TASK_FAILED;a->failures++;}
             else if(next==SO_WAITING){task->state=SO_TASK_WAITING;}
         }
@@ -216,7 +226,7 @@ enum so_status so_tick(so_engine *e){
     for(i=0;i<e->agents;i++){
         const so_agent *a=&e->agent[i];switch(a->state){
             case SO_READY:p.state[i]=SO_EXECUTING;inflight++;break;
-            case SO_EXECUTING:p.state[i]=(uint8_t)evaluate(&e->task[a->task].spec,&p.result[i],&p.offset[i],&p.used);inflight++;break;
+            case SO_EXECUTING:p.state[i]=(uint8_t)evaluate(e,&e->task[a->task].spec,&p.result[i],&p.offset[i],&p.used,p.bytes[i]);inflight++;break;
             case SO_COMPLETE:p.state[i]=SO_IDLE;inflight++;break;
             case SO_FAILED:p.state[i]=a->failures>=2?SO_SUSPENDED:SO_IDLE;inflight++;break;
             default:break;
@@ -253,7 +263,7 @@ int so_verify_log(const so_record *log,uint32_t count,const so_anchor *trusted){
     if(!log||!trusted||!count||count>SO_LOG_MAX||count!=trusted->count)return 0;
     for(i=0;i<count;i++){
         const so_record *r=&log[i];
-        if(r->sequence!=(uint64_t)i+1||r->tick<tick||r->tick>SO_MAX_ITERATIONS||r->event<EV_INIT||r->event>EV_TRANSITION||
+        if(r->sequence!=(uint64_t)i+1||r->tick<tick||r->tick>SO_MAX_ITERATIONS||r->event<EV_INIT||r->event>EV_SHADOW_RECEIPT||
             (i==0?(r->event!=EV_INIT||r->tick!=0||memcmp(r->payload,trusted->public_key,32)!=0):r->event==EV_INIT)||
             memcmp(r->prev_hash,previous,32))return 0;
         record_digest(r,digest);
@@ -261,4 +271,85 @@ int so_verify_log(const so_record *log,uint32_t count,const so_anchor *trusted){
         memcpy(previous,digest,32);tick=r->tick;
     }
     return !memcmp(previous,trusted->head,32);
+}
+
+/* Only stencil indexing and table dispatch live here. The transition law is
+   supplied by the original mathematical backend, never duplicated by rule. */
+static unsigned cell_at(const uint8_t *cells,uint32_t w,uint32_t h,int r,int c){
+    if(r<0||c<0||(uint32_t)r>=h||(uint32_t)c>=w)return 0;
+    return cells[(size_t)r*w+(unsigned)c];
+}
+static unsigned stencil(enum so_ca_mode mode,uint32_t w,uint32_t h,const uint8_t *v,size_t i){
+    if(mode==SO_CA_RING)return 4u*v[(i+w-1)%w]+2u*v[i]+v[(i+1)%w];
+    {
+        unsigned index=v[i];int row=(int)(i/w),col=(int)(i%w),dy,dx;
+        for(dy=-1;dy<=1;dy++)for(dx=-1;dx<=1;dx++)if(dy||dx)
+            index=2u*index+cell_at(v,w,h,row+dy,col+dx);
+        return index;
+    }
+}
+uint32_t so_generation_count(const so_engine *e){return valid(e)?e->generation:0;}
+enum so_status so_ca_generation(so_engine *e,enum so_ca_mode mode,uint32_t w,uint32_t h,
+    const uint8_t *table,size_t table_len,const uint8_t *snapshot,const uint8_t *reference,
+    uint32_t frustration,uint32_t margin,uint8_t *next,so_cooling *cert){
+    uint8_t candidate[SO_CA_MAX_CELLS],payload[96],config[548]={0};
+    size_t n,i,a,begin,end,base;unsigned blocks;enum so_status status;
+    if(!valid(e)||e->generation_failed||!e->agents||!cert||!snapshot||!reference||!next||!table||
+       !w||!h||w>SO_CA_MAX_CELLS/h||
+       (mode!=SO_CA_RING&&mode!=SO_CA_LIFE_DEAD)||
+       (mode==SO_CA_RING?(h!=1||table_len!=8):(w!=h||table_len!=512)))return SO_INVALID;
+    n=(size_t)w*h;
+    if(!so_cooling_certify(frustration,margin,cert))return SO_INVALID;
+    if(!cert->admitted)return SO_BLOCKED_DECISION;
+    for(i=0;i<n;i++)if(snapshot[i]>1||reference[i]>1)return SO_INVALID;
+    for(i=0;i<table_len;i++)if(table[i]>1)return SO_INVALID;
+    so_sha256(snapshot,n,payload);
+    if(e->generation&&memcmp(payload,e->generation_state_hash,32))return SO_BLOCKED_REFERENCE;
+    for(i=0;i<e->tasks;i++)if(e->task[i].state!=SO_DONE)return SO_INVALID;
+    for(i=0;i<e->agents;i++)if(e->agent[i].state!=SO_IDLE)return SO_INVALID;
+    blocks=n>=e->agents?e->agents:1;
+    if((n+blocks-1)/blocks>256u||blocks>SO_MAX_TASKS-e->tasks||
+       e->records>=SO_LOG_MAX)return SO_LIMIT;
+    base=e->tasks;e->table_len=(uint16_t)table_len;memcpy(e->table,table,table_len);
+    e->generation_open=1;
+    for(a=0;a<blocks;a++){
+        so_task_spec s;memset(&s,0,sizeof s);s.caps=SO_COMPUTE|SO_MEMORY|SO_VERIFY;
+        s.op=SO_TABLE_BLOCK;s.priority=SO_CRITICAL;s.resonance_class=(uint8_t)(a%96);
+        begin=n*a/blocks;end=n*(a+1)/blocks;s.payload_len=(uint16_t)(2*(end-begin));
+        for(i=begin;i<end;i++){unsigned idx=stencil(mode,w,h,snapshot,i);
+            s.payload[2*(i-begin)]=(uint8_t)(idx>>8);s.payload[2*(i-begin)+1]=(uint8_t)idx;}
+        status=so_submit(e,&s);if(status!=SO_OK){e->generation_failed=1;e->generation_open=0;return status;}
+    }
+    e->generation_open=0;
+    status=so_run(e);if(status!=SO_FINISHED){e->generation_failed=1;return status;}
+    for(a=0;a<blocks;a++){
+        const so_task *t=&e->task[base+a];begin=n*a/blocks;end=n*(a+1)/blocks;
+        if(t->state!=SO_DONE||t->result!=(int64_t)(end-begin)||t->offset>e->used||
+           end-begin>e->used-t->offset){e->generation_failed=1;return SO_INVALID;}
+        memcpy(candidate+begin,e->arena.bytes+t->offset,end-begin);
+    }
+    if(memcmp(candidate,reference,n)){e->generation_failed=1;return SO_BLOCKED_REFERENCE;}
+    if(e->records==SO_LOG_MAX){e->generation_failed=1;return SO_LIMIT;}
+    /* The signed generation binds both snapshots and exact configuration.
+       No caller boolean or entropy value can replace the independent result. */
+    so_sha256(candidate,n,payload+32);
+    put(config,e->generation+1,4);put(config+4,mode,4);put(config+8,w,4);put(config+12,h,4);
+    put(config+16,frustration,4);put(config+20,margin,4);put(config+24,cert->temperature_lo,4);
+    put(config+28,cert->temperature_hi,4);put(config+32,cert->decision_entropy_upper,4);
+    memcpy(config+36,table,table_len);so_sha256(config,36+table_len,payload+64);
+    e->generation++;append(e,EV_GENERATION,SO_NONE,e->generation,payload);
+    memcpy(e->generation_state_hash,payload+32,32);
+    memcpy(next,candidate,n);return SO_OK;
+}
+
+enum so_status so_shadow_receipt(so_engine *e,const uint8_t *receipt,size_t length,const uint8_t expected[32]){
+    uint8_t payload[96]={0};unsigned i;
+    if(!valid(e)||!e->generation||e->generation_failed||!receipt||!expected||!length||length>16384)return SO_INVALID;
+    for(i=0;i<e->agents;i++)if(e->agent[i].state!=SO_IDLE)return SO_INVALID;
+    if(e->records>=SO_LOG_MAX)return SO_LIMIT;
+    so_sha256(receipt,length,payload);
+    if(memcmp(payload,expected,32))return SO_BLOCKED_REFERENCE;
+    memcpy(payload+32,expected,32);put(payload+64,length,8);
+    append(e,EV_SHADOW_RECEIPT,SO_NONE,e->generation,payload);
+    return SO_OK;
 }

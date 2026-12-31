@@ -66,3 +66,11 @@ No claim is made of key protection, rollback prevention without a trusted
 anchor, crash-atomic persistence, or a formal cryptographic proof. G7 remains
 UNSEALED. The source-level formal model is not a complete C semantic
 refinement or production ATS authority grant.
+
+## Cellular expansion
+
+The [generation controller](generation/) executes real finite cellular blocks
+through the same C99 workers and append-only signed journal. A separate
+[entropy controller](../../../verify/entropy-controller/) certifies binary
+decision entropy independently of seven-state occupancy or cellular entropy.
+All original G1–G7 files, gates and source identities remain unchanged.
