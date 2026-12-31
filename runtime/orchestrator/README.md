@@ -70,3 +70,12 @@ environment. This is distinct from `make check-orchestrator` (native
 C99 smoke replay). No formal completion or C-to-Lean correspondence
 is credited at import; see the verification directory for the original
 contract and review findings.
+
+## Shadow circuit model
+
+The original two-qubit OpenQASM circuit is retained under
+`quantum/qasm/shadow_operator.qasm`. The [Haskell model](shadow/)
+uses exact PUEIR algebra and the independent numerical reference.
+Run `make check-orchestrator-shadow` to check the frozen circuit.
+This is a pure circuit calculation, not a scheduler action, OS signal,
+or new authority gate. Native execution is pending.
