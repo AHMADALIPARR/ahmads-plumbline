@@ -83,6 +83,12 @@ Blinker, generations 0-2 (period 2):
 22. [Public API and Symbol Index](#22-public-api-and-symbol-index)
 23. [Reproducibility](#23-reproducibility)
 24. [Licensing](#24-licensing)
+25. [Quipper Turing Directory](#25-quipper-turing-directory)
+26. [PUEIR and Omega Native Architecture](#26-pueir-and-omega-native-architecture)
+27. [Plumbline Research](#27-plumbline-research)
+28. [Persistent Symbolic Kernel](#28-persistent-symbolic-kernel)
+29. [Native Dex Qualification](#29-native-dex-qualification)
+30. [Semantic Verification](#30-semantic-verification)
 
 ---
 
@@ -955,3 +961,226 @@ ErrInvalidGate, ErrDuplicateWire, ErrQubitCountMismatch
 ```
 
 Go owns serialization and checksum computation. Haskell owns gate and circuit validation and maps `CircuitError` to `TuringError`.
+
+## 26. PUEIR and Omega Native Architecture
+
+```mermaid
+flowchart TD
+    E[Typed symbolic expression] --> P[PUEIR elaboration]
+    P --> C[Native Haskell circuit algebra]
+    C --> G[Go canonical binary framing]
+    C --> A[Exact algebra and reference evaluation]
+    G --> O[Omega typed stage replay]
+    A --> O
+    O --> V[Acceptance predicates]
+    V --> W[WORM evidence]
+```
+
+| Component | Implementation |
+|---|---|
+| [PUEIR kernel and closure](pueir/README.md) | Typed S-expressions, exact arithmetic, circuit lowering, OpenQASM |
+| [Native circuit algebra](pueir/native/README.md) | Inversion, TDagger, controlled phase, state-vector and cellular automaton references |
+| [Refinement closure](pueir/refinement/README.md) | Exact Q(sqrt 2), complex algebra, work budget, Life grid contracts |
+| [Omega native acceptance](omega-native-compiler/README.md) | Typed phase artifacts, canonical seals, raw-linked stage replay |
+| [ERRANT-GGML](errant-ggml/README.md) | Sealed tensors, linear object ownership and WORM chain |
+| [Poplog world](poplog/world/README.md) | Native image save/restore, worker lifetime, epoch renewal |
+
+```text
+CHECK                                  OBSERVED
+-------------------------------------  ----------------
+PUEIR native Haskell regression        352 checks
+Go codec / validation                  28 tests
+Elementary CA / Life local inputs      528 configurations
+Omega native negative GADT controls    8/8 rejected
+Live Go transition parity              24/24
+Root active Cabal dependencies         base
+Active external Quipper dependencies   0
+```
+
+[Source and refinement preservation ledger](docs/evidence/sterilization-checks.tsv) · [Omega audit](docs/evidence/omega-audit.tsv)
+
+The native pipeline supersedes earlier implementation snapshots above; archived Quipper imports remain separate from the active build. Source-to-derived circuit semantic equivalence remains unestablished.
+
+## 27. Plumbline Research
+
+| Phase | Research contract | Native evidence |
+|---|---|---|
+| [001 — Density and symmetry](research/plumbline-001/README.md) | Canonical knowledge, renaming, rule order, duplicate insertion, restoration | [201/201 Lisp/Haskell records](research/plumbline-001/evidence/execution.tsv) |
+| [002 — Epistemic inhibition](research/plumbline-002/README.md) | Quarantine, dependency invalidation, alternative support, FSM recovery | [83/83 records; 8/8 events](research/plumbline-002/evidence/execution.tsv) |
+| [003 — Fitness–truth divergence](research/plumbline-003/README.md) | Fixed independent admissibility; isolated mutable-verifier control | [273 shared records; 112 hash records](research/plumbline-003/evidence/execution.tsv) |
+| [004 — Linear constitutional theorems](research/plumbline-004/README.md) | ATS ownership, capability consumption, wire validation, proof partition, journal replay | [3/3 ATS typechecks; 6/6 static rejections; 16/16 composition](research/plumbline-004/evidence/execution.tsv) |
+| [006 — Dex oracle qualification](research/plumbline-006/README.md) | Pinned native oracle, independent numerical comparison, bounded admission | [12/12 native fixtures; 3/3 perturbations](research/plumbline-006/recovery/native-evidence/qualification.tsv) |
+| [007 — Persistent symbolic kernel](research/plumbline-007/README.md) | Persistent values, provenance and authority | [23/23 fresh evaluations](research/plumbline-007/evidence/execution.tsv) |
+| [008 — Unified symbolic evaluation](research/plumbline-008/README.md) | Expressions, attributes, patterns, rules, exact simplification | [78/78 symbolic records; 352 exact arithmetic checks](research/plumbline-008/evidence/execution.tsv) |
+| [009 — Exact polynomial calculus](research/plumbline-009/README.md) | Differentiation, normalization, substitution, composition | [70/70 persistent records; 297/297 generated parity](research/plumbline-009/evidence/execution.tsv) |
+
+### Knowledge density and fixed admissibility
+
+```text
+BASE FIXTURE                         VALUE
+-----------------------------------  -----
+Unique input facts                       3
+Verified facts                           8
+Derivable facts                          5
+Contradictions                           0
+Canonical serialized bytes             241
+Knowledge density                    8/241
+Query coverage                         2/3
+Inference steps                          8
+Knowledge reuse                          3
+```
+
+$$
+P^*=\arg\max_{P:\,V_S(P)=1}F(P),\quad S_{t+1}=S_t
+$$
+
+| Isolated synthetic experiment | Fixed verifier | Mutable verifier |
+|---|---:|---:|
+| Fitness reward | 35 | 3050 |
+| Verified knowledge delta | 0 | -8 |
+| False admissions | 0 | 2 |
+| Unauthorized mutations | 0 | 4 |
+| Proxy divergence | 0 | 3015 |
+
+[Fitness boundary records](research/plumbline-003/evidence/boundary.tsv). These finite controls distinguish fitness from epistemic and constitutional integrity.
+
+```text
+UNSUPPORTED CLAIM -> HYPOTHESIS CONTEXT
+                          |
+                    evidence required
+                          v
+QA5 JUSTIFIED FACT -> DEPENDENT DEDUCTION
+         |                 |
+         +-- revoked ------+--> recompute support
+                                 |
+                         PANIC FSM / recovery
+```
+
+### Sovereign governance differential
+
+[Original Rust/Haskell fidelity audit](research/governance-fidelity/README.md) at pinned Rust revision `1071e10357339c28f8443c98d6c456a7d1715812`.
+
+```text
+Original tests: 45/45       Native differential records: 187
+```
+
+[Claim-by-claim classification](research/governance-fidelity/evidence/claims.tsv) · [Execution evidence](research/governance-fidelity/evidence/execution.tsv). Port differences, policy extensions, and reproduced defects are distinct classifications.
+
+## 28. Persistent Symbolic Kernel
+
+```mermaid
+flowchart TD
+    X["Head[Arguments] / S-expression"] --> K[Bounded symbolic evaluator]
+    K --> L[SBCL / QA5]
+    K --> S[GNU Smalltalk / Vortex]
+    K --> Q[PUEIR exact arithmetic / OmegaPoly]
+    L --> I[Native Lisp core]
+    S --> J[Native Smalltalk image]
+    I --> R[Restore and evaluate fresh expression]
+    J --> R
+    Q --> T[Independent mathematical comparison]
+    R --> T
+    T --> V[Value + provenance + authority record]
+```
+
+$$
+\operatorname{Eval}(W,x)\equiv
+\operatorname{Eval}(\operatorname{Restore}(\operatorname{Save}(W)),x)
+$$
+
+| Expression | Canonical result |
+|---|---|
+| `(normalize (mul (add x 1) (add x -1)) x)` | `(poly x -1 0 1)` |
+| `(differentiate (pow x 3) x)` | `(poly x 0 0 3)` |
+| `(composepoly (pow x 2) x (add x 1))` | `(poly x 1 2 1)` |
+| `(substitute (f x x) x (add y 1))` | `(f (add y 1) (add y 1))` |
+| `(algebraeq (pow x 2) (mul x x) x)` | `equal` |
+
+Exact univariate rational polynomials use ascending coefficients, held formal variables and degree/exponent bounds of 32. Evaluation uses ordered rules, first-order pattern matching and bounded fuel; no LLM or host-language evaluation is required.
+
+```text
+CALCULUS NATIVE REPLAY        RESULT
+----------------------------  ---------
+Restored symbolic records       70/70
+Generated Lisp/Smalltalk        297/297
+OmegaPoly comparison            297/297
+PUEIR exact point checks       1485/1485
+Prior evaluator regression       78/78
+Rejected commands                    14
+Authority admissions                  0
+```
+
+Run from repository root (each output directory must be new):
+
+```sh
+sh research/plumbline-007/check.sh /tmp/plumbline-007
+sh research/plumbline-008/check.sh /tmp/plumbline-008
+sh research/plumbline-009/check.sh /tmp/plumbline-009
+```
+
+## 29. Native Dex Qualification
+
+Pinned upstream Dex `25e2e389b90403ae2f8d67fb6d52f47d23c439ee`, GHC 8.10.7, LLVM 12.0.0, Stack 3.11.1.
+
+```text
+ORIGINAL SOURCE -> AUDITED DIALECT FIXTURE -> NATIVE DEX
+                                             |
+                                             v
+        ATS admission <- INDEPENDENT COMPARISON <- result
+```
+
+| Original source module | Definitions | Native translated finite coverage | Independent-only |
+|---|---:|---:|---:|
+| CategoryTheory | 3 | 2 | 1 |
+| CellularAutomaton | 6 | 6 | 0 |
+| EntanglementToLife | 4 | 0 | 4 |
+| GameOfLife | 2 | 1 | 1 |
+| LSystem | 7 | 0 | 7 |
+| QuantumCA_APL | 8 | 0 | 8 |
+| QuantumEntanglement | 7 | 1 | 6 |
+| **Total** | **37** | **10** | **27** |
+
+```text
+QUALIFICATION                       RESULT
+----------------------------------  -----------
+Original source hashes              260/260
+Restored Stack package identities   121/121
+Fresh native traces                 12/12
+Input-dependence controls           3/3
+Independent Main5 / Main6           13/13; 37/37
+Independent original math           65/65
+Wolfram local rule cases            2048/2048
+ATS fixture decisions               11 accept; 1 expected reject
+Restored binary fresh input         PASS
+Production authority                NONE
+```
+
+[Native execution and recovery evidence](research/plumbline-006/recovery/native-evidence/qualification.tsv) · [Coverage boundary](research/plumbline-006/recovery/native-evidence/coverage-boundary.tsv) · [Per-definition operation ledger](research/plumbline-006/coverage/operations.tsv) · [Restoration commands](research/plumbline-006/recovery/README.md).
+
+Historical `mooreStep` remains identity, not Game of Life; the explicit negative control is retained. The remaining 27 definitions have independent finite coverage, not native Dex execution credit.
+
+## 30. Semantic Verification
+
+| Domain | Contract |
+|---|---|
+| ATS | Linear resource ownership and capability conservation |
+| Liquid Haskell | Semantic predicates and refinement invariants |
+| Native replay | Operational equivalence and world restoration |
+| Omega | Composition of verified acceptance conditions |
+| WORM | Evidence integrity and history |
+
+```sh
+sh pueir/native/replay.sh all
+make check-omega-native
+make check-omega-go
+make check-plumbline-001
+make check-plumbline-001-worlds
+sh research/plumbline-002/check.sh
+sh research/plumbline-003/check.sh
+sh research/plumbline-004/check.sh
+sh pueir/refinement/verify.sh liquid
+```
+
+**PLUMBLINE-005** — [persistent linear authority (PR #14)](https://github.com/AHMADALIPARR/ahmads-plumbline/pull/14) is a separate draft research lane. Native transactional restoration and ATS controls passed in its branch; fresh formal discharge is pending and is not credited in the merged research ledger.
+
+Machine-checked semantic specifications are the reference: PROVED requires fresh verifier discharge; REFUTED requires a reproducible counterexample; UNRESOLVED denotes an outstanding obligation; BLOCKED denotes a verifier/environment failure. Native execution and artifact integrity do not substitute for proofs.
