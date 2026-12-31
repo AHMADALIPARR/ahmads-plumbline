@@ -1,0 +1,4 @@
+94cb4e47e1b7a79c024848f27b265e47924a7e130215161e09d4309a26f3f4ac  kernel/logic/qa5/qa5-core.lisp
+49e3a93395f49a4ce6ac0b86605c2b2691bd5b3b5dd6e7e680dd49082af7e167  kernel/logic/qa5/symbol-interface.lisp
+24a048e488993ea3e9b0f71c8c5cf6afb7e48144f32d659aeb909056f1ce47b4  tests/fixtures/symbol-interface/valid-1.sexp
+885f4787255d031a11b82aee4a57c1a0f808483cd613d1fc57ffb5222d82040c  tests/fixtures/symbol-interface/valid-2.sexp
