@@ -1,91 +1,12 @@
 {-# LANGUAGE DataKinds #-}
--- | S6 sovereign-pirtm: PIRTM compilation (Boundary -> PIRTM).
---
--- Port of the Rust sovereign-pirtm crate
--- (sovereign-utqc/crates/sovereign-pirtm/src/lib.rs, 234 lines,
--- pinned head 1071e10357339c28f8443c98d6c456a7d1715812),
--- read as plain text. No Rust file is copied, imported, loaded,
--- or executed; no cargo/rustc exists on the host, so the Rust
--- #[test]s were NOT run (recorded as such in the evidence).
---
--- VERDICT: IMPLEMENTED, not SPEC_ONLY. The Rust crate contains
--- executable lowering logic: PirtnProgram.lower_to_circuit is
--- a real match over TensorOp that emits Circuit gates
--- (CNOT / Hadamard / SWAP). This module ports that logic to
--- base-only Haskell. The Rust #[test]s assert only
--- circuit.validate().is_ok() (which checks non-emptiness only)
--- plus op/qubit counts; they assert no gate sequence, so the
--- differential tests below compare against the gate sequences
--- the Rust source constructs, and the Rust tests themselves
--- are NOT executed.
---
--- DEFECTS FOUND IN THE RUST SEMANTICS (documented, corrected
--- where the correction is unambiguous; see the evidence file
--- for the full list D1..D10):
---   D1  Permute emits SWAP(i,t) for EVERY (i,t) with i /= t,
---       so a transposition is emitted twice and cancels
---       (axes [1,0,2] lowers to SWAP 0 1 twice = identity).
---       CORRECTED: each unordered pair is emitted once (i < t).
---   D2  Permute ignores its input/out fields (let _ = ...).
---   D3  ScalarMul with scalar 0 emits no gates; bit targets
---       are clamped to (n-1), so distinct bits can collide.
---   D4  Contract emits a Hadamard gate. Per governance
---       correction C11, Hadamard is NOT a Boolean gate, so
---       Bdd.gateToBdd returns Nothing for it and
---       OmegaCompiler.bddEquivalence honestly FAILS on any
---       program containing Contract. Ported faithfully as
---       an "H<n>" token; recorded as limitation L1, not
---       silently dropped or remapped.
---   D5  PirtnLower::run maps EVERY PirtnError to
---       CircuitError::EmptyCircuit (same error-swallowing
---       class as governance correction C9). CORRECTED: the
---       specific error is preserved in StageFailed.
---   D6  QubitOutOfBounds carries n (the bound), not the
---       offending index. CORRECTED: the error names the
---       offending index.
---   D9  lower_to_circuit returns Ok for a Reshape-only
---       program whose circuit has zero gates and therefore
---       FAILS Circuit::validate (EmptyCircuit). CORRECTED:
---       an empty lowered gate sequence fails honestly at
---       S6 (EmptyGateSequence) instead of shipping an
---       invalid circuit.
---   D10 MatMul and Add lower to IDENTICAL gate sequences
---       (both are 2x CNOT); the "multiply" is modeled as a
---       linear combination, not a field multiply. Ported
---       faithfully; documented, not hidden.
---   D7  Contract clamps the axis wire silently
---       (axis.min(n-1)); D8: add_gate results are ignored
---       (let _ = ...). Both ported faithfully and documented.
---   SWAP (Permute) is likewise non-Boolean: Bdd.gateToBdd
---       has no SWAP lowering, so bddEquivalence honestly
---       FAILS on Permute programs (limitation L2).
---
--- BOUNDARY INPUT ENCODING (defined by this stage; S5 is
--- unimplemented in the frozen compiler, so no S5 encoding
--- exists to conform to -- if the parallel S5 work defines
--- its own encoding, an adapter is needed, recorded as an
--- open interface note, not assumed):
---   PIRTMv1|n=<num_tensors>|<op>;<op>;...
---   op := MUL a b c | ADD a b out | CON a b out axis
---       | PERM input out axes... | SMUL tensor out scalar
---       | RESHAPE input shape...
---   Strict: exactly three '|' fields, header exactly
---   "PIRTMv1", "n=" + decimal, no empty op tokens, no
---   unknown opcode, all indices decimal < 1e9, scalar a
---   u64 (< 2^64). Anything else is rejected with
---   Left (StageFailed ...).
---
--- PIRTM OUTPUT ENCODING (the gate sequence that
--- OmegaCompiler.bddEquivalence consumes; gates separated
--- by ';'):
---   X<n>    PauliX (Boolean NOT)   -- lowers via gateToBdd
---   C<c>,<t> CNOT                  -- lowers via gateToBdd
---   H<n>    Hadamard (non-Boolean) -- bddEquivalence rejects
---   S<c>,<t> SWAP (non-Boolean)    -- bddEquivalence rejects
---
--- The canonical compiler wraps only successfully validated payloads.
---
--- Base only. No new dependencies.
+-- | S6 PIRTM gate sequence; source sovereign-utqc/crates/sovereign-pirtm/src/lib.rs at 1071e10357339c28f8443c98d6c456a7d1715812; Rust tests not executed.
+-- PIRTMv1|n=<num_tensors>|<op>;<op>;...; MUL/ADD a b out; CON a b out axis; PERM input out axes...; SMUL tensor out scalar; RESHAPE input shape...
+-- Indices decimal <1e9, scalar u64; strict syntax and nonempty lowered gate sequence.
+-- Output X<n>, C<c>,<t>, H<n>, S<c>,<t> joined by semicolon. BDD rejects H and SWAP (L1/L2).
+-- D1..D3: emit each permutation transposition once; Permute ignores input/out, scalar zero emits no gates and bit targets clamp.
+-- D4..D9: Contract emits Hadamard, clamps axis; typed errors preserved (including offending index), Add gate errors ignored in source, reject empty gate sequence.
+-- D10: MatMul and Add both emit two CNOTs; structural construction, not field multiplication or semantic tensor lowering.
+-- Rust validations check nonemptiness and counts, not gate sequence; native tests compare actual source sequences.
 module OmegaPirtm
   ( PirtmError (..)
   , TensorOp (..)

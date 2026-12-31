@@ -4,7 +4,6 @@
 -- The rank / edgeOK definitions and the five negative controls
 -- are the user's spec, used verbatim. The negative controls
 -- import the acceptance predicates from OmegaNonRecursive.
--- Base only. No new dependencies.
 module OmegaRank where
 
 import OmegaNonRecursive (omegaCore, omegaRelease, stageOK)

@@ -17,7 +17,6 @@
 -- Omega seals are not trustworthy; it must be reported
 -- plainly, with the computed vs expected digest.
 --
--- Base only. No new dependencies.
 module Main where
 
 import Data.Char (ord)

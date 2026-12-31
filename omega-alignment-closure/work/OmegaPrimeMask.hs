@@ -1,114 +1,12 @@
 {-# LANGUAGE DataKinds #-}
--- | S4 sovereign-prime-mask: native base-only Haskell port.
---
--- SOURCE (read only, plain text; NOT executed -- no cargo/rustc
--- on the host):
---   sovereign-utqc/repo/sovereign-utqc/crates/sovereign-prime-mask/src/lib.rs
---   (108 lines, pinned head 1071e10357339c28f8443c98d6c456a7d1715812)
---   crate: 64-bit prime mask for prime-gated indexing.
---
--- WHAT THE RUST CRATE ACTUALLY IS (audit):
---   * P_64: the first 64 primes (2..311).
---   * PrimeMask(u64): bit k set iff the k-th prime in P_64 is
---     "attached". It is a SET-MEMBERSHIP bitmask, not a cipher.
---   * Operations: EMPTY (0), FULL (u64::MAX), and/or/xor/not,
---     is_prime_set/set/clear (by index k), count_ones,
---     prime_value(k), product (product of the set primes),
---     to_u64.
---   * Tests: exactly ONE #[test] block -- a proptest property
---     test_and_or_xor: for random a, b: a & b | a & ~b == a.
---     There are NO fixed test vectors, NO value-masking
---     operation, NO key, and NO unmasking operation in the
---     Rust crate. The Rust fixtures were NOT RUN (no toolchain).
---     All differential checks below compare against expected
---     values read from the Rust source.
---
--- PORT-DEFINED EXTENSION (labelled, not Rust-defined):
---   The Rust crate has no operation that masks a VALUE. The
---   stage needs one, so this module defines it: masking a
---   value is XOR with the mask word (maskValue), and unmasking
---   is the same XOR (xor is an involution). This is the
---   standard use of the crate's xor operation applied to a
---   value; it is NOT claimed to be a Rust-defined operation.
---
--- SECURITY PROPERTY AND LIMITS (do not overclaim):
---   * What the mask provides: a deterministic, reversible
---     (with the same mask) obfuscation of the masked integers
---     by XOR. Knowing the mask (or the prime set it encodes)
---     recovers the value exactly; the mask is carried IN THE
---     PAYLOAD (prime list + mask bits), so anyone holding the
---     payload can unmask it. The mask hides nothing from a
---     holder of the payload.
---   * What it does NOT provide: it is NOT encryption. There
---     is no secret key, no randomness, no authentication, and
---     no confidentiality against anyone who sees the payload.
---     XOR with a fixed known mask is trivially reversible, and
---     masking two values with the same mask leaks their XOR.
---     The stage's purpose is prime-gated INDEXING (which
---     primes are attached to a resonance value), exactly as
---     the Rust crate's docstring says -- not secrecy.
---   * The seal (SHA-256 via OmegaSeal) provides integrity of
---     the sealed record, not confidentiality of the payload.
---
--- DOCUMENTED CORRECTIONS to defective Rust semantics
--- (governance-port evidence SS2, C1-C14, read first; the
--- prime-mask crate has no analogue of C1-C14, but it has its
--- own silent-failure defects, corrected here and labelled):
---   * C-PM1: Rust set/clear silently return self for k >= 64.
---     Port: setPrime/clearPrime return Maybe (Nothing out of
---     range) -- a silent no-op becomes an explicit failure.
---   * C-PM2: Rust prime_value returns 0 for k >= 64. 0 is not
---     a prime; the sentinel is indistinguishable from a value.
---     Port: primeValue returns Maybe Integer (Nothing out of
---     range).
---   * C-PM3: Rust product uses wrapping_mul on u128. The
---     product of the first 64 primes vastly exceeds 2^128, so
---     it wraps silently and the result is not the product.
---     Port: maskProduct uses exact unbounded Integer -- no
---     wrapping, the result IS the product.
---   * C-PM0: Rust has no value masking/unmasking at all; the
---     task brief's "masking a value with a prime-derived mask"
---     is a port-defined extension (see above), not a Rust op.
---
--- STAGE MASK (deterministic, fixed): the S4 stage mask is
--- the PrimeMask with bits set for every prime < 100, i.e.
--- indices k = 0..24 (primes 2..97). Mask word = 2^25 - 1
--- = 33554431. The rule (primes < 100) is fixed and stated
--- here so S5 can unmask without any out-of-band key: the
--- mask and its prime list travel in the payload.
---
--- INPUT ENCODING (S3 resonance, as documented in the S3
--- brief): "R:<a_num>/<a_den>:<b_num>/<b_den>" where a and b
--- are exact Rationals (a_num, b_num signed Integers;
--- a_den, b_den positive Integers). The input is decoded to
--- normalized Rationals; a malformed payload is Left
--- StageFailed. If the actual S3 encoding differs when
--- integration happens, the integration adapts this decoder;
--- the exact format accepted is the one documented here.
---
--- OUTPUT ENCODING (canonical, defined here for S5):
---   "PM:<maskBits>:<primeCSV>:<ma_num>/<a_den>:<mb_num>/<b_den>"
---   maskBits = decimal mask word (0 <= m < 2^64)
---   primeCSV = comma-separated primes set in the mask, in
---     increasing index order (e.g. "2,3,5,...,97")
---   ma_num   = a_num XOR maskBits (raw masked numerator;
---     carried RAW, not normalized, so unmasking is exact --
---     see maskResonance note below)
---   a_den, b_den = the original (positive) denominators,
---     carried unchanged: denominators are scale, not value,
---     and masking them could produce 0 or a negative
---     denominator, which is not a valid Rational.
--- maskDecode validates: "PM:" prefix, four colon fields,
--- mask range, primeCSV EXACTLY equal to the primes of the
--- set bits (a mismatched list is rejected), denominators > 0.
--- maskEncode/maskDecode round-trip exactly.
---
--- RECURSION: this module defines NO directly-recursive
--- top-level function (all iteration is via foldl'/map/
--- filter/list comprehensions over the fixed 64-element
--- table). See the recursion audit in the evidence/driver.
---
--- Base only. No new dependencies.
+-- | S4 prime-membership U64 mask (first 64 primes, 2..311); exact Integer product.
+-- Source: sovereign-utqc/repo/sovereign-utqc/crates/sovereign-prime-mask/src/lib.rs at 1071e10357339c28f8443c98d6c456a7d1715812; Rust tests not executed.
+-- Rust property test a&b|a&~b=a; no value mask/unmask. Port-defined XOR masks signed numerator integers, not denominators.
+-- XOR mask is an involution, not encryption: public fixed mask, no secret/randomness/authentication, shared mask exposes XOR of values.
+-- C-PM1..3: reject out-of-range bit indices rather than no-op/0 sentinel; product does not wrap modulo 2^128.
+-- Stage mask primes <100: bits 0..24, 33554431; R:<a_num>/<a_den>:<b_num>/<b_den> decoded as normalized rationals.
+-- PM:<maskBits>:<primeCSV>:<ma_num>/<a_den>:<mb_num>/<b_den>; raw masked numerators and original positive denominators retained, prime list verified against mask.
+-- SHA-256 seal is integrity only; direct recursion absent.
 module OmegaPrimeMask
   ( PrimeMask (..)
   , p64

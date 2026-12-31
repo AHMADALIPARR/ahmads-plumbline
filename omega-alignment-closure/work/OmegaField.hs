@@ -1,101 +1,13 @@
 {-# LANGUAGE DataKinds #-}
--- | S1 sovereign-field-simd — Goldilocks finite-field arithmetic,
--- base-only Haskell port of the SCALAR semantics.
---
--- SOURCE PROVENANCE (read as plain text, pinned head
--- 1071e10357339c28f8443c98d6c456a7d1715812):
---   sovereign-utqc/crates/sovereign-field-simd/src/lib.rs (274 lines)
---   sovereign-utqc/crates/utqc-goldilocks/src/lib.rs (190 lines)
--- No Rust file is copied, imported, loaded, or executed. No
--- cargo/rustc exists on this host; the Rust #[test] cases were
--- read, not executed (see the driver: every differential check
--- is labelled as a reference-authority comparison, not an
--- executed Rust test).
---
--- PRIME (confirmed identical in BOTH Rust files):
---   p = 2^64 - 2^32 + 1 = 18446744069414584321
---   sovereign-field-simd: SimdGoldilocks::P = 18_446_744_069_414_584_321
---   utqc-goldilocks:      Goldilocks::P      = 18_446_744_069_414_584_321
---
--- SCALAR vs SIMD (stated openly, do not overclaim):
---   This module ports and verifies the SCALAR field arithmetic
---   only. SIMD_EXECUTION=NOT_RUN. GHC 8.10.7 on x86_64 does not
---   auto-vectorize this Integer arithmetic into SIMD, and this
---   module claims no SIMD performance. The Rust crate's own
---   "SIMD" paths are scalar u128 arithmetic in disguise (see
---   DEFECTS below): batch_mul_sse2 processes 2 elements at a
---   time and batch_mul_avx2 processes 4 at a time, both with
---   plain (u128 * u128) % p — no SSE2/AVX2 intrinsics — and
---   batch_mul dispatches only to the SSE2 path (the AVX2 path
---   is dead unless batch_mul_avx2_path is called directly).
---   None of those paths was executed here.
---
--- DEFECTS FOUND IN THE RUST FIELD SEMANTICS (corrected, not
--- silently ported):
---   D1. from_canonical is UNCHECKED (sovereign-field-simd):
---       SimdGoldilocks::from_canonical(val) stores val
---       without any range check, so a value >= p can enter
---       the type and break every later operation's invariant
---       (e.g. utqc-goldilocks add assumes inputs < p and
---       subtracts p at most once). CORRECTED: this module
---       exposes NO unchecked constructor. fieldElem always
---       canonicalizes (mod p); fieldListDecode and
---       fieldFromDecimal REJECT out-of-range values.
---   D2. "SIMD" batch paths are scalar (see above), and
---       batch_mul panics (assert_eq!) on length mismatch.
---       CORRECTED: no batch function is claimed as SIMD, and
---       the driver checks batch consistency with plain
---       elementwise fieldMul; a length mismatch is a value-
---       level failure, never a panic, wherever this module
---       reports one (fieldDiv/fieldInv return Maybe).
---   D3. pow takes u64 only; there is no negative-exponent
---       behaviour in Rust. CORRECTED (documented choice):
---       fieldPow with a negative exponent uses fieldInv
---       then pow; fieldPow 0 with a negative exponent is
---       fieldZero (the inverse does not exist; the fallback
---       is documented here, not hidden).
---   Governance evidence (SOVEREIGN-UTQC-governance-port
---   §2, 14 corrections C1..C14) was read first. None of C1..
---   C14 concerns field arithmetic directly (they concern
---   worm seals, votes, linear wires, BDD, covenant, depth,
---   decorative HMAC). Two are adjacent and are honoured:
---   C9 (never swallow a typed error into an unrelated one)
---   — fieldInv/fieldDiv return Maybe, never a wrong value;
---   C14 (never verify decoratively) — the driver verifies
---   seals by recomputation (OmegaSeal.verifySeal), never by
---   length or by assertion alone.
---
--- CANONICAL PAYLOAD ENCODING (field-element LIST):
---   "F:<n>:<e1>,<e2>,...,<en>"
---   where each ei is the decimal canonical representative in
---   [0,p) and n is the count. Decode validates: the count
---   must match the number of elements and every element must
---   be a decimal in [0,p); anything else is Nothing.
---
--- RAW INPUT FORMATS accepted by fieldStage (the Raw payload
--- is a String):
---   (a) "F:<n>:<e1>,...,<en>" — field elements; each ei is a
---       non-negative decimal, canonicalized mod p (so an
---       element >= p is reduced, not rejected).
---   (b) "D:<n>:<d1>,...,<dn>" — raw integers; each di is a
---       decimal optionally prefixed with '-', canonicalized
---       mod p (so negatives and values >= p are reduced).
---   The empty list is "F:0:" / "D:0:" (empty element part).
---   Any other format (wrong prefix, count mismatch, a
---   non-decimal element, a negative element under "F:", a
---   missing ':' separator) returns Left StageFailed — never
---   a mock success. The Field output payload is always the
---   field-list encoding "F:<n>:...".
---
--- RECURSION (this module only): one directly-recursive
--- top-level function, powGo (binary square-and-multiply).
--- Everything else is written with base library combinators
--- (map, foldl', words); those combinators are themselves
--- recursive inside base, so TRANSITIVE_RECURSION holds via
--- base (see the driver report). No other function in this
--- module recurses directly.
---
--- Base only. No new dependencies.
+-- | S1 scalar Goldilocks arithmetic; p = 2^64 - 2^32 + 1 = 18446744069414584321.
+-- Source: sovereign-utqc/crates/{sovereign-field-simd,utqc-goldilocks}/src/lib.rs at 1071e10357339c28f8443c98d6c456a7d1715812.
+-- Rust fixtures are source-reference comparisons, not executed Rust tests; SIMD execution is unverified.
+-- Canonical field representatives are in [0,p); public fieldElem reduces mod p; strict fieldListDecode rejects noncanonical representatives.
+-- HISTORICAL_RECORD (prior source audit): unchecked from_canonical; scalar u128 batch paths mislabeled SIMD (2/4 elements, AVX2 not dispatched); batch length mismatch panics.
+-- Negative exponent uses inverse then power; zero to a negative exponent yields fieldZero; inv/div by zero return Nothing.
+-- Raw accepts F:<n>:<e1>,... (nonnegative integers) or D:<n>:<d1>,... (signed integers), mod p; malformed payloads fail.
+-- Output is F:<n>:<canonical decimal representatives>; count and syntax are validated; empty list F:0:.
+-- powGo is directly recursive; other iteration uses base combinators.
 module OmegaField
   ( FieldElem (..)
   , fieldModulus

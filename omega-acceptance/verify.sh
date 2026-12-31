@@ -1,41 +1,7 @@
 #!/bin/bash
-# Omega acceptance verification (COMPLETION pass).
-# Runs: GHC compile (-Wall, 0 warnings) of all modules; Liquid on
-# OmegaNonRecursive and OmegaRank; the exhaustive/seal driver;
-# the GHC GADT negative control (expected to FAIL to compile);
-# the six additional invalid GADT compositions (each expected
-# to FAIL to compile independently); Liquid on OmegaFalseClaims
-# (five deliberately false claims, expected UNSAFE, plus one
-# true control that must NOT be flagged); the SHA-256 KAT
-# driver (four NIST vectors, expected 4/4).
-# Exits 0 only if every check produces its expected outcome.
-#
-# REPOSITORY-SELF-CONTAINED (2026-12-30): runs from a clean
-# checkout of the repository. Every first-party source it
-# needs is in the repo (this directory, pueir/, sovereign-utqc/,
-# errant-ggml/). The toolchain (GHC 8.10.7, LiquidHaskell
-# 0.8.10.7, fixpoint, z3 4.8.12) is the build environment,
-# found by name on PATH (override with OMEGA_GHC /
-# OMEGA_LIQUID / OMEGA_FIXPOINT_DIR / OMEGA_LIBDIR); the
-# script fails closed if any of it is missing. Build dirs
-# and verify-logs/ are created at runtime and are not part
-# of the repository.
-#
-# NOTE on the Liquid negative controls (OmegaRank): the five
-# controls assert {v:Bool | not v} for values that the stage
-# functions correctly return as False (a bad seal IS rejected,
-# a missing governance/paper IS rejected, a self/backward edge
-# IS rejected). Liquid therefore verifies them SAFE -- it
-# CONFIRMS the rejection logic. That is the correct outcome
-# for the controls as the user wrote them. It differs from a
-# reading that expected UNSAFE; the discrepancy, the reason,
-# and the broken-annotation sanity check are recorded in
-# OMEGA-ACCEPTANCE-THEOREM-2026-12-30.txt. This script treats
-# Liquid SAFE on OmegaRank as the pass condition. The
-# deliberately FALSE claims in OmegaFalseClaims (which assert
-# {v:Bool | v} for values that ARE False) are the ones that
-# must be UNSAFE, and they are (5/5, plus the true control
-# correctly not flagged).
+# GHC typed-stage and SHA-256 tests; Liquid proof and negative controls.
+# OmegaRank rejection propositions must be SAFE; OmegaFalseClaims must be UNSAFE.
+# Fail closed on missing tools; configure OMEGA_GHC, OMEGA_LIQUID, OMEGA_FIXPOINT_DIR, OMEGA_LIBDIR.
 set -u
 cd "$(dirname "$0")"
 

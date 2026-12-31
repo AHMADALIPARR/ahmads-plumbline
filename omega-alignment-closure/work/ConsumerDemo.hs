@@ -35,8 +35,7 @@
 --   (c) Canonical compiler rejects the PIRTM-style payload as malformed Raw.
 --   (d) Isolated payload functions test S9-S11 without creating artifacts.
 --
--- Base only. GHC 8.10.7. No Python. No repo edits; this file lives in
--- the isolated workspace only.
+-- Base only.
 module Main where
 
 import Data.Complex (Complex (..))

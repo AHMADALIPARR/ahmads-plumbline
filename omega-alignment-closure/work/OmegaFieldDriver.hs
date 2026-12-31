@@ -15,7 +15,6 @@
 --     concrete vectors (including boundary values 0, 1,
 --     p-1, p-2) and the property is checked exactly.
 --
--- Base only. No new dependencies.
 module Main (main) where
 
 import OmegaField

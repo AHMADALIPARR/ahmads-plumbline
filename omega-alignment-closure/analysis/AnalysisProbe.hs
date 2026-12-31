@@ -1,11 +1,8 @@
 {-# LANGUAGE DataKinds #-}
 -- | Omega alignment closure — ANALYSIS probe (read-only).
 --
--- Runs the existing NativeCompiler pipeline and stage functions
--- WITHOUT modifying any source: it only calls exported functions
--- and prints what they return. Base only. No Python.
+-- Calls the exported NativeCompiler pipeline and stage functions.
 --
--- Purpose: items 1, 2, 3, 8, 10 of the alignment-closure task.
 --   * trace the 148-gate DemonHole input through every stage
 --   * prove by execution whether the 24-gate S6 output depends
 --     on any input bit (run the pipeline on N=1, N=2, N=4 frames)

@@ -1,0 +1,13 @@
+classification	finding	evidence
+VERIFIED_IMPLEMENTATION	Root Cabal declares only base; native PUEIR gates and circuits are repository-local	ahmads-plumbline.cabal:16-35; cabal.project; src/PUEIR/Circuits.hs; test/NativeCircuits.hs
+VERIFIED_IMPLEMENTATION	Canonical Omega pipeline invokes twelve typed transitions, compiler delegates to pipeline	omega-acceptance/OmegaCompiler.hs#runPipeline; omega-alignment-closure/work/NativeCompiler.hs#compileNative
+VERIFIED_IMPLEMENTATION	Chain builder and replay validate actual stage payloads	omega-alignment-closure/work/OmegaTransitions.hs#buildSealChain,replayTrace; omega-alignment-closure/work/verify-native.sh
+REPRODUCIBLE_DEFECT	Exported ResonanceWord constructor permits wordClass (ResonanceWord 127) = 127, outside annotation c < 96	omega-alignment-closure/work/OmegaResonance.hs#ResonanceWord,packWord,wordClass; GHC-9.6.7 expression output=127
+REPRODUCIBLE_DEFECT	Exported PrimeMask Integer constructor permits negative values; maskBits (PrimeMask (-1)) = -1 contradicts range comment	omega-alignment-closure/work/OmegaPrimeMask.hs#PrimeMask,maskBits; GHC-9.6.7 expression output=-1
+UNPROVEN_OBLIGATION	Empty/full mask Liquid proof discharge is separate from executable constant values	omega-alignment-closure/work/OmegaPrimeMask.hs#emptyMaskValue,fullMaskValue; GHC-9.6.7 output=(0,18446744073709551615)
+UNPROVEN_OBLIGATION	Measurement IR is represented; sampling and nonunitary semantics not implemented	src/PUEIR/Circuits.hs:34-36; pueir/native/circuit/Semantics.hs applyGate Measure case
+UNPROVEN_OBLIGATION	148-gate input and 24-gate derived circuit are not a semantic-equivalence result	omega-alignment-closure/work/verify-native.sh:52-70
+HISTORICAL_RECORD	Archived Quipper counts apply to audited tree 4530900, not active root build	omega-alignment-closure/work/QUIPPER-CONSUMER-INTEGRATION-TABLE.md
+HISTORICAL_RECORD	Original full reports and commands retrievable at recorded commit/path; historical counts do not establish current verdict	docs/evidence/omega-deduplicated.tsv
+STALE_NARRATION	Old seven SHA256-import-only Liquid constraints contradicted by later historical module-local report	omega-alignment-closure/OMEGA-ALIGNMENT-CLOSURE-2026-12-30.md:189-204
+STALE_NARRATION	Old S1-unimplemented or external Quipper dependency counts superseded by current typed transitions and base-only root build	omega-acceptance/OmegaCompiler.hs#runPipeline; ahmads-plumbline.cabal:16-35

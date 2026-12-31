@@ -1,12 +1,7 @@
 #!/bin/sh
-# PUEIR-007/008/009 refinement verification, from the PR source tree.
-# Compiles and runs the exact algebra, symbolic WorkBudget, discrete
-# grid, boundary and cross-backend checks, and (if `liquid` is
-# available) the Liquid verification of the corrected modules and
-# the positive/negative controls. Only relative paths from the repo
-# root, so it works from a clean checkout. No Python.
+# Exact algebra, WorkBudget, discrete-grid and Liquid checks.
 # Usage: sh pueir/refinement/verify.sh [exact|workbudget|grid|liquid|all]
-# Default: all. Exit 0 only if every selected suite passes.
+# Missing Liquid fails the formal suite.
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 REF="$ROOT/pueir/refinement"

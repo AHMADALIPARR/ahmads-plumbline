@@ -1,0 +1,35 @@
+classification	check	result
+VERIFIED_IMPLEMENTATION	audited_parent_tree	4be4083903addd5c3cf97af6b1957889772a4806
+VERIFIED_IMPLEMENTATION	haskell_noncomment_nonblank_stream_sha256_before	3173fdc803aadfbe3a84d31d01e354d1452ad5573a48dbd5b311a97fa631e27a
+VERIFIED_IMPLEMENTATION	haskell_noncomment_nonblank_stream_sha256_after	3173fdc803aadfbe3a84d31d01e354d1452ad5573a48dbd5b311a97fa631e27a
+VERIFIED_IMPLEMENTATION	haskell_diff_noncomment_changes	0
+VERIFIED_IMPLEMENTATION	haskell_changed_files	24
+VERIFIED_IMPLEMENTATION	haskell_net_lines_removed	970
+VERIFIED_IMPLEMENTATION	go_scanner_token_sha256_before	f0777fcd45392b714e50c4a3f8165c6d26aac976d36b303e3868629f4ac64d7a
+VERIFIED_IMPLEMENTATION	go_scanner_token_sha256_after	f0777fcd45392b714e50c4a3f8165c6d26aac976d36b303e3868629f4ac64d7a
+VERIFIED_IMPLEMENTATION	shell_noncomment_byte_equivalence	5/5
+VERIFIED_IMPLEMENTATION	shell_syntax_checks	5/5
+VERIFIED_IMPLEMENTATION	omega_false_claims_byte_identity	true
+VERIFIED_IMPLEMENTATION	active_external_quipper_packages	0
+VERIFIED_IMPLEMENTATION	active_root_cabal_dependency	base
+VERIFIED_IMPLEMENTATION	archived_or_unexposed_upstream_quipper_imports	12 import lines in 10 excluded source files; 0 active production imports
+REPRODUCIBLE_DEFECT	wordClass (ResonanceWord 127)	127 (GHC 9.6.7, exit 0; exported constructor violates class<96 annotation)
+REPRODUCIBLE_DEFECT	maskBits (PrimeMask (-1))	-1 (GHC 9.6.7, exit 0; exported constructor permits out-of-range input)
+UNPROVEN_OBLIGATION	emptyMaskValue,fullMaskValue	(0,18446744073709551615) (GHC 9.6.7, exit 0; Liquid projection proofs not discharged)
+UNPROVEN_OBLIGATION	source_to_derived_circuit_semantic_equivalence	not established; release remains NOT-ACCEPTED
+UNPROVEN_OBLIGATION	full_liquid_gate	tool missing; exit 1, no proof credit
+HISTORICAL_RECORD	original_report_hash_verification	10/10; original Git objects at 9c6e22188fbac19635d888c9b874181ee34a8311
+STALE_NARRATION	duplicate_report_copies_removed	9 identical plus 1 exact-prefix copy; stage payload fixtures retained
+VERIFIED_IMPLEMENTATION	refinement_annotation_lines_in_changed_files	67; identical
+VERIFIED_IMPLEMENTATION	refinement_annotation_lines_sha256	82bb86572065edad591edac2bd0e423d0572c9faab35d1296c792f3c38be6fa9
+VERIFIED_IMPLEMENTATION	pueir_native_replay	352 Haskell regression checks; Go tests and vet; exit 0
+VERIFIED_IMPLEMENTATION	omega_native_gate	make check-omega-native; exit 0
+VERIFIED_IMPLEMENTATION	omega_stage_regressions	S1=82/82; S2=47/47; S3=51/51; S4=78/78; S5=67/67 grouped; S6=43/43; S8=55/55; S12=31/31
+VERIFIED_IMPLEMENTATION	omega_integration_adapter_consumer	6/6; 5/5; 9/9
+VERIFIED_IMPLEMENTATION	gadt_negative_controls	8/8 rejected with expected type or hidden-constructor diagnostic
+VERIFIED_IMPLEMENTATION	go_live_transition_records	24/24; N=1,2,4; BDD target truth table true
+VERIFIED_IMPLEMENTATION	go_trace_sha256_N1	a058877091f44860052642388a4306b8e5a2002fa4deb1feff4ec5f7892dd428
+VERIFIED_IMPLEMENTATION	go_trace_sha256_N2	336c131a7f9d3c2f989b56b427c2cc28f2cc4ec03a1f03abf3c1e8173b417dd1
+VERIFIED_IMPLEMENTATION	go_trace_sha256_N4	3b012f0e35b13bc70bee5dbba1106a6e469ce37cb899fa6c6e715bc438b4f3b2
+VERIFIED_IMPLEMENTATION	native_compiler_versions	GHC 9.6.7; Go 1.24.4
+VERIFIED_IMPLEMENTATION	go_tests_and_vet	28/28 top-level tests; vet exit 0
