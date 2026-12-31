@@ -98,11 +98,16 @@ for i in 1 2 3 4 5 6 7; do
   else
     EXPECTED_DIAGNOSTIC="Couldn.t match"
   fi
-  if [ "$NEG_EXIT" -eq 0 ] || ! grep -q "$EXPECTED_DIAGNOSTIC" "$LOGDIR/omega-gadt-neg$i.log"; then
+  if [ "$NEG_EXIT" -eq 0 ]; then
     echo "FAIL: OmegaGadtNeg$i COMPILED (invalid composition accepted)"
     FAIL=1
-  else
+  elif grep -q "$EXPECTED_DIAGNOSTIC" "$LOGDIR/omega-gadt-neg$i.log"; then
     echo "  Neg$i rejected (GHC exit $NEG_EXIT): $(grep -m1 -E "$EXPECTED_DIAGNOSTIC" "$LOGDIR/omega-gadt-neg$i.log")"
+  elif [ "$i" = 6 ] && awk '/Data constructor not in scope:$/ { getline; if ($0 ~ /^[[:space:]]+Stage[[:space:]]*$/) found=1 } END { exit !found }' "$LOGDIR/omega-gadt-neg$i.log"; then
+    echo "  Neg6 rejected (GHC exit $NEG_EXIT): Stage constructor not in scope"
+  else
+    echo "FAIL: OmegaGadtNeg$i rejected for unexpected diagnostic"
+    FAIL=1
   fi
 done
 

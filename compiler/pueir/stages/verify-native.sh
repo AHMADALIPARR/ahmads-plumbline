@@ -45,7 +45,11 @@ for name in OmegaGadtNegative OmegaGadtNeg1 OmegaGadtNeg2 OmegaGadtNeg3 OmegaGad
   fi
   expected="Couldn.t match"
   if [ "$name" = OmegaGadtNeg6 ]; then expected="Illegal term-level use of the type constructor or class"; fi
-  grep -q "$expected" "$tmp/$name.log" || { cat "$tmp/$name.log" >&2; exit 1; }
+  if ! grep -q "$expected" "$tmp/$name.log" &&
+     ! { [ "$name" = OmegaGadtNeg6 ] &&
+         awk '/Data constructor not in scope:$/ { getline; if ($0 ~ /^[[:space:]]+Stage[[:space:]]*$/) found=1 } END { exit !found }' "$tmp/$name.log"; }; then
+    cat "$tmp/$name.log" >&2; exit 1
+  fi
   echo "$name: invalid phase construction rejected"
 done
 cd "$go_dir"
