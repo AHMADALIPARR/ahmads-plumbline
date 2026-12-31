@@ -14,8 +14,8 @@ UPSTREAM_TAG	v0.8.10.7.1; 1d89ab2d226724176da517663eddbe9a38080704
 UPSTREAM_SNAPSHOT	lts-18.14; ghc-8.10.7
 SNAPSHOT_SHA256	87842ecbaa8ca9cee59a7e6be52369dbed82ed075cb4e0d152614a627e8fd488
 PRIOR_BLOCKER	VM replaced; temporary toolchain and build cache lost
-FRESH_FORMAL_GATES	0
-FRESH_PROOFS	0
+FRESH_FORMAL_GATES	2/3 passed; Omega diagnostic mismatch only
+FRESH_PROOFS	192 verified signature records; 925 reported constraints; not unique theorem count
 SOURCE_CHANGES	0
 MERGED_PR13_CI_RUN	52928593840
 MERGED_PR13_HASKELL_JOB	163865599998; same root.json signature error before Build/Test
@@ -33,11 +33,11 @@ Z3_NATIVE	4.8.12; executable version observed
 FIXPOINT_PIN	Hackage 0.8.10.7 archive sha256 dfb2fa1d246e26346e720738dbc0b514ed4eb4b0befee870b71cca25b36dbf0d; secure index match
 UPSTREAM_FIXPOINT_SUBMODULE	87105cfad502922e9dd817e8dd4b0f0791588212; version 0.8.10.7.1; Haskell src byte-identical to pinned 0.8.10.7; actual build uses pinned release without source edit
 QUICKCHECK_EXACT	2.14.2 registered from LTS18.14
-BUILD_EXIT	124; bounded interruption during fixpoint compilation
-FIXPOINT_MODULE_LOG	9/65 reached; 34 object/interface files retained; executable not linked
-LIQUID_LINKED	NO
-FIXPOINT_LINKED	NO
-FRESH_PROOF_CREDIT	0
+BUILD_EXIT	0; exact native binaries linked; prior B interruption 124
+FIXPOINT_MODULE_LOG	65/65 library modules compiled and registered; 0.8.10.7
+LIQUID_LINKED	YES; 0.8.10.7.1
+FIXPOINT_LINKED	YES; 0.8.10.7
+FRESH_PROOF_CREDIT	192 signature records PROVED; scoped to existing flags; 925 reported constraints
 ORIGINAL_SPECIFICATIONS_PRESERVED	YES; pinned baseline path comparison
 ORIGINAL_REFINEMENTS_PRESERVED	YES; original annotated source byte-identical
 SOURCE_LOCKS_CHECKED	34/34
@@ -45,8 +45,8 @@ WEAKENED_SPECIFICATIONS	0
 NEW_UNJUSTIFIED_ASSUMPTIONS	0
 NEW_TERMINATION_EXEMPTIONS	0
 FABRICATED_PROOF_CREDIT	0
-REQUIRED_GATE_SIGNATURES_BLOCKED	210
-OTHER_SIGNATURES_UNRESOLVED	55; no new verification outside required gates
+REQUIRED_GATE_SIGNATURES_BLOCKED	0; all required gate modules invoked
+OTHER_SIGNATURES_UNRESOLVED	56 total; 55 outside gates and bellPlus in ERROR module
 SEMANTIC_INVENTORY	liquid-semantic-inventory.tsv; one row per non-data signature annotation (not unique theorem count)
 GITHUB_MERGEABLE	true on recheck (initially false); pinned baseline vs db60d37 path intersection 0 and local merge-tree showed no conflict markers; not merged or rebased
 CHECKPOINT_A_META_SHA256	85d13c7306cd177b7ef3d1e7502535870b85015d86852e9784a4fa2fe1dd1316
@@ -55,3 +55,21 @@ CHECKPOINT_B_META_SHA256	83e3987fc8da73132028f3c62312b8b77e777bcc41fe9db4acbce44
 CHECKPOINT_B_DELTA_SHA256	9b5783ef2ffba713fa0cb0d279cddc986f27e7776603dad92b738514bf7c4a05
 CHECKPOINT_B_COUNTS	5203 Stack files; 1347 changed/additions from A; 49 local work files; 34 object/interface files
 CHECKPOINT_LIBRARY_READBACK	7/7 archive files byte-identical across A and B
+CHECKPOINT_B_RESTORE	5203/5203 Stack files; 49/49 local files; 114 dependencies; no dependency rebuild
+PARTIAL_OBJECT_RECOVERY	PrettyPrint dyn_o/dyn_hi absent; isolated incomplete .hi/.o; recompiled only missing module and dependencies as needed
+LINKER_RECOVERY	Original libtinfo5 verified; linker name libtinfo.so symlink to libtinfo.so.5; LIBRARY_PATH set; no source/optimization changes
+LIQUID_MODULES	95/95 compiled; linked and registered
+LIQUID_SHA256	8e85f0a702d37a395ed1e80afb90ff45fecee4030d148f9d61e9ba1aeff377d8
+FIXPOINT_SHA256	3b7534608e6703d369ce1b9ed52316e77f85187d2fd1b2a1f633f743ba3523fc
+CHECKPOINT_C_DELTA_SHA256	d2da178762d9bbdd103a10e66f55ded4af13e9d3cbecf2809a8d702b02a04e6a
+CHECKPOINT_C_META_SHA256	ac48ae8c97aca71cb241938ecc6c3b0adf30b7299a8cf0c3def06687e7bc7e36
+CHECKPOINT_C_COUNTS	5203 unchanged Stack files; 1086 local build/install/binary files; 2/2 external archives read back byte-identically; metadata checks pass
+FORMAL_GATE_1_EXIT	0; GameOfLifeBinder SAFE 432; WorkBudget SAFE 2; BuildNTest SAFE 12; CNOTTheorem expected ERROR; NegativeControls 7 errors/6 controls; NegativeControls009 8 errors/7 controls
+FORMAL_GATE_2_EXIT	1; OmegaNonRecursive SAFE 3; OmegaRank SAFE 14; OmegaFalseClaims 5 UNSAFE; SHA256 4/4; Omega driver 21/21; all 8 GADT negatives rejected; Neg6 diagnostic mismatch
+OMEGA_NEG6_ACTUAL	GHC 8.10.7 rejected: Data constructor not in scope: Stage; script expects Illegal term-level use of the type constructor or class; gate unchanged
+FORMAL_GATE_3_EXIT	0; StateMachine SAFE 451 with original --no-termination; PanicRefinements SAFE 10; 86/86 and 15/15 native checks
+TRUE_CONTROL	--check-var=trueClaim; SAFE 1; other five intentionally false controls rejected
+CNOT_VERIFIER_ERROR	Unbound symbol Liquid.CNOTTheorem.calcDeg at line 61; original source unchanged
+CNOT_NATIVE_WITNESSES	calcDeg (State 1 0 0 1)=2.0; calcDeg bellPlus=1.0000000000000002; theorem_cnot_entangle=False; calcDeg (cnot_preserves_max_entanglement bellPlus)=1.0000000000000002
+SIGNATURE_ACCOUNTING	192 PROVED; 17 REFUTED (14 intentional negative signatures plus 3 CNOT runtime witnesses); 56 UNRESOLVED; 0 BLOCKED; total 265
+RELEASE_AUTHORITY	WITHHELD; draft; original gate 2 nonzero and unresolved/refuted original contracts
