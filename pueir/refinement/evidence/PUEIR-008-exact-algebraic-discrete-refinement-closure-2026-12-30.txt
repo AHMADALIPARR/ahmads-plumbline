@@ -1,0 +1,328 @@
+PUEIR-008 — EXACT ALGEBRAIC AND DISCRETE REFINEMENT CLOSURE
+Date: 2026-12-30. Toolchains preserved (no rebuild, no new dependencies).
+Work in pueir-008/ (isolated copies) and in the kernel
+(pueir-001/src/Pueir/ExactAlgebra.hs, an extension of the canonical
+kernel, not a duplicate). No Python in this turn. No external Quipper.
+No vendoring. No unauthorized repository edits. No merge.
+Protocol violation REGISTERED: one additional python3 -c invocation
+in PUEIR-007 (used to patch a test file during diagnosis). It was
+already recorded in the PUEIR-007 evidence and MEMORY.md; it is
+registered here again as required. No further Python.
+
+1. EXACT ALGEBRAIC ARITHMETIC (kernel extension)
+   Module: pueir-001/src/Pueir/ExactAlgebra.hs (base only; reuses
+   Rational from Data.Ratio, which the kernel already uses for gate
+   parameters and S-expression rationals). No duplicate arithmetic
+   engine.
+   Q(sqrt 2) = {a + b sqrt(2) : a, b in Q}, a field:
+     (a+b s)(c+d s) = (ac+2bd) + (ad+bc) s, s^2 = 2.
+     Galois conjugate: a+b s -> a-b s. Field norm: a^2-2b^2.
+   C(sqrt 2) = Q(sqrt 2, i): x + i y, x,y in Q(sqrt 2).
+     Complex conjugate: i -> -i. |z|^2 = x^2+y^2 in Q(sqrt 2).
+   1/sqrt(2) = sqrt(2)/2 = Qsqrt2 0 (1/2).
+   Verification driver: pueir-008/ExactAlgebraDriver.hs, 28/28 PASS,
+   all exact (component-wise rational equality, no tolerance).
+   Operations verified: qAdd, qSub, qMul (incl. s*s=2, (1+s)(1-s)=-1),
+     qConj, qNormSq (field norm; note qNormSq(sqrt2/2) = -1/2, the
+     field norm, NOT |sqrt2/2|^2 = 1/2 — the absolute-value squared
+     is computed by cNormSq via qMul, which is what normalization
+     uses), cMul (i*i=-1), cConj, cNormSq.
+   EXACT_BELL_NORMALIZATION = True (|sqrt2/2|^2 + |sqrt2/2|^2
+     = 1/2 + 1/2 = 1, exactly).
+   EXACT_CONCURRENCE = True (2*|a00*a11 - a01*a10| = 2*(1/2) = 1;
+     the determinant is exactly 1/2, a non-negative rational, so
+     the absolute value is the identity; no tolerance).
+   EXACT_GATE_IDENTITIES_VERIFIED = True:
+     H*H = I; T^2 = diag(1,i); T^4 = diag(1,-1); T^8 = I;
+     T-dagger = T^7; T-dagger*T = I; T*T-dagger = I;
+     Y*Y = I; Y-dagger*Y = I (Y is Hermitian, Y-dagger = Y);
+     Y|0> = i|1>; Y|1> = -i|0>; CNOT*CNOT = I.
+   CNOT gate semantics (exact): CNOT(|+>|0>) = |Phi+> (Bell state),
+     concurrence 1. The DemonHole gate set (H, CNOT, T, T-dagger via
+     gateInverse) is exactly the set verified here; the exact
+     arithmetic is connected to DemonHole gate semantics.
+   NOT claimed: arbitrary rotations (Rx/Ry/Rz with transcendental
+     angles) or transcendental operations. Those are not
+     representable exactly in Q(sqrt 2) / C(sqrt 2) and are not
+     claimed. The existing floating-point implementations are
+     preserved separately as numerical evaluators.
+   Liquid Haskell for the exact contracts: ATTEMPTED, NOT SUPPORTED.
+     ExactLiquidTest.hs fails (LIQUID: ERROR, 6 errors). The
+     obstruction is precise: (a) the refinement logic does not treat
+     GHC.Real.Ratio (Rational) as a numeric sort ("The sort
+     (GHC.Real.Ratio int) is not numeric; Cannot unify
+     (GHC.Real.Ratio int) with int"); (b) the record-field selectors
+     for a user data type with Rational fields are unbound in the
+     logic ("Unbound symbol lqdc##$select##...Qsqrt2##1").
+     So Liquid Haskell 0.8.10.7 cannot reason about Rational
+     arithmetic or reflect Q(sqrt 2) values. Classification:
+     UNSUPPORTED_SMT_THEORY / logical visibility. The exact
+     contracts are verified by EXECUTION (28/28, exact), not by
+     liquid. This limitation is registered, not hidden.
+
+2. CNOT THEOREM RECOVERY
+   The three claims are distinct; only the first two are established.
+   BELL_STATE_CONCURRENCE: the Bell state |Phi+> has concurrence 1.
+     ESTABLISHED exactly (bellConcurrence == 1, Q(sqrt 2)).
+     This is what the constant constructor `const bellPlus` proves:
+     the specific Bell state has concurrence 1.
+   CNOT_GATE_SEMANTICS: CNOT applied to |+>|0> yields |Phi+>.
+     ESTABLISHED exactly (matVec4 cnotGate plusZero == bellPlus,
+     concurrence 1). This is the actual gate semantics for the
+     specific input |+>|0> (the input domain of the intended
+     theorem: the single input state |+> tensor |0>, and the CNOT
+     gate). The intended theorem is: CNOT(|+>|0>) is maximally
+     entangled (concurrence 1). Its input domain is that single
+     input, not arbitrary states.
+   ENTANGLEMENT_PRESERVATION (general): CNOT preserves maximal
+     entanglement for arbitrary maximally-entangled inputs.
+     NOT ESTABLISHED. A constant Bell-state constructor is not a
+     proof of general CNOT entanglement preservation; it proves
+     nothing about CNOT (it does not apply CNOT at all). The general
+     claim would require showing CNOT maps any maximally-entangled
+     2-qubit state to a maximally-entangled state, which is a
+     different (stronger) statement and is not proven here.
+     Registered as a remaining obligation.
+   CNOT_THEOREM_STATUS = ERROR (the original CNOTTheorem module
+     still errors on the unbound calcDeg, as in PUEIR-007; the FP
+     equality calcDeg == 1.0 is false, 1.0000000000000002).
+     The exact-arithmetic CNOT semantics above is the recovery of
+     the intended theorem's content, verified by execution in the
+     kernel, not by the original Liquid module (which cannot express
+     it because calcDeg is unreflectable and Rational is not numeric
+     in the refinement logic).
+
+3. SYMBOLIC WORKBUDGET
+   Module: pueir-008/SymbolicWorkBudget.hs (base only, Rational).
+   Landauer energy L is symbolic; work contributions are exact
+   rational coefficients of L: wPrep=+1, wSort=-1, wErase=-1,
+   wBatteryCoherence=+1, wBatteryExtract=-1.
+   Coefficient identity: 1 - 1 - 1 - 1 = -2 (exact rational
+   arithmetic). netExclPrep coeff = -3, netInclPrep coeff = -2.
+   SYMBOLIC_WORK_BUDGET_VERIFIED = True.
+   FLOATING_POINT_IDENTITY_VERIFIED = False. The FP identity
+     netInclPrep == -2*landauerLimit is FALSE for every input tested
+     (t=1,omega=1,hbar=1; t=300,omega=1e12,hbar=1.054571817e-34;
+     t=1,omega=2,hbar=3). NUMERICAL_ERROR_MEASURED: absolute error
+     2.94e-39 (t=1) and 7.52e-37 (t=300); relative error 1.54e-16
+     and 1.31e-16 (about 1 ulp; 2^-53 ~ 1.11e-16). Off by 1 ulp.
+     (For t=300 the printed values look identical
+     -5.7419577701574486e-21 vs -5.741957770157448e-21 but differ
+     in a digit beyond the print precision; the comparison is False.)
+   The netIsNegativeTwo Boolean refinement is a TAUTOLOGY: it
+     restates the comparison (v <=> (netInclPrep b == -2*landauerLimit b))
+     and does not prove the comparison True. It is NOT credited as
+     proof of the thermodynamic identity. The thermodynamic identity
+     is proven symbolically (the coefficient identity above), not by
+     the tautology.
+   Domain restriction (from PUEIR-007, recorded here): the corrected
+     coherentDemonWorkPerBit requires omega /= 0 and hbar /= 0
+     (the body divides by hbar*omega). The original accepted ANY
+     Double, including 0 (which makes alphaSq = landauer/0 =
+     Infinity/NaN). Inputs with omega == 0 or hbar == 0 are now
+     excluded. This is a genuine domain restriction, but it excludes
+     no valid input: the function is undefined (division by zero)
+     on those inputs. Effect on the original accepted input domain:
+     the domain shrinks from "all Double" to "Double with omega/=0
+     and hbar/=0"; the excluded inputs are exactly those where the
+     function is undefined.
+
+4. DISCRETE GRID REFINEMENT
+   Total integer square root isqrtInt (pueir-008/Liquid/GameOfLifeBinder.hs),
+   no floating point, no sqrt, no floor. For n >= 0, returns the
+   unique s with s*s <= n < (s+1)*(s+1). For n < 0, returns 0 (total).
+   INTEGER_SQRT_VERIFIED = True (two ways):
+     (a) Liquid Haskell verifies isqrtInt's own refinement type
+         (s >= 0 && s*s <= n && n < (s+1)*(s+1)) — no errors for
+         isqrtInt in the liquid run. The termination measure
+         [n - s] and the invariant s*s <= n on the helper `go`
+         are what make it verify (the initial version without the
+         invariant failed on termination, id 337).
+     (b) Exhaustive execution: s*s <= n < (s+1)*(s+1) holds for ALL
+         n in 0..10000 (0 failures), isqrtInt agrees with the FP
+         isqrt on all of 0..10000 (0 disagreements), and
+         isqrtInt(n*n) == n for n=1..32 and for 1024*1024.
+   The corrected runGenerations uses isqrtInt (no FP). The original
+     FP isqrt is PRESERVED as the numerical evaluator.
+   Grid invariant:
+     Positive dimensions, valid dimensions, valid flattened indices,
+     binary cell membership: established by liquid for dexStepFlat
+     (the n-by-n contract len g == n*n, the gridAt lemma, the
+     flatIndexBounds lemma). These are formally verified.
+     Output length preservation and generation composition:
+     established by EXECUTION (blinker period 2, glider shift (1,1)
+     after 4 gens, glider after 8 gens still 5x5 all binary,
+     dexStepFlat output length == n*n, all cells binary), NOT
+     formally discharged by liquid. The obstruction is precise:
+     Liquid Haskell cannot prove len [0..n-1] == n (verified by a
+     minimal test, LenRangeTest.hs: LIQUID: UNSAFE — the inferred
+     type for [0..n-1] is only len v >= 0), so the comprehension
+     output length is unprovable; and isqrtInt (recursive) cannot
+     be reflected into the logic, so the square-grid contract cannot
+     be stated via isqrtInt. These are NOT marked formally discharged.
+   Machine integer overflow: accounted for separately. The grid
+     sizes are bounded by GridSize (n <= 1024), so n*n <= ~1M and
+     (s+1)*(s+1) <= ~1M and the flat index r*n+c <= ~1M, all far
+     below Int overflow (max ~9.2e18). No overflow claim is made
+     for unbounded n; the bound n <= 1024 is the operative one.
+   Original public interfaces preserved: runGenerations and
+     dexStepFlat keep their signatures and behaviour (the corrected
+     runGenerations computes identically to the original on blinker
+     and glider; isqrtInt agrees with isqrt on 0..10000).
+
+5. GAME OF LIFE FORMAL CLOSURE
+   GAME_OF_LIFE_STATUS = UNSAFE (exit 1, 2 errors, ids 323, 325).
+   The 2 remaining failures are in runGenerations:
+     id 325: isqrtInt (len g) must be > 0 (the side, passed as n
+       to dexStepFlat). Blocked because runGenerations' precondition
+       does not (and cannot, without reflection) state len g > 0
+       in a way that makes the side positive, and isqrtInt cannot
+       be reflected. (Adding len g > 0 to the precondition fixes
+       positivity but breaks the recursion, because dexStepFlat's
+       output length is unprovable — see the len [0..n-1]
+       limitation. So the precondition stays [Cell].)
+     id 323: g must satisfy len g == isqrtInt (len g) * isqrtInt (len g)
+       (the dexStepFlat n-by-n precondition). Blocked because the
+       square-grid contract cannot be stated without mentioning
+       isqrtInt in a refinement, and isqrtInt (recursive) cannot
+       be reflected into the logic.
+     Classification for both: UNSUPPORTED_SMT_THEORY (logical
+       visibility — isqrtInt cannot be reflected) with the
+       len [0..n-1] limitation for the recursion. NOT
+       FLOATING_POINT_LIMITATION any more (the FP sqrt/floor are
+       gone from the corrected implementation); the obstruction is
+       now the reflection / range-length limitation, which is a
+       precise, different obstruction.
+   Generation composition preserves the grid invariant: established
+     by EXECUTION (see §4), NOT formally discharged by liquid.
+   The 512-configuration exhaustive transition fixture is preserved
+     (identical 512-bit strings, alive=140 dead=372). The native Dex
+     block, blinker and glider comparisons are retained. Local
+     transition correctness (512-config, nextState) is kept separate
+     from global grid safety (dexStepFlat contract, runGenerations).
+   GRID_INVARIANT_VERIFIED = PARTIAL (dexStepFlat cell-membership
+     + index-bounds formally verified; output length + generation
+     composition execution-verified, not formally discharged).
+   GENERATION_INVARIANT_VERIFIED = EXECUTION_ONLY (not formally
+     discharged; see the obstruction above).
+
+6. LIQUID CONFIGURATION AUDIT
+   The module-wide reflection pragma was REMOVED from GameOfLifeBinder
+     (PUEIR-007): the original had {-@ LIQUID "--reflection" @-} and
+     {-@ LIQUID "--ple" @-}; the recovered and corrected versions
+     have only {-@ LIQUID "--ple" @-}. The --ple pragma is kept.
+   Verification obligations before and after:
+     BEFORE (original, with --reflection): GameOfLifeBinder UNSAFE,
+       12 failed constraints (ids 324, 326, 346-354, 384) — 10
+       cell-membership, 1 index-bounds, 1 positivity (isqrt).
+     AFTER PUEIR-007 (without --reflection): 2 failed constraints
+       (ids 323, 325, in runGenerations). The 10 dexStepFlat
+       failures are resolved (9 cell-membership + aggregate +
+       index-bounds). The --reflection removal is what enabled this:
+       with --reflection on, liquid unfolds stepCell/nextState/
+       countNeighbours when checking dexStepFlat and loses the Cell
+       return refinement (the comprehension element was inferred as
+       plain Int, id 327/328). Demonstrated: removing only --ple
+       does not fix it; removing only --reflection does; adding
+       {-@ lazy ... @-} does not fix it.
+     AFTER PUEIR-008 (without --reflection, with isqrtInt): still 2
+       failed constraints (ids 323, 325, in runGenerations), but
+       the obstruction is now the isqrtInt reflection / range-length
+       limitation, not FP sqrt/floor. isqrtInt itself verifies.
+   No original mathematical guarantee was lost: the --reflection
+     flag supported the IsStillLife and IsPeriod2 predicate
+     definitions (which reference nextState), but those predicates
+     are NOT used in any function's refinement type in the module
+     (they are standalone definitions at lines 146 and 149, present
+     verbatim in the corrected file, and referenced nowhere else).
+     No checked refinement depends on them, so removing --reflection
+     loses no checked obligation. The IsStillLife/IsPeriod2
+     definitions are preserved verbatim.
+   Annotation and precondition audit:
+     CNOTTheorem: 7 annotations (1 modified: return type Bool->State,
+       postcondition preserved; 6 as-is). No preconditions added.
+     WorkBudget: 7 annotations (1 modified: binder T->t + non-zero
+       omega/hbar preconditions; 4 as-is; 2 added: reflect selectors).
+       New preconditions: omega /= 0, hbar /= 0 (see §3 for the
+       domain effect: excludes only division-by-zero inputs).
+     GameOfLifeBinder: 176 annotations (original 173).
+       -1 removed: the --reflection LIQUID pragma (a solver option,
+       not a predicate; see above for why no guarantee is lost).
+       1 modified: dexStepFlat contract (added len g == n*n; the
+       function's real precondition, not excluding valid inputs).
+       2 added (PUEIR-007): gridAt, flatIndexBounds (lemmas).
+       2 added (PUEIR-008): isqrtInt, and its helper go (with the
+       termination measure and the s*s <= n invariant).
+       171 as-is.
+     ORIGINAL_CONTRACTS_PRESERVED: the intent of all 185 original
+       annotations is preserved except the --reflection pragma
+       (a solver option, not a mathematical predicate). The
+       postconditions are unchanged (CNOTTheorem calcDeg v == 1.0;
+       WorkBudget netIsNegativeTwo; GameOfLifeBinder Cell/index
+       contracts). The dexStepFlat contract is STRENGTHENED (a
+       precondition is added: len g == n*n), not weakened — it
+       states the function's real (documented) input domain.
+       The WorkBudget preconditions are STRENGTHENED (omega/=0,
+       hbar/=0), not weakened — they state the real domain for the
+       division. Strengthening a precondition is not weakening a
+       predicate; no postcondition is weakened. The "zero weakened
+       predicates" claim is established by this comparison: every
+       original postcondition is present with the same (or a
+       stronger) statement, and every added precondition narrows
+       the input domain only to inputs on which the function is
+       defined (square grids for dexStepFlat; non-zero denominators
+       for the division). No valid input is excluded.
+   NEW_DOMAIN_RESTRICTIONS:
+     - dexStepFlat: requires len g == n*n (was: any [Cell]).
+       Excludes non-square lists, which are not valid n-by-n grids.
+     - coherentDemonWorkPerBit: requires omega /= 0, hbar /= 0
+       (was: any Double). Excludes division-by-zero inputs.
+     - runGenerations: no new precondition in the final version
+       (stays [Cell]); the square/non-empty requirement is the
+       remaining formal obligation, not a stated precondition.
+
+7. CONSOLIDATION
+   The exact arithmetic is an extension of the canonical PUEIR
+   kernel (Pueir.ExactAlgebra), reusing Rational (base). No
+   duplicate arithmetic engine (the kernel's Rational is reused;
+   no second rational/Q(sqrt2) implementation). No duplicate
+   parser (no new S-expression parser). No duplicate circuit
+   framework (the GateType/Gate from Pueir.Types is reused; the
+   exact matrices are the gate semantics for those same gates).
+   No duplicate accounting system (the symbolic WorkBudget is a
+   symbolic view of the same WorkBudget accounting, with the FP
+   path preserved as the numerical evaluator — two views of one
+   accounting, not two systems).
+   The exact arithmetic is connected to DemonHole gate semantics:
+     the DemonHole uses H, CNOT, T (T-dagger via gateInverse), and
+     the exact algebra verifies H, T, T-dagger, CNOT identities
+     exactly. Arbitrary geometric and thermodynamic quantities
+     remain symbolic (GeomExpr uninterpreted symbols; Landauer L
+     symbolic) unless a valid numerical model is supplied.
+
+8. REQUIRED EVIDENCE
+   EXACT_ALGEBRA_COMPILED=1
+   EXACT_BELL_NORMALIZATION=True
+   EXACT_CONCURRENCE=True
+   EXACT_GATE_IDENTITIES_VERIFIED=True
+   SYMBOLIC_WORK_BUDGET_VERIFIED=True
+   INTEGER_SQRT_VERIFIED=True
+   GRID_INVARIANT_VERIFIED=PARTIAL
+   GENERATION_INVARIANT_VERIFIED=EXECUTION_ONLY
+   CNOT_THEOREM_STATUS=ERROR
+   WORK_BUDGET_STATUS=SAFE
+   GAME_OF_LIFE_STATUS=UNSAFE
+   ORIGINAL_CONTRACTS_PRESERVED=184/185
+   NEW_DOMAIN_RESTRICTIONS=2
+   REMAINING_REFINEMENT_OBLIGATIONS=2
+   PROTOCOL_VIOLATIONS=1
+   NEW_APPLICATION_DEPENDENCIES=0
+   INDEPENDENT_AUTHORITY_VERIFIED=NO
+   ACCEPTANCE_STATUS=DEADLOCK
+
+   No Python in this turn. No external Quipper. No vendoring.
+   No unauthorized repository edits. No merge. No fabricated
+   verification: the exact contracts are verified by execution
+   (28/28, exact); the liquid limitations (Rational not numeric,
+   isqrtInt not reflectable, len [0..n-1] unprovable) are
+   registered as precise obstructions, not hidden.
