@@ -73,3 +73,23 @@ CNOT_VERIFIER_ERROR	Unbound symbol Liquid.CNOTTheorem.calcDeg at line 61; origin
 CNOT_NATIVE_WITNESSES	calcDeg (State 1 0 0 1)=2.0; calcDeg bellPlus=1.0000000000000002; theorem_cnot_entangle=False; calcDeg (cnot_preserves_max_entanglement bellPlus)=1.0000000000000002
 SIGNATURE_ACCOUNTING	192 PROVED; 17 REFUTED (14 intentional negative signatures plus 3 CNOT runtime witnesses); 56 UNRESOLVED; 0 BLOCKED; total 265
 RELEASE_AUTHORITY	WITHHELD; draft; original gate 2 nonzero and unresolved/refuted original contracts
+V1_REPLAY_BASELINE	641dfcf1a70b9d0d488168f79992175121bd53ae
+V1_RESTORED_TOOLCHAIN	8320/8320 GHC files; 1086/1086 local build and executable files; linked C archive restored; no compiler rebuild
+V1_PROOF_SOURCE_HASHES	22/22 inventoried modules byte-identical to PR14
+V1_REQUIRED_REFINEMENT_GATE_EXIT	0; GameOfLifeBinder SAFE 432; WorkBudget SAFE 2; BuildNTest SAFE 12; original negative controls and CNOT ERROR preserved
+V1_REQUIRED_OMEGA_ORIGINAL_EXIT	1; GHC Neg6 rejected with hidden Stage constructor diagnostic; other checks passed
+V1_REQUIRED_OMEGA_PORTABLE_EXIT	0; all 8 GADT negatives rejected; 5 false claims rejected; Omega driver 21/21; SHA256 KAT 4/4
+V1_REQUIRED_PANIC_GATE_EXIT	0; 451 + 10 constraints; 86/86 and 15/15 native checks
+V1_TRUE_CLAIM	SAFE 1 constraint; original scoped check
+V1_ORIGINAL_REQUIRED_SIGNATURE_CREDIT	192 verified signature records; 925 reported constraints; no new assumptions or termination exemption
+V1_NATIVE_GO_REPLAY_EXIT	0; GHC 8.10.7, Go 1.24.4; 13 drivers; 8 GADT rejects; fresh N=1,2,4 replay; distinct raw/derived collision verified
+V1_DIAGNOSTIC_CONTROL	Nonzero GHC exit still mandatory; original diagnostic or exact GHC 8.10.7 hidden Stage constructor; unrelated missing constructor rejected by matcher
+V1_STAGE_GATE_EXIT	1; OmegaPaper transitive OmegaResonance UNSAFE; S3 one mismatch; S4 five transitive Sha256.hs mismatches; NativeCompiler and Adapter SAFE 0 constraints (no proof credit); initial Go executable unavailable; separate pinned native-Go gate exit 0
+V1_SUPPLEMENTAL_SAFE	OmegaField 131; OmegaPoly 795; OmegaBoundary 5213; OmegaPirtm 11 constraints; module totals may overlap
+V1_SUPPLEMENTAL_UNRESOLVED	OmegaQuantum imported SExpr UNSAFE (4 errors); ExactLiquidTest ratio sort ERROR; LenRangeTest UNSAFE; TupleTest sort ERROR
+V1_NATIVE_WITNESSES	CNOT original values reproduced; wordClass (ResonanceWord 127)=127; TupleTest halfSq=(1,4), claimed equality False; exact Bell values 1/2,1,1; empty/full mask 0,18446744073709551615
+V1_SIGNATURE_ACCOUNTING	223 PROVED; 19 REFUTED (14 intentional negative controls, 3 CNOT, S3, TupleTest fixture); 23 UNRESOLVED including 1 historical commented duplicate p64; 0 BLOCKED; 265 historical rows
+V1_AUTHORITY_PATHS	Original #14 runtime scripts exit 1 at old source-lock paths; mapped 33/34 byte-identical and 1 path-only edit measure.lisp; no fresh native authority credit
+V1_RELEASE_AUTHORITY	WITHHELD; stage formal and post-merge persistent authority path integration outstanding
+V1_LOG_ARCHIVE_SHA256	b2a0294f2c7518a8beb3e0ee9550f3d99edbf00642cfde12bb5c1648f2dc2ef8
+V1_LOG_ARCHIVE_READBACK	PASS; individual log checksums verified
