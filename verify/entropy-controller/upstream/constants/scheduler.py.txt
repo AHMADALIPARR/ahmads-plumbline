@@ -1,0 +1,85 @@
+"""
+FrustrationCoolingScheduler — dynamic temperature from T(F) = T₀ + (1-T₀)·exp(-α·F)
+
+Works as a standalone HuggingFace TemperatureLogitsWarper replacement,
+or independently to compute the temperature schedule.
+"""
+
+from __future__ import annotations
+import math
+from .constants import T0_DEFAULT, ALPHA_DEFAULT, H_MAX
+
+
+class FrustrationCoolingScheduler:
+    """
+    Temperature scheduler derived from the Sovereign Entropy Theorem.
+
+    T(F) = T₀ + (1-T₀)·exp(-α·F)
+
+    At F=0:   T = 1.0   (no frustration — maximum uncertainty allowed)
+    At F=1:   T ≈ 0.22  (one unsatisfied constraint — already near bound)
+    At F→∞:  T → T₀    (fully frustrated — temperature floor)
+
+    The theorem guarantees that with T₀ ≤ 0.1 and α ≥ 2.34,
+    H < 0.20 nats for all F ≥ 1.
+
+    Parameters
+    ----------
+    T0 : float     Base temperature. Default 0.1.
+    alpha : float  Cooling rate.     Default 2.0.
+    d : float      Min logit diff.   Default 1.0.
+    """
+
+    def __init__(
+        self,
+        T0: float = T0_DEFAULT,
+        alpha: float = ALPHA_DEFAULT,
+        d: float = 1.0,
+    ):
+        self.T0 = T0
+        self.alpha = alpha
+        self.d = d
+        self._F = 0
+
+    def temperature(self, F: int | None = None) -> float:
+        if F is None:
+            F = self._F
+        return self.T0 + (1.0 - self.T0) * math.exp(-self.alpha * F)
+
+    def entropy_upper_bound(self, F: int | None = None) -> float:
+        """
+        Compute the theoretical entropy upper bound at given F.
+        Binary case (K=2): H(s) = log(s+1) - s·log(s)/(s+1)
+        """
+        T = self.temperature(F)
+        s = math.exp(self.d / T)
+        return math.log(s + 1) - s * math.log(s) / (s + 1)
+
+    def step(self, frustrated: bool = False):
+        """Advance one generation step. If frustrated, increment F."""
+        if frustrated:
+            self._F += 1
+        return self.temperature()
+
+    def reset(self):
+        self._F = 0
+
+    @property
+    def frustration(self) -> int:
+        return self._F
+
+    def schedule_table(self, F_max: int = 10) -> list[dict]:
+        """Return temperature + entropy bound for F = 0..F_max."""
+        rows = []
+        for F in range(F_max + 1):
+            T = self.temperature(F)
+            s = math.exp(self.d / T)
+            H = math.log(s + 1) - s * math.log(s) / (s + 1)
+            rows.append({
+                "F": F,
+                "T": round(T, 6),
+                "s": round(s, 2),
+                "H_nats": round(H, 6),
+                "H_bound_ok": H < H_MAX,
+            })
+        return rows

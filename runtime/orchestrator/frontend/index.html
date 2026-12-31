@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'">
+<title>SnapKitty LISP Machine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#33ff33;font:14px/1.4 "Courier New",monospace;display:flex;flex-direction:column;height:100vh}
+#crt{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin:8px;padding:16px;border-radius:12px;box-shadow:0 0 0 2px #1a1a1a,0 0 0 4px #111,inset 0 0 60px #00330d}
+#crt::before,#crt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:12px}
+#crt::before{background:repeating-linear-gradient(0deg,transparent 0 2px,#0002 2px 4px)}
+#crt::after{background:radial-gradient(ellipse,transparent 60%,#0007)}
+#output{flex:1;overflow:auto;min-height:0;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#174417 #050505}
+#output div{min-height:1.4em}
+.banner{color:#66ff66;font-weight:bold}.dim{color:#589958}.amber{color:#ffff33}.error{color:#ff6666}.result{color:#66ff66}.cyan{color:#33ffff}
+form{display:flex;gap:8px;align-items:center;border-top:1px solid #173c17;padding-top:8px}
+input{flex:1;min-width:0;background:#000;color:#33ff33;font:inherit;outline:none;border:0;caret-color:#33ff33}
+button{font:inherit;background:#081808;color:#66ff66;border:1px solid #276527;padding:4px 10px}
+button:disabled,input:disabled{opacity:.5}
+#statusbar{display:flex;flex-wrap:wrap;gap:8px 24px;padding:6px 16px;border-top:1px solid #0f2d0f;background:#050505;font-size:11px;color:#589958}
+#stat-seal{margin-left:auto;color:#ffff33}
+</style>
+</head>
+<body>
+<div id="crt">
+  <div id="output" role="log" aria-label="Lisp machine output" aria-live="polite"></div>
+  <form id="repl" autocomplete="off">
+    <label for="expr">λ&gt;</label>
+    <input id="expr" aria-label="Lisp expression or machine command" maxlength="4096" spellcheck="false" autocapitalize="off" autocomplete="off">
+    <button id="submit" type="submit">ENTER</button>
+  </form>
+</div>
+<div id="statusbar">
+  <span id="status">BACKEND UNVERIFIED</span>
+  <span id="stat-tick">TICK: —</span>
+  <span id="stat-bindings">BINDINGS: —</span>
+  <span id="stat-chain">CHAIN: —</span>
+  <span id="stat-seal">SEAL: UNVERIFIED</span>
+</div>
+<script src="terminal.js"></script>
+</body>
+</html>

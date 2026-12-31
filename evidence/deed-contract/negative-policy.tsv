@@ -1,0 +1,14 @@
+wrong-policy-anchor	3	3
+missing-covered-field	3	3
+wrong-algorithm	3	3
+disabled-expiry	3	3
+wrong-authority	3	3
+zero-trust	3	3
+inverted-range	3	3
+invalid-issuer	3	3
+wrong-hex-size	3	3
+duplicate-action	3	3
+unquoted-string	3	3
+quoted-syntax	3	3
+trailing-syntax	3	3
+missing-close	3	3

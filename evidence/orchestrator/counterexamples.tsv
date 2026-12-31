@@ -1,0 +1,13 @@
+gate	original_claim	witness	revised_result
+G1	copied region priority yields unique owner	one cell normal; all four regions copy normal label	REFUTED; explicit owner reconstructs zero and nonzero cells
+G2	entropy transform sum <= 0 on [0,1]	x=1/2; -x ln x > 0	REFUTED; nonlinear nonnegative term and histogram bound proved
+G3	abs(sum) gives signed composition bound	A=B=(1,-1); omega A=omega B=0; omega composition=2	REFUTED; L1 norm bound proved
+G4	all pipeline stages preserve omega	A=(2); self-difference=0; self-product=4	NOT IMPLIED; reconstructed terminal invariant proved
+G5	hardcoded zero audit count	no dependency inspection in original	original unchanged; revised actual axiom audit
+G6	hardcoded search booleans	no original executable search	result not credited; actual finite native controls
+G7	hardcoded SEALED	no authenticated durable anchor	UNSEALED
+SOMATIC	universal theta=0	theta=1 tomb	REFUTED; dream key iff theta=0
+SOMATIC	anchor persists under arbitrary dynamics	constant-one theta dynamics	REFUTED; supplied identity dynamics invariant proved
+C_ORIGINAL	one-hot agent distribution measures population entropy	one idle and one executing agent; each one-hot entropy 0, population ln(2) > 0.20	REPRODUCED
+C_ORIGINAL	payload authentication	mutate original first record payload after append; linkage verifier accepts	REPRODUCED
+C_ORIGINAL	signature authentication	mutate original second record signature; linkage verifier accepts	REPRODUCED

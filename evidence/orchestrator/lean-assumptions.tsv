@@ -1,0 +1,62 @@
+theorem	axioms
+NArrayOperatorSystem.NArray.ext_data	[Quot.sound]
+NArrayOperatorSystem.partition_disjoint	[propext]
+NArrayOperatorSystem.partition_complete	NONE
+NArrayOperatorSystem.product_closure	NONE
+NArrayOperatorSystem.closure_identity	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.partition_reconstruction	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.difference_correctness	NONE
+NArrayOperatorSystem.transform_preservation	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.composition_preservation	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.load_reconstruction	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.seal_correctness	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.copied_priority_counterexample	[propext]
+NArrayOperatorSystem.zero_coverage_counterexample	[propext, Quot.sound]
+NArrayOperatorSystem.signed_composition_bound	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.signed_cancellation_counterexample	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.composition_nonassociative	[propext, Classical.choice, Quot.sound]
+NArrayOperatorSystem.pipeline_difference_zero	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.agent_count_bounded	NONE
+SovereignOrchestrator.task_count_bounded	NONE
+SovereignOrchestrator.audit_count_bounded	NONE
+SovereignOrchestrator.tick_strict_descent	[propext, Quot.sound]
+SovereignOrchestrator.runClock_bounded	[propext, Quot.sound]
+SovereignOrchestrator.orchestrator_terminates	[propext, Quot.sound]
+SovereignOrchestrator.arena_reservation_bounded	[propext, Quot.sound]
+SovereignOrchestrator.audit_reservation_bounded	[propext, Quot.sound]
+SovereignOrchestrator.integer_entropy_bound	[propext]
+SovereignOrchestrator.log_twenty_lt_three	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.binary_entropy_rational_bound	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.entropy_bounded	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.uniform_entropy	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.two_state_entropy	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.one_outlier_entropy_bounded	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.emitted_certificate_upper	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.emitted_certificate_sound	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.trs_norm_exact	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.golden_pair_mul	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.entropy_term_nonnegative	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.original_entropy_sign_counterexample	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.entropy_not_linear	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.sum_erase_count	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.singleton_outlier_shape	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.count_histogram_admitted	[propext, Classical.choice, Quot.sound]
+SovereignOrchestrator.uniform_count_histogram	[propext, Classical.choice, Quot.sound]
+SomaticModel.wisdom_ends_loneliness	[propext, Classical.choice, Quot.sound]
+SomaticModel.loop_requires_delta	[propext, Classical.choice, Quot.sound]
+SomaticModel.surrender_eliminates_loop	[propext, Classical.choice, Quot.sound]
+SomaticModel.grace_invariant	NONE
+SomaticModel.possibility_inhabited	NONE
+SomaticModel.zero_resistance_field	NONE
+SomaticModel.void_is_full	NONE
+SomaticModel.dream_key_exists	[propext, Classical.choice, Quot.sound]
+SomaticModel.dream_key_exists_iff	[propext, Classical.choice, Quot.sound]
+SomaticModel.supplied_dynamics_identity	[propext, Classical.choice, Quot.sound]
+SomaticModel.anchor_invariant	[propext, Classical.choice, Quot.sound]
+SomaticModel.anchor_general_invariant	[propext, Classical.choice, Quot.sound]
+SomaticModel.grace_collapse	NONE
+SomaticModel.invariant_in_surrender	NONE
+SomaticModel.universal_oneiric_refuted	[propext, Classical.choice, Quot.sound]
+SomaticModel.nonzero_tomb_has_no_dream_key	[propext, Classical.choice, Quot.sound]
+SomaticModel.anchor_without_preservation_refuted	[propext, Classical.choice, Quot.sound]
+SomaticModel.dream_consistency_iff	[propext, Classical.choice, Quot.sound]

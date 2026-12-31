@@ -25,3 +25,38 @@ benchmark:
 .PHONY: check-orchestrator
 check-orchestrator:
 	sh runtime/orchestrator/check.sh
+# Qualified resonance experiment; original imported smoke gate stays independent.
+.PHONY: check-orchestrator-resonance
+check-orchestrator-resonance:
+	sha256sum -c runtime/orchestrator/resonance/crypto/vendor.sha256
+	$(MAKE) -C runtime/orchestrator/resonance test all
+	$(MAKE) -C runtime/orchestrator/resonance original-probe
+	runtime/orchestrator/resonance/build/sovereign_orchestrator
+
+.PHONY: check-entropy-generations
+check-entropy-generations:
+	@test -n "$(ENTROPY_GENERATION_OUT)" || { echo "set ENTROPY_GENERATION_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/resonance/generation/check.sh "$(ENTROPY_GENERATION_OUT)"
+
+.PHONY: check-deed-contract
+check-deed-contract:
+	@test -n "$(DEED_OUT)" || { echo "set DEED_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/resonance/deed/check.sh "$(DEED_OUT)"
+
+.PHONY: check-world-ticks
+check-world-ticks:
+	sh runtime/orchestrator/ticks/check.sh
+
+.PHONY: check-plasma-leases
+check-plasma-leases:
+	@test -n "$(PLASMA_OUT)" || { echo "set PLASMA_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/resonance/plasma/check.sh "$(PLASMA_OUT)"
+
+.PHONY: check-episodic-memory
+check-episodic-memory:
+	sh runtime/orchestrator/memory/check.sh
+
+.PHONY: check-trust-episodic-memory
+check-trust-episodic-memory:
+	@test -n "$(EPISODIC_OUT)" || { echo "set EPISODIC_OUT to a new directory"; exit 1; }
+	sh kernel/knowledge/episodic/check.sh "$(EPISODIC_OUT)"

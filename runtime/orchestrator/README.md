@@ -79,3 +79,32 @@ uses exact PUEIR algebra and the independent numerical reference.
 Run `make check-orchestrator-shadow` to check the frozen circuit.
 This is a pure circuit calculation, not a scheduler action, OS signal,
 or new authority gate. Native execution is pending.
+
+## Entropy-admitted resonance reference
+
+The original import above is retained without edits. The separate
+[resonance implementation](resonance/) uses actual population entropy,
+bounded task kernels, Cartesian priority partitioning, checked arithmetic
+and SHA-256/Ed25519 signed in-memory journals.
+
+```sh
+make check-orchestrator-resonance
+make check-orchestrator-revised-lean
+make check-somatic-lean
+```
+
+The original `make check-orchestrator-lean` remains the fail-closed gate
+for the unchanged supplied G1–G7 contract. The revised proof gate cannot
+turn that failure into credit for the original assertions.
+
+## SnapKitty LISP Machine frontend
+
+The [recovered CRT terminal](frontend/) preserves the original xterm/Tauri HTML as a reference and provides a local HTML/CSS/JavaScript entry point. Open `frontend/index.html`. Native `lisp_eval`, `lisp_stats`, and `lisp_checkpoint` handlers must be recovered and qualified before live operation. No new interpreter or fake checkpoint state is provided.
+
+## World ticks
+
+The [world tick contract](ticks/) binds complete supplied snapshot bytes to a deterministic lease-scoped checkpoint manifest using existing C99 SHA-256. Run `make check-world-ticks`. Native snapshot serialization, durable ATS/WORM publication and authenticated restoration remain separate integration obligations.
+
+## Episodic memory
+
+The [recovered Lisp and Haskell episodic memory engines](memory/) retain exact transition evidence, rule induction, ranked recall and per-cell prediction provenance. Run `make check-episodic-memory` for the independent finite replay. Ingest only admitted transitions; live lease-scoped ingestion and authenticated world image restoration remain integration obligations.
