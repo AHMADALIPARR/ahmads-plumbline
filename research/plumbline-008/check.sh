@@ -4,6 +4,11 @@
 set -eu
 export LC_ALL=C
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+case ${2:-008} in
+    008) suite=$here ;;
+    009) suite=$here/../plumbline-009 ;;
+    *) exit 2 ;;
+esac
 root=$(CDPATH= cd -- "$here/../.." && pwd)
 out=${1:?usage: check.sh NEW-OUTPUT-DIR}
 mkdir "$out"
@@ -16,12 +21,12 @@ export SBCL
 sh research/plumbline-007/check.sh "$out/007" > "$out/007.log" 2>&1
 sh research/plumbline-007/check-records.sh "$out/007" >> "$out/007.log" 2>&1
 cp "$here/source.sha256" "$out/source.sha256"
-cp "$here/prefix.sexp" "$out/prefix.sexp"
-cp "$here/fresh.sexp" "$out/fresh.sexp"
-cp "$here/continuation.sexp" "$out/continuation.sexp"
+cp "$suite/prefix.sexp" "$out/prefix.sexp"
+cp "$suite/fresh.sexp" "$out/fresh.sexp"
+cp "$suite/continuation.sexp" "$out/continuation.sexp"
 cat "$out/fresh.sexp" "$out/continuation.sexp" > "$out/suffix.sexp"
 cat "$out/prefix.sexp" "$out/suffix.sexp" > "$out/commands.sexp"
-awk -v s0="$(cat "$here/expected-state0.sexp")" -v s1="$(cat "$here/expected-state1.sexp")"     '{if ($0=="STATE0") print s0; else if ($0=="STATE1") print s1; else print}'     "$here/expected-values.txt" > "$out/expected-values.txt"
+awk -v s0="$(cat "$suite/expected-state0.sexp")" -v s1="$(cat "$suite/expected-state1.sexp")"     '{if ($0=="STATE0") print s0; else if ($0=="STATE1") print s1; else print}'     "$suite/expected-values.txt" > "$out/expected-values.txt"
 paste "$out/commands.sexp" "$out/expected-values.txt" > "$out/expected.tsv"
 # Independent uninterrupted execution, starting with the same trusted world.
 "$SBCL" --script "$here/kernel.lisp" full "$out/prefix.sexp" "$out/suffix.sexp" > "$out/lisp-full.tsv"

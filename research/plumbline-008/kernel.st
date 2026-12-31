@@ -120,7 +120,7 @@ sorted: xs
     ^(xs asSortedCollection: [:a :b | (self canonical: a) <= (self canonical: b)]) asArray
 !
 reserved: h
-    ^#('add' 'mul' 'div' 'define' 'attribute' 'rule' 'eval' 'state' 'authority') includes: h
+    ^#('add' 'mul' 'div' 'pow' 'define' 'attribute' 'rule' 'eval' 'state' 'authority' 'poly' 'normalize' 'differentiate' 'substitute' 'composepoly' 'algebraeq') includes: h
 !!
 
 !Plumbline008Kernel methodsFor: 'evaluation'!
@@ -148,7 +148,7 @@ match: p expression: x bindings: b
 !
 substituteTree: x bindings: b
     | ans |
-    (self meta: x) ifTrue: [^b at: x].
+    (x isString and: [b includesKey: x]) ifTrue: [^b at: x].
     x isArray ifFalse: [^x].
     ans := x copy.
     2 to: x size do: [:i | ans at: i put: (self substituteTree: (x at: i) bindings: b)].
@@ -171,6 +171,9 @@ simplify: h args: args
         others isEmpty ifTrue: [^unit].
         others size = 1 ifTrue: [^others first].
         ^(Array with: h) , (self sorted: others)].
+    h = 'pow' ifTrue: [
+        (args size = 2 and: [args second isInteger and: [args second between: 0 and: 32]]) ifFalse: [self error: 'exponent'].
+        args first isNumber ifTrue: [^args first raisedToInteger: args second]].
     h = 'div' ifTrue: [
         args size = 2 ifFalse: [self error: 'div arity'].
         args second = 0 ifTrue: [self error: 'division by zero'].
@@ -184,12 +187,13 @@ evaluate: x
     x isString ifTrue: [
         ^(definitions includesKey: x) ifTrue: [self evaluate: (definitions at: x)] ifFalse: [x]].
     h := x first.
+    (self calculusHead: h) ifTrue: [^self calculusEval: x].
     attr := attributes at: h ifAbsent: ['eager'].
     args := x copyFrom: 2 to: x size.
     attr ~= 'hold' ifTrue: [args := args collect: [:a | self evaluate: a]].
     attr = 'orderless' ifTrue: [args := self sorted: args].
     form := self simplify: h args: args.
-    (#('add' 'mul' 'div') includes: h) ifTrue: [^form].
+    (#('add' 'mul' 'div' 'pow') includes: h) ifTrue: [^form].
     rules do: [:r |
         bindings := Dictionary new.
         (self match: r first expression: form bindings: bindings) ifTrue: [

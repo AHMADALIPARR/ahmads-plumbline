@@ -1,0 +1,70 @@
+(define x 99)	ok
+(define p (mul (add x 1) (add x -1)))	ok
+(define q (add (pow x 2) 1/2))	ok
+(define c 3/2)	ok
+(rule (square $a) (mul $a $a))	ok
+(attribute raw hold)	ok
+(state)	(world (definitions (c 3/2) (p (mul (add x 1) (add x -1))) (q (add (pow x 2) 1/2)) (x 99)) (attributes (raw hold)) (rules ((square $a) (mul $a $a))) (authority unadmitted))
+(authority)	unadmitted
+(eval x)	value 99
+(eval (normalize p x))	value (poly x -1 0 1)
+(eval (differentiate p x))	value (poly x 0 2)
+(eval (normalize q x))	value (poly x 1/2 0 1)
+(eval (differentiate q x))	value (poly x 0 2)
+(eval (differentiate (mul c (pow x 3)) x))	value (poly x 0 0 9/2)
+(eval (normalize (div (add 1 (mul 2 x)) 2) x))	value (poly x 1/2 1)
+(eval (normalize (add x (mul -1 x)) x))	value (poly x)
+(eval (normalize (mul 0 (pow x 32)) x))	value (poly x)
+(eval (differentiate (poly x) x))	value (poly x)
+(eval (differentiate 5 x))	value (poly x)
+(eval (normalize (poly x 1 0 0) x))	value (poly x 1)
+(eval (normalize (pow x 0) x))	value (poly x 1)
+(eval (pow 2/3 3))	value 8/27
+(eval (substitute (f x (g x)) x (add x 1)))	value (f (add x 1) (g (add x 1)))
+(eval (substitute (x x) x 2))	value (x 2)
+(eval (normalize (substitute (pow (add x 1) 2) x y) y))	value (poly y 1 2 1)
+(eval (composepoly p x (add x 2)))	value (poly x 3 4 1)
+(eval (composepoly q x (mul 2 x)))	value (poly x 1/2 0 4)
+(eval (composepoly (poly x 1 2 3) x 4))	value (poly x 57)
+(eval (composepoly (poly x) x (pow x 2)))	value (poly x)
+(eval (algebraeq p (add (pow x 2) -1) x))	value equal
+(eval (algebraeq p (add (pow x 2) 1) x))	value different
+(eval (algebraeq (differentiate (mul (add x 1) (add x 2)) x) (add (mul 2 x) 3) x))	value equal
+(eval (algebraeq (differentiate (composepoly (pow x 3) x (add x 1)) x) (mul 3 (pow (add x 1) 2)) x))	value equal
+(eval (algebraeq (mul (add x 1) (add x 1)) (add (pow x 2) (mul 2 x) 1) x))	value equal
+(eval (normalize (normalize p x) x))	value (poly x -1 0 1)
+(eval (square 7))	value 49
+(eval (raw (differentiate p x)))	value (raw (differentiate p x))
+(state)	(world (definitions (c 3/2) (p (mul (add x 1) (add x -1))) (q (add (pow x 2) 1/2)) (x 99)) (attributes (raw hold)) (rules ((square $a) (mul $a $a))) (authority unadmitted))
+(eval (normalize (div 1 x) x))	reject
+(eval (normalize (div x 0) x))	reject
+(eval (normalize (add x y) x))	reject
+(eval (normalize (poly y 1 2) x))	reject
+(eval (normalize (poly x y) x))	reject
+(eval (differentiate p 7))	reject
+(eval (pow 2 -1))	reject
+(eval (normalize (pow x 33) x))	reject
+(eval (normalize (mul (pow x 32) x) x))	limit
+(attribute normalize hold)	reject
+(rule (differentiate $a $b) 0)	reject
+(define composepoly 7)	reject
+(eval (substitute x 1 2))	reject
+(eval (algebraeq (div 1 x) (div 1 x) x))	reject
+(admit p)	reject
+(state)	(world (definitions (c 3/2) (p (mul (add x 1) (add x -1))) (q (add (pow x 2) 1/2)) (x 99)) (attributes (raw hold)) (rules ((square $a) (mul $a $a))) (authority unadmitted))
+(authority)	unadmitted
+(define p (add (pow x 3) c))	ok
+(define c -1/2)	ok
+(eval (normalize p x))	value (poly x -1/2 0 0 1)
+(eval (differentiate p x))	value (poly x 0 0 3)
+(state)	(world (definitions (c -1/2) (p (add (pow x 3) c)) (q (add (pow x 2) 1/2)) (x 99)) (attributes (raw hold)) (rules ((square $a) (mul $a $a))) (authority unadmitted))
+(authority)	unadmitted
+(eval (normalize p x))	value (poly x -1/2 0 0 1)
+(eval (differentiate p x))	value (poly x 0 0 3)
+(eval (composepoly p x (add x 1)))	value (poly x 1/2 3 3 1)
+(eval (algebraeq (differentiate p x) (mul 3 (pow x 2)) x))	value equal
+(eval (normalize (div p 2) x))	value (poly x -1/4 0 0 1/2)
+(eval (substitute (f x y x) x 5/2))	value (f 5/2 y 5/2)
+(eval x)	value 99
+(state)	(world (definitions (c -1/2) (p (add (pow x 3) c)) (q (add (pow x 2) 1/2)) (x 99)) (attributes (raw hold)) (rules ((square $a) (mul $a $a))) (authority unadmitted))
+(authority)	unadmitted
