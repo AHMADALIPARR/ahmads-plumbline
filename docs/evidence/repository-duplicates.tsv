@@ -1,0 +1,15 @@
+git_blob	bytes_per_path	multiplicity	disposition	paths
+100e16715c72311cff036d689c6d404828a1dfd2	2538	2	RETAIN_DISTINCT_STAGE_RECORDS	omega-alignment-closure/analysis/payloads/s8-Quantum.txt | omega-alignment-closure/analysis/payloads/s9-Linear.txt
+137a6635fc0fbcaa78729adfc1c1ca64d8eafa80	7586	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver5-fixtures5.log | pueir/native/evidence/logs/verify-driver5_fixtures5.log
+2da869c62a63581215ff512ab4f8cc60bc7de2bc	3072	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver5-demonhole5.log | pueir/native/evidence/logs/verify-driver5_demonhole5.log
+2ddd82ba9e42835c13ec00b019258b7efe2eb9a1	10816	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver2-crosscheck-v2.log | pueir/native/evidence/logs/verify-driver2_crosscheck-v2.log
+394dea686ddab20c94bfba95f14618b47a3172c8	7150	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver-demonhole.log | pueir/native/evidence/logs/verify-driver_demonhole.log
+6284ac3aab842c35e9ee67deb98f2c83c6d7cbcf	2616	2	RETAIN_DISTINCT_STAGE_RECORDS	omega-alignment-closure/analysis/payloads/s10-Sealed.txt | omega-alignment-closure/analysis/payloads/s11-Governed.txt
+79884ee79c6dbfdb0258692f4072f7afffa40a78	10665	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver5-crosscheck5.log | pueir/native/evidence/logs/verify-driver5_crosscheck5__corrected_+_lowered_.log
+ab284edadb0e3244a2e12a8104924b7b9fb63523	1018	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver5-semantics5.log | pueir/native/evidence/logs/verify-driver5_semantics5.log
+afabc91b06d3f26f2118b6aef9fcc12755bb16f1	411	2	RETAIN_RESTORATION_COMPARISON	research/plumbline-006/recovery/native-evidence/compose-perturbed.out | research/plumbline-006/recovery/native-evidence/restored-compose-perturbed.out
+c39301fa6b51d6194d482ae089205aa603c30539	26151	2	RETAIN_SEPARATE_BUILD_INPUTS	pueir/closure/go/Turing.go | pueir/kernel/go/Turing.go
+c93380c8e0e0aa80d988ca5ed67feb6763bb33dc	10794	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver-crosscheck-v1.log | pueir/native/evidence/logs/verify-driver_crosscheck-v1.log
+d9605a0d9431823405d671af0317aebf20267efc	1564	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver-sexpr.log | pueir/native/evidence/logs/verify-driver_sexpr.log
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	0	5	RETAIN_HISTORICAL_LOG_IDENTITY	omega-alignment-closure/analysis/tsort-fsm.err | omega-alignment-closure/analysis/tsort-nativecompiler.err | omega-alignment-closure/analysis/tsort-nc-clean.err | pueir/native/evidence/logs/pueir-govet.txt | pueir/native/evidence/logs/pueir2-govet.log
+e9eac0b64aad24bfcb7cb6fe09161eecf5b63642	6100	2	RETAIN_HISTORICAL_LOG_IDENTITY	pueir/native/evidence/logs/driver-turing.log | pueir/native/evidence/logs/verify-driver_turing.log
