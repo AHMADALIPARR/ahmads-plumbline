@@ -157,7 +157,10 @@ SHA256 class >> hashBytes: aByteArray
         w := Array new: 64.
         1 to: 16 do: [:i |
             | base |
-            base := (bi - 1) * 64 + (i - 1) * 4.
+            "Smalltalk gives all binary messages equal precedence:"
+            "(bi - 1) * 64 + (i - 1) * 4 would parse as"
+            "((((bi - 1) * 64) + (i - 1)) * 4). Parenthesise."
+            base := ((bi - 1) * 64) + ((i - 1) * 4).
             w at: i put: (((padded at: base + 1) bitShift: 24)
                 + ((padded at: base + 2) bitShift: 16)
                 + ((padded at: base + 3) bitShift: 8)
@@ -218,6 +221,14 @@ Tensor >> initialize: aShape dtype: aDtype
     offset := 0.
     consumed := false.
 
+Tensor >> isConsumed
+    "GST keeps LinearObject>>consumed and Tensor>>consumed as two"
+    "slots (allInstVarNames shows #consumed twice); initialize: and"
+    "consume maintain the Tensor slot, while LinearObject>>isConsumed"
+    "reads the LinearObject slot, which is never set — it answers nil."
+    "Answer the Tensor slot so the predicate is truthful."
+    ^ consumed.
+
 "═══════════════════════════════════════════════════════════════"
 "WORM CHAIN — CORRECTIONS 2 and 5: canonical framing (the"
 "same length-prefixed framing as the Haskell chain), the"
@@ -228,12 +239,20 @@ Tensor >> initialize: aShape dtype: aDtype
 "including one entry, is verified."
 "═══════════════════════════════════════════════════════════════"
 
+WormChain class >> new
+    "GNU Smalltalk 3.2.5 Behavior>>new does NOT send initialize"
+    "(Squeak/Pharo new does). Bare WormChain new — used by the"
+    "supplied VortexAgent/VortexCivilization/SealedImage initializers"
+    "and by the test — would leave the chain ivar nil and every"
+    "append:/verify would fail. Answer an initialized chain."
+    ^ super new initialize.
+
 WormChain >> append: aLabel payload: aPayload
     | prev ts raw seal event |
     prev := chain isEmpty
         ifTrue: [ String new: 64 withAll: $0 ]
         ifFalse: [ (chain last) at: #seal ].
-    ts := DateAndTime now asString.
+    ts := DateTime now printString.
     raw := SnaklCanonical join: { aLabel asString. aPayload asString. ts. prev }.
     seal := SHA256 hash: raw.
     event := Dictionary new
@@ -284,6 +303,12 @@ KernelCap >> initialize: aName computeCap: aCap memoryReq: aReq kernelSeal: aSea
     consumed := false.
     operations := OrderedCollection new.
 
+KernelCap >> isConsumed
+    "Same shadow as Tensor: KernelCap>>consumed is a second slot;"
+    "initialize:/consume maintain it, LinearObject>>isConsumed reads"
+    "the unset LinearObject slot. Answer the KernelCap slot."
+    ^ consumed.
+
 KernelCap >> operations
     ^ operations.
 
@@ -320,6 +345,12 @@ VortexAgent >> initialize: aName hat: aHat role: aRole
     lease := nil.
     evidence := OrderedCollection new.
     reasoningTrace := OrderedCollection new.
+
+VortexAgent >> isConsumed
+    "Same shadow as Tensor: VortexAgent>>consumed is a second slot;"
+    "initialize:hat:role:/consume maintain it, LinearObject>>isConsumed"
+    "reads the unset LinearObject slot. Answer the VortexAgent slot."
+    ^ consumed.
 
 VortexAgent >> knowledge
     ^ knowledge.
@@ -389,7 +420,7 @@ VortexAgent >> seal
         initialize: stateHash
             steps: wormChain length
             artifact: 'agent_' , name
-            timestamp: DateAndTime now asString
+            timestamp: DateTime now printString
             signature: stateHash;
         yourself.
 
@@ -406,7 +437,7 @@ VortexAgent >> verify: expectedSeal
 "═══════════════════════════════════════════════════════════════"
 
 VortexCivilization class >> allowedOperations
-    ^ #(observe sealState reportStatus actSeal actVerifyChain).
+    ^ #(#observe #sealState #reportStatus #actSeal #actVerifyChain).
 
 VortexCivilization >> grantCapability: aCap operations: ops to: anAgent
     (agents includes: anAgent) ifFalse: [
@@ -418,6 +449,20 @@ VortexCivilization >> grantCapability: aCap operations: ops to: anAgent
     ops do: [:op | aCap grantOperation: op ].
     (anAgent capabilities) add: aCap.
     wormChain append: 'CAPABILITY_GRANTED' payload: (aCap name , ' -> ' , anAgent name).
+
+VortexCivilization >> vote: aProposal
+    "Supplied vote: passes the tally {for. against} — an Array of"
+    "SmallIntegers — as the WORM payload. GST Collection>>asString"
+    "copies a collection's elements as characters, so asString on"
+    "that array raises (Invalid argument 0: must be a Character)."
+    "Record the same tally as a canonical string; the vote, the"
+    "count and the return value are unchanged."
+    | votes for against |
+    votes := agents collect: [:agent | agent vote: aProposal].
+    for := votes count: [:v | v = #for].
+    against := votes count: [:v | v = #against].
+    wormChain append: 'VOTE' payload: (for asString , ':' , against asString).
+    ^ for > against.
 
 VortexCivilization >> canonicalEncoding
     ^ SnaklCanonical join: {
@@ -433,7 +478,7 @@ VortexCivilization >> seal
         initialize: stateHash
             steps: wormChain length
             artifact: 'vortex_' , name
-            timestamp: DateAndTime now asString
+            timestamp: DateTime now printString
             signature: stateHash;
         yourself.
 
@@ -473,14 +518,20 @@ TensorOps class >> sealTensor: anInput
         initialize: sealHash
             steps: anInput size
             artifact: 'tensor_' , anInput seal
-            timestamp: DateAndTime now asString
+            timestamp: DateTime now printString
             signature: sig.
     ^ Verdict evidence: seal.
 
 TensorOps class >> verifySeal: anInput expected: expectedSeal
     | recomputed |
-    recomputed := SHA256 hash: anInput canonicalEncoding.
-    ^ (recomputed = expectedSeal hash) and: [ recomputed = anInput seal ].
+    "sealTensor: seals the canonical FULL encoding ([2,3]|f32|6|0),"
+    "not the allocation encoding ([2,3]|f32) — recomputing the"
+    "allocation encoding can never equal the seal's hash. Recompute"
+    "the same input sealTensor: sealed, and check the artifact"
+    "names this tensor's seal."
+    recomputed := SHA256 hash: anInput canonicalFullEncoding.
+    ^ (recomputed = expectedSeal hash)
+        and: [ expectedSeal artifact = ('tensor_' , anInput seal) ].
 
 "═══════════════════════════════════════════════════════════════"
 "MoE / MODEL OPERATIONS — CORRECTION 2: seals hash canonical"
@@ -500,7 +551,7 @@ MoEOps class >> sealMoE: aRouter input: anInput outputs: outputs
         initialize: sealHash
             steps: (outputs inject: 0 into: [:sum :o | sum + o size])
             artifact: 'moe_' , aRouter name
-            timestamp: DateAndTime now asString
+            timestamp: DateTime now printString
             signature: sig.
     ^ Verdict evidence: seal.
 
@@ -532,12 +583,22 @@ ModelOps class >> loadModel: aWasmPath weights: aWeightsPath
 ModelOps class >> readBytes: aPath count: n
     | stream bytes |
     stream := FileStream open: aPath mode: FileStream read.
-    stream binary.
     bytes := n isNil
         ifTrue: [ stream contents ]
         ifFalse: [ stream next: n ].
     stream close.
-    ^ bytes.
+    ^ bytes asByteArray.
+
+ModelOps class >> trimValue: aString
+    "GNU Smalltalk 3.2.5 has no String>>trimSeparators; trim leading and
+    trailing separator characters explicitly (GST Character>>isSeparator)."
+    | first last |
+    first := 1.
+    [ first <= aString size and: [ (aString at: first) isSeparator ] ] whileTrue: [ first := first + 1 ].
+    last := aString size.
+    [ last >= first and: [ (aString at: last) isSeparator ] ] whileTrue: [ last := last - 1 ].
+    first > last ifTrue: [ ^ '' ].
+    ^ aString copyFrom: first to: last.
 
 ModelOps class >> readMetadata: aPath
     | stream text dict |
@@ -545,12 +606,12 @@ ModelOps class >> readMetadata: aPath
     text := stream contents.
     stream close.
     dict := Dictionary new.
-    (text subStrings: Character nl) do: [:line |
+    (text substrings: Character nl) do: [:line |
         | idx key value |
         idx := line indexOf: $:.
         idx > 0 ifTrue: [
             key := (line copyFrom: 1 to: idx - 1).
-            value := (line copyFrom: idx + 1 to: line size) trimSeparators.
+            value := self trimValue: (line copyFrom: idx + 1 to: line size).
             dict at: key put: value.
         ].
     ].
@@ -566,7 +627,7 @@ ModelOps class >> sealModel: aModel
         initialize: sealHash
             steps: aModel numLayers * 1000
             artifact: 'model_' , aModel name
-            timestamp: DateAndTime now asString
+            timestamp: DateTime now printString
             signature: sig.
     ^ Verdict evidence: seal.
 
@@ -575,8 +636,10 @@ ModelOps class >> sealModel: aModel
 "actual saved image bytes, not the image name. The image is"
 "saved first, then read back from the file and hashed — no"
 "circular dependency between the image and its own hash."
-"(ObjectMemory snapshot: is the GNU Smalltalk image-save"
-"API; the exact selector is confirmed at runtime.)"
+"ObjectMemory snapshot: is the GNU Smalltalk image-save"
+"API; confirmed at runtime under GST 3.2.5. File reads use"
+"plain FileStream contents / next: (GST 3.2.5 has no #binary"
+"mode); readBytes: answers a ByteArray."
 "═══════════════════════════════════════════════════════════════"
 
 SealedImage class >> sealImageTo: aPath
@@ -591,10 +654,9 @@ SealedImage class >> sealImageTo: aPath
 SealedImage class >> readImageBytes: aPath
     | stream bytes |
     stream := FileStream open: aPath mode: FileStream read.
-    stream binary.
     bytes := stream contents.
     stream close.
-    ^ bytes.
+    ^ bytes asByteArray.
 
 SealedImage >> wormChain
     ^ wormChain.

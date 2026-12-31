@@ -4,12 +4,16 @@
 "Each check prints PASS or FAIL; the summary prints the counts."
 "Exit code is 0 only if every check passes."
 
-| passed failed check t chain s1 s2 s3 tampered civ agent cap otherCap outsider a b mm a2 t2 verdict wrongSeal agent2 capO capS capR cycle1 cycle2 checkpoint mmCap |
-passed := 0.
-failed := 0.
+| counts check t chain s1 s2 s3 tampered civ agent cap otherCap outsider a b mm a2 t2 verdict wrongSeal agent2 capO capS capR cycle1 cycle2 checkpoint mmCap |
+"Counts live in an Array, not in do-it temps: under GST 3.2.5 a block"
+"that assigns to a captured temp stops persisting the assignment"
+"after the SHA256 + WormChain workload (repro: temp counters freeze"
+"at 14 after check 15, while the holder counts all 15). The block"
+"mutates the Array object, never assigning the temp."
+counts := Array with: 0 with: 0.
 check := [:name :ok |
-    ok ifTrue: [ passed := passed + 1. Transcript show: '  PASS  ' , name; cr. ]
-       ifFalse: [ failed := failed + 1. Transcript show: '  FAIL  ' , name; cr. ].
+    ok ifTrue: [ counts at: 1 put: (counts at: 1) + 1. Transcript show: '  PASS  ' , name; cr. ]
+       ifFalse: [ counts at: 2 put: (counts at: 2) + 1. Transcript show: '  FAIL  ' , name; cr. ].
 ].
 
 Transcript show: 'SNAKLTALK — vortex corrections test'; cr.
@@ -46,7 +50,7 @@ civ := VortexCivilization new initialize: 'test-civ'.
 agent := VortexAgent new initialize: 'agent-1' hat: 'test' role: 'worker'.
 civ addAgent: agent.
 cap := KernelCap new initialize: 'cap-observe' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
-civ grantCapability: cap operations: #(observe) to: agent.
+civ grantCapability: cap operations: #(#observe) to: agent.
 check value: 'cap authorizes observe' value: (cap authorizes: #observe).
 check value: 'cap does not authorize sealState' value: ((cap authorizes: #sealState) = false).
 check value: 'execute observe with authorized cap' value: ([ agent execute: #observe cap: cap. true ] on: Error do: [:ex | false ]).
@@ -56,9 +60,9 @@ check value: 'execute with cap the agent does not hold rejected' value: ([ agent
 
 "--- 5. Self-grant rejected ---"
 check value: 'addCapability: by the agent itself rejected' value: ([ agent addCapability: otherCap. false ] on: Error do: [:ex | true ]).
-check value: 'grant with disallowed operation rejected' value: ([ civ grantCapability: otherCap operations: #(grantSelf) to: agent. false ] on: Error do: [:ex | true ]).
+check value: 'grant with disallowed operation rejected' value: ([ civ grantCapability: otherCap operations: #(#grantSelf) to: agent. false ] on: Error do: [:ex | true ]).
 outsider := VortexAgent new initialize: 'outsider' hat: 'test' role: 'worker'.
-check value: 'grant to non-member rejected' value: ([ civ grantCapability: otherCap operations: #(observe) to: outsider. false ] on: Error do: [:ex | true ]).
+check value: 'grant to non-member rejected' value: ([ civ grantCapability: otherCap operations: #(#observe) to: outsider. false ] on: Error do: [:ex | true ]).
 
 "--- 6. Vote ---"
 check value: 'vote for authorized proposal' value: ((agent vote: #observe) = #for).
@@ -86,9 +90,9 @@ civ addAgent: agent2.
 capO := KernelCap new initialize: 'cap-o' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
 capS := KernelCap new initialize: 'cap-s' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
 capR := KernelCap new initialize: 'cap-r' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
-civ grantCapability: capO operations: #(observe) to: agent2.
-civ grantCapability: capS operations: #(sealState) to: agent2.
-civ grantCapability: capR operations: #(reportStatus) to: agent2.
+civ grantCapability: capO operations: #(#observe) to: agent2.
+civ grantCapability: capS operations: #(#sealState) to: agent2.
+civ grantCapability: capR operations: #(#reportStatus) to: agent2.
 agent2 addGoal: #observe.
 agent2 addGoal: #sealState.
 cycle1 := agent2 runInferenceCycle.
@@ -107,6 +111,6 @@ check value: 'checkpoint previousSeal is 64 hex' value: ((checkpoint at: #previo
 check value: 'checkpoint reasoningTrace non-empty' value: ((checkpoint at: #reasoningTrace) size > 0).
 check value: 'checkpoint executionEvidence non-empty' value: ((checkpoint at: #executionEvidence) size > 0).
 
-Transcript show: 'SNAKLTALK_CHECKS: ' , passed asString , '/' , (passed + failed) asString; cr.
-failed = 0 ifTrue: [ Transcript show: '== snakltalk test: DONE =='; cr. ] ifFalse: [ Transcript show: '== snakltalk test: FAILURES =='; cr. ].
-ObjectMemory quit: (failed = 0 ifTrue: [ 0 ] ifFalse: [ 1 ]).
+Transcript show: 'SNAKLTALK_CHECKS: ' , (counts at: 1) asString , '/' , ((counts at: 1) + (counts at: 2)) asString; cr.
+(counts at: 2) = 0 ifTrue: [ Transcript show: '== snakltalk test: DONE =='; cr. ] ifFalse: [ Transcript show: '== snakltalk test: FAILURES =='; cr. ].
+ObjectMemory quit: ((counts at: 2) = 0 ifTrue: [ 0 ] ifFalse: [ 1 ]).
