@@ -1,0 +1,49 @@
+[5 of 5] Compiling Main             ( driver/Main.hs, build/o/Main.o )
+
+driver/Main.hs:11:1: warning: [-Wunused-imports]
+    The import of `Rational' from module `Data.Ratio' is redundant
+   |
+11 | import Data.Ratio (Rational, (%), numerator, denominator)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+driver/Main.hs:536:1: warning: [-Woverlapping-patterns]
+    Pattern match is redundant
+    In an equation for `goRegs': goRegs _ _ _ _ n = ...
+    |
+536 | goRegs _ _ _ _ n = ([], n)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+driver/Main.hs:585:11: warning: [-Wname-shadowing]
+    This binding for `gates' shadows the existing binding
+      imported from `Quipper.Circuit' at driver/Main.hs:18:1-22
+    |
+585 |     Right gates -> do
+    |           ^^^^^
+
+driver/Main.hs:623:11: warning: [-Wname-shadowing]
+    This binding for `gates' shadows the existing binding
+      imported from `Quipper.Circuit' at driver/Main.hs:18:1-22
+    |
+623 |     Right gates -> do
+    |           ^^^^^
+
+driver/Main.hs:630:11: warning: [-Wname-shadowing]
+    This binding for `gates' shadows the existing binding
+      imported from `Quipper.Circuit' at driver/Main.hs:18:1-22
+    |
+630 |     Right gates -> checkEq cs2 "demonhole: N=0 gate count is 0" 0 (length gates)
+    |           ^^^^^
+
+driver/Main.hs:633:11: warning: [-Wname-shadowing]
+    This binding for `gates' shadows the existing binding
+      imported from `Quipper.Circuit' at driver/Main.hs:18:1-22
+    |
+633 |     Right gates -> do
+    |           ^^^^^
+
+driver/Main.hs:655:11: warning: [-Wunused-matches]
+    Defined but not used: `form'
+    |
+655 |     Right form@(List (Atom "decoded-circuit" : fields)) -> do
+    |           ^^^^
+Linking build/driver ...

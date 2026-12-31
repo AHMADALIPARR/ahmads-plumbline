@@ -1,0 +1,53 @@
+build exit: 0
+PASS parser/printer roundtrip: rational
+PASS parser/printer roundtrip: nested
+PASS parse(print(expr)) = expr
+PASS malformed expression rejected
+PASS unknown operator rejected
+PASS zero denominator rejected
+PASS division by zero rejected (elaborate)
+PASS matrix compose 2x2 exact
+PASS normalize idempotent
+PASS type mismatch rejected
+PASS matrix dimension rejection
+PASS lambda/apply eval
+PASS recursion fuel exhausted
+PASS Dex reference: prepareBell = bellPhiPlus
+PASS Dex reference: rule90 single centre
+PASS Dex reference: rule30 single centre
+PASS Life reference: blinker after 2 steps = blinker
+PASS Life reference: blinker after 1 step differs
+PASS SYK: C(4,4)=1 coupling for n=4
+PASS SYK: coupling hash is uniform (hashNum in [-500,499])
+PASS SYK: C(8,4)=70 couplings for n=8
+PASS geometry obligations registered
+PASS geometry: b(r) obligation is Blocked (absent from source)
+PASS refinement annotations: 185 total
+PASS refinement annotations: GameOfLifeBinder 173
+PASS refinement: 0 discharged (Liquid not available)
+PASS Dex backend BLOCKED (compiler not found)
+PASS Liquid backend BLOCKED (verifier not found)
+PASS demonhole fixture: 1 top-level form
+PASS demonhole n=1: theta-base = g*beta = 2
+PASS demonhole n=1: theta-cross = g/n = 1
+PASS demonhole n=1: 4 gates (CNOT,RZ,CNOT,SWAP)
+PASS demonhole n=1: 2 wires
+PASS demonhole n=1: circuit validates
+PASS demonhole n=1: depth
+PASS demonhole n=1: no inverse gates
+PASS Go encode: frame non-empty
+PASS Go roundtrip: decode(encode(circuit)) = circuit
+PASS Go roundtrip: manifest circuit id
+PASS Go: tampered frame rejected (checksum)
+PASS QASM: contains cx q[0], q[1];
+PASS QASM: contains rz(2)
+PASS QASM: contains swap
+PASS demonhole n=2: recursion trace non-empty
+PASS demonhole n=2: inverse gates present (T-dagger)
+PASS demonhole n=2: Go serialization BLOCKED on inverse gate
+PASS demonhole: unequal registers rejected
+PASS bell fixture parses
+PASS rule90 fixture parses
+PASS life fixture parses
+REGRESSION_PASSED=50
+REGRESSION_FAILED=0

@@ -1,0 +1,363 @@
+# PUEIR-005 — Complete Native Semantic Closure
+# Evidence record, 2026-12-30 (PST)
+#
+# Workspace: workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/pueir-005/
+#   hs/Main5.hs            unified driver (semantics5, demonhole5,
+#                           fixtures5, crosscheck5, all)
+#   fixtures/unified.sexp  canonical S-expression fixtures (parsed by
+#                           the PUEIR-001 kernel parser, Pueir.SExpr)
+#   verify.sh              section 6 independent verification replay
+#   evidence/logs/         driver5-*.log, verify.log, verify-*.log
+#
+# Extended (in place, no copies, no new framework):
+#   pueir-001-phase14/hs/Quipper/Gates.hs   TDagger (20), ControlledPhase (21)
+#   pueir-001-phase14/hs/Semantics.hs      TDagger matrix, ControlledPhase
+#                                           (diag(1,1,1,e^{i theta})),
+#                                           matMult2/matApproxEq2/matPow2/adjoint2
+#   pueir-001-phase14/hs/Inverse.hs        T <-> TDagger, ControlledPhase
+#                                           negation, lowerGate/lowerCircuit
+#   pueir-001-phase14/hs/Circ.hs           controlledPhase now emits
+#                                           ControlledPhase (supersedes the
+#                                           PUEIR-002 ControlledRz adapter)
+#   pueir-001-phase14/hs/DemonHoleCirc.hs  demonholeCircCorrected /
+#                                           demonholeGatesCorrected (section-4
+#                                           inverse); historical preserved
+#   pueir-001-phase14/hs/CircuitSExpr.hs   TDagger/ControlledPhase names
+#   pueir-001-phase14/hs/driver/Main2.hs   inverse checks updated (T is
+#                                           now invertible; S/SGate/TGate
+#                                           still rejected); circ check
+#                                           expects ControlledPhase
+#   pueir-001-phase14/go/gates_ext.go      GateTypeTDagger=20,
+#                                           GateTypeControlledPhase=21
+#                                           (local extension; Turing.go
+#                                           untouched)
+#   pueir-001-phase14/go/sexpr.go          name lists extended
+#   pueir-001-phase14/go/canonical.go      ControlledPhase arity/parameter
+#                                           rules; type bound 21
+#   pueir-001-phase14/go/serialization5_test.go
+#                                           5 new Go tests
+#
+# GHC 8.10.7, base only, -Wall clean for driver5 (0 warnings in
+# Main5.hs; the binder's two pre-existing -Wunused-imports warnings
+# in the repo file are not modified). Go 1.22.2, go vet exit 0.
+# No Python. No external Quipper. No vendoring. No subagents.
+# No cron. No repository modifications.
+
+## 0. Scope notes (read first)
+
+- PUEIR-004: NOT IN EVIDENCE. Searched memory and both chats; no
+  PUEIR-004 text exists in this chat or in saved memory. PUEIR-001,
+  PUEIR-002 and PUEIR-003 implementations and evidence are preserved
+  (see section 3); nothing is claimed about PUEIR-004.
+- PUEIR-003 (main chat) is reused, not redone: its exact-phase
+  T-dagger arithmetic, its DemonHole N=2 closure (logical 26,
+  lowered 38, GO_VERIFY2_PASS), its Dex executions (6 scripts,
+  5/5 cross-backend matches, life excluded) and its geometry
+  obligations (0 verified, 6 registered) are cited, not repeated.
+  PUEIR-005 adds the state-vector fixtures PUEIR-003 did not run,
+  the corrected DemonHole in THIS chat's workspace, and the
+  unified integration.
+- The PR instruction ("Ok pull request open with these changes" /
+  "All changes that have been made successfully", 2026-12-30 16:25
+  PST, plus main chat "when the codes [are] fixed... open up a pr")
+  is sequenced after PUEIR-005: PUEIR-005 replaces the
+  plain-reversal DemonHole the PUEIR-002 PR would have contained,
+  so the PR opens with the fixed code (PUEIR-001 through PUEIR-005).
+
+## 1. Gate semantics (section 1) — driver5 semantics5: 22/22, exit 0
+
+### 1a. Pauli Y — 4 checks
+- Y|0> = i|1> (state-vector, tolerance 1e-9)
+- Y|1> = -i|0>
+- Y^2 = I (2x2 matrix)
+- Y-dagger Y = I (2x2 matrix, adjoint computed explicitly; Y is
+  Hermitian, so Y-dagger = Y, but the adjoint is not assumed)
+
+### 1b. controlled_phase — 9 checks
+RECOVERED CONVENTION (not inferred from the name alone):
+`controlled_phase` is UNBOUND in Quipper 0.9.0.0 (the only
+occurrences in the entire extracted quipper-language +
+quipper-libraries 0.9.0.0 are the image filename in a
+Synthesis.hs comment, `controlled_phase.png`) and undefined in
+the repo (only the two call sites exist). The consumed convention
+is recovered from usage + the standard meaning:
+- TFD: `controlled_phase (beta / 2) qL qR` (angle, control, target)
+- WormholeCoupling: `controlled_phase mu qL qR`
+- Convention: diag(1,1,1,e^{i theta}) on (control, target); only
+  |11> gains the phase. This is the native ControlledPhase gate
+  (code 21), implemented in Semantics.applyControlledPhase.
+- NON-EQUIVALENCE (executed, not asserted): the PUEIR-002 adapter
+  (controlled_phase -> ControlledRz) is SUPERSEDED. ControlledRz
+  multiplies |10> by e^{-i theta/2} and |11> by e^{i theta/2};
+  ControlledPhase leaves |10> unchanged and multiplies |11> by
+  e^{i theta}. No parameter rescaling makes them equal, because
+  any rescaling that matches |11> still moves |10>. Executed
+  discriminators (theta = 0.7, qubit 0 = control = LSB):
+  - ControlledRz(2*theta) != ControlledPhase(theta) on |01>
+    (control 1, target 0): e^{-i theta} vs unchanged.
+  - ControlledRz(theta) != ControlledPhase(theta) on |11>:
+    e^{i theta/2} vs e^{i theta}.
+  (|10> has the control off, so both gates leave it unchanged;
+  it does not discriminate. An earlier draft of this fixture used
+  |10> and failed for exactly that reason; the fixture was
+  corrected, the code was not.)
+- Basis: CP(theta)|00> = |00>, |01> = |01>, |10> = |10>,
+  |11> = e^{i theta}|11> (theta = 0.7).
+- Superposition: CP(theta) on (|00>+|11>)/sqrt2.
+- CP(theta) CP(-theta) = I on |11> and on the superposition
+  (this is the operational content of CP(theta)-dagger = CP(-theta)
+  for a diagonal gate).
+
+### 1c. T-dagger — 9 checks
+- T^8 = I (2x2 matrix), T^8 = I on |1>, T^8 = I on superposition.
+- T-dagger = T^7 (2x2 matrix), T-dagger = T^7 on |1>,
+  T^7 on |1> = e^{i 7 pi/4}|1>.
+- T-dagger T = I on |1> and on superposition; T T-dagger = I on |1>.
+- State comparisons use the 1e-9 tolerance (Semantics.hs
+  standard): Complex Double phases accumulate ~1e-16 residue
+  (e.g. exp(i*2*pi)), so exact Eq is the wrong comparison. An
+  earlier draft used exact Eq and failed on that residue; the
+  comparison was corrected, the code was not.
+
+## 2. DemonHole inversion (section 2) — driver5 demonhole5: 27/27, exit 0
+
+- HISTORICAL (demonholeCirc / demonholeGates, preserved as the
+  reference): plain-reversal unscramble, as in Phase 14 / PUEIR-002.
+- CORRECTED (demonholeCircCorrected / demonholeGatesCorrected):
+  section-4 inverse (reverse order AND invert each gate,
+  T -> TDagger). The T-dagger gap that forced plain reversal is
+  closed (TDagger is now a native GateType).
+- Gate counts N=0..5, historical == corrected == recurrence
+  (the historical recurrence is NOT modified; inversion is 1:1):
+    N:            0   1   2   3   4   5
+    historical:   0   4  26  75 148 296
+    corrected:    0   4  26  75 148 296
+- N=2: historical has 4 T, 0 TDagger; corrected has 2 T, 2 TDagger
+  (the scramble's T gates stay T; the unscramble's T gates become
+  TDagger).
+- Lowered primitive counts N=0..5 (each TDagger -> 7 T gates):
+    N:            0   1   2   3   4   5
+    lowered:      0   4  38 123 256 536
+  (TDagger counts: 0, 0, 2, 8, 18, 40.)
+- Logical depth N=2: 11. Lowered primitive depth N=2: 17
+  (the T^7 expansion deepens the circuit; logical and lowered
+  depth are preserved separately).
+- Scramble + inverse restores the input state (state-vector,
+  qubit 0 is a spectator because DemonHole wire ids start at 1):
+  N=2 scramble (qubits 1,2; 3-qubit state): |000>, |110>,
+  (|000>+|110>)/sqrt2. N=3 scramble (qubits 1,2,3; 4-qubit
+  state): |0000>, (|0000>+|1110>)/sqrt2. 5 checks.
+- Structural: the corrected unscramble equals the section-4
+  inverse of the scramble (reverse order, each gate inverted),
+  compared by gate shape (ids differ by construction), for N=2
+  and N=3. 2 checks.
+
+## 3. Integration (section 3)
+
+One coherent execution workspace: pueir-005/ (this driver, the
+canonical fixtures, verify.sh). It REUSES, by path reference
+(GHC -i, Go module, dex executable, fixpoint executable), with
+no copies and no duplicates:
+- PUEIR-001 kernel (pueir-001/): Pueir.SExpr parser (the single
+  canonical parser for the unified fixtures), Pueir.Elab matMul
+  and kronecker. Harness 50/50, exit 0 (replayed, see section 6).
+- Native Circ algebra (pueir-001-phase14/hs/): Gates, Circuit,
+  Turing, Circ, Inverse, Semantics, DemonHoleCirc, CircuitSExpr.
+  One gate hierarchy (extended in place with TDagger and
+  ControlledPhase); one serializer (Go v2, extended in place).
+- Go serialization v2 (pueir-001-phase14/go/): complete-record
+  format, 23 tests pass (see section 5).
+- DemonHole recursion: the corrected DemonHoleCirc (section 2).
+- Native Dex backend: the stack-built dex 0.1.0.0 executable
+  (sha256 f3a8a88e..., upstream 25e2e389...), reused, not rebuilt;
+  its scripts are PUEIR-003's dex/ and the dex-run/ reconciliation
+  (CAReconcile.dx, Life2D.dx).
+- Liquid Haskell verification interface: the fixpoint executable
+  (43,926,688 bytes, sha256 057e0421...) and its control fixtures;
+  the `liquid` executable is still building in the separately
+  authorized toolchain chat (see section 6); 0 of 185 refinement
+  obligations discharged here.
+- SEDP debt ledger: the SEDP-002 engine (23/23, replayed, see
+  section 6). No additional accounting engine was built.
+- The Haskell semantic kernel remains base-only (GHC 8.10.7,
+  -Wall clean for driver5; the repo binder's two pre-existing
+  -Wunused-imports warnings are in the original file and were
+  not modified).
+
+## 4. Unified expression execution (section 4) — driver5 fixtures5: 13/13, exit 0
+
+Canonical fixtures: pueir-005/fixtures/unified.sexp (6 forms,
+parsed by the kernel parser). Haskell side vs recorded native
+Dex execution; Go's responsibility is serialization, not state
+execution (binary serialization does not execute quantum states).
+DEX_CROSS_BACKEND_MATCHES = 10 of 11 comparisons (the 11th is
+the recorded Life placeholder mismatch, below).
+- (rule-30 ...): 11-cell ring, init index 4, 6 generations.
+  Neighbourhood truth table == Dex (rule30.out).
+  Generations == Dex (CAReconcile.out runCA5 30). 2 checks.
+- (rule-90 ...): same. Neighbourhoods == Dex, generations == Dex
+  (CAReconcile.out runCA5 90). 2 checks.
+- (game-of-life ...): 5x5, dead borders, 5 generations, via the
+  repo's GameOfLifeBinder dexStepFlat (compiled base-only
+  standalone). Block (still life), blinker (period 2), glider
+  (shift (1,1) after 4 gens) == Dex 2D extension (Life2D.out).
+  3 checks. PLUS: the repo's mooreStep placeholder (PUEIR-003
+  life.dx) returns its input unchanged while the Haskell binder
+  gives the horizontal blinker — MISMATCH, recorded as a check
+  (the check asserts the mismatch is as recorded, it does not
+  hide it). 1 check.
+- (bell-state ...): Haskell Bell amplitudes == Dex bell.out
+  ([0.7071068, 0, 0, 0.7071068], Float32, tolerance 1e-6). 1 check.
+- (tensor ...): kernel matMul [[1,2],[3,4]] . [[5,6],[7,8]] =
+  [[19,22],[43,50]] == Dex compose.out; kernel kronecker ==
+  Dex kronecker.out (4-index form flattened). 2 checks.
+- (demonhole ...): corrected N=2, 26 gates, 2 TDagger, depth 11.
+  1 check. (Serialization is crosscheck5, section 5.)
+
+## 5. Serialization verification (section 5)
+
+- v2 complete-record serialization preserved (magic, version 2,
+  length-prefixed records, CRC32 + SHA-256).
+- Go tests: 23/23 pass, go vet exit 0 (18 pre-existing + 5 new):
+  TestTDaggerV2RoundTrip, TestControlledPhaseV2RoundTrip,
+  TestCanonicalNewGates (6 cases: TDagger valid / with parameter
+  rejected; ControlledPhase valid / without parameter rejected /
+  without control rejected; unknown type 22 rejected),
+  TestCorrectedDemonHoleV2 (26 gates, 2 TDagger, manifest
+  round-trip, writes cross-decoded5.sexp),
+  TestLoweredDemonHoleV2 (38 gates, no TDagger, writes
+  cross-decoded5-lowered.sexp).
+- driver5 crosscheck5: 8/8, exit 0. The corrected DemonHole
+  (26 gates, 2 TDagger, depth 11) and the lowered DemonHole
+  (38 gates, depth 17) each round-trip through Go v2 and
+  reconstruct to the identical canonical S-expression on the
+  Haskell side (canonical print, depth, gate count, wire count).
+- Backward compatibility: the historical header-only v1 format
+  is preserved as historical; the v2 decoder rejects it as
+  ErrInvalidMagic (existing TestV2RejectsV1, still passing).
+  No silent acceptance, no format break.
+
+## 6. Independent acceptance (section 6)
+
+verify.sh (pueir-005/verify.sh) replays every suite from a clean
+rebuild and records each exit code separately. Exit 0.
+Separate totals (assertions, generated circuits, execution
+traces and integration fixtures are not interchangeable units):
+  ASSERTIONS_PASSED=351, ASSERTIONS_FAILED=0
+    (kernel 50 + engine 23 + driver 71 + driver2 122 +
+     driver5 62 + Go tests 23; go vet contributes 0, it is
+     static analysis)
+  GENERATED_CIRCUITS_VERIFIED=18
+    (DemonHole N=0..5 historical + corrected + lowered counts)
+  TRACES_PASSED=8, TRACES_FAILED=0
+    (Dex scripts re-executed, outputs byte-identical to the
+     recorded .out files: rule30, rule90, life, bell, compose,
+     kronecker, CAReconcile, Life2D)
+  INTEGRATION_FIXTURES_VERIFIED=4
+    (complete cross-language round-trips: v1, v2, v5 corrected,
+     v5 lowered)
+  INTEGRATION_CHECKS_PASSED=8, INTEGRATION_FAILED=0
+  SOLVER_PASSED=2, SOLVER_FAILED=0
+    (fixpoint SAFE control exit 0, UNSAFE control exit 1,
+     replayed against the recorded fixtures)
+  INDEPENDENT_VERIFIER_EXIT=0
+  REGRESSION_FAILURES=0
+
+CORRECTION (section 6): the PUEIR-002 return field
+NATIVE_REVERSE_GEOMETRY_VERIFIED=YES overstated the domain. The
+verified domain is the DOCUMENTED reverse_generic semantics
+(reverse order + per-gate inversion, typed failure for
+non-reversible gates) on the supported gate set: self-inverse
+H/X/Y/Z/CNOT/CZ/SWAP/Toffoli; rotations Rx/Ry/Rz/ControlledRz/
+ControlledPhase (parameter negated); T <-> TDagger;
+QFT <-> QFTInverse. reverse_geometry itself is UNBOUND upstream
+(zero occurrences in Quipper 0.9.0.0, defined nowhere in the
+repo), so no equivalence to it is claimed or can be verified.
+S, SGate and TGate remain unrepresentable (no S-dagger GateType);
+Measure is irreversible; ControlledU has no defined inverse.
+
+Note: verify.sh is an independently CONTROLLED replay (separate
+script, fresh rebuilds, each exit code recorded), not an
+independent verifier of the full kernel. No such verifier has
+run. Acceptance stays DEADLOCK.
+
+## 7. Final accounting (section 7)
+
+QUIPPER_SYMBOLS_STRUCTURALLY_SUPPORTED=13
+QUIPPER_SYMBOLS_SEMANTICALLY_VERIFIED=13
+  (was 11; gate_Y and controlled_phase are now verified by
+   state-vector fixtures, section 1. The 13th symbol,
+   reverse_geometry, is verified as the documented
+   reverse_generic semantics on the supported gate set; the
+   symbol itself remains unbound upstream, see section 6.)
+PAULI_Y_CHECKS=4
+CONTROLLED_PHASE_CHECKS=9
+  (4 basis + 1 superposition + 2 composition + 2 non-equivalence)
+T_DAGGER_CHECKS=9
+  (matrix T^8 + state T^8 x2 + matrix T^7 + state T^7 x2 +
+   T-dagger T x2 + T T-dagger x1)
+SCRAMBLE_INVERSE_CHECKS=7
+  (5 scramble+inverse state checks + 2 structural checks)
+DEMONHOLE_COMPLETE_ROUNDTRIPS=2
+  (corrected + lowered, through Go v2 and Haskell reconstruction)
+DEX_CROSS_BACKEND_MATCHES=10
+  (of 11 comparisons; the 11th is the recorded Life placeholder
+   mismatch, section 4)
+LIQUID_OBLIGATIONS_DISCHARGED=0
+  (of 185 annotations; the `liquid` executable is still building
+   in the separately authorized toolchain chat and was not
+   duplicated here. The fixpoint SAFE/UNSAFE controls pass, but
+   they are solver controls, not refinement obligations.)
+KERNEL_EXTERNAL_DEPENDENCIES=0
+NEW_APPLICATION_DEPENDENCIES=0
+HISTORICAL_DEBT=156
+  (SEDP/ZDRDG debt records D001-D156, still outstanding)
+REGRESSION_FAILURES=0
+INDEPENDENT_VERIFIER_EXIT=0
+  (verify.sh replay; not a full-kernel independent verifier)
+ACCEPTANCE_STATUS=DEADLOCK
+
+## 8. Regression suites (all re-run, all green)
+
+- PUEIR-001 kernel harness: 50/50, exit 0 (clean rebuild).
+- SEDP-002 engine: 23/23, exit 0 (replayed with the original
+  inputs into a fresh output directory).
+- Phase 14 driver: turing 41/41, sexpr 7/7, demonhole 19/19,
+  crosscheck-v1 4/4, exit 0 (recompiled).
+- PUEIR-002 driver2: all 118/118, exit 0 (recompiled; the
+  inverse mode now has 2 new checks and 2 updated checks for
+  T-dagger, the circ mode expects ControlledPhase); crosscheck-v2
+  4/4, exit 0.
+- PUEIR-005 driver5: all 62/62 (semantics5 22, demonhole5 27,
+  fixtures5 13), exit 0; crosscheck5 8/8, exit 0.
+- Go: go vet exit 0; go test 23/23 (18 pre-existing + 5 new).
+- Dex: 8/8 re-executions match recorded output.
+- Fixpoint: SAFE exit 0, UNSAFE exit 1 (replayed).
+
+## 9. Defects found and fixed during this turn (recorded, not hidden)
+
+1. semantics5 used exact Eq on Complex Double state vectors;
+   T^8/T^7 checks failed on ~1e-16 phase residue. Fixed the
+   comparison to the 1e-9 tolerance (Semantics.hs standard).
+2. The ControlledRz-vs-ControlledPhase discriminator first used
+   |10> (control off, both gates do nothing); corrected to |01>.
+3. demonhole5 lowered N=0 failed: the validated finalization
+   rejects N=0 as EmptyCircuit (original rule). Fixed by using
+   the unvalidated gate lists for the lowered counts.
+4. fixtures5 neighbourhood checks failed: Dex prints truth tables
+   as tuples, not lists. Added tuple parsing to the Dex parser.
+5. crosscheck5 first failed: the Go decoded form is
+   (decoded-circuit (circuit ...) ...), not a bare circuit.
+   Added findCircuitForm to unwrap it.
+6. driver2 had 1 failure on first recompile: the circ consumed
+   gate applications check expected ControlledRz for the
+   controlledPhase call; updated to ControlledPhase (the
+   corrected mapping). The inverse mode's T checks were updated
+   (T is now invertible).
+7. Two -Wall warnings in CircuitSExpr.hs (redundant Rational and
+   gateTypeCode imports) and one pre-existing -Wtype-defaults in
+   Quipper/Circuit.hs circuitDepth were fixed in the isolated
+   copies (behaviour-preserving annotations); driver2 is -Wall
+   clean again (0 warnings). The 8 pre-existing warnings in the
+   Phase 14 driver (Main.hs) and the 2 in the repo binder were
+   left untouched.
