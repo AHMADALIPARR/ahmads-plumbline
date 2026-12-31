@@ -1,0 +1,68 @@
+compose-rectangular	PASS	[[TRat (22 % 1),TRat (28 % 1)],[TRat (49 % 1),TRat (64 % 1)]]
+id-shape	PASS	[[TRat (1 % 1),TRat (0 % 1),TRat (0 % 1)],[TRat (0 % 1),TRat (1 % 1),TRat (0 % 1)],[TRat (0 % 1),TRat (0 % 1),TRat (1 % 1)]]
+id-left	PASS	[[TRat (1 % 1),TRat (2 % 1),TRat (3 % 1)],[TRat (4 % 1),TRat (5 % 1),TRat (6 % 1)]]
+id-right	PASS	[[TRat (1 % 1),TRat (2 % 1),TRat (3 % 1)],[TRat (4 % 1),TRat (5 % 1),TRat (6 % 1)]]
+tensor-flattened-order	PASS	[[TRat (5 % 1),TRat (6 % 1),TRat (10 % 1),TRat (12 % 1)],[TRat (7 % 1),TRat (8 % 1),TRat (14 % 1),TRat (16 % 1)],[TRat (15 % 1),TRat (18 % 1),TRat (20 % 1),TRat (24 % 1)],[TRat (21 % 1),TRat (24 % 1),TRat (28 % 1),TRat (32 % 1)]]
+neighborhood-ring-left	PASS	[False,True,False]
+neighborhood-ring-right	PASS	[False,False,True]
+wolfram-all-2048-local	PASS	2048
+stepCA-rule0	PASS	[False,False,False]
+stepCA-rule255	PASS	[True,True,True]
+runCA-zero	PASS	[[True,False,False]]
+runCA-rule90-ring	PASS	[[True,False,False],[False,True,True],[False,True,True]]
+rule30	PASS	[False,True,True,True,True,False,False,False]
+rule90	PASS	[False,True,False,True,True,False,True,False]
+measureThreshold-strict-abs	PASS	[True,False,False,False,True]
+seedFromEntanglement	PASS	[True,False,False,True]
+lifeStep-source-identity	PASS	[False,True,False,False,True,False,False,True,False]
+entangleThenLive-identity	PASS	[True,False,False,True]
+mooreStep-source-identity	PASS	[False,True,False,False,True,False,False,True,False]
+runLife-identity-three-generations	PASS	[[False,True,False,False,True,False,False,True,False],[False,True,False,False,True,False,False,True,False],[False,True,False,False,True,False,False,True,False],[False,True,False,False,True,False,False,True,False]]
+actual-Life-blinker-negative	PASS	[False,False,False,True,True,True,False,False,False]
+identity-is-not-Life	PASS	False
+applyRule-parallel	PASS	"ABA"
+treeRule	PASS	"F[+F]F[-F]F"
+treeRule-passthrough	PASS	"+"
+iterateTree-zero	PASS	"F"
+iterateTree-two-count	PASS	25
+kochRule	PASS	"F+F-F-F+F"
+kochRule-passthrough	PASS	"-"
+iterateKoch-two-count	PASS	25
+dragonRule-X	PASS	"X+YF+"
+dragonRule-Y	PASS	"-FX-Y"
+dragonRule-passthrough	PASS	"F"
+iterateDragon-two	PASS	"FX+YF++-FX-YF+"
+outer-noncommutative	PASS	[[-3,-4],[-2,-3]]
+scan-identity	PASS	[1,3,6]
+scan-padding-nonneutral	PASS	[31,23,16]
+sum1	PASS	3 % 4
+stencil3-ring	PASS	[[3,1,2],[1,2,3],[2,3,1]]
+rule30Amp-table	PASS	[[0 % 1,0 % 1],[1 % 1,0 % 1],[0 % 1,1 % 1],[1 % 1,1 % 1],[0 % 1,0 % 1],[1 % 1,0 % 1],[0 % 1,1 % 1],[1 % 1,1 % 1]]
+rule30Amp-not-Wolfram-local	PASS	4
+qcaStep-center-excitation	PASS	[1 % 1,1 % 1,0 % 1]
+qcaStep-strict-threshold	PASS	[0 % 1,0 % 1,0 % 1]
+qcaStep-norm-counterexample	PASS	(1 % 1,2 % 1)
+runQCA-zero	PASS	[[0 % 1,1 % 1,0 % 1]]
+runQCA-two	PASS	[[0 % 1,1 % 1,0 % 1],[1 % 1,1 % 1,0 % 1],[1 % 1,1 % 1,1 % 1]]
+singleExcitation-odd	PASS	[0 % 1,0 % 1,1 % 1,0 % 1,0 % 1]
+singleExcitation-even	PASS	[0 % 1,0 % 1,1 % 1,0 % 1]
+bellPhiPlus-literal	PASS	[35355339059 % 50000000000,0 % 1,0 % 1,35355339059 % 50000000000]
+bellPsiPlus-literal	PASS	[0 % 1,35355339059 % 50000000000,35355339059 % 50000000000,0 % 1]
+ghz-3	PASS	[35355339059 % 50000000000,0 % 1,0 % 1,0 % 1,0 % 1,0 % 1,0 % 1,35355339059 % 50000000000]
+ghz-zero-source-edge	PASS	[35355339059 % 50000000000]
+ghz-zero-norm-not-one	PASS	False
+cnot-msb-control	PASS	Right [1.0 :+ 0.0,2.0 :+ 0.0,4.0 :+ 0.0,3.0 :+ 0.0]
+cnot-involution	PASS	Right [1.0 :+ 0.0,2.0 :+ 0.0,3.0 :+ 0.0,4.0 :+ 0.0]
+hadamard0-literal	PASS	[[TRat (35355339059 % 12500000000)],[TRat (106066017177 % 25000000000)],[TRat ((-35355339059) % 25000000000)],[TRat ((-35355339059) % 25000000000)]]
+prepareBell-literal	PASS	[[TRat (35355339059 % 50000000000)],[TRat (0 % 1)],[TRat (0 % 1)],[TRat (35355339059 % 50000000000)]]
+hadamard0-exact	PASS	[Csqrt2 (Qsqrt2 (0 % 1) (2 % 1)) (Qsqrt2 (0 % 1) (0 % 1)),Csqrt2 (Qsqrt2 (0 % 1) (3 % 1)) (Qsqrt2 (0 % 1) (0 % 1)),Csqrt2 (Qsqrt2 (0 % 1) ((-1) % 1)) (Qsqrt2 (0 % 1) (0 % 1)),Csqrt2 (Qsqrt2 (0 % 1) ((-1) % 1)) (Qsqrt2 (0 % 1) (0 % 1))]
+prepareBell-exact-ideal	PASS	[Csqrt2 (Qsqrt2 (0 % 1) (1 % 2)) (Qsqrt2 (0 % 1) (0 % 1)),Csqrt2 (Qsqrt2 (0 % 1) (0 % 1)) (Qsqrt2 (0 % 1) (0 % 1)),Csqrt2 (Qsqrt2 (0 % 1) (0 % 1)) (Qsqrt2 (0 % 1) (0 % 1)),Csqrt2 (Qsqrt2 (0 % 1) (1 % 2)) (Qsqrt2 (0 % 1) (0 % 1))]
+prepareBell-float64-reference	PASS	True
+concurrence-product	PASS	0 % 1
+concurrence-negative-determinant	PASS	1249999999976851005481 % 1250000000000000000000
+concurrence-exact-literal	PASS	1249999999976851005481 % 1250000000000000000000
+concurrence-ideal	PASS	Qsqrt2 (1 % 1) (0 % 1)
+tensor-transpose-control	PASS	False
+ORIGINAL_DEFINITIONS=37
+INDEPENDENT_HASKELL_CHECKS=65
+FRESH_NATIVE_DEX_CHECKS=0
