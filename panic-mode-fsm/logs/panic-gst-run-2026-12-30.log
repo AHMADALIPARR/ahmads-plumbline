@@ -1,0 +1,36 @@
+PANIC-MODE GST loader: converting StateMachine.st to GST methodsFor format
+loader: converted repo/smalltalk/StateMachine.st -> /tmp/panic-gst.st (9 methods)
+loader: filing in converted StateMachine.st
+/tmp/panic-gst.st:128: Unterminated comment, attempting recovery
+loader: StateMachine instance methods=9
+loader: filing in panic-gst-test.st
+  PASS  initial state NORMAL
+  PASS  SHIFT in NORMAL stays NORMAL
+  PASS  second SHIFT stays NORMAL
+  PASS  NO_ACTION in NORMAL -> OVERLOAD
+  PASS  NO_ACTION in OVERLOAD -> RECOVERY
+  PASS  SYNC in RECOVERY -> NORMAL
+  PASS  log has 5 entries after trace
+  PASS  log first entry is NORMAL --SHIFT--> NORMAL
+  PASS  log last entry is RECOVERY --SYNC--> NORMAL
+  PASS  in RECOVERY before buffering
+  PASS  SHIFT in RECOVERY buffered (size 1)
+  PASS  REDUCE in RECOVERY buffered (size 2)
+  PASS  state still RECOVERY while buffering
+  PASS  SYNC drains buffer to 0
+  PASS  state NORMAL after drain
+  PASS  three tokens buffered in RECOVERY
+  PASS  drained NO_ACTION re-processed: ends OVERLOAD
+  PASS  buffer empty after drain
+  PASS  deferLast returns first buffered token
+  PASS  buffer shrinks after deferLast
+  PASS  OVERLOAD + ESCALATE_REQ -> ESCALATE
+  PASS  RECOVERY + TIMEOUT -> ESCALATE
+"Global garbage collection... done"
+  PASS  ESCALATE terminal after 6 events
+  PASS  SYNC in NORMAL is a no-op
+  PASS  SHIFT in OVERLOAD is a no-op
+  PASS  reset returns to NORMAL
+  PASS  reset clears buffer and log
+PANIC_CHECKS: 27/27
+== panic test: DONE ==
