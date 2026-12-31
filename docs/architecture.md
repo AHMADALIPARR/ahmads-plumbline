@@ -24,3 +24,7 @@
 
 - Cabal executable: `app/Main.hs` (depends on library)
 - Library demo: `src/Main.hs` (not the package entry point)
+
+## Current repository map
+
+[Repository map and pinned inventory](repository-map.md) separates root builds, native replay, preserved sources, research packages and evidence.
