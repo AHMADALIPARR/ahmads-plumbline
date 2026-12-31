@@ -65,6 +65,12 @@ Object subclass: #SnaklCanonical
     poolDictionaries: ''
     category: 'SnaklTalk-Canonical'.
 
+SnaklCanonical class >> stringOf: anObject
+    "GST 3.2.5 has no Object>>asString (true asString raises"
+    "doesNotUnderstand). Strings pass through unchanged; anything"
+    "else uses printString, which every object answers."
+    ^ anObject isString ifTrue: [ anObject ] ifFalse: [ anObject printString ].
+
 SnaklCanonical class >> frame: aString
     ^ aString size asString , ':' , aString.
 
@@ -720,13 +726,13 @@ VortexAgent >> validateCapability: aMessage
 VortexAgent >> collectEvidence: aResult for: aMessage
     evidence add: (Dictionary new
         at: #message put: aMessage;
-        at: #result put: aResult asString;
+        at: #result put: (SnaklCanonical stringOf: aResult);
         at: #epoch put: worldEpoch;
         yourself).
     reasoningTrace add: 'EVIDENCE ' , aMessage asString.
 
 VortexAgent >> updateKnowledge: aResult for: aMessage
-    knowledge add: (aMessage asString , '=' , aResult asString).
+    knowledge add: (aMessage asString , '=' , (SnaklCanonical stringOf: aResult)).
     goals do: [:assoc |
         (assoc key = #sealState and: [ aMessage = #sealState ]) ifTrue: [ assoc value: true ].
         (assoc key = #observe and: [ aMessage = #observe ]) ifTrue: [ assoc value: true ].
