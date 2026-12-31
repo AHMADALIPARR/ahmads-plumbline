@@ -1,0 +1,8 @@
+PASS: governance: four agents register
+PASS: governance: a bound vote is accepted
+PASS: governance: Verifier sets the obligations verdict
+PASS: governance: majority + obligations approves
+PASS: governance: majority cannot override an unsatisfied obligation
+PASS: governance: Compiler setting obligations is self-certification
+PASS: governance: vote bound to a different artifact rejected
+checks passed: 7, failed: 0

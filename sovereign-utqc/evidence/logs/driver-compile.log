@@ -1,0 +1,3 @@
+[7 of 8] Compiling LinearWire       ( /home/hatch/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sovereign-utqc/hs/LinearWire.hs, /home/hatch/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sovereign-utqc/hs/build/o/LinearWire.o )
+[8 of 8] Compiling Main             ( /home/hatch/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sovereign-utqc/hs/driver/Main.hs, /home/hatch/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sovereign-utqc/hs/build/o/Main.o ) [LinearWire changed]
+Linking /home/hatch/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sovereign-utqc/hs/build/driver ...

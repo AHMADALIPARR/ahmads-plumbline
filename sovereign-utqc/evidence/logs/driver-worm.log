@@ -1,0 +1,8 @@
+PASS: worm: a sealed checkpoint verifies
+PASS: worm: a tampered checkpoint is rejected (seal recomputed, not length-checked)
+PASS: worm: a 64-hex forged seal does not verify
+PASS: worm: a two-checkpoint chain verifies
+PASS: worm: a chain that does not bind its predecessor is rejected
+PASS: worm: a matching image hash with a reference is recoverable
+PASS: worm: a mismatched image hash is a forged world image
+checks passed: 7, failed: 0
