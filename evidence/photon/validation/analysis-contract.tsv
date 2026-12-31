@@ -1,0 +1,12 @@
+field	value
+SCOPE	Development-only shape estimate and conditional power; no holdout-window analysis
+PHYSICAL_HYPOTHESIS	Unchanged from preregistration.tsv
+NULL	Prompt Sherpa reconstructed target-window fraction, signed generator weighted; not calibrated full Standard Model
+CONTROL_WINDOWS	Frozen low/high windows; no additional primary comparisons
+SYSTEMATICS	Stored Photon_energyErr opposite shifts, trigger85 and high-/low-subleading momentum diagnostic; unknown full detector scale/smearing, ID/trigger/pileup efficiency and jet-fake background
+PROSPECTIVE_TEST	One-sided excess at alpha=0.05; only after development-only calibrated full background and nuisance model fixed; no significance from current prompt-only model
+COMBINATION	No cross-dataset pooling of real and simulated events; multiple collision holdout files would combine event counts under one frozen test after checking event IDs
+PLANNING_MODEL	Idealized independent binomial selected events, p0 set to development prompt weighted fraction; finite binomial tail test, no MC/systematic uncertainty treated as known
+EFFECT_SCENARIOS	Absolute increases of 0.02, 0.05, 0.10; selected n=3,60,300,600,5123; minimal detectable increase for 80% power by monotone bisection
+POWER_LIMITATION	Conditional planning sensitivity only; actual test power requires calibrated full background and expected systematic uncertainty
+HOLDOUT_GATE	Require complete frozen background, nuisance uncertainties, calibrated test and power plan before accessing candidate counts; withheld

@@ -1,0 +1,2 @@
+dataset	split	file	tree_entries	scanned	certified_or_mc	triggered	paired	selected	file_bytes_read	https_range_bytes
+CMS34121	development	https://opendata.cern.ch/eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/DiPhotonJetsBox_MGG-80toInf_13TeV-sherpa/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2520000/07491F29-61C8-884A-BF90-DF5E730E0FF5.root	22000	22000	22000	1749	361	313	774053	21654966

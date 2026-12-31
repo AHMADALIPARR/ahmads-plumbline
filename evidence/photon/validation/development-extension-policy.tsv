@@ -1,0 +1,7 @@
+field	value
+PARENT_PREREG_SHA256	e5e88ebb6fd84f022ccbbdc11d2a1a243b66226e5e2b66110465201c9e549c93
+EXTENSION_FILE_ASSIGNMENT	Sorted files 3 through 6 per dataset; first 50000 entries or entire file if shorter; no replacement on failure
+SELECTION_AND_WINDOW	UNCHANGED
+HOLDOUT	Original file 2 per dataset streamed before extension instruction; selected rows not statistically analyzed; retain without opening for analysis until power and background gates are met
+SCOPE	Development-only prompt MC shape, not complete calibrated Standard Model background
+FROZEN_UTC	2026-12-31T19:25:50Z
