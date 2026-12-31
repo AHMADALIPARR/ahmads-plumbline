@@ -1,0 +1,8 @@
+(agent knowledge 1)	observe=0
+(agent goal sealState)	true
+(agent goal neverSeen)	unanswered
+(agent epoch current)	1
+(agent knowledge 3)	reject
+(agent knowledge bad)	reject
+(agent unknown 1)	reject
+(agent goal)	reject
