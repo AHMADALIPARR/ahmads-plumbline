@@ -1,0 +1,2 @@
+def rule90(l: Bool, c: Bool, r: Bool) -> Bool = l /= r
+(rule90 False False False, rule90 False False True, rule90 False True False, rule90 False True True, rule90 True False False, rule90 True False True, rule90 True True False, rule90 True True True)

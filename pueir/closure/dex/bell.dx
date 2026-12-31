@@ -1,0 +1,2 @@
+bellPhiPlus : (Fin 4)=>Float = for i. if ordinal i == 0 || ordinal i == 3 then 0.70710678118 else 0.0
+bellPhiPlus

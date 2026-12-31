@@ -1,0 +1,26 @@
+PUEIR_KERNEL_COMPILED=yes (GHC 8.10.7, base only, -Wall)
+KERNEL_EXTERNAL_PACKAGE_DEPS=0 (base only; no aeson, no parser libraries, no QuickCheck, no Quipper)
+NATIVE_EXPRESSIONS_EVALUATED=50
+TYPE_CHECKS_PASSED=50
+PARSER_ROUNDTRIPS_PASSED=3
+GO_SERIALIZATION_ROUNDTRIPS=1 (demonhole n=1; n=2 BLOCKED on T-dagger)
+DEX_NATIVE_EXECUTIONS=0 (Dex compiler not found)
+DEMONHOLE_EXPRESSIONS_EXECUTED=1 (n=1 fixture; n=2 trace only, Go BLOCKED)
+DEMONHOLE_CIRCUITS_GENERATED=2 (n=1, n=2)
+RECURSION_TRACES_VERIFIED=2 (n=1, n=2)
+GEOMETRY_CONSTRAINTS_VERIFIED=0 (obligations registered, none verified; b(r)/Phi(r) absent)
+SYK_CONTRACTS_VERIFIED=0 (couplings reproduced as uniform hash; time-evolution is a single-RZ approximation in source; TFD is a product of pairs in source)
+OPENQASM_ARTIFACTS=1 (output/demonhole-n1.qasm)
+LIQUID_OBLIGATIONS_DISCHARGED=0 (Liquid verifier not found; 185 annotations enumerated, 0 discharged)
+REGRESSION_FAILURES=0
+NEGATIVE_CONTROL_FAILURES=0
+ORIGINAL_SOURCE_SUBSTITUTIONS=0
+NEW_EXTERNAL_DEPENDENCIES=0
+HISTORICAL_DEBT=156 (SEDP-002 ledger; unchanged by this work)
+INDEPENDENT_VERIFIER_EXIT=UNKNOWN (no independent verifier of the full kernel run)
+GO_CROSSCHECK_EXIT=0 (go/verify.go, original Turing.go UnmarshalBinary/Validate, output/go-verify.txt)
+EVIDENCE_PATHS=pueir-001/output/report.txt, pueir-001/output/demonhole-n1.bin, pueir-001/output/demonhole-n1.qasm, pueir-001/output/demonhole-n1.trace, pueir-001/output/demonhole-n1.manifest, pueir-001/output/demonhole-n2.trace, pueir-001/output/go-verify.txt
+ACCEPTANCE_STATUS=DEADLOCK (SEDP-001; kernel is a verified tool, not acceptance; no independent verifier run)
+REGRESSION_PASSED=50
+REGRESSION_FAILED=0
+FAILURES=[]

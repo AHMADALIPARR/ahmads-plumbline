@@ -1,0 +1,4 @@
+WIRE 1 0 1
+WIRE 2 0 1
+WIRE 3 0 1
+WIRE 4 0 1

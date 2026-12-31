@@ -1,0 +1,8 @@
+; Rule 90 fixture: single central 1 on 7 cells, 1 step.
+; Dex source: src/Dex/CellularAutomaton.dex rule90.
+; Reference boundary rule is dead borders (see Main.hs); this is
+; a Haskell reference, not Dex execution.
+(cellular-automaton
+  (rule 90)
+  (grid (0 0 0 1 0 0 0))
+  (steps 1))

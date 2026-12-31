@@ -1,0 +1,8 @@
+; Bell state fixture: H on qubit 0, CNOT 0->1.
+; Dex source: src/Dex/QuantumEntanglement.dex prepareBell.
+(circuit
+  (name bell)
+  (qubits 2)
+  (gates
+    (h 0)
+    (cnot 0 1)))
