@@ -18,7 +18,7 @@ COMMITTED	3
 CANCELLED	2
 REJECTED_CONTROLS	17
 LIVE_EVIDENCE_GATE	0; 6/6 decisions; 3/3 boundary controls
-FRESH_LIQUID_PROOFS	OUTSTANDING; exact toolchain source build in progress
+FRESH_LIQUID_PROOFS	OUTSTANDING; VM replaced before formal gate; see liquid-toolchain.tsv
 UNSAFE_CASTS_PRAXI	0
 SHA256:research/plumbline-005/authority/evidence/observed.tsv	b60e6b88f83add3eef2de2e0fa55504a8edcb3cba43aa6d9cc0a56e7c04020b5
 SHA256:research/plumbline-005/authority/evidence/false-conservation.txt	1d9aa51e06b3ec9514255fec7349e878855cee693edde47bfc41358ebe288b5e

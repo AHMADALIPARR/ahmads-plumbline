@@ -1,0 +1,26 @@
+RECORD	VALUE
+BASELINE	898f21f19ac99680809f091b8e86d2917a8d966f
+GHC	8.10.7; native smoke pass
+CABAL	3.10.3.0
+Z3	4.8.12; native execution
+LIQUID_TARGET	0.8.10.7.1
+FIXPOINT_TARGET	0.8.10.7
+SOURCE_TARBALL_HASHES	114/114; secure Hackage target metadata
+INITIAL_BUILD_COMPLETED	76/117
+REPRODUCIBLE_DEPENDENCY_ERROR	QuickCheck-2.19.0.0 Test/QuickCheck/Compat.hs:31 MkSolo not in scope
+RETRY_QUICKCHECK	2.14.3 native build PASS
+RETRY_BUILD_COMPLETED	9/41
+UPSTREAM_TAG	v0.8.10.7.1; 1d89ab2d226724176da517663eddbe9a38080704
+UPSTREAM_SNAPSHOT	lts-18.14; ghc-8.10.7
+SNAPSHOT_SHA256	87842ecbaa8ca9cee59a7e6be52369dbed82ed075cb4e0d152614a627e8fd488
+BLOCKER	VM replaced; temporary toolchain and build cache lost
+FRESH_FORMAL_GATES	0
+FRESH_PROOFS	0
+SOURCE_CHANGES	0
+MERGED_PR13_CI_RUN	52928593840
+MERGED_PR13_HASKELL_JOB	163865599998; same root.json signature error before Build/Test
+MERGED_PR13_C_JOB	163865600405; success
+RESUME_BUILD	cabal install liquidhaskell-0.8.10.7.1 liquid-fixpoint-0.8.10.7 --constraint='QuickCheck == 2.14.3' --disable-documentation --disable-library-profiling --disable-shared --disable-library-for-ghci -O0 -j4
+FORMAL_GATE_1	sh pueir/refinement/verify.sh liquid
+FORMAL_GATE_2	bash omega-acceptance/verify.sh
+FORMAL_GATE_3	(cd panic-mode-fsm && sh verify-liquid.sh)
