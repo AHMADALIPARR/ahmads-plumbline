@@ -1,0 +1,27 @@
+field	value
+baseline_commit	1af27f826a13345517fe83e395ff43a319c7cc2d
+smalltalk_runtime	GNU Smalltalk 3.2.5 (Debian native x86_64)
+smalltalk_original_checks	38/38
+smalltalk_restored_checks	15/15
+smalltalk_agent	agent-2
+smalltalk_epoch	1
+smalltalk_restored_record_1	observe=0
+smalltalk_restored_record_2	sealState=ebda1cae0a7c0d453de67dff5327038d7e5d2ec5b2eff05b41faaa6bb24a6360
+smalltalk_historical_image_sha256	a6aeec7bb9ca1501b376d231092f2d82df4edadb75906a9fd69c8f1bbef05f81
+smalltalk_fresh_image_sha256	8172749711566ad7021c520d0e71c22dbbfa6137176ed840631759d098a84fed
+smalltalk_tamper	HASH MISMATCH; no Smalltalk code ran
+poplog_runtime	Version 16.0001 Tue 09 Jul 2024 08:09:36 PM UTC
+poplog_release_archive_sha256	ab23794da8f355fc9650cd78652a5f5505c1c3cf57ef0fee947a4e4f9ed675a7
+poplog_world	plumbline-world
+poplog_epoch	1 -> 2
+poplog_demon	demon-d3 1000 quiesced -> idle
+poplog_evidence	demonhole-n4.pueir:148-logical:256-lowered
+poplog_historical_image_sha256	c3e78ce0205adc2dbdcf715d16d8c0d60ace6232035403c14fea9636d5607834
+poplog_fresh_image_sha256	ee4a6dc24125739817626c083c2ad3b021ad65ba02b552126ca8edcb2e52db2f
+poplog_restored_state_sha256	1af303dd9704339818b656307ab4344184f3a76d6f624187610d1609330a7320
+poplog_restored_state_cmp	identical to frozen world-state.txt
+poplog_tamper	HASH MISMATCH; no restored state emitted
+poplog_end_world	registry []; started false; image unchanged
+poplog_native_save_warning	RUN-TIME ACTIONS DONE, SAVED IMAGE MAY BE COMPROMISED
+historical_native_images	absent from frozen Git tree; manifests retained
+combined_gate_exit	0
