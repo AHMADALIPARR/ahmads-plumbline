@@ -183,6 +183,27 @@ flowchart TD
 
 Go closure and Go kernel/Omega remain independent executable implementations under `compiler/pueir/closure/go` and `compiler/pueir/kernel/go`. The original Turing source is preserved in the upstream archive.
 
+### Current V1 inventory
+
+| Namespace | Tracked files | Responsibility |
+|---|---:|---|
+| `kernel/` | 96 | Logic, knowledge, symbolic evaluation, calculus and persistent world |
+| `compiler/` | 153 | PUEIR kernel, closure, stages, native circuits and Scala |
+| `verify/` | 96 | Linear contracts, refinement, Omega and governance |
+| `runtime/` | 58 | CLI, C, panic, Poplog and Vortex |
+| `array/` | 47 | Original Dex programs, native validation and coverage |
+| `quantum/` | 13 | Circuit modules, UTQC and OpenQASM |
+| `research/plumbline-005/` | 25 | Merged persistent-authority lane pending V1 relocation |
+| `evidence/` | 197 | Execution records, comparisons and migration manifests |
+| `archive/` | 42 | Upstream sources and historical milestones |
+| `tests/` | 10 | Fixtures and native regression |
+| `docs/` | 17 | Architecture, mathematical reference and diagrams |
+| `mk/`, `nix/`, `.github/` | 5 | Build definitions, optional shell and workflow |
+| Root files | 8 | Package, configuration, version, licenses and README |
+| **Total** | **767** | Current tracked tree at `76709a8` |
+
+These are path counts, not distinct implementations or proof counts. The retained authority lane is documented where it exists, rather than claiming that `verify/authority/` already exists.
+
 ### Build and verification
 
 ```sh
@@ -311,6 +332,35 @@ Authority admissions                  0
 
 The symbolic grammar bounds each input line to 512 characters and evaluation to 128 node visits. Polynomial equality over Q is checked by exact coefficients; the OmegaPoly comparison projects into the Goldilocks field, and the five exact PUEIR evaluation points identify polynomials only in the generated degree-at-most-four corpus. No general calculus, complete Wolfram compatibility, KV-cache equivalence or production authority is claimed.
 
+### Symbolic expression interface
+
+| Form | Evaluation contract |
+|---|---|
+| `(define x expr)` | Store or replace a persistent delayed definition |
+| `(attribute h eager)` | Evaluate arguments left to right (default) |
+| `(attribute h hold)` | Match raw arguments before evaluation |
+| `(attribute h orderless)` | Evaluate and sort by canonical text |
+| `(rule (h $a $b) expr)` | Append an ordered first-order rule; first matching rule wins |
+| `(eval expr)` | Return canonical value, rejection or fuel limit |
+| `(state)` / `(authority)` | Read workspace and check retained native authority |
+| `(poly x)` | Canonical zero polynomial |
+
+Unknown heads remain symbolic. Repeated pattern variables require structural equality. Substitution replaces atom occurrences, not expression heads, and does not re-enter replacement terms; it is not binder-aware substitution.
+
+[SBCL evaluator](kernel/symbolic/kernel.lisp) · [GNU Smalltalk evaluator](kernel/symbolic/kernel.st) · [Lisp calculus](kernel/calculus/calculus.lisp) · [Smalltalk calculus](kernel/calculus/calculus.st) · [Independent calculus oracle](kernel/calculus/Oracle.hs).
+
+### Native runtime and object ownership
+
+| Component | Implementation | Contract |
+|---|---|---|
+| Lisp world | [world.lisp](kernel/world/world.lisp) | Persistent symbolic queries and QA5 state |
+| Smalltalk object world | [snakltalk.st](runtime/vortex/snakltalk.st), [snakltalk-vortex.st](runtime/vortex/snakltalk-vortex.st) | Objects, methods, knowledge, capability votes and evidence |
+| Native linear objects | [LinearObject.hs](runtime/vortex/LinearObject.hs) | Allocate, borrow, return, transfer, seal, drop, revoke, prune |
+| Tensor operations | [ErrantGGML.hs](runtime/vortex/ErrantGGML.hs) | Dimension checks and sealed tensor results |
+| Poplog lifecycle | [world.p](runtime/poplog/world.p), [world-restore.p](runtime/poplog/world-restore.p) | Quiesce, save, restore, epoch renewal and worker leases |
+
+Physical image integrity, semantic state equality and authorization are distinct. Native images are generated artifacts; the read-only symbolic evaluator does not mint capabilities. The persistent transaction lane is described in Section 6.
+
 ### Native world checkpoint and replay measurements
 
 | Runtime / fixture | Checkpoint bytes | Journal or suffix bytes | Save wall time | Restore + replay wall time |
@@ -334,7 +384,7 @@ sh kernel/calculus/check.sh /tmp/plumbline-009
 
 ## 4. Knowledge, Inhibition and Fitness
 
-| Phase | Research contract | Native evidence |
+| Module / historical phase | Computational contract | Native evidence |
 |---|---|---|
 | [001 — Density and symmetry](kernel/knowledge/README.md) | Canonical knowledge, renaming, rule order, duplicate insertion, restoration | [201/201 Lisp/Haskell records](evidence/knowledge/execution.tsv) |
 | [002 — Epistemic inhibition](kernel/inhibition/README.md) | Quarantine, dependency invalidation, alternative support, FSM recovery | [83/83 records; 8/8 events](evidence/inhibition/execution.tsv) |
@@ -389,6 +439,21 @@ QA5 JUSTIFIED FACT -> DEPENDENT DEDUCTION
                          PANIC FSM / recovery
 ```
 
+### Panic state machine and epistemic recovery
+
+```mermaid
+stateDiagram-v2
+    NORMAL --> OVERLOAD: NO_ACTION
+    OVERLOAD --> RECOVERY: NO_ACTION
+    OVERLOAD --> ESCALATE: ESCALATE_REQ
+    RECOVERY --> NORMAL: SYNC
+    RECOVERY --> ESCALATE: TIMEOUT
+```
+
+This diagram isolates the principal state-changing edges; self-transitions and deferred-event draining remain in the original implementation. [Haskell FSM](runtime/panic/StateMachine.hs) · [Smalltalk FSM](runtime/panic/smalltalk/StateMachine.st) · [Native disturbance replay](kernel/inhibition/fsm/README.md).
+
+The inhibition fixture ends its original eight-event sequence in OVERLOAD. A separate two-event continuation returns to NORMAL; recovery is not forced by changing the expected state. Unsupported hypotheses remain outside authoritative deductions, invalidated support is recomputed, and independent support is retained. These finite fixtures do not establish universal Goodhart resistance or termination for arbitrary event sequences.
+
 ### Sovereign governance differential
 
 [Original Rust/Haskell fidelity audit](verify/governance/README.md) at pinned Rust revision `1071e10357339c28f8443c98d6c456a7d1715812`.
@@ -418,7 +483,7 @@ flowchart TD
 | [PUEIR kernel and closure](compiler/pueir/README.md) | Typed S-expressions, exact arithmetic, circuit lowering, OpenQASM |
 | [Native circuit algebra](compiler/pueir/native/README.md) | Inversion, TDagger, controlled phase, state-vector and cellular automaton references |
 | [Refinement closure](verify/refinement/pueir/README.md) | Exact Q(sqrt 2), complex algebra, work budget, Life grid contracts |
-| [Omega native acceptance](compiler/omega/README.md) | Typed phase artifacts, canonical seals, raw-linked stage replay |
+| [Omega compiler history](compiler/omega/README.md) | Historical entry point; active typed phase artifacts, canonical seals and raw-linked stage replay in `verify/omega/` and `compiler/pueir/stages/` |
 | [ERRANT-GGML](runtime/vortex/README.md) | Sealed tensors, linear object ownership and WORM chain |
 | [Poplog world](runtime/poplog/README.md) | Native image save/restore, worker lifetime, epoch renewal |
 
@@ -451,7 +516,28 @@ Active external Quipper dependencies   0
 
 [Baseline / relocated gate results](evidence/manifests/v1/gate-results.tsv). The two Go verifiers are independent programs, not duplicate implementations.
 
-The native pipeline supersedes earlier implementation snapshots above; archived Quipper imports remain separate from the active build. Source-to-derived circuit semantic equivalence remains unestablished.
+The native pipeline supersedes earlier implementation snapshots retained in the technical reference; archived Quipper imports remain separate from the active build. Source-to-derived circuit semantic equivalence remains unestablished.
+
+### Native compiler stages
+
+| Stage | Operation | Implementation |
+|---|---|---|
+| S1 | Goldilocks field | [OmegaField.hs](compiler/pueir/stages/OmegaField.hs) |
+| S2 | Polynomial algebra | [OmegaPoly.hs](compiler/pueir/stages/OmegaPoly.hs) |
+| S3 | Resonance word | [OmegaResonance.hs](compiler/pueir/stages/OmegaResonance.hs) |
+| S4 | Prime mask | [OmegaPrimeMask.hs](compiler/pueir/stages/OmegaPrimeMask.hs) |
+| S5 | Discrete boundary lattice | [OmegaBoundary.hs](compiler/pueir/stages/OmegaBoundary.hs) |
+| S6 | PIRTM lowering | [OmegaPirtm.hs](compiler/pueir/stages/OmegaPirtm.hs) |
+| S7 | BDD | [UTQC port](quantum/utqc/) |
+| S8 | Native quantum | [OmegaQuantum.hs](compiler/pueir/stages/OmegaQuantum.hs) |
+| S9 | Linear ownership | [UTQC port](quantum/utqc/) |
+| S10 | WORM seals | [OmegaSeal.hs](verify/omega/OmegaSeal.hs) |
+| S11 | Governance | [UTQC port](quantum/utqc/) |
+| S12 | Paper contracts | [OmegaPaper.hs](compiler/pueir/stages/OmegaPaper.hs) |
+
+[Native pipeline](compiler/pueir/stages/NativeCompiler.hs) · [Typed acceptance](verify/omega/OmegaCompiler.hs) · [Acceptance predicates](verify/omega/OmegaKernel.hs) · [Shared SHA-256](compiler/pueir/common/src/Sha256.hs).
+
+S4 masking is XOR obfuscation, not encryption. S5 is a discrete lattice model, not a proof of physical geometry. Executing all stages and preserving seals does not establish source-to-derived circuit semantics. Stage replay and formal release acceptance are separate gates.
 
 ## 6. Semantic Verification
 
@@ -476,6 +562,34 @@ sh verify/refinement/pueir/verify.sh liquid
 ```
 
 **PLUMBLINE-005** — [persistent linear authority (PR #14)](https://github.com/AHMADALIPARR/ahmads-plumbline/pull/14) merged at `fabd822`. Native transactional restoration and ATS controls passed; the exact recovered Liquid Haskell verifier produced the following scoped results.
+
+### ATS constitutional contracts
+
+| Contract | Machine-checked scope |
+|---|---|
+| DATUM_INVARIANCE | Commit and epoch advance retain the indexed datum |
+| EPISTEMIC_ADMISSION | Abstract proof comes from a validated accepted bound verdict |
+| LINEAR_AUTHORITY_CONSERVATION | Pending, commit and cancel preserve the episode count |
+| CAPABILITY_NON_DUPLICATION | One typed capability is consumed exactly once per episode |
+| EPOCH_ISOLATION | Commit requires matching datum and epoch |
+| SEMANTIC_SYMMETRY | Two-label involutive reversal |
+| STRICT_RECOVERY_DESCENT | Decreasing natural index in a finite recovery model |
+| FITNESS_ADMISSIBILITY | Reward alone supplies no verification evidence |
+| CONSTITUTIONAL_EQUILIBRIUM | Committed episode carries scoped invariant witnesses |
+
+| Native contract gate | Recorded |
+|---|---:|
+| ATS source typechecks | 3/3 |
+| Legacy runtime checks | 7/7 |
+| Compiler-rejected negative controls | 6/6 |
+| Bound verdict fixtures | 7/7 |
+| Malformed or tampered wire controls | 14/14 |
+| Omega predicate composition | 16/16 |
+| Praxi discharges / unsafe casts | 0 / 0 |
+
+[Linear proof implementation](verify/linear/linear_proofs.dats) · [C wire boundary](verify/linear/wire_boundary.c) · [Contract scope](verify/contracts/README.md) · [Execution evidence](evidence/contracts/execution.tsv).
+
+The wire carries bound verdict data, not raw linear authority. The original arena capacity index is phantom; the symmetry theorem is bounded, and the recovery measure is not a ranking proof for every FSM trajectory. Persistent authorization is a separate extension of per-episode conservation.
 
 ### Persistent authority and native transaction replay
 
@@ -509,6 +623,15 @@ sh research/plumbline-005/authority/check.sh
 ```
 
 The tested registry is one trusted local namespace; commit means an authoritative journal transition, not atomic external side effects, distributed consensus or protection from whole-store rollback. The executable authority lane remains distinct from the read-only symbolic workspace. [Authority contract](research/plumbline-005/README.md) · [Native authority records](research/plumbline-005/authority/evidence/execution.tsv).
+
+The persistent registry uses monotonic serials and epoch-bound identities. It never serializes a raw ATS capability: the current journal is validated before a fresh capability is constructed. Restore advances the epoch and cancels old live entries without reviving consumed authority.
+
+```text
+issued = live + committed + cancelled
+     5 =    0 +         3 +         2
+```
+
+The bounded local test uses a 4 MB journal, 1 MiB retained objects and at most 10,000 issued capabilities. [Journal reducer](research/plumbline-005/authority/Journal.hs) · [ATS authority](research/plumbline-005/authority/Authority.dats) · [Poplog persistence](research/plumbline-005/authority/PersistentWorld.p) · [QA5/Vortex binding](research/plumbline-005/live-evidence/Bind.hs).
 
 ### Fresh Liquid verification
 
