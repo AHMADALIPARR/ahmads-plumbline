@@ -1,0 +1,8 @@
+[package]
+name = "plumb-audit-fixture"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+utqc-core = {path="@UPSTREAM@/crates/utqc-core"}
+utqc-bdd = {path="@UPSTREAM@/crates/utqc-bdd"}
+sovereign-hologram-runtime = {path="@UPSTREAM@/crates/sovereign-hologram-runtime"}

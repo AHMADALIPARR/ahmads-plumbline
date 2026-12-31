@@ -1,0 +1,187 @@
+bdd-hologram	haskell	B01_EQ_GATE_SAME	Right ()
+bdd-hologram	haskell	B02_EQ_GATE_DIFF	Left NotEquivalent
+bdd-hologram	haskell	B03_DOUBLE_NOT_VS_EMPTY	Left NotEquivalent
+bdd-hologram	haskell	B04_MISSING	False
+bdd-hologram	haskell	B05_NEGATIVE_IDX	True
+bdd-hologram	haskell	B06_X	Just [True,True,False,False]
+bdd-hologram	haskell	B07_CNOT	Just [False,False,False,True]
+bdd-hologram	haskell	B08_CNOT_TARGET_REFERENCE	[False,True,True,False]
+bdd-hologram	haskell	B09_H	Nothing
+bdd-hologram	haskell	B10_SWAP	Nothing
+bdd-hologram	haskell	B11_Z	Nothing
+bdd-hologram	haskell	H01_DEFAULT_ORIGINAL_FIELDS	(True,True,1000000)
+bdd-hologram	haskell	H02_DEFAULT_ADDED_FIELDS	(1024,10)
+bdd-hologram	haskell	H03_FALSE_CONSTRUCTOR	(False,False)
+bdd-hologram	haskell	H04_DISABLE_DEFAULTS	(True,True)
+bdd-hologram	haskell	H05_DISABLE_ALREADY_FALSE	(True,True)
+bdd-hologram	haskell	H06_BUDGET_TOO_BIG	Left "COMPUTATION_BUDGET_EXCEEDED: computation budget exceeded"
+bdd-hologram	haskell	H07_NEGATIVE_COUNT	Right (-1)
+bdd-hologram	haskell	H08_INT_OVERFLOW	Right (-9223372036854775808)
+bdd-hologram	haskell	H09_TERMINATED_RESOURCE	Right 1
+bdd-hologram	haskell	H10_TERMINATED_STEPS	True
+bdd-hologram	haskell	H11_RESOURCE_BOUND	True
+bdd-hologram	haskell	H12_NEGATIVE_CONFIG	-4
+bdd-hologram	haskell	H13_PUBLIC_REPLACE_CONFIG	Right 1000001
+bdd-hologram	haskell	H14_LEASE_UNUSED	Right 1
+bdd-hologram	haskell	H15_SAVE_FIELDS	Right (1,["auth"])
+bdd-hologram	haskell	H16_RESTORE_BAD_POLICY	True
+bdd-hologram	haskell	H17_RESTORE_FORGED_SEAL	Right (["bogus"],5,[0,1,2,3,4])
+bdd-hologram	haskell	H18_RESTORE_NONMONOTONIC_EPOCH	Right (-1,99,3,[])
+bdd-hologram	haskell	H19_END_UNVERIFIED_STRING	Right True
+bdd-hologram	haskell	H20_END_DEMON	True
+bdd-hologram	haskell	H21_MAX_BOUND	9223372036854775807
+bdd-hologram	rust	R01_EQ_GATE_SAME	Ok(())
+bdd-hologram	rust	R02_EQ_GATE_DIFF	Err(NotEquivalent)
+bdd-hologram	rust	R03_EQ_GATE_WIDTH	Err(QubitCountMismatch(2, 3))
+bdd-hologram	rust	R04_BDDPASS_ERROR	Err(EmptyCircuit)
+bdd-hologram	rust	R05_DOUBLE_NOT_VS_EMPTY	Err(NotEquivalent)
+bdd-hologram	rust	R06_DIFFERENT_MEASUREMENTS	Ok(())
+bdd-hologram	rust	R07_MISSING	false
+bdd-hologram	rust	R08_X	[true, true, false, false]
+bdd-hologram	rust	R09_CNOT	[false, false, false, true]
+bdd-hologram	rust	R10_H	[true, true, true, true]
+bdd-hologram	rust	R11_SWAP	[false, false, true, true]
+bdd-hologram	rust	R12_Z	[false, false, true, true]
+bdd-hologram	rust	R13_NUMVARS_IGNORED	true
+bdd-hologram	rust	R14_DEFAULT	(true, true, 1000000)
+bdd-hologram	rust	R15_CUSTOM	(false, false, 18446744073709551615)
+governance	haskell	C12_AMEND_RESET	True
+governance	haskell	C12_EMPTY_REJECTED	True
+governance	haskell	C12_FALSE_EXTERNAL_REJECTED	True
+governance	haskell	C12_MATCHED_CALLER_TOKENS_ACCEPTED	True
+governance	haskell	C12_STALE_EVIDENCE_REJECTED	True
+governance	haskell	C12_SYNTHETIC_DESCRIPTION_ACCEPTED	True
+governance	haskell	C2_NO_AUTOVOTES	True
+governance	haskell	C3_DUPLICATE_REG	True
+governance	haskell	C4_DUPLICATE_VOTE	True
+governance	haskell	C4_EXPIRATION_EQUALITY_ACCEPTED	True
+governance	haskell	C4_STALE_VOTE	True
+governance	haskell	C4_UNREGISTERED	True
+governance	haskell	C4_WRONG_RECORD	True
+governance	haskell	C5_BOOL_SUFFICIENT	True
+governance	haskell	C5_MAJORITY_ALONE_REJECTED	True
+governance	haskell	C5_MISMATCHED_RECORD_EPOCH_ACCEPTED	True
+governance	haskell	C6_ROLE_CROSS_PERMISSION_REJECTED	True
+governance	rust	C12_DEFAULT	true
+governance	rust	C12_FALSE_FLAG	true
+governance	rust	C2_AUTO	true
+governance	rust	C3_DUPLICATE	true
+governance	rust	C4_DUPLICATE_APPEND	true
+governance	rust	C5_MAJORITY	true
+governance	rust	C6_FREE_FORM	true
+linear-worm	haskell	affine_unused=Right ()
+linear-worm	haskell	aliased_control_target_depth=2
+linear-worm	haskell	bad_control=Left (QubitNotAvailable 2)
+linear-worm	haskell	bad_target=Left (QubitNotAvailable 2)
+linear-worm	haskell	changed_epoch_verifies=Left "TAMPERED_GOVERNANCE_RECORD: checkpoint seal does not recompute from its fields"
+linear-worm	haskell	control_only=Right [(0,WireState {wireKind = Linear, wireVersion = 0, wireUsed = 0, wireRead = True}),(1,WireState {wireKind = Linear, wireVersion = 1, wireUsed = 0, wireRead = False})]
+linear-worm	haskell	depth_parallel=1
+linear-worm	haskell	depth_synchronized=4
+linear-worm	haskell	genuine_chain=Right ()
+linear-worm	haskell	genuine_checkpoint=Right ()
+linear-worm	haskell	image_reference_check_without_existing_image=Right ()
+linear-worm	haskell	linear_sequential=Right [(0,WireState {wireKind = Linear, wireVersion = 2, wireUsed = 0, wireRead = False})]
+linear-worm	haskell	linear_single=Right [(0,WireState {wireKind = Linear, wireVersion = 1, wireUsed = 0, wireRead = False})]
+linear-worm	haskell	linear_unused=Left (ResourceLeak 0)
+linear-worm	rust	aliased_control_target_depth=1
+linear-worm	rust	bad_control_add_gate=Err(QubitOutOfBounds(2, 1))
+linear-worm	rust	bad_target_add_gate=Err(QubitOutOfBounds(2, 1))
+linear-worm	rust	bad_target_tracker=Err(QubitNotAvailable(2))
+linear-worm	rust	changed_steps_verifies=true
+linear-worm	rust	control_only=Ok(ResourceTracker { resources: [(Linear, 0), (Linear, 1)] })
+linear-worm	rust	depth_parallel=2
+linear-worm	rust	depth_synchronized=6
+linear-worm	rust	genuine_chain=Ok(())
+linear-worm	rust	genuine_seal=true
+linear-worm	rust	linear_sequential=Err(QubitAlreadyConsumed(0))
+linear-worm	rust	linear_single=Ok(ResourceTracker { resources: [(Linear, 1)] })
+linear-worm	rust	linear_unused=Ok(())
+linear-worm	rust	pass_bad_target=Err(QubitOutOfBounds(0, 0))
+linear-worm	rust	pass_sequential=Err(QubitOutOfBounds(0, 0))
+stages	haskell	S1.D1.FieldElem(p)	18446744069414584321
+stages	haskell	S1.D1.fieldElem(p)	0
+stages	haskell	S1.D1.fieldNeg(FieldElem(p+1))	FieldElem (-1)
+stages	haskell	S1.D3.pow(0,-1)	FieldElem 0
+stages	haskell	S1.D3.pow(2,-1)	FieldElem 9223372034707292161
+stages	haskell	S12.D3.export	PaperTheorem {theoremName = "Circuit Equivalence", theoremStatement = "Circuit with 2 qubits and 2 gates. Export cites the S10 WORM seal and the S11 governance vote recorded in this document; the S9 linear-ownership evidence is the evidence string bound into the S10 seal. This paper does not prove circuit correctness.", theoremProof = "Citation of stage seals S9/S10/S11 and Liquid verdicts; this paper does not re-prove circuit correctness.", theoremCircuitHash = "ceec12762e66397b56dad64fd270bb3d694c78fb9cd665354383c0626dbab013"}
+stages	haskell	S2.DP1.degree([1,0])	0
+stages	haskell	S2.DP1.degree(zero)	-1
+stages	haskell	S2.DP2.cancel	[]
+stages	haskell	S2.DP3.mul([],[1,1])	[]
+stages	haskell	S2.DP3.mul([],[])	[]
+stages	haskell	S3.D1.fromLattice(48,0)	Left "fromLattice: p must be in 0..47"
+stages	haskell	S3.D2.wordClass(127)	127
+stages	haskell	S3.D2.wordFromField(127)	Left "wordFromField: field value class bits >= 96"
+stages	haskell	S3.D2.wordToField(127)	Right 127
+stages	haskell	S3.D2.wordToField(p)	Left "wordToField: word is not a canonical Goldilocks field element (>= P)"
+stages	haskell	S3.D3.pack(96,0)	Left "packWord: class must be in 0..95"
+stages	haskell	S4.CPM0.mask(3)	33554428
+stages	haskell	S4.CPM0.stage_mask	33554431
+stages	haskell	S4.CPM1.clear64	Nothing
+stages	haskell	S4.CPM1.set64	Nothing
+stages	haskell	S4.CPM2.prime64	Nothing
+stages	haskell	S4.CPM3.full_product	195133959955058134502488637025552252876537200920889365778484014616008832503770745901542489344429915739687480227261852231729170
+stages	haskell	S4.CPM3.full_product_mod_128	64710385703566721085450619361452949522
+stages	haskell	S5.DBL1.from_index12288	Left "latticeFromIndex: index out of bounds: 12288"
+stages	haskell	S5.DBL1.mk(48,0)	Left "mkLatticeElement: prime index out of range: 48"
+stages	haskell	S5.DBL2.apply_invalid	Left "urefApply: prime index out of range: 48"
+stages	haskell	S5.DBL3.certificate	Right (LatticeCertificate {certTotal = 12288, certOrbitSizes = [2048,2048,2048,2048,2048,2048], certIsFree = True})
+stages	haskell	S5.DBL5.apply_mask2048	Left "urefApply: mask out of range: 2048"
+stages	haskell	S6.D1.perm_cycle	Right [GateSwap 0 2]
+stages	haskell	S6.D1.perm_transposition	Right [GateSwap 0 1]
+stages	haskell	S6.D10.add	Right [GateCnot 0 2,GateCnot 1 2]
+stages	haskell	S6.D10.mul	Right [GateCnot 0 2,GateCnot 1 2]
+stages	haskell	S6.D2.perm_other_input_out	Right [GateSwap 0 2]
+stages	haskell	S6.D3.scalar_collision	Right [GateCnot 0 2,GateCnot 0 2]
+stages	haskell	S6.D3.scalar_zero	Right []
+stages	haskell	S6.D4.contract	Right [GateHadamard 1,GateCnot 0 2,GateCnot 1 2]
+stages	haskell	S6.D6.bad_index	Left (QubitOutOfBounds 9)
+stages	haskell	S6.D7.clamp_axis	Right [GateHadamard 2,GateCnot 0 2,GateCnot 1 2]
+stages	haskell	S6.D9.reshape_program	Left EmptyGateSequence
+stages	haskell	S8.DCORE2.rotation_collision	[1,1]
+stages	haskell	S8.DCORE2.rotation_overflow	4179340454199820288
+stages	haskell	S8.DGROVER1.grover2	[QSingle SGHadamard 0,QSingle SGHadamard 1,QDouble DGCZ 0 1,QSingle SGHadamard 0,QSingle SGPauliX 0,QSingle SGHadamard 1,QSingle SGPauliX 1,QDouble DGCZ 0 1,QSingle SGPauliX 0,QSingle SGHadamard 0,QSingle SGPauliX 1,QSingle SGHadamard 1]
+stages	haskell	S8.DQFT1.qft2	[QSingle SGHadamard 0,QDouble DGCNOT 1 0,QRotation 0 1.5707963267948966,QSingle SGHadamard 1,QDouble DGSWAP 0 1]
+stages	haskell	S8.DQPE1.qpe2	[QSingle SGHadamard 0,QSingle SGHadamard 1,QDouble DGCNOT 0 2,QDouble DGCNOT 1 2,QDouble DGCNOT 1 2,QSingle SGHadamard 0,QSingle SGHadamard 1]
+stages	haskell	S8.DSHOR1.shor4_equals_qpe2	True
+stages	rust	S1.D1.from_canonical(p)	18446744069414584321
+stages	rust	S1.D1.neg(p+1)_panics	true
+stages	rust	S1.D2.batch_mismatch_panics	true
+stages	rust	S12.D3.export_unverified	Theorem { name: "Circuit Equivalence", statement: "Circuit with 2 qubits and 0 gates compiles correctly.", proof: "Verified by BDD equivalence check and WORM sealing.", circuit_hash: "e41068f749ae9642c288c5197b1c025f3083c289453b5377e039bd71f8158e4e" }
+stages	rust	S2.DP1.degree([1,0])	1
+stages	rust	S2.DP1.degree(zero)	0
+stages	rust	S2.DP2.cancel	[SGF(0), SGF(0)]
+stages	rust	S2.DP3.mul([],[1,1])	[SGF(0)]
+stages	rust	S2.DP3.mul([],[])_panics	true
+stages	rust	S3.D1.fromLattice(48,0)	96
+stages	rust	S3.D2.wordClass(127)	127
+stages	rust	S3.D2.wordFromField(127)	127
+stages	rust	S3.D2.wordToField(127)	127
+stages	rust	S3.D2.wordToField(p)	18446744069414584321
+stages	rust	S3.D3.pack(96,0)_panics	true
+stages	rust	S4.CPM1.clear64	18446744073709551615
+stages	rust	S4.CPM1.set64	0
+stages	rust	S4.CPM2.prime64	0
+stages	rust	S4.CPM3.full_product	64710385703566721085450619361452949522
+stages	rust	S5.DBL1.from_index12288	LatticeElement { p: 48, b: 0 }
+stages	rust	S5.DBL1.mk(48,0)	LatticeElement { p: 48, b: 0 }
+stages	rust	S5.DBL2.apply_invalid	LatticeElement { p: 0, b: 0 }
+stages	rust	S5.DBL3.certificate	LatticeCertificate { total_elements: 12288, orbit_sizes: [2048, 2048, 2048, 2048, 2048, 2048], is_free_action: true }
+stages	rust	S5.DBL5.apply_mask2048	LatticeElement { p: 0, b: 0 }
+stages	rust	S6.D1.perm_cycle	[Double { gate: SWAP, control: Qubit(0), target: Qubit(2) }, Double { gate: SWAP, control: Qubit(1), target: Qubit(0) }, Double { gate: SWAP, control: Qubit(2), target: Qubit(1) }]; validate=Ok(())
+stages	rust	S6.D1.perm_transposition	[Double { gate: SWAP, control: Qubit(0), target: Qubit(1) }, Double { gate: SWAP, control: Qubit(1), target: Qubit(0) }]; validate=Ok(())
+stages	rust	S6.D10.add	[Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(2) }]; validate=Ok(())
+stages	rust	S6.D10.mul	[Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(2) }]; validate=Ok(())
+stages	rust	S6.D2.perm_other_input_out	[Double { gate: SWAP, control: Qubit(0), target: Qubit(2) }, Double { gate: SWAP, control: Qubit(1), target: Qubit(0) }, Double { gate: SWAP, control: Qubit(2), target: Qubit(1) }]; validate=Ok(())
+stages	rust	S6.D3.scalar_collision	[Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }]; validate=Ok(())
+stages	rust	S6.D3.scalar_zero	[]; validate=Err(EmptyCircuit)
+stages	rust	S6.D4.contract	[Single { gate: Hadamard, target: Qubit(1) }, Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(2) }]; validate=Ok(())
+stages	rust	S6.D6.bad_index	QubitOutOfBounds(3); pass=Err(EmptyCircuit)
+stages	rust	S6.D7.clamp_axis	[Single { gate: Hadamard, target: Qubit(2) }, Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(2) }]; validate=Ok(())
+stages	rust	S6.D9.reshape_program	[]; validate=Err(EmptyCircuit)
+stages	rust	S8.DCORE1.qft3_depth	10
+stages	rust	S8.DCORE2.rotations	[GF(1), GF(1), GF(4294967294)]
+stages	rust	S8.DGROVER1.grover2	[Single { gate: Hadamard, target: Qubit(0) }, Single { gate: Hadamard, target: Qubit(1) }, Double { gate: CZ, control: Qubit(0), target: Qubit(1) }, Single { gate: Hadamard, target: Qubit(0) }, Single { gate: PauliX, target: Qubit(0) }, Single { gate: Hadamard, target: Qubit(1) }, Single { gate: PauliX, target: Qubit(1) }, Double { gate: CZ, control: Qubit(0), target: Qubit(1) }, Single { gate: PauliX, target: Qubit(0) }, Single { gate: Hadamard, target: Qubit(0) }, Single { gate: PauliX, target: Qubit(1) }, Single { gate: Hadamard, target: Qubit(1) }]
+stages	rust	S8.DQFT1.qft2	[Single { gate: Hadamard, target: Qubit(0) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(0) }, Rotation { target: Qubit(0), angle: 1.5707963267948966 }, Single { gate: Hadamard, target: Qubit(1) }, Double { gate: SWAP, control: Qubit(0), target: Qubit(1) }]
+stages	rust	S8.DQPE1.qpe2	[Single { gate: Hadamard, target: Qubit(0) }, Single { gate: Hadamard, target: Qubit(1) }, Double { gate: CNOT, control: Qubit(0), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(2) }, Double { gate: CNOT, control: Qubit(1), target: Qubit(2) }, Single { gate: Hadamard, target: Qubit(0) }, Single { gate: Hadamard, target: Qubit(1) }]; measurements=2
+stages	rust	S8.DSHOR1.shor4_equals_qpe2	true
