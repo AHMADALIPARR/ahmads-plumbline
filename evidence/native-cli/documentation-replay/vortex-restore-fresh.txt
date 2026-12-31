@@ -1,0 +1,72 @@
+RESTORE AUTH: image=vortex-agent-2-epoch-1.im
+RESTORE AUTH: expected=c3aa9aab3d2d04f65270c2ebf04addbd22da1d9f05c009bdabec950b5d64282d
+RESTORE AUTH: actual  =c3aa9aab3d2d04f65270c2ebf04addbd22da1d9f05c009bdabec950b5d64282d
+RESTORE AUTH: match — loading vortex-agent-2-epoch-1.im in a fresh process
+SNAKLTALK — native image restoration check
+  PASS  VortexAgent instances = 3
+  PASS  agent-2 found in restored image
+  PASS  agent-1 found in restored image
+  PASS  outsider found in restored image
+  PASS  agent identity agent-2
+  PASS  agent worldEpoch = 1 (saved epoch)
+  PASS  agent hat/role preserved
+  PASS  agent knowledge size = 2
+  PASS  agent goals = 2, outstanding = 0
+  PASS  agent evidence size = 2
+  PASS  agent reasoningTrace non-empty
+  PASS  VortexCivilization instances = 1
+  PASS  civilization name test-civ
+  PASS  civilization members = 2
+  PASS  agent-2 is a member
+  PASS  agent-1 is a member
+  PASS  outsider is NOT a member
+  PASS  civilization wormChain verifies
+  PASS  image hash is 64 hex
+  PASS  recomputed digest equals trusted checkpoint hash
+  restored imageHash=c3aa9aab3d2d04f65270c2ebf04addbd22da1d9f05c009bdabec950b5d64282d
+  PASS  no stale in-image seal equals the current image hash
+  PASS  agent wormChain verifies
+  PASS  agent wormChain length > 0
+  PASS  agent wormChain lastSeal is 64 hex
+  PASS  agent holds 3 caps
+  PASS  cap-o held
+  PASS  cap-s held
+  PASS  cap-r held
+  PASS  cap-o consumed by cycle 1
+  PASS  cap-s consumed by cycle 2
+  PASS  cap-r NOT consumed (no cycle used it)
+  stale consumed cap-o rejected
+  transferred cap-observe rejected
+  forged ungranted cap rejected
+  PASS  stale/transferred/forged capabilities rejected = 3
+  PASS  agent worldEpoch advanced to 2
+  PASS  all epoch-1 caps revoked (3 removed)
+  PASS  agent holds 0 caps after revocation
+  PASS  unconsumed epoch-1 cap-r rejected after revocation
+  PASS  fresh epoch-2 caps granted (3 held)
+  PASS  resumed cycle continues
+  PASS  knowledge grew (2 -> 3)
+  PASS  evidence grew (2 -> 3)
+  PASS  resumed goal verifyChain completed
+  PASS  second checkpoint worldEpoch = 2
+  PASS  second checkpoint imageHash is 64 hex
+  PASS  second imageHash differs from image 1
+  PASS  second checkpoint previousSeal links the chain
+  PASS  second checkpoint outstandingGoals = 0
+  PASS  epoch-2 image digest equals second seal
+  second imageHash=49b604784b4817fc88981a2cff824139de7bacdbcbd29f0b1ce68c6f6e914890
+  PASS  agent wormChain verifies after second checkpoint
+  PASS  cycle with no pending goals completes
+  PASS  completed has 0 outstanding goals
+  PASS  agent with goal but no capability deadlocks (genuine)
+  PASS  genuine deadlock has 1 outstanding goal
+  PASS  completed and deadlock are distinct verdicts
+  PASS  member without capability votes against
+  PASS  vote tally total equals member count
+  PASS  vote tally is 2 for, 1 against
+  FAIL  duplicate addAgent: rejected (vote uniqueness)
+  PASS  civilization vote still decides
+  PASS  civilization wormChain verifies after vote
+RESTORE_CHECKS: 58/59
+== restore: FAILURES ==
+RESTORE AUTH: gst exit 1

@@ -1,0 +1,9 @@
+baseline	c2bb8f3140ac4d4b78f97decf6ad93043cb6603a
+world_tick_gate_exit	0
+native_cli_replay_exit	0
+resonance_gate_exit	0
+native_cli_direct_exit	0
+tier4_restored_fresh_exit	0
+tier4_fresh_decay_vs_verified_original	9797/9797
+ca_memory_fresh_lisp_records	2048
+vortex_restore_exit	1

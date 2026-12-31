@@ -108,3 +108,10 @@ The [world tick contract](ticks/) binds complete supplied snapshot bytes to a de
 ## Episodic memory
 
 The [recovered Lisp and Haskell episodic memory engines](memory/) retain exact transition evidence, rule induction, ranked recall and per-cell prediction provenance. Run `make check-episodic-memory` for the independent finite replay. Ingest only admitted transitions; live lease-scoped ingestion and authenticated world image restoration remain integration obligations.
+
+### Connected native terminal
+
+The local [CLI bridge](frontend/) routes commands to the existing Lisp,
+Vortex and C99/ATS backends. `make check-native-cli CLI_OUT=/tmp/plumbline-native-cli`
+runs the bounded native integration gate. Checkpoint publication remains
+UNSEALED; the original cellular memory and execution kernels are unchanged.

@@ -1,0 +1,9 @@
+revision	adf7f578c2f977abf75b7b9c3a3c42d363a041f0
+cpu	INTEL(R) XEON(R) PLATINUM 8573C
+affinity	0
+memtotal	10206444 kB
+kernel	Linux 6.18.64 x86_64
+cc	cc (Debian 14.2.0-19) 14.2.0
+node	v24.24.0
+sbcl	SBCL 2.5.2.debian
+gst	GNU Smalltalk version 3.2.5

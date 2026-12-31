@@ -20,7 +20,7 @@ function print(value, cls = "") {
 }
 
 async function invoke(command, args) {
-  const core = window.__TAURI__ && window.__TAURI__.core;
+  const core = (window.__TAURI__ && window.__TAURI__.core) || window.__PLUMBLINE_NATIVE_HOST__;
   if (!core || typeof core.invoke !== "function") {
     throw new Error("Native Lisp host is not connected");
   }

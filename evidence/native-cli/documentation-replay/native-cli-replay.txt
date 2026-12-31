@@ -1,0 +1,25 @@
+lisp_stats => tick=0 bindings=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce vortex_epoch=1 authority_chain_len=0 scope=isolated-replay
+lisp_eval (define x 3/4) => ok
+lisp_eval (eval (add x 1/4)) => value 1
+lisp_eval (user sum 1/3 1/6) => 1/2
+lisp_eval (user ask LIVING SOCRATES) => entailed
+lisp_eval (agent epoch current) => 1
+lisp_eval (agent status) => VORTEX_STATUS epoch=1 knowledge=2 evidence=2 outstanding=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce
+lisp_eval (eval #.(+ 1 2)) => reject
+lisp_eval (orchestrator replay) => VORTEX_STATUS epoch=1 knowledge=2 evidence=2 outstanding=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce
+COMMITTED
+COMMITTED
+COMMITTED
+COMMITTED
+AUTHORITY_RECEIPT_SHA256=43935b66db1386fe348bafe6ebc363dc28b996b2dc004d693fa82f74595ffa85
+GENERATION_STATUS=0
+GENERATION_RECORDS=1
+GATE_CALLS=1,1,0
+ATS_LEASES=2/2 COMMITTED
+RESEARCH_FIXTURE=TRUE
+PRODUCTION_G7=UNSEALED
+lisp_stats => tick=1 bindings=1 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce vortex_epoch=1 authority_chain_len=5 scope=isolated-replay
+lisp_checkpoint => checkpoint=checkpoint-1 hash=5d11d0430ce2030b3a57e9e01bc5e3cb7d42afe7c74832057e44969ca1faa3fc components=9 status=UNSEALED (not an atomic world tick)
+CHECKPOINT_FRESH_LISP_AND_AUTHORITY_REPLAY=PASS
+lisp_eval (eval x) => value 3/4
+NATIVE_CLI_HTTP_REPLAY=PASS

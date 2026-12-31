@@ -1,0 +1,39 @@
+sh runtime/orchestrator/ticks/check.sh
+PASS genesis anchored digest
+PASS repeat deterministic
+PASS wire domain
+PASS reject component mutation at same length
+PASS reject component truncation
+PASS reject empty component
+PASS reject absent component
+PASS reject component mutation at same length
+PASS reject component truncation
+PASS reject empty component
+PASS reject absent component
+PASS reject component mutation at same length
+PASS reject component truncation
+PASS reject empty component
+PASS reject absent component
+PASS reject invalid live count
+PASS reject missing lease
+PASS reject missing epoch
+PASS reject changed binding count
+PASS reject altered deed digest
+PASS reject altered runtime digest
+PASS reject altered journal digest
+PASS reject nonzero genesis parent
+PASS reject missing successor parent
+PASS anchored successor
+PASS reject skipped tick
+PASS reject skipped epoch
+PASS next epoch link only
+PASS reject registry switch
+PASS reject wrong previous digest
+PASS reject untrusted parent
+PASS reject untrusted child
+PASS reject generation rollback
+PASS reject excessive image size
+DIGEST=f4ee28b84ac1cbe94ca156b737fb64748d43f573bd062458fa51bf3f87e7a169
+CHECKS=34/34
+DIGEST=f4ee28b84ac1cbe94ca156b737fb64748d43f573bd062458fa51bf3f87e7a169
+PASS independent SHA-256 manifest comparison

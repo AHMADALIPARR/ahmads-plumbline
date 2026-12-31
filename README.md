@@ -1,5 +1,361 @@
 # Ahmad's Plumbline
 
+🌎 **A living Lisp world.**
+
+Persistent symbolic knowledge, exact mathematics and cellular evolution in a deterministic native computational environment. Cellular automata are the computational thread connecting SnapKitty's symbolic, numerical, governance, and persistent-world systems. The machine can retain operational state across native image restoration instead of relying on a language model to remember computation.
+
+Plumbline reconstructs and qualifies our distributed architecture; it is not a newly generated AI framework. We recovered source, extracted and compared contracts, connected native runtimes, and measured what actually executes.
+
+> **Evidence or Silence.** The optimizer may change the solution; it cannot change the definition of a valid solution.
+
+**Maintainers:** Ahmad Ali Parr · Jessica Westerhoff · SnapKitty Research Lab.<br>
+**Development version:** [1.0.0-dev](VERSION) · [License](LICENSE) · [AGPLv3](LICENSE-AGPL-3.0.txt).
+
+## Production qualification summary
+
+![Native qualification ledger](docs/svg/native-qualification.svg)
+
+Connected-runtime baseline [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-plumbline/commit/adf7f578c2f977abf75b7b9c3a3c42d363a041f0); documentation and measured-performance baseline `c2bb8f3`. These are independently scoped native and formal results, **not a blanket release certification**.
+
+| Subsystem | Observed qualification |
+|---|---|
+| Native CLI / HTTP | PASS / PASS; 23/23 joint native world queries |
+| Original Vortex | 38/38 initial; **58/59 restored**, epoch 2; duplicate-member vote uniqueness counterexample |
+| C99 orchestrator | 84,443 assertions; 15,380,937 population histograms |
+| Signed cellular generations | 290 signed replay generations; 15,514 cells |
+| Sovereign entropy | 40,004/40,004 C99/Haskell cooling records |
+| Dex native | 2,048/2,048 exact rule bits; 12/12 fixtures |
+| Original CA episodic memory | 2,048/2,048 Lisp/Haskell records; 2/2 source hashes |
+| Tier 4 episodic memory | 9,797/9,797 rational decay records; 53/53 native checks; 10,000 episode limit |
+| Funtan deed | 45/45 C99/Haskell decisions and digests; 14/14 malformed policies rejected |
+| Plasma Gate / ATS | 7/7 negative controls; one connected signed fixture, 2/2 committed leases |
+| Tier 4 committed episode | PASS, fresh native Lisp image and independently anchored committed receipt |
+| World Tick | 34/34 canonical manifest checks |
+| CLI checkpoint readback | 9 logical components; 35/35 archived file hashes; fresh Lisp/Vortex/ATS readback |
+| Crash-atomic whole-world commitment | OUTSTANDING; G7 UNSEALED |
+| Browser rendering | UNVERIFIED; actual HTTP replay passed, visual loopback unavailable |
+
+[Native CLI ledger](evidence/native-cli/qualification.tsv) · [Entropy and cellular evidence](evidence/entropy-controller/qualification.tsv) · [Deed](evidence/deed-contract/qualification.tsv) · [Lease gate](evidence/plasma-gate/qualification.tsv) · [Tier 4](evidence/episodic-memory/qualification.tsv).
+
+## Engineering history and source recovery
+
+![Architecture evolution](docs/svg/architecture-evolution.svg)
+
+The original work already included Lisp symbolic inference, native agent objects, Rust governance/snapshot designs, exact arithmetic, cellular and quantum array models, and the PUEIR/Omega compiler. The diagram shows **conceptual** reconstruction, not an invented upstream chronology. Git dates below are observed integration dates in this repository; they do not date the creation of the original off-repository systems.
+
+| Commit date | Git milestones | Recovered / connected capability |
+|---|---|---|
+| 2026-11-22 | `cc6e59d`, `806968e` | Package and full QuantumDSL AST/lowering |
+| 2026-11-23 | `835b3c0`, `cb07518`, `d4a0d1e` | QA5, dense native Parlog, ATS linear proofs |
+| 2026-11-23 | `f657d74`, `fe47fda`, `1bbfeef`, `0e9d6b9` | Dex elementary CA, Liquid Life binder, Dex/Liquid bridge, quantum CA |
+| 2026-12-30 | `7a64a70`, `912c07c`, `da88523`, `14e45fc` | Native GNU Smalltalk, image restoration, Vortex and Lisp integration |
+| 2026-12-30 | `c876d1f`, `1b962e8`, `a724df0`, `60d5677` | Omega typed closure; density/symmetry; epistemic inhibition; fitness admissibility |
+| 2026-12-31 | `3923884`, `8e64472`, `1b86261`, `e473c6f`, `34ea392` | ATS contracts and persistent authority, native symbolic world, persistent evaluation, exact calculus |
+| 2026-12-31 | `5c2ec1d`, `c7c72de` | Pinned native Dex qualification and V1 responsibility-based source migration |
+| 2026-12-31 | `8dd8349`, `6fb07ab`, `c2a673d`, `7741f88`, `7484513` | Imported C99 controller, frozen G1–G7 and Shadow, revised exact qualifications, real cellular generation |
+| 2026-12-31 | `c3880a1`, `274192e`, `1551ce5` | Canonical deed validation, recovered WorldDump and C99 tick manifest, ATS-lease generation receipts |
+| 2026-12-31 | `7e7d1ab`, `43b94b3`, `adf7f57` | Original CA memory pair, separate persistent Tier 4, connected native CLI |
+
+[Git integration history](https://github.com/AHMADALIPARR/ahmads-plumbline/commits/c2bb8f3140ac4d4b78f97decf6ad93043cb6603a/) · [Source/evidence manifests](evidence/) · [Historical sources](archive/) · [V1 architecture and migration](#2-v1-computational-architecture).
+
+Historical Bifrost and Prolog Plasma Gate terminology belongs to the supplied distributed architecture. This checkout does not establish their original source ancestry or active enforcement. The current qualifying boundary is the native deed/ATS path, not a claim that historical Prolog predicates execute in production.
+
+## Historical Lisp machine lineage
+
+John McCarthy's 1958 research on symbolic list processing and algebraic differentiation led to Lisp's 1960 published formulation. Lisp represents expressions with S-expressions, allowing programs and data to share manipulable symbolic structure. The later Lisp-machine tradition explored interactive evaluation, storage management, and an environment whose programs were themselves represented in Lisp. Common Lisp and native image-based implementations continue that computational tradition.
+
+Plumbline adopts that **intellectual lineage, not a claim of source-code descent** from MIT Lisp Machines. Its present SBCL Common Lisp core holds expressions, persistent definitions, evaluation attributes, substitution, and episode memories. QA5 provides justified symbolic inference; Smalltalk/Vortex preserves classes, methods, agent objects and state; Poplog supplies a separately exercised persistent-world lifecycle. Exact array computation is delegated to numerical implementations rather than forcing every responsibility into one interpreter. Restoration must permit a fresh native query under the same logical conditions, not simply retrieve a cached answer.
+
+Primary historical sources: [McCarthy's Lisp prehistory](https://www-formal.stanford.edu/jmc/history/lisp/node2.html) · [1960 original Lisp paper](https://www-formal.stanford.edu/jmc/recursive.html) · [1979 MIT Lisp Machine Manual](https://bitsavers.trailing-edge.com/pdf/mit/cadr/Weinreb_Moon-Lisp_Machine_Manual_Jan_1979.pdf). Native sources: [QA5](kernel/logic/qa5/) · [symbolic evaluator](kernel/symbolic/) · [world](kernel/world/) · [Vortex](runtime/vortex/) · [Poplog](runtime/poplog/).
+
+## Native runtime architecture
+
+![The living Lisp world: six native responsibility layers](docs/svg/runtime-architecture.svg)
+
+| Layer | Responsibility | Actual implementation |
+|---|---|---|
+| L0 | Native CLI / Lisp machine | [CRT front end, local host, command adapter](runtime/orchestrator/frontend/); actual CLI and loopback HTTP. Original Tauri host unavailable. |
+| L1 | Symbolic and episodic memory | [Lisp/QA5](kernel/logic/qa5/), [symbolic world](kernel/world/), [Vortex](runtime/vortex/), [Tier 4](kernel/knowledge/episodic/) |
+| L2 | Plasma authority | [Funtan deed](runtime/orchestrator/resonance/deed/), [lease gate](runtime/orchestrator/resonance/plasma/), [existing ATS persistent registry](research/plumbline-005/authority/) |
+| L3 | Native array execution | [C99 generation controller](runtime/orchestrator/resonance/generation/); [Dex sources and independent replay](array/dex/) |
+| L4 | Independent verification | [Haskell reference and PUEIR](compiler/pueir/), [Liquid refinements](verify/refinement/), [Lean entropy contracts](verify/entropy-controller/) |
+| L5 | World Tick / persistence | [Canonical tick manifest](runtime/orchestrator/ticks/), [signed journal](runtime/orchestrator/resonance/), [native checkpoint replay](evidence/native-cli/) |
+
+These are responsibilities in the existing code, not six new packages. The observed CLI path routes bounded symbolic requests and inspects an actual Vortex image. The separately gated cellular fixture stages a candidate, checks entropy and reference, consumes ATS leases, then signs the generation; checkpoint export verifies component identity. Whole-world atomic publication remains outside the demonstrated path.
+
+## Sovereign terminology
+
+| Term | Source-grounded meaning |
+|---|---|
+| **Plumbline** | Deterministic execution and independent semantic verification; fixed specification, fitness only within admissibility. |
+| **Plasma Gate** | Governance/admission boundary; the qualified [native lease gate](runtime/orchestrator/resonance/plasma/) uses current deed and ATS registry. Historical Prolog enforcement is not credited. |
+| **Funtan Deed** | Canonical role-based trust/action contract in [Lisp data](runtime/orchestrator/resonance/deed/deed-spec.lisp), independently validated in C99/Haskell. |
+| **Lease** | Scoped, single-consumption serial bound to registry, epoch, deed, expiry, worker slot and generation. |
+| **World Tick** | Logical checkpoint identity, [canonical manifest](runtime/orchestrator/ticks/world_tick.h), not a wall clock or scheduler tick. |
+| **World Dump / World Vault** | Historical Rust serializable state and in-memory lifecycle abstraction ([preserved original](runtime/orchestrator/ticks/reference-world-dump.rs)). |
+| **WORM** | Append-oriented signed/integrity evidence; [journal](research/plumbline-005/authority/Journal.hs) requires independent anchor. In-memory signed log ≠ immutable durable storage. |
+| **Bifrost** | Historical authenticated exchange and journal design; no checked-in implementation inferred from this tree. |
+| **Vortex** | [Persistent Smalltalk agent/world runtime](runtime/vortex/), image restore, chain inspection and governance records. |
+| **QA5** | [Symbolic inference](kernel/logic/qa5/) with justified facts, queries and deduction. |
+| **PUEIR / Omega** | [Existing compiler, intermediate representation and verification pipelines](compiler/pueir/); [Omega](compiler/omega/) stages and closure gates. |
+| **N-array** | Array algebra, priority partitions, reconstruction and composition contracts ([native](runtime/orchestrator/resonance/narray.c), [Lean](verify/orchestrator/NArrayOperatorSystem.lean)). |
+| **Sovereign Entropy** | [Bounded admission](verify/entropy-controller/); population entropy and binary decision entropy distinct from spatial cellular entropy and quantum entropy. |
+| **Resonance** | Exact quadratic-field scheduling/comparison ([C99](runtime/orchestrator/resonance/)); episodic squared-cosine score is a separate rational diagnostic. |
+| **Shadow Operator** | [Original QASM](quantum/qasm/shadow_operator.qasm) and [independent exact Haskell model](runtime/orchestrator/shadow/Shadow.hs); quantum transition, not a CA rule or OS action. |
+| **Episodic Memory** | [Original Lisp/Haskell](runtime/orchestrator/memory/) observation, rule induction, Hebbian and HD memory. |
+| **Tier 4** | [Separate exact trust-weighted rolling episode engine](kernel/knowledge/episodic/); no second CA induction kernel. |
+| **G1–G7** | [Original formal completion obligations](verify/orchestrator/CompletionGates.lean): partition, entropy/Ω, composition, pipeline, theorem audit, counterexamples, WORM seal. G7 UNSEALED. |
+
+## Rust-to-C99 evolution
+
+The recovered [Rust WorldDump/WorldVault](runtime/orchestrator/ticks/reference-world-dump.rs) stores heap, symbol table, environments, tick, statistics, prior seal, timestamp and agent identity. JSON serialization preserves the complete dump structure; its historical Phase 1 fingerprint covers only metadata (including heap counts), not every heap byte. WorldVault appends a Chain payload and retains dumps in a vector. That is a historical contract, not proof of durable authenticated restoration.
+
+| Recovered concept | Current disposition |
+|---|---|
+| Machine snapshot and logical ticks | **Reimplemented** as [C99 canonical World Tick manifest](runtime/orchestrator/ticks/world_tick.c); supplied byte identity, not a full heap serializer. |
+| Heap, symbol and environment state | **Native runtime responsibility**: existing Lisp image and actual symbolic evaluation. No claim of a Rust heap-layout port. |
+| WORM chain / previous checkpoint seal | **Composed** from existing persistent ATS journal, C99 signed records and independently anchored digests; previous manifest link and journal anchor distinct. |
+| World Vault snapshot lifecycle | **Preserved historical**: no branching vault/whole-machine atomic rollback established. |
+| Sovereign-UTQC governance | **Independent fidelity audit** at Rust `1071e103` ([evidence](verify/governance/README.md)); Rust upstream not vendored, no blanket equivalence claim. |
+
+The bounded C99 execution path exists to make allocation, task staging, fixed arithmetic, and native interfaces explicit. It does not indiscriminately remove Rust. Original Rust, Lisp, Dex, QASM and formal sources retain their own identities. The new Funtan deed path has no Rust runtime dependency; no prior Funtan Rust adapter was present in the audited baseline ([deed evidence](evidence/deed-contract/qualification.tsv)).
+
+## Dex, Haskell and ATS integration
+
+| Native or formal implementation | Role |
+|---|---|
+| **Dex** | [Original array source](array/dex/original/CellularAutomaton.dex), [Game of Life](array/dex/original/GameOfLife.dex), quantum CA and independent native qualification. Exact integer/Boolean results require equality. |
+| **Haskell** | Independent table, exact rational and algebraic references, PUEIR semantics and executable comparison; [Coverage.hs](array/dex/validation/coverage/Coverage.hs), [generation gate](runtime/orchestrator/resonance/generation/). |
+| **ATS** | Indexed linear resource ownership, issuance, conservation and consumption; [Authority.dats](research/plumbline-005/authority/Authority.dats). |
+| **C99** | Bounded deterministic scheduling, array staging, checked arithmetic, decision admission and signed generation. [Public limits](runtime/orchestrator/resonance/sovereign_orchestrator.h). |
+| **Lean / Liquid Haskell** | Mechanically checked formal statements and refinement contracts where actually discharged; independent of finite executable tests. [Formal evidence](evidence/orchestrator/qualification.tsv), [refinement source](verify/refinement/). |
+
+For an elementary rule, neighborhood index is `k = 4L + 2C + R`; next bit is `(rule >> k) & 1`. Rule 30 and Rule 90 use the original periodic ring. Life in the admitted C99 fixture uses the existing **dead-border square** convention, not a toroidal Life claim. C99 receives tables from the existing mathematical backend, stages disjoint blocks of at most 256 cells and compares the gathered result to independently computed Haskell output before recording. Reused native Dex computes actual replay; it is not an implementation renamed “Dex”.
+
+The scheduler's exact resonance comparison uses TRS = (872φ + 534)/5 with φ² = φ + 1. Priority is critical/high/normal/low; equal score uses lower worker index. It is deterministic greedy scheduling, not an optimal matching or convergence theorem. Original Sovereign Entropy sources are preserved with their separate exit codes; revised Lean cooling witnesses and C99/Haskell finite runs have their own evidence. Population Shannon entropy bound (0.20 nats) is not a spatial or quantum entropy bound.
+
+| Fixed native limits | Source bound |
+|---|---:|
+| Logical worker slots | 32 |
+| Task slots / lifetime task IDs (no recycling) | 256 |
+| Cellular capacity | 8,192 cells |
+| Scheduler iterations | 10,000 |
+| C99 arena | 16,777,216 bytes |
+| Signed in-memory records | 65,536 |
+| Fixed point scale | 1,000,000 |
+| Population entropy limit | 200,000 micro-nats |
+
+## Episodic memory architecture
+
+![Episodic memory arbitration](docs/svg/episodic-memory-arbitration.svg)
+
+The original source-locked [Lisp/Haskell pair](runtime/orchestrator/memory/) stores local neighborhood support pairs `(z,o)`, exact Hebbian weight `w=o-z`, and rational confidence `|o-z|/(z+o)` (zero when unseen). Conflict-free complete support permits induction of an elementary rule; per-cell inference prefers observed uncontradicted support, then exact prior input episodes, then weight sign, and finally zero prior.
+
+Bipolar vectors map 0→−1 and 1→+1. Binding multiplies the input vector elementwise by the circularly shifted next-state vector; accumulated bindings form integer superposition. Recall ranks by exact Hamming matches, then newest episode ID. The rational squared-cosine resonance diagnostic is `(a·b)^2 / ((a·a)(b·b))` for nonzero norms; it is not the ranking key or execution authority.
+
+Tier 4 is distinct: decisions, conversation, evidence and lessons are retained with exact trust. For an unsealed episode, `T_eff = max(0, T0 − (u−t)/72000)`; sealed trust does not decay. Recall defaults to 7/10 and orders agent recall by effective trust divided by `1 + age_hours`. Capacity is 10,000, evicting the least trusted unsealed episode (oldest tie); all-sealed capacity rejects. The original four-field fingerprint is not seal authority. A separate immutable-content digest and independently anchored committed ATS receipt determine sealing. No unsupported claim becomes justified through recall alone.
+
+[Original source locks](runtime/orchestrator/memory/source.sha256) · [Tier 4 contract and operations](kernel/knowledge/episodic/README.md) · [Native memory evidence](evidence/episodic-memory/qualification.tsv).
+
+## Lease authority and memory ownership
+
+![Linear lease conservation](docs/svg/lease-conservation.svg)
+
+**Issued = Live + Committed + Cancelled.** The authority proof, persistent journal and native transaction implementation preserve this accounting; restore cancels live leases and advances the epoch. Commit consumes a live serial, and committed leases cannot be revived. Worker index is a scheduling identifier, never identity-based permission.
+
+A Funtan deed is parsed as a canonical S-expression data contract. Acceptance requires trust in [0.01,1], independently anchored digest, active status and future expiry; issuer clearance 1.0 is role-based. Restrictions override allowed actions; seven integrity fields are covered. The host binds current deed, expiry, serial, scope, registry and epoch to the generation's initial/reference lattice and configuration. It stages computation, rechecks authorization and consumes serials, replays the existing journal, and appends signed generation evidence only after the required checks. Synthetic authenticated deed anchors in the fixture are not a qualified production trust provider.
+
+![Memory regions](docs/svg/memory-regions.svg)
+
+Lisp retains scalar context and references on its execution stack; its heap holds symbols, environments, closures and episodes. The C99 arena owns contiguous numerical state; the existing ATS registry owns authority, not numerical arrays or Lisp inference. The intended descriptor boundary `(arena-id, epoch, offset, length, lease-serial)` is **not yet an established production interface**. No new allocator or second authority registry is needed.
+
+A scheduler tick is an execution step; a cellular generation is a staged transition from a lattice snapshot; a World Tick identifies a checkpoint manifest. They are not interchangeable counters.
+
+## World Tick lifecycle
+
+![World tick lifecycle](docs/svg/world-tick-lifecycle.svg)
+
+The current [World Tick manifest](runtime/orchestrator/ticks/README.md) binds domain `PLUMBLINE-WORLD-TICK-1`, seven unsigned big-endian counters (logical tick, epoch, lease serial, generation, total/live cells, bindings), five 32-byte digests (previous manifest, registry, deed, runtime, journal anchor) and three byte length + SHA-256 pairs (complete supplied Lisp image, controller image, lattice). Each supplied component must be nonempty and ≤256 MiB. Metadata is not a substitute for hashing the image. The manifest is anchored content identity, **not** a signature, lease, or machine serializer.
+
+The C99 generation's separate append-only receipt uses SHA-256 and Ed25519, verifies sequence, digest, previous hash and caller's trusted head/public key. [Pinned crypto provenance](runtime/orchestrator/resonance/crypto/PROVENANCE.md). The registry journal publishes one transaction at a time; an interrupted multi-worker commit can burn leases, not resurrect them. The existing CLI exports a component bundle and verifies readback; it does not yet atomically publish a complete controller snapshot and world.
+
+The full persistence contract requires semantic reconstruction: evaluate an expression in a saved-and-restored world under the same logical conditions and obtain the equivalent result. Component test results support that contract within their respective declared fixtures, not unrestricted whole-world restoration.
+
+## Native performance benchmarks
+
+![Measured native performance](docs/svg/production-benchmarks.svg)
+
+Qualification counts above are not throughput. The following timings are measured on the connected native implementation, pinned to one CPU on an Intel Xeon Platinum 8573C cloud VM (Linux x86-64, warm page cache). GCC 14.2.0, SBCL 2.5.2, GNU Smalltalk 3.2.5, Node 24.24.0; restored GHC 8.10.7 and ATS 0.4.2 artifacts. These are **not** Jetson or deployment measurements.
+
+| Native workload | Samples | Median | p95 | Measured rate |
+|---|---:|---:|---:|---:|
+| Fresh CLI process to first prompt | 10 | 2,719 ms | 3,034 ms | 0.37 starts/s |
+| CLI/HTTP QA5 request | 20 | 99.45 ms | 139.02 ms | 10.06 requests/s |
+| CLI/HTTP Vortex status | 10 | 29.85 ms | 41.13 ms | 33.50 requests/s |
+| CLI/HTTP saved symbolic evaluation | 10 | 2,149 ms | 2,720 ms | 0.47 requests/s |
+| QA5 batch (120 queries, fresh process) | 7 | 9.392 ms/query | 9.745 ms/query | 106.48 queries/s |
+| C99 signed cellular phase + verification | 7 | 68.20 µs/cell | 78.11 µs/cell | 14,664 cells/s |
+| C99 cellular including process startup | 7 | 75.05 µs/cell | 85.10 µs/cell | 13,325 cells/s |
+| ATS lease issue | 20 | 43.18 ms | 60.43 ms | 23.16 leases/s |
+| ATS lease commit | 20 | 54.40 ms | 96.81 ms | 18.38 leases/s |
+| Tier 4 episode ingestion | 1,000 | 0.112 ms | 1.131 ms | 8,946 episodes/s |
+| Tier 4 ranked top-ten recall | 200 | 0.105 ms | 1.160 ms | 9,496 recalls/s |
+| World Tick digest (9-byte synthetic snapshot) | 10 × 1,000 | 6.347 µs | 8.416 µs | 157,564 digests/s |
+| World Tick digest (32,673,488-byte native Lisp core + two 3-byte fixture blobs) | 10 | 266.16 ms | 332.02 ms | 3.76 digests/s |
+| Checkpoint component bundle export | 7 | 374.97 ms | 453.08 ms | 2.67 bundles/s |
+| Vortex fresh image process and chain check | 10 | 17.12 ms | 24.71 ms | 58.40 loads/s |
+
+Each cellular sample is 1,024 cells × six generations, 32 logical workers and exact signed output verification; the observed signed phase rate normalizes to 14.32 generations/s for this exact workload (14,664 cells/s ÷ 1,024). ATS timings are separate. Supplemental fresh CLI startup and native World Tick `wt_digest` measurements at `c2bb8f3` use the same pinned CPU and runtime versions; digest-only timing is neither signing nor an atomic whole-world seal. Tier 4 latency covers 1,000 actual ingestions and 200 recalls; the 10,000 capacity was separately qualified, not timed as a full-window workload. Vortex loads a fresh process from a warm file cache, not cold storage or a full 59-check continuation. Checkpoint export measures component copy/hash/readback and registry replay, not crash-atomic sealing.
+
+| Resource measurement | Observed |
+|---|---:|
+| Checkpoint component bytes | 68,516,417 (65.34 MiB) |
+| C99 cellular peak RSS | 33.00 MiB |
+| QA5 batch peak RSS | 71.11 MiB |
+| Vortex fresh image peak RSS | 6.48 MiB |
+| ATS issue / commit peak RSS | 3.41 / 3.66 MiB |
+| Cellular arena used / capacity | 6,144 / 16,777,216 bytes (0.0366%) |
+
+[Raw timed samples (1,318)](evidence/native-cli/performance/samples.tsv) · [Summary](evidence/native-cli/performance/summary.tsv) · [Machine fingerprint](evidence/native-cli/performance/platform.tsv) · [Measurement method and replay](evidence/native-cli/performance/README.md) · [Supplemental raw samples](evidence/native-cli/performance/supplemental-samples.tsv) · [Supplemental method](evidence/native-cli/performance/supplemental-method.md)
+
+## Live CLI demonstration
+
+Fresh direct CLI replay at `c2bb8f3`, exit 0, using restored verified native artifacts. Actual commands and native stdout are preserved without rewriting. Our terminal evaluates Lisp, queries QA5 and the native Vortex image, runs the scoped cellular fixture with ATS authority, and exports a component checkpoint.
+
+**Input:**
+
+```text
+stats
+(define x 3/4)
+(eval (add x 1/4))
+(user sum 1/3 1/6)
+(user ask LIVING SOCRATES)
+(agent epoch current)
+(agent status)
+(orchestrator replay)
+seal!
+stats
+(eval x)
+quit
+```
+
+**Actual stdout (final prompt spacing normalized for Markdown):**
+
+```text
+λ> tick=0 bindings=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce vortex_epoch=1 authority_chain_len=0 scope=isolated-replay
+λ> ok
+λ> value 1
+λ> 1/2
+λ> entailed
+λ> 1
+λ> VORTEX_STATUS epoch=1 knowledge=2 evidence=2 outstanding=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce
+λ> VORTEX_STATUS epoch=1 knowledge=2 evidence=2 outstanding=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce
+COMMITTED
+COMMITTED
+COMMITTED
+COMMITTED
+AUTHORITY_RECEIPT_SHA256=1c168413be7d3103f8c0fe22847d17772054a380d266fa857073159c1a2f58c0
+GENERATION_STATUS=0
+GENERATION_RECORDS=1
+GATE_CALLS=1,1,0
+ATS_LEASES=2/2 COMMITTED
+RESEARCH_FIXTURE=TRUE
+PRODUCTION_G7=UNSEALED
+λ> checkpoint=checkpoint-1 hash=726879d964e926fa762474fca716b06f545a72d50bb1893bb30ef26af3826204 components=9 status=UNSEALED (not an atomic world tick)
+λ> tick=1 bindings=1 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce vortex_epoch=1 authority_chain_len=5 scope=isolated-replay
+λ> value 3/4
+λ>
+```
+
+[Raw stdin](evidence/native-cli/documentation-replay/native-cli-input.txt) · [Raw stdout](evidence/native-cli/documentation-replay/native-cli-stdout.txt) · [Fresh native HTTP replay with checkpoint readback](evidence/native-cli/documentation-replay/native-cli-replay.txt) · [Original native transcript](evidence/native-cli/cli-results.txt).
+
+Fresh replay also executed the original C99 resonance and World Tick gates (exit 0), restored Tier 4 (53 checks), reproduced 9,797 native Lisp decay records byte-identically against prior independently matched results, and produced 2,048 fresh CA Lisp records with both original sources hash-verified. The earlier Haskell binary comparisons remain the independent reference credit. [Fresh replay evidence](evidence/native-cli/documentation-replay/README.md).
+
+The connected fixture queries its loaded epoch-1 Vortex image. The [fresh original authenticated Vortex restore](evidence/native-cli/documentation-replay/vortex-restore-fresh.txt) advances to epoch 2 and again exits 1 at 58/59, preserving the duplicate-member counterexample. The saved epoch-2 image independently matched its second seal. The CLI replay result is not the 290-generation ungated native run, and checkpoint `UNSEALED` is not a World Tick commit. Actual lease scope and committed serials are in [registry status](evidence/native-cli/authority-status.tsv), [checkpoint manifest](evidence/native-cli/checkpoint-manifest.json) and the [native evidence](evidence/native-cli/qualification.tsv).
+
+## Repository topology
+
+```text
+kernel/                       symbolic computation, calculus, persistent world
+  logic/qa5/                  native QA5 inference
+  knowledge/episodic/         Tier 4 exact trust memory
+  symbolic/                   persistent expression evaluator
+  calculus/                   exact polynomial calculus
+  world/                      native world image and query gates
+compiler/
+  pueir/                      IR, frontend, kernel, closure, stages, native math
+  omega/                      compiler and verification
+verify/
+  linear/                     ATS original linear proof modules
+  refinement/                 Liquid Haskell contracts
+  orchestrator/               original G1–G7, N-array, revised proof gates
+  entropy-controller/         original and revised formal entropy
+  governance/                 original Rust/Haskell differential audit
+runtime/
+  orchestrator/               controller and connected native path
+    frontend/                 CRT CLI / loopback HTTP
+    resonance/                C99, generation, deed and lease gate
+    memory/                   source-locked Lisp/Haskell CA memory
+    ticks/                    recovered Rust and canonical C99 manifest
+    shadow/                   independent exact quantum model
+  vortex/                     persistent Smalltalk agent image
+  poplog/                     historical world lifecycle
+  panic/                      epistemic disturbance recovery
+array/dex/                    original Dex programs and qualification
+quantum/                      UTQC, QASM, circuit math
+research/plumbline-005/        original persistent ATS authority lane
+tests/                        native regression fixtures
+evidence/                     measured and machine-checked ledgers
+archive/                      original source and historical records
+docs/                         contracts, SVGs, history
+mk/                           responsibility-specific Make targets
+```
+
+Two Go implementations remain independent under `compiler/pueir/closure/go` and `compiler/pueir/kernel/go`. The [complete V1 map](#2-v1-computational-architecture) retains the original package inventory and migration details.
+
+## Reproduction commands
+
+The actual entry points remain unchanged. Use compatible pinned toolchain artifacts and fresh output directories; the full generation gate requires qualified native Dex plus its runtime assets.
+
+```sh
+make check-native-cli CLI_OUT=/tmp/plumbline-native-cli
+make check-orchestrator-resonance
+make check-episodic-memory
+make check-trust-episodic-memory EPISODIC_OUT=/tmp/plumbline-episodes
+make check-deed-contract DEED_OUT=/tmp/plumbline-deeds
+make check-plasma-leases PLASMA_OUT=/tmp/plumbline-leases
+make check-world-ticks
+make check-entropy-generations ENTROPY_GENERATION_OUT=/tmp/plumbline-generations
+```
+
+Run the existing CLI host against the prepared directory generated by the gate, in a new session:
+
+```sh
+node runtime/orchestrator/frontend/host.js cli /tmp/plumbline-native-cli /tmp/plumbline-terminal
+node runtime/orchestrator/frontend/host.js serve /tmp/plumbline-native-cli /tmp/plumbline-web
+```
+
+The local HTTP transport exposes the supplied bounded command contract, not a general-purpose Lisp evaluator or an external API. For measurements, see the [native benchmark harness](runtime/orchestrator/frontend/benchmark/) and [methodology](evidence/native-cli/performance/README.md). For formal tools, see [original/revised Lean gates](verify/orchestrator/README.md), [entropy verification](verify/entropy-controller/README.md), [semantic verification](#6-semantic-verification) and [Dex qualification](#7-native-dex-qualification).
+
+## Verified contracts and preserved counterexamples
+
+| Classification | Evidence |
+|---|---|
+| Native computational equivalence | 2,048 exact Dex rule bits; 2,048 original CA-memory records; 40,004 exact cooling records; 290 signed generation replay records; separate finite controls. |
+| Live bounded integration | CLI, QA5, original Vortex image status, 2/2 ATS consumed leases, generation receipt, checkpoint and fresh readback. |
+| Formal contracts | ATS original typecheck and false-conservation rejection; revised Lean proofs separately audited; original source exit failures retain zero credit; Liquid Haskell proof and refinement status remains scoped to recorded runs. |
+| Preserved counterexample | Vortex 58/59, duplicate-member vote uniqueness; historical Dex Life identity mismatch retained. |
+| Outstanding | Crash-atomic whole-world commitment, production deed/receipt provider, final governance uniqueness, G7 unsealed, production array descriptor, browser rendering and explicitly required fresh formal checks. |
+
+Frozen invariants: original CA episodic sources and Dex sources unchanged; failed admission leaves candidate generation uncommitted; unsupported assertions remain quarantined; facts, proofs, native replay and historical source are distinct evidence classes. No self-certified seal or weakened specification.
+
+## Source provenance and license
+
+The [original WorldDump](runtime/orchestrator/ticks/reference-world-dump.rs), [CA memory source lock](runtime/orchestrator/memory/source.sha256), [Dex source](array/dex/original/), [upstream entropy source lock](verify/entropy-controller/upstream.sha256), [plasma authority source lock](runtime/orchestrator/resonance/plasma/authority-source.sha256), [original Lean source lock](verify/orchestrator/original-sources.sha256), [archival inventory](archive/) and [V1 migration evidence](evidence/manifests/) record distinct implementation history. Original sources and their licenses are preserved; root [LICENSE](LICENSE) and [AGPL-3.0](LICENSE-AGPL-3.0.txt) remain unchanged. The detailed technical reference below preserves the original mathematical, compiler and runtime material.
+
+## Detailed technical reference
+
+
 Persistent symbolic kernel · exact polynomial calculus · PUEIR/Omega compiler · ATS / Liquid Haskell verification · native Lisp, Smalltalk and Poplog worlds
 
 Dense committed-choice parallel-logic runtime · symbolic quantum-circuit DSL · Liquid Haskell refinements · Quipper circuits · SYK/wormhole module
@@ -131,7 +487,7 @@ ahmads-plumbline/
 ├── compiler/           pueir/{frontend,kernel,closure,native,stages,common}
 │                       omega, scala
 ├── verify/             linear, contracts, refinement, omega, governance
-├── runtime/            cli, native, panic, poplog, vortex
+├── runtime/            cli, native, orchestrator, panic, poplog, vortex
 ├── array/dex/          original sources and validation
 ├── quantum/            circuits, qasm, utqc
 ├── research/           plumbline-005 (persistent authority)
@@ -150,7 +506,7 @@ ahmads-plumbline/
 └── LICENSE / LICENSE-AGPL-3.0.txt
 ```
 
-The audited current tree contains 767 tracked files. The merged authority lane was added after the earlier 671-path migration baseline; these counts describe different snapshots.
+The audited tree at `76709a8` contained 767 tracked files. The merged authority lane was added after the earlier 671-path migration baseline; these counts describe different snapshots.
 
 ```mermaid
 flowchart TD
@@ -183,7 +539,7 @@ flowchart TD
 
 Go closure and Go kernel/Omega remain independent executable implementations under `compiler/pueir/closure/go` and `compiler/pueir/kernel/go`. The original Turing source is preserved in the upstream archive.
 
-### Current V1 inventory
+### V1 inventory at `76709a8`
 
 | Namespace | Tracked files | Responsibility |
 |---|---:|---|
@@ -200,7 +556,7 @@ Go closure and Go kernel/Omega remain independent executable implementations und
 | `docs/` | 17 | Architecture, mathematical reference and diagrams |
 | `mk/`, `nix/`, `.github/` | 5 | Build definitions, optional shell and workflow |
 | Root files | 8 | Package, configuration, version, licenses and README |
-| **Total** | **767** | Current tracked tree at `76709a8` |
+| **Total** | **767** | Tracked tree at `76709a8` |
 
 These are path counts, not distinct implementations or proof counts. The retained authority lane is documented where it exists, rather than claiming that `verify/authority/` already exists.
 

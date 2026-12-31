@@ -1,0 +1,4 @@
+metric	samples	median_ms_per_operation	p95_ms_per_operation	ops_per_second_at_median	max_peak_rss_kib	aux
+cli_process_first_prompt	10	2718.728132	3033.921440	0.368	NA	warm_page_cache
+world_tick_digest_small_fixture	10	0.006347	0.008416	157563.799	NA	9_snapshot_bytes
+world_tick_digest_image_fixture	10	266.160573	332.018051	3.757	NA	32673494_snapshot_bytes
