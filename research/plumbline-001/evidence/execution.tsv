@@ -1,0 +1,15 @@
+field	value
+baseline_commit	1af27f826a13345517fe83e395ff43a319c7cc2d
+baseline_tree	17178974d0493057b3a76cd676f6b3d8dbd2f3a6
+SBCL	2.5.2.debian
+GHC	9.6.6
+native_QA5_checks	27/27
+native_proof_replay_checks	7/7
+native_symbol_interface_checks	7/7
+shared_records	201/201 byte-identical
+native_proof_replay	all 8 scenarios
+malformed_fixture	2/2 rejected
+native_SBCL_core_restore	PASS
+fresh_query_after_restore	PASS
+native_SBCL_tamper	refused before core load
+check_plumbline_001_exit	0

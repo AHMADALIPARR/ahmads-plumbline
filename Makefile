@@ -74,3 +74,9 @@ check-omega-native:
 check-omega-go:
 	cd pueir/kernel/go && GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off $(or $(OMEGA_GO),go) test -count=1 ./...
 	cd pueir/kernel/go && GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off $(or $(OMEGA_GO),go) vet ./...
+
+.PHONY: check-plumbline-001 check-plumbline-001-worlds
+check-plumbline-001:
+	sh research/plumbline-001/check.sh
+check-plumbline-001-worlds:
+	sh research/plumbline-001/world-restoration/check-worlds.sh all
