@@ -100,3 +100,7 @@ turn that failure into credit for the original assertions.
 ## SnapKitty LISP Machine frontend
 
 The [recovered CRT terminal](frontend/) preserves the original xterm/Tauri HTML as a reference and provides a local HTML/CSS/JavaScript entry point. Open `frontend/index.html`. Native `lisp_eval`, `lisp_stats`, and `lisp_checkpoint` handlers must be recovered and qualified before live operation. No new interpreter or fake checkpoint state is provided.
+
+## World ticks
+
+The [world tick contract](ticks/) binds complete supplied snapshot bytes to a deterministic lease-scoped checkpoint manifest using existing C99 SHA-256. Run `make check-world-ticks`. Native snapshot serialization, durable ATS/WORM publication and authenticated restoration remain separate integration obligations.

@@ -42,3 +42,7 @@ check-entropy-generations:
 check-deed-contract:
 	@test -n "$(DEED_OUT)" || { echo "set DEED_OUT to a new directory"; exit 1; }
 	sh runtime/orchestrator/resonance/deed/check.sh "$(DEED_OUT)"
+
+.PHONY: check-world-ticks
+check-world-ticks:
+	sh runtime/orchestrator/ticks/check.sh
