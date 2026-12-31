@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Plumbline connected native runtime</title>
+  <desc id="desc">The terminal routes bounded symbolic requests to Lisp and QA5 and reads the authenticated Vortex image. A separate fixture path issues ATS leases, executes the C99 generation against a Haskell reference, commits authority, signs the generation and verifies checkpoint readback. Dex parity is independent. Crash-atomic whole-world publication is not established.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#67d8ce"/></marker>
+    <style>
+      .bg{fill:#0b1420}.panel{fill:#14263a;stroke:#3c6178;stroke-width:1.5}.authority{fill:#182d32;stroke:#64d6c8;stroke-width:1.5}.pending{fill:#31261b;stroke:#e6b86a;stroke-width:1.5;stroke-dasharray:5 4}
+      .h{font:700 30px system-ui,sans-serif;fill:#f2f7fb}.sub{font:15px system-ui,sans-serif;fill:#9eb6ca}.label{font:700 20px system-ui,sans-serif;fill:#f2f7fb}.body{font:14px system-ui,sans-serif;fill:#afc9d9}.tiny{font:13px system-ui,sans-serif;fill:#77dacf}.warn{font:14px system-ui,sans-serif;fill:#f2c77e}.edge{fill:none;stroke:#67d8ce;stroke-width:2.2;marker-end:url(#arrow)}.dash{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="620" rx="18"/>
+  <text class="h" x="38" y="49">Native runtime architecture</text>
+  <text class="sub" x="38" y="76">Connected research runtime · PR #29 · independent verification and bounded authority</text>
+  <g transform="translate(38 110)">
+    <rect class="panel" width="260" height="100" rx="12"/>
+    <text class="label" x="18" y="29">CRT / native CLI</text><text class="body" x="18" y="54">Local host · bounded commands</text><text class="tiny" x="18" y="79">CLI + HTTP replay PASS</text>
+  </g>
+  <path class="edge" d="M298 160H326"/>
+  <g transform="translate(330 110)">
+    <rect class="panel" width="260" height="100" rx="12"/>
+    <text class="label" x="18" y="29">Lisp / QA5</text><text class="body" x="18" y="54">Symbolic control · exact queries</text><text class="tiny" x="18" y="79">Persistent episode memory</text>
+  </g>
+  <path class="edge dash" d="M590 160H616"/>
+  <g transform="translate(620 110)">
+    <rect class="panel" width="260" height="100" rx="12"/>
+    <text class="label" x="18" y="29">Vortex world</text><text class="body" x="18" y="54">Native Smalltalk image</text><text class="warn" x="18" y="79">Restored 58/59 · read-only status</text>
+  </g>
+  <g transform="translate(910 110)">
+    <rect class="panel" width="252" height="100" rx="12"/>
+    <text class="label" x="18" y="29">Haskell reference</text><text class="body" x="18" y="54">Exact expected cellular state</text><text class="tiny" x="18" y="79">Independent result comparison</text>
+  </g>
+  <path class="edge" d="M460 210V246H168V274"/>
+  <path class="edge dash" d="M750 210V246H460V274"/>
+  <path class="edge" d="M1036 210V245H750V274"/>
+  <g transform="translate(38 278)">
+    <rect class="authority" width="260" height="113" rx="12"/>
+    <text class="label" x="18" y="30">Deeds + ATS leases</text><text class="body" x="18" y="55">Scope · epoch · lifetime</text><text class="body" x="18" y="76">Existing persistent registry</text><text class="tiny" x="18" y="99">Seven negative controls rejected</text>
+  </g>
+  <path class="edge" d="M298 335H326"/>
+  <g transform="translate(330 278)">
+    <rect class="authority" width="260" height="113" rx="12"/>
+    <text class="label" x="18" y="30">C99 orchestrator</text><text class="body" x="18" y="55">32 logical workers · array arena</text><text class="body" x="18" y="76">Generation state + entropy gate</text><text class="tiny" x="18" y="99">84,443 native checks</text>
+  </g>
+  <path class="edge" d="M590 335H616"/>
+  <g transform="translate(620 278)">
+    <rect class="authority" width="260" height="113" rx="12"/>
+    <text class="label" x="18" y="30">Verify + consume</text><text class="body" x="18" y="55">Exact reference + cooling bound</text><text class="body" x="18" y="76">ATS journal commits lease</text><text class="tiny" x="18" y="99">Failure leaves generation uncommitted</text>
+  </g>
+  <path class="edge" d="M880 335H906"/>
+  <g transform="translate(910 278)">
+    <rect class="authority" width="252" height="113" rx="12"/>
+    <text class="label" x="18" y="30">Signed generation</text><text class="body" x="18" y="55">Receipt bound to scope</text><text class="body" x="18" y="76">C99 signature + hash chain</text><text class="tiny" x="18" y="99">290 signed replay generations</text>
+  </g>
+  <g transform="translate(38 455)">
+    <rect class="panel" width="260" height="108" rx="12"/>
+    <text class="label" x="18" y="30">Dex parity / CA</text><text class="body" x="18" y="55">Independent array backend</text><text class="tiny" x="18" y="82">2,048/2,048 local rule bits</text>
+  </g>
+  <path class="edge dash" d="M298 504H326"/>
+  <g transform="translate(330 455)">
+    <rect class="panel" width="550" height="108" rx="12"/>
+    <text class="label" x="18" y="30">Checkpoint bundle and native readback</text><text class="body" x="18" y="55">Lisp + Vortex images · registry journal + content objects</text><text class="tiny" x="18" y="82">35/35 archive identities · fresh Lisp / Vortex / ATS replay</text>
+  </g>
+  <path class="edge" d="M1036 391V426H605V451"/>
+  <path class="edge dash" d="M880 510H906"/>
+  <g transform="translate(910 455)">
+    <rect class="pending" width="252" height="108" rx="12"/>
+    <text class="label" x="18" y="30">Whole-world commit</text><text class="warn" x="18" y="56">Crash-atomic publication</text><text class="warn" x="18" y="82">OUTSTANDING · G7 UNSEALED</text>
+  </g>
+  <text class="sub" x="38" y="595">Solid: verified connected fixture path. Dashed: independent comparison, observational routing or outstanding integration.</text>
+</svg>

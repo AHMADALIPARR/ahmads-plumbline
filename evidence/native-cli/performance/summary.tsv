@@ -1,0 +1,13 @@
+metric	samples	median_ms_per_operation	p95_ms_per_operation	ops_per_second_at_median	max_peak_rss_kib	aux
+cli_qa5_http	20	99.446322	139.019002	10.056	NA	-
+cli_vortex_http	10	29.848884	41.125365	33.502	NA	-
+cli_symbolic_http	10	2148.635013	2719.556620	0.465	NA	-
+checkpoint_bundle	7	374.970551	453.076537	2.667	NA	68516417
+qa5_batch	7	9.391708	9.745124	106.477	72820	-
+cellular_process	7	0.075049	0.085103	13324.562	33792	-
+cellular_signed	7	0.068195	0.078109	14663.826	33792	6144/16777216
+ats_issue	20	43.178421	60.430099	23.160	3488	-
+ats_commit	20	54.401767	96.814288	18.382	3744	-
+vortex_fresh_process	10	17.124285	24.708525	58.397	6636	-
+tier4_ingest	1000	0.111783	1.130697	8945.944	NA	-
+tier4_recall_top10	200	0.105313	1.160436	9495.504	NA	-

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="575" viewBox="0 0 1200 575" role="img" aria-labelledby="title desc">
+  <title id="title">World tick lifecycle and remaining commit boundary</title>
+  <desc id="desc">Nine stages from authenticated component restore through Vortex load, lease issuance, C99 execution, Haskell verification, ATS journal consumption, signed generation, component snapshot and replay. Atomic publication of a complete persistent world tick remains outstanding.</desc>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#67d8ce"/></marker>
+    <style>
+    .bg{fill:#0b1420}.box{fill:#15283b;stroke:#42627a;stroke-width:1.5}.ok{fill:#172e32;stroke:#67d8ce;stroke-width:1.5}.h{font:700 30px system-ui,sans-serif;fill:#f2f7fb}.sub{font:15px system-ui,sans-serif;fill:#a3bbce}.n{font:700 18px monospace;fill:#67d8ce}.label{font:700 20px system-ui,sans-serif;fill:#f2f7fb}.body{font:15px system-ui,sans-serif;fill:#b9cddd}.edge{stroke:#67d8ce;stroke-width:2;fill:none;marker-end:url(#a)}.warn{font:700 15px system-ui,sans-serif;fill:#f2c77e}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="575" rx="18"/>
+  <text class="h" x="38" y="48">World tick lifecycle</text>
+  <text class="sub" x="38" y="76">Native qualification path and explicit atomicity boundary</text>
+  <g transform="translate(38 105)"><rect class="box" width="345" height="104" rx="12"/><text class="n" x="18" y="26">01</text><text class="label" x="56" y="31">Restore components</text><text class="body" x="18" y="59">Check image and manifest identities.</text><text class="body" x="18" y="82">Reject tampered input before execution.</text></g>
+  <path class="edge" d="M383 157H424"/>
+  <g transform="translate(428 105)"><rect class="box" width="345" height="104" rx="12"/><text class="n" x="18" y="26">02</text><text class="label" x="56" y="31">Load native Vortex</text><text class="body" x="18" y="59">Restore epoch and inference state.</text><text class="body" x="18" y="82">Check chain; preserve counterexample.</text></g>
+  <path class="edge" d="M773 157H814"/>
+  <g transform="translate(818 105)"><rect class="ok" width="344" height="104" rx="12"/><text class="n" x="18" y="26">03</text><text class="label" x="56" y="31">Issue ATS leases</text><text class="body" x="18" y="59">Bind worker, deed, scope and epoch.</text><text class="body" x="18" y="82">Current fixture provider is synthetic.</text></g>
+  <path class="edge" d="M990 209V234"/>
+  <g transform="translate(818 238)"><rect class="ok" width="344" height="104" rx="12"/><text class="n" x="18" y="26">04</text><text class="label" x="56" y="31">Execute generation</text><text class="body" x="18" y="59">C99 arena · immutable input snapshot.</text><text class="body" x="18" y="82">32 logical workers in full replay.</text></g>
+  <path class="edge" d="M818 290H777"/>
+  <g transform="translate(428 238)"><rect class="ok" width="345" height="104" rx="12"/><text class="n" x="18" y="26">05</text><text class="label" x="56" y="31">Verify reference</text><text class="body" x="18" y="59">Certified entropy + Haskell parity.</text><text class="body" x="18" y="82">Reject mismatches without publication.</text></g>
+  <path class="edge" d="M428 290H387"/>
+  <g transform="translate(38 238)"><rect class="ok" width="345" height="104" rx="12"/><text class="n" x="18" y="26">06</text><text class="label" x="56" y="31">Consume authority</text><text class="body" x="18" y="59">Append verified ATS journal receipts.</text><text class="body" x="18" y="82">Recheck expiry and current scope.</text></g>
+  <path class="edge" d="M210 342V367"/>
+  <g transform="translate(38 371)"><rect class="ok" width="345" height="104" rx="12"/><text class="n" x="18" y="26">07</text><text class="label" x="56" y="31">Sign generation</text><text class="body" x="18" y="59">Bind consumed receipt and lattice.</text><text class="body" x="18" y="82">Signed C99 generation record.</text></g>
+  <path class="edge" d="M383 423H424"/>
+  <g transform="translate(428 371)"><rect class="box" width="345" height="104" rx="12"/><text class="n" x="18" y="26">08</text><text class="label" x="56" y="31">Export checkpoint</text><text class="body" x="18" y="59">Hash native images and journal objects.</text><text class="body" x="18" y="82">Component bundle, not atomic tick.</text></g>
+  <path class="edge" d="M773 423H814"/>
+  <g transform="translate(818 371)"><rect class="box" width="344" height="104" rx="12"/><text class="n" x="18" y="26">09</text><text class="label" x="56" y="31">Replay / restore</text><text class="body" x="18" y="59">Fresh Lisp, Vortex and ATS readback.</text><text class="body" x="18" y="82">Verify bundle identities and evidence.</text></g>
+  <rect x="38" y="504" width="1124" height="43" rx="10" fill="#30271c" stroke="#e6b86a" stroke-dasharray="6 4"/>
+  <text class="warn" x="58" y="531">OUTSTANDING: crash-atomic whole-world commitment · durable C99 controller image · G7 UNSEALED</text>
+</svg>

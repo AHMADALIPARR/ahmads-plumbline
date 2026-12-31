@@ -1,5 +1,139 @@
 # Ahmad's Plumbline
 
+Deterministic symbolic and cellular runtime: native Lisp/QA5 deduction, persistent Vortex worlds, ATS lease authority, C99 generation execution, Haskell verification, exact calculus and Dex array computation.
+
+## Production status
+
+Native qualification at [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-plumbline/commit/adf7f578c2f977abf75b7b9c3a3c42d363a041f0). Bounded native runs, not a blanket release certification.
+
+| Subsystem | Status | Evidence |
+|---|---|---|
+| Lisp / QA5 | PASS | 23/23 joint native world queries; direct CLI exit 0 |
+| Vortex initial | PASS | 38/38 |
+| Vortex restoration | PARTIAL | 58/59; epoch 2, knowledge and evidence 2 → 3 |
+| C99 orchestrator | PASS | 84,443 native assertions; 15,380,937 population histograms |
+| Signed generations | PASS | 290 signed replay generations; 15,514 cells |
+| ATS / Plasma Gate | PASS | 1 connected fixture generation, 2/2 consumed leases; 7/7 negative controls |
+| Dex native rule parity | PASS | 2,048/2,048 exact rule bits; 12/12 native fixtures |
+| Episodic memory | PASS | 2,048 CA records; 9,797 exact trust-decay records; 53/53 native checks |
+| HTTP and CLI checkpoint replay | PASS | 9 components; 35/35 archive hashes; fresh Lisp/Vortex/ATS readback |
+| World Tick | PASS | 34/34 bounded checks |
+| Browser rendering | UNVERIFIED | Loopback HTTP passed; visual replay blocked |
+| Duplicate-member vote uniqueness | COUNTEREXAMPLE | Restored Vortex 58/59 |
+| Crash-atomic whole-world commit | OUTSTANDING | Component export is not transactional publication; G7 UNSEALED |
+
+[Native qualification ledger](evidence/native-cli/qualification.tsv) · [Entropy and generation evidence](evidence/entropy-controller/qualification.tsv) · [Lease evidence](evidence/plasma-gate/qualification.tsv) · [Episodic evidence](evidence/episodic-memory/qualification.tsv)
+
+## Runtime architecture
+
+![Runtime architecture](docs/svg/runtime-architecture.svg)
+
+## Repository layout
+
+```text
+kernel/                 symbolic evaluation, calculus, deduction, knowledge
+  logic/qa5/            native QA5
+  knowledge/episodic/   exact trust-weighted episodic memory
+  symbolic/             persistent symbolic evaluator
+  calculus/             exact polynomial calculus
+compiler/               PUEIR, Omega, independent Go and Scala paths
+verify/                 ATS linear contracts, Liquid refinements, governance
+runtime/
+  orchestrator/         C99 controller, entropy, leases, memory, world ticks
+    frontend/           native CLI and loopback HTTP bridge
+    resonance/          signed cellular generations and deed/lease gates
+    memory/             original CA episodic memory engines
+    ticks/              checkpoint and tick verification
+  vortex/               native agent state and image restoration
+  poplog/               world lifecycle and restoration
+  panic/                inhibition and operational recovery
+array/dex/              original Dex sources and differential replay
+quantum/                UTQC, circuits and QASM
+research/plumbline-005/ original persistent ATS authority lane
+tests/                  regression fixtures
+docs/                   specifications, SVGs and architecture
+evidence/               qualification records and source manifests
+archive/                source-locked originals and historical evidence
+mk/                     responsibility-specific build targets
+```
+
+## Native production benchmarks
+
+![Benchmark overview](docs/svg/production-benchmarks.svg)
+
+Qualification counts above are not throughput. The following timings are measured on the connected native implementation, pinned to one CPU on an Intel Xeon Platinum 8573C cloud VM (Linux x86-64, warm page cache). GCC 14.2.0, SBCL 2.5.2, GNU Smalltalk 3.2.5, Node 24.24.0; restored GHC 8.10.7 and ATS 0.4.2 artifacts. These are **not** Jetson or deployment measurements.
+
+| Native workload | Samples | Median | p95 | Measured rate |
+|---|---:|---:|---:|---:|
+| CLI/HTTP QA5 request | 20 | 99.45 ms | 139.02 ms | 10.06 requests/s |
+| CLI/HTTP Vortex status | 10 | 29.85 ms | 41.13 ms | 33.50 requests/s |
+| CLI/HTTP saved symbolic evaluation | 10 | 2,149 ms | 2,720 ms | 0.47 requests/s |
+| QA5 batch (120 queries, fresh process) | 7 | 9.392 ms/query | 9.745 ms/query | 106.48 queries/s |
+| C99 signed cellular phase + verification | 7 | 68.20 µs/cell | 78.11 µs/cell | 14,664 cells/s |
+| C99 cellular including process startup | 7 | 75.05 µs/cell | 85.10 µs/cell | 13,325 cells/s |
+| ATS lease issue | 20 | 43.18 ms | 60.43 ms | 23.16 leases/s |
+| ATS lease commit | 20 | 54.40 ms | 96.81 ms | 18.38 leases/s |
+| Tier 4 episode ingestion | 1,000 | 0.112 ms | 1.131 ms | 8,946 episodes/s |
+| Tier 4 ranked top-ten recall | 200 | 0.105 ms | 1.160 ms | 9,496 recalls/s |
+| Checkpoint component bundle export | 7 | 374.97 ms | 453.08 ms | 2.67 bundles/s |
+| Vortex fresh image process and chain check | 10 | 17.12 ms | 24.71 ms | 58.40 loads/s |
+
+Each cellular sample is 1,024 cells × six generations, 32 logical workers and exact signed output verification; ATS timings are separate. Vortex loads a fresh process from a warm file cache, not cold storage or a full 59-check continuation. Checkpoint export measures component copy/hash/readback and registry replay, not crash-atomic sealing.
+
+| Resource measurement | Observed |
+|---|---:|
+| Checkpoint component bytes | 68,516,417 (65.34 MiB) |
+| C99 cellular peak RSS | 33.00 MiB |
+| QA5 batch peak RSS | 71.11 MiB |
+| Vortex fresh image peak RSS | 6.48 MiB |
+| ATS issue / commit peak RSS | 3.41 / 3.66 MiB |
+| Cellular arena used / capacity | 6,144 / 16,777,216 bytes (0.0366%) |
+
+[Raw timed samples (1,318)](evidence/native-cli/performance/samples.tsv) · [Summary](evidence/native-cli/performance/summary.tsv) · [Machine fingerprint](evidence/native-cli/performance/platform.tsv) · [Measurement method and replay](evidence/native-cli/performance/README.md)
+
+## World tick lifecycle
+
+![World tick lifecycle](docs/svg/world-tick-lifecycle.svg)
+
+## Verified vs preserved
+
+| Verified native behavior | Preserved or outstanding contract |
+|---|---|
+| Direct CLI and loopback HTTP evaluation | Browser visual replay not verified |
+| QA5 queries and saved symbolic evaluation | No general LLM-based proof admission |
+| Scoped ATS issue, consume and journal readback | Crash-atomic multi-worker whole-world publication not established |
+| C99 signed generation and exact reference agreement | G7 authenticated whole-world seal remains unsealed |
+| Dex exact elementary rule parity | Bounded native fixture coverage, not full backend equivalence |
+| Native Vortex image load and epoch 2 continuation | Duplicate-member vote uniqueness counterexample |
+| Episodic image restoration and fresh query | Production receipt provider and whole-world integration remain separate |
+
+## Quick replay
+
+Use the existing pinned native toolchains and fresh output directories. The Makefile targets below are actual entry points.
+
+```sh
+make check-native-cli CLI_OUT=/tmp/plumbline-native-cli
+make check-orchestrator-resonance
+make check-episodic-memory
+make check-trust-episodic-memory EPISODIC_OUT=/tmp/plumbline-episodes
+make check-plasma-leases PLASMA_OUT=/tmp/plumbline-leases
+make check-world-ticks
+make check-entropy-generations ENTROPY_GENERATION_OUT=/tmp/plumbline-generations
+```
+
+The entropy generation gate requires the qualified native Dex compiler and its runtime assets. See [native replay evidence](evidence/native-cli/qualification.tsv) and [Dex qualification](#7-native-dex-qualification). The CLI gate covers native QA5 evaluation, Vortex chain inspection, a scoped fixture generation, lease consumption, loopback HTTP and component checkpoint readback.
+
+## Frozen invariants
+
+- Original CA episodic memory and Dex sources remain source-locked.
+- Specification and verifier remain independent of fitness.
+- Failed admissions remain uncommitted; the vote uniqueness counterexample is preserved.
+- Native artifacts and source identities are pinned in the evidence manifests.
+- Component restoration does not imply crash-atomic whole-world commitment or G7 sealing.
+
+## Detailed technical reference
+
+
 Persistent symbolic kernel · exact polynomial calculus · PUEIR/Omega compiler · ATS / Liquid Haskell verification · native Lisp, Smalltalk and Poplog worlds
 
 Dense committed-choice parallel-logic runtime · symbolic quantum-circuit DSL · Liquid Haskell refinements · Quipper circuits · SYK/wormhole module
@@ -131,7 +265,7 @@ ahmads-plumbline/
 ├── compiler/           pueir/{frontend,kernel,closure,native,stages,common}
 │                       omega, scala
 ├── verify/             linear, contracts, refinement, omega, governance
-├── runtime/            cli, native, panic, poplog, vortex
+├── runtime/            cli, native, orchestrator, panic, poplog, vortex
 ├── array/dex/          original sources and validation
 ├── quantum/            circuits, qasm, utqc
 ├── research/           plumbline-005 (persistent authority)
@@ -150,7 +284,7 @@ ahmads-plumbline/
 └── LICENSE / LICENSE-AGPL-3.0.txt
 ```
 
-The audited current tree contains 767 tracked files. The merged authority lane was added after the earlier 671-path migration baseline; these counts describe different snapshots.
+The audited tree at `76709a8` contained 767 tracked files. The merged authority lane was added after the earlier 671-path migration baseline; these counts describe different snapshots.
 
 ```mermaid
 flowchart TD
@@ -183,7 +317,7 @@ flowchart TD
 
 Go closure and Go kernel/Omega remain independent executable implementations under `compiler/pueir/closure/go` and `compiler/pueir/kernel/go`. The original Turing source is preserved in the upstream archive.
 
-### Current V1 inventory
+### V1 inventory at `76709a8`
 
 | Namespace | Tracked files | Responsibility |
 |---|---:|---|
@@ -200,7 +334,7 @@ Go closure and Go kernel/Omega remain independent executable implementations und
 | `docs/` | 17 | Architecture, mathematical reference and diagrams |
 | `mk/`, `nix/`, `.github/` | 5 | Build definitions, optional shell and workflow |
 | Root files | 8 | Package, configuration, version, licenses and README |
-| **Total** | **767** | Current tracked tree at `76709a8` |
+| **Total** | **767** | Tracked tree at `76709a8` |
 
 These are path counts, not distinct implementations or proof counts. The retained authority lane is documented where it exists, rather than claiming that `verify/authority/` already exists.
 
