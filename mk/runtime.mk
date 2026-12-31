@@ -55,3 +55,8 @@ check-plasma-leases:
 .PHONY: check-episodic-memory
 check-episodic-memory:
 	sh runtime/orchestrator/memory/check.sh
+
+.PHONY: check-trust-episodic-memory
+check-trust-episodic-memory:
+	@test -n "$(EPISODIC_OUT)" || { echo "set EPISODIC_OUT to a new directory"; exit 1; }
+	sh kernel/knowledge/episodic/check.sh "$(EPISODIC_OUT)"
