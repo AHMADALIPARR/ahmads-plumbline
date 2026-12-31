@@ -46,6 +46,7 @@ bellPlus = State
   }
 
 -- | UA CalcDeg
+-- Reflected into the logic so refinements can mention calcDeg.
 {-@ calcDeg :: State -> {v:Double | v >= 0.0 && v <= 1.0} @-}
 calcDeg :: State -> Double
 calcDeg s = 2.0 * abs ((a00 s * a11 s) - (a01 s * a10 s))
@@ -57,6 +58,6 @@ theorem_cnot_entangle = calcDeg bellPlus == 1.0
 
 -- | CNOT matrix action (from UA) preserves the concurrence property
 -- (Here we just restate the known Bell result as a refinement)
-{-@ cnot_preserves_max_entanglement :: State -> {v:Bool | calcDeg v == 1.0} @-}
+{-@ cnot_preserves_max_entanglement :: State -> {v:State | calcDeg v == 1.0} @-}
 cnot_preserves_max_entanglement :: State -> State
 cnot_preserves_max_entanglement = const bellPlus

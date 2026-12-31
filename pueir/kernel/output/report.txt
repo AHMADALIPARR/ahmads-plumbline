@@ -1,7 +1,7 @@
 PUEIR_KERNEL_COMPILED=yes (GHC 8.10.7, base only, -Wall)
 KERNEL_EXTERNAL_PACKAGE_DEPS=0 (base only; no aeson, no parser libraries, no QuickCheck, no Quipper)
-NATIVE_EXPRESSIONS_EVALUATED=50
-TYPE_CHECKS_PASSED=50
+NATIVE_EXPRESSIONS_EVALUATED=52
+TYPE_CHECKS_PASSED=52
 PARSER_ROUNDTRIPS_PASSED=3
 GO_SERIALIZATION_ROUNDTRIPS=1 (demonhole n=1; n=2 BLOCKED on T-dagger)
 DEX_NATIVE_EXECUTIONS=0 (Dex compiler not found)
@@ -21,6 +21,6 @@ INDEPENDENT_VERIFIER_EXIT=UNKNOWN (no independent verifier of the full kernel ru
 GO_CROSSCHECK_EXIT=0 (go/verify.go, original Turing.go UnmarshalBinary/Validate, output/go-verify.txt)
 EVIDENCE_PATHS=pueir-001/output/report.txt, pueir-001/output/demonhole-n1.bin, pueir-001/output/demonhole-n1.qasm, pueir-001/output/demonhole-n1.trace, pueir-001/output/demonhole-n1.manifest, pueir-001/output/demonhole-n2.trace, pueir-001/output/go-verify.txt
 ACCEPTANCE_STATUS=DEADLOCK (SEDP-001; kernel is a verified tool, not acceptance; no independent verifier run)
-REGRESSION_PASSED=50
+REGRESSION_PASSED=52
 REGRESSION_FAILED=0
 FAILURES=[]

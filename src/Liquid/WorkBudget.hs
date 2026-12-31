@@ -42,7 +42,7 @@ data WorkBudget = WorkBudget
   , alphaSq            :: Double
   } deriving (Show)
 
-{-@ coherentDemonWorkPerBit :: T:Double -> omega:Double -> hbar:Double -> WorkBudget @-}
+{-@ coherentDemonWorkPerBit :: t:Double -> omega:{v:Double | v /= 0} -> hbar:{v:Double | v /= 0} -> WorkBudget @-}
 coherentDemonWorkPerBit :: Double -> Double -> Double -> WorkBudget
 coherentDemonWorkPerBit t omega hbar =
   let landauer = kb * t * ln2
@@ -67,6 +67,10 @@ coherentDemonWorkPerBit t omega hbar =
        }
 
 -- | Refinement: net including prep is -2 * landauer
+-- The record selectors are reflected so the refinement can mention
+-- netInclPrep and landauerLimit.
+{-@ reflect landauerLimit @-}
+{-@ reflect netInclPrep @-}
 {-@ netIsNegativeTwo :: b:WorkBudget -> {v:Bool | v <=> (netInclPrep b == -2.0 * landauerLimit b)} @-}
 netIsNegativeTwo :: WorkBudget -> Bool
 netIsNegativeTwo b = netInclPrep b == -2.0 * landauerLimit b

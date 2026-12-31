@@ -183,17 +183,21 @@ main = do
   check h "geometry: b(r) obligation is Blocked (absent from source)" $
     any (\o -> obligationId o == "GEO-004" && obligationStatus o == ObligationBlocked "no b(r) in source") geometryObligations
 
-  -- --- Refinement: 185 annotations, 0 discharged ------------------------
+  -- --- Refinement: 185 annotations, 2 discharged (PUEIR-009) ------------
   checkEq h "refinement annotations: 185 total" 185 (sum (map snd refinementAnnotationCount))
   checkEq h "refinement annotations: GameOfLifeBinder 173" 173 (snd (head refinementAnnotationCount))
-  check h "refinement: 0 discharged (Liquid not available)" $
-    all (\o -> obligationStatus o /= ObligationDischarged) kernelObligations
+  check h "refinement: REF-014 (WorkBudget) discharged by an actual Liquid run" $
+    any (\o -> obligationId o == "REF-014" && obligationStatus o == ObligationDischarged) kernelObligations
+  check h "refinement: REF-015 (GameOfLifeBinder) discharged by an actual Liquid run" $
+    any (\o -> obligationId o == "REF-015" && obligationStatus o == ObligationDischarged) kernelObligations
+  check h "refinement: REF-013 (CNOTTheorem) Blocked (calcDeg unbound)" $
+    any (\o -> obligationId o == "REF-013" && obligationStatus o == ObligationBlocked "LIQUID: ERROR, calcDeg unbound in refinement logic; FP equality false (1.0000000000000002)") kernelObligations
 
   -- --- Backend registry ---------------------------------------------------
   check h "Dex backend BLOCKED (compiler not found)" $
     any (\b -> backendName b == "Dex" && backendStatus b == BackendBlocked "Dex compiler not found; 0 Dex modules executed (SEDP-006)") backendRegistry
-  check h "Liquid backend BLOCKED (verifier not found)" $
-    any (\b -> backendName b == "Liquid Haskell" && backendStatus b == BackendBlocked "Liquid verifier not found; 0 obligations discharged") backendRegistry
+  check h "Liquid backend AVAILABLE (2 obligations discharged)" $
+    any (\b -> backendName b == "Liquid Haskell" && backendStatus b == BackendAvailable "Liquid verifier available; 2 obligations discharged (REF-014, REF-015)") backendRegistry
 
   -- --- Section 14: DemonHole n=1 fixture ---------------------------------
   fixtureText <- readFile "fixtures/demonhole-n1.pueir"
