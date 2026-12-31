@@ -137,7 +137,7 @@ graph TD
 | `runtime/cli/` | Cabal executable | Built |
 | `compiler/`, `kernel/`, `array/`, `archive/upstream/haskell/` | Haskell, Curry, Dex, Lisp, UA | Historical: partial |
 | `runtime/native/` | C runtime | Built |
-| `verify/linear/` | ATS linear proofs | Not linked |
+| `verify/linear/` | ATS linear proofs | Native ATS verified; not linked into Cabal |
 | `quantum/qasm/` | OpenQASM circuits | Not compiled |
 | `compiler/scala/` | Header processor | Not built |
 | `docs/` | Architecture, theorems, SVGs | Documentation |
@@ -445,6 +445,19 @@ dataviewtype lin_stack (n: int) =
 
 `theorem_push_pop` restores length. `lin_drop` consumes remaining stacks. Not linked into Cabal.
 
+| Native verification | Observed |
+|---|---:|
+| Indexed ATS implementations | 3/3 typechecks |
+| Static negative controls | 6/6 rejected |
+| Malformed boundary wires | 14/14 rejected |
+| Composed acceptance predicates | 16/16 |
+| Persistent authority indexed transitions | 4 accepted proofs |
+| Persistent authority crash points | 3/3 |
+| Persistent authority negative controls | 17 rejected |
+| Capability accounting | 5 issued = 0 live + 3 committed + 2 cancelled |
+
+[Linear contracts](evidence/contracts/execution.tsv) · [Persistent authority](research/plumbline-005/authority/evidence/execution.tsv).
+
 ## 10. Quantum DSL
 
 **Source.** `compiler/pueir/frontend/QuantumDSL.hs`
@@ -557,16 +570,15 @@ Couplings are uniform on a scaled interval, not Gaussian. `timeEvolve` is a sing
 The binder's Life runs as a Haskell demo: `dexStepFlat` now applies
 the per-cell rules across the grid (it used to return its input
 unchanged) and `life-demo` prints a blinker and a glider. See
-the Addendum at the top. The Dex versions (`mooreStep`, `lifeStep`) are still identity
-placeholders and need a Dex toolchain.
+the Addendum at the top. The original Dex `mooreStep` and `lifeStep` are identity placeholders. Native Dex 25e2e389 was recovered and executed: Rule 30/90 and all six elementary CA definitions have translated finite native coverage; the identity-versus-Life discrepancy is explicitly rejected. See Sections 15 and 29.
 
 ## 17. LiquidHaskell Verification
 
-| Name | Source | Statement |
-|------|--------|-----------|
-| `theorem_cnot_entangle` | CNOTTheorem.hs | `calcDeg bellPlus == 1.0` |
-| `netIsNegativeTwo` | WorkBudget.hs | `netInclPrep == -2 * landauer` |
-| `nextState` | GameOfLifeBinder.hs | Birth / survival |
+| Name | Source | Statement | Native verifier result |
+|------|--------|-----------|------------------------|
+| `theorem_cnot_entangle` | CNOTTheorem.hs | `calcDeg bellPlus == 1.0` | Native False; module ERROR |
+| `netIsNegativeTwo` | WorkBudget.hs | `netInclPrep == -2 * landauer` | SAFE, 2 constraints in module |
+| `nextState` | GameOfLifeBinder.hs | Birth / survival | SAFE, 432 constraints in module |
 
 Work-budget expansion:
 
@@ -602,6 +614,16 @@ Game-of-Life binder is approximately 950 lines; core logic is in `nextState`, `c
 
 Boyer–Moore builds bad-character (256) and good-suffix tables. LinearTypes wrapper frees buffers exactly once if the continuation terminates.
 
+### Measured compiler lowering
+
+| Workload | Input | Output | CPU time |
+|---|---:|---:|---:|
+| PIRTM MatMul lowering (run 1) | 10,000 ops | 20,000 gates | 6.137 ms |
+| PIRTM MatMul lowering (run 2) | 10,000 ops | 20,000 gates | 5.243 ms |
+| PIRTM MatMul lowering (clean rebuild) | 10,000 ops | 20,000 gates | 5.026 ms |
+
+CPU time from System.CPUTime (GHC 8.10.7, -O2; forces the length of the emitted gate list); individual historical observations, not a stable throughput estimate or wall-clock measurement. [S6 benchmark evidence](evidence/historical/compiler/pueir/stages/S6-PIRTM-EVIDENCE-2026-12-30.md).
+
 ## 20. Build and Dependencies
 
 ```bash
@@ -619,15 +641,15 @@ CI: Haskell job (GHC 9.6.6, Cabal 3.10) and C compilation job. No artifacts.
 
 ## 21. Testing and Verification
 
-Historical verification snapshot; the current native and formal results are recorded in Sections 26–31.
+Historical verification snapshot with current native and formal results in the tested rows; detailed evidence in Sections 26–31.
 
 | Item | Source | Tool | Observed |
 |------|--------|------|----------|
 | C compilation | `runtime/native/*.c` | gcc | Local exit 0 (gcc 13.3.0); CI c-bits success on `b89cc4cd` |
-| Cabal build | `.cabal` | cabal | Offline build uses the GHC boot package database |
+| Cabal build | `.cabal` | cabal | Offline build uses the GHC boot package database; V1 old/new build and test exit 0 |
 | Game of Life demo | `runtime/cli/LifeDemo.hs` | cabal | Blinker period 2 True, glider shift True, exit 0 (see the Addendum) |
-| Liquid refinements | `verify/refinement/Liquid/*.hs` | liquid | Not run |
-| ATS linear types | `verify/linear/*.dats` | patscc | Not run |
+| Liquid refinements | `verify/refinement/Liquid/*.hs` | Liquid 0.8.10.7.1 | Original snapshot not run; PR #14 verified 192 signature records across required gates, 925 reported constraints (Section 30) |
+| ATS linear types | `verify/linear/*.dats` | ATS/Postiats 0.4.2 | Original snapshot not run; 3/3 indexed typechecks, 6/6 negative controls; relocated ATS gate passed |
 | QASM syntax | `quantum/qasm/*.qasm` | manual | Inspected |
 
 The `native-circuits` suite exercises Bell amplitudes, measurement instructions, register-battery coupling and rejection of invalid circuit inputs.
@@ -660,12 +682,10 @@ is not connected to the dense C runtime; no such connection is claimed.
 | Proof replay (7+7) | SBCL + Racket | 14 | 0 | 0 |
 | Symbol interface v1 (7+7) | SBCL + Racket | 14 | 0 | 0 |
 | Runtime parity (diff) | SBCL vs Racket | 1 | 0 | 0 |
-| Poplog | not installed | 0 | 0 | 2* |
+| Poplog (historical) | not installed | 0 | 0 | 2* |
+| Poplog lifecycle reconstruction | V16.0001 | 1 restore/replay equivalence, 4/4 lifecycle rejections, 2/2 tamper rejections | 0 | 0 |
 
-\* `make check-poplog` fails nonzero by design: no Poplog package
-for Ubuntu 24.04, Poplog V16 requires a pre-5.8 kernel ABI and
-`libncurses5`, neither available here (host kernel 6.8, x86_64).
-SBCL results are not Poplog results.
+\* Historical unavailable-runtime result (exit 2). Native Poplog V16.0001 was subsequently recovered and its lifecycle restoration gate passed on the original and relocated tree; SBCL results remain separate. [Native world reconstruction](evidence/contracts/world-reconstruction/execution.tsv).
 
 | Target | Command |
 |--------|---------|
@@ -675,7 +695,7 @@ SBCL results are not Poplog results.
 | `check-proof-replay` | corrected Socrates replay, both runtimes |
 | `check-symbol-interface` | symbol contract v1, both runtimes |
 | `check-runtime-parity` | normalised-output diff |
-| `check-poplog` | fails nonzero with the blocker above |
+| `check-poplog` | native Poplog restoration; fails closed when runtime unavailable |
 
 Corrected Socrates derivation (verified, both runtimes):
 `C1 {ANIMAL(SOCRATES)}`, `C2 {¬ANIMAL(X), MORTAL(X)}`,
@@ -1116,6 +1136,19 @@ Rejected commands                    14
 Authority admissions                  0
 ```
 
+### Native world checkpoint and replay measurements
+
+| Runtime / fixture | Checkpoint bytes | Journal or suffix bytes | Save wall time | Restore + replay wall time |
+|---|---:|---:|---:|---:|
+| SBCL 2.5.2; cut 9, replay 14 | 32,607,936 | 388 | 4.694 s | 5.314 s |
+| SBCL 2.5.2; cut 14, replay 9 | 32,607,936 | 237 | 7.030 s | 6.843 s |
+| SBCL 2.5.2; cut 21, replay 2 | 32,607,936 | 37 | 8.998 s | 3.313 s |
+| Poplog 16.0001; 13-event lifecycle | 209,216 | 293 | 103.353 ms | 44.030 ms |
+
+Full QA5 replay: 23 events, 592-byte journal, 6.900 s. Full Poplog replay: 13 events, 293-byte journal, 63.352 ms. Canonical state comparisons: QA5 3/3, Poplog 1/1, fresh QA5 queries 12/12. Timings include process startup and native execution; restore timings include integrity checks. These are distinct workloads, not a language speed comparison.
+
+[QA5 physical measurements](evidence/contracts/world-reconstruction/qa5-physical.tsv) · [Full QA5 replay](evidence/contracts/world-reconstruction/qa5-full.tsv) · [Poplog measurements](evidence/contracts/world-reconstruction/poplog-timing.tsv) · [Canonical equivalence](evidence/contracts/world-reconstruction/qa5-semantic.tsv).
+
 Run from repository root (each output directory must be new):
 
 ```sh
@@ -1164,6 +1197,8 @@ Production authority                NONE
 [Native execution and recovery evidence](evidence/dex/recovery/qualification.tsv) · [Coverage boundary](evidence/dex/recovery/coverage-boundary.tsv) · [Per-definition operation ledger](array/dex/validation/coverage/operations.tsv) · [Restoration commands](array/dex/validation/recovery/README.md).
 
 Historical `mooreStep` remains identity, not Game of Life; the explicit negative control is retained. The remaining 27 definitions have independent finite coverage, not native Dex execution credit.
+
+Compiler recovery measurement (not mathematical kernel speed): resumed Stack build linked Dex with 121/121 dependencies reused; total wall time 93.44 s, peak RSS 728,584 KiB, zero swap, executable 134,410,944 bytes. Subsequent Cabal copy exited 1 on missing static/index.js; the linked binary passed fresh native replay. [Native linker timing](evidence/dex/recovery/link-time.txt).
 
 ## 30. Semantic Verification
 
@@ -1272,3 +1307,16 @@ Value, provenance and execution authority remain distinct. ATS handles linear ow
 
 
 The V1 migration preserves the original file inventory and source locks; historical reports are not release authority. The merged persistent-authority implementation remains at `research/plumbline-005/`, outside the earlier V1 migration. The 59 canonical comparison records and the remaining verification gates are recorded in the migration evidence.
+
+| V1 baseline and relocated native execution | Observed |
+|---|---:|
+| Baseline paths mapped | 671/671 |
+| Source-lock entries checked | 313/313 |
+| Liquid annotation blocks byte-identical | 310/310 |
+| ATS source files byte-identical | 11/11 |
+| Canonical comparison records byte-identical | 59/59 |
+| Paired native gate rows with exit 0 on both trees | 27 |
+| Racket QA5 / proof / interface checks | 41/41 each |
+| Rust original tests / Haskell parity | 45/45; 187/187 |
+
+The original and relocated Go closure and Omega gate failures remain explicitly recorded. The upstream-root governance path regression remains in the migration record; passing the explicit nested original workspace is not a root-path repair. [Canonical comparisons](evidence/manifests/v1/canonical-comparison.tsv) · [Native gate results](evidence/manifests/v1/gate-results.tsv).
