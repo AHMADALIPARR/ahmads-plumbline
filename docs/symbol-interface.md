@@ -2,10 +2,10 @@
 
 Versioned S-expression interchange for Monarch interoperation.
 Monarch itself is NOT modified by this contract. Implementations:
-`src/Franz/symbol-interface.lisp` (SBCL) and
-`src/Franz/symbol-interface.rkt` (Racket). Fixtures:
-`fixtures/symbol-interface/`. Checks:
-`src/Franz/check-symbol-interface.lisp` / `.rkt`
+`kernel/logic/qa5/symbol-interface.lisp` (SBCL) and
+`kernel/logic/qa5/symbol-interface.rkt` (Racket). Fixtures:
+`tests/fixtures/symbol-interface/`. Checks:
+`kernel/logic/qa5/check-symbol-interface.lisp` / `.rkt`
 (`make check-symbol-interface`).
 
 ## 1. Transport and safety

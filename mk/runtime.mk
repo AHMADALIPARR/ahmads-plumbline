@@ -1,0 +1,22 @@
+.PHONY: build test check-worlds check-panic save restore benchmark check-plumbline-001 check-plumbline-001-worlds
+build:
+	cabal build all --offline
+test: build check-pueir check-omega-go check-panic check-knowledge check-inhibition check-fitness check-symbolic check-calculus
+	cabal test native-circuits --offline
+check-worlds:
+	sh kernel/knowledge/world-restoration/check-worlds.sh all
+check-panic:
+	sh runtime/panic/build.sh
+check-plumbline-001: check-knowledge
+check-plumbline-001-worlds: check-worlds
+
+# The native world gate writes authenticated checkpoints into a new output directory.
+# Its restore leg verifies the image and executes fresh queries.
+WORLD_OUT ?= build/world
+save:
+	@mkdir -p "$(dir $(WORLD_OUT))"
+	sh kernel/world/check.sh "$(WORLD_OUT)"
+restore:
+	sh kernel/knowledge/world-restoration/check-worlds.sh all
+benchmark:
+	sh verify/contracts/world-reconstruction/check-poplog.sh

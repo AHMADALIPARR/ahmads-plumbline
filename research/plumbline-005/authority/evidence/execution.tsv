@@ -1,0 +1,25 @@
+RECORD	VALUE
+BASELINE	898f21f19ac99680809f091b8e86d2917a8d966f
+ATS	ATS/Postiats version 0.4.2 with Copyright (c) 2011-2020 Hongwei Xi
+GHC	8.10.7
+CC	cc (Debian 14.2.0-19) 14.2.0
+POPLOG	16.0001
+POPLOG_ARCHIVE_SHA256	ab23794da8f355fc9650cd78652a5f5505c1c3cf57ef0fee947a4e4f9ed675a7
+NATIVE_GATE_EXIT	0
+CONSERVATION_PROOF	ATS accepted four indexed transition implementations
+FALSE_CONSERVATION	REJECT
+ISSUANCE_RACE	1 committed; 1 rejected
+COMMIT_RACE	1 committed; 1 rejected
+CRASH_POINTS	3/3
+NATIVE_POPLOG_RESTORE	PASS
+ISSUED	5
+LIVE	0
+COMMITTED	3
+CANCELLED	2
+REJECTED_CONTROLS	17
+LIVE_EVIDENCE_GATE	0; 6/6 decisions; 3/3 boundary controls
+FRESH_LIQUID_PROOFS	192 verified signature records; 925 reported constraints; 2/3 unchanged gates pass; see liquid-toolchain.tsv
+UNSAFE_CASTS_PRAXI	0
+SHA256:research/plumbline-005/authority/evidence/observed.tsv	b60e6b88f83add3eef2de2e0fa55504a8edcb3cba43aa6d9cc0a56e7c04020b5
+SHA256:research/plumbline-005/authority/evidence/false-conservation.txt	1d9aa51e06b3ec9514255fec7349e878855cee693edde47bfc41358ebe288b5e
+SHA256:research/plumbline-005/authority/evidence/ci.tsv	c89f9c5736d147864d96aded79c895f239c02f05a419a09215a947b2c055767c

@@ -1,0 +1,58 @@
+SBCL   ?= sbcl
+RACKET ?= racket
+
+.PHONY: check-lisp check-racket check-poplog check-qa5 \
+	check-proof-replay check-symbol-interface check-runtime-parity
+
+check-lisp:
+	@command -v $(SBCL) >/dev/null 2>&1 || { \
+		echo "BLOCKED: sbcl not installed (no SBCL runtime on this host)."; \
+		echo "Install SBCL and re-run: make check-lisp"; exit 1; }
+	$(SBCL) --script kernel/logic/qa5/check-qa5.lisp
+
+check-racket:
+	@command -v $(RACKET) >/dev/null 2>&1 || { \
+		echo "BLOCKED: racket not installed (no Racket runtime on this host)."; \
+		echo "Install Racket and re-run: make check-racket"; exit 1; }
+	$(RACKET) kernel/logic/qa5/check-qa5.rkt
+
+check-poplog:
+	sh kernel/knowledge/world-restoration/check-worlds.sh poplog
+
+check-qa5: check-lisp check-racket
+
+check-proof-replay:
+	@command -v $(SBCL) >/dev/null 2>&1 || { \
+		echo "BLOCKED: sbcl not installed (proof replay needs SBCL)."; exit 1; }
+	@command -v $(RACKET) >/dev/null 2>&1 || { \
+		echo "BLOCKED: racket not installed (proof replay needs Racket)."; exit 1; }
+	$(SBCL) --script kernel/logic/qa5/check-proof-replay.lisp
+	$(RACKET) kernel/logic/qa5/check-proof-replay.rkt
+
+check-symbol-interface:
+	@command -v $(SBCL) >/dev/null 2>&1 || { \
+		echo "BLOCKED: sbcl not installed (symbol interface needs SBCL)."; exit 1; }
+	@command -v $(RACKET) >/dev/null 2>&1 || { \
+		echo "BLOCKED: racket not installed (symbol interface needs Racket)."; exit 1; }
+	$(SBCL) --script kernel/logic/qa5/check-symbol-interface.lisp
+	$(RACKET) kernel/logic/qa5/check-symbol-interface.rkt
+
+check-runtime-parity: check-qa5
+	@test -f build/qa5-normalised-lisp.txt || { \
+		echo "BLOCKED: build/qa5-normalised-lisp.txt missing (run make check-lisp)."; exit 1; }
+	@test -f build/qa5-normalised-racket.txt || { \
+		echo "BLOCKED: build/qa5-normalised-racket.txt missing (run make check-racket)."; exit 1; }
+	diff -u build/qa5-normalised-lisp.txt build/qa5-normalised-racket.txt \
+		&& echo "PARITY OK: Lisp and Racket normalised outputs are identical."
+
+.PHONY: check-knowledge check-inhibition check-fitness check-symbolic check-calculus
+check-knowledge:
+	sh kernel/knowledge/check.sh
+check-inhibition:
+	sh kernel/inhibition/check.sh
+check-fitness:
+	sh kernel/fitness/check.sh
+check-symbolic:
+	@d=$$(mktemp -d); rmdir "$$d"; sh kernel/symbolic/check.sh "$$d"
+check-calculus:
+	@d=$$(mktemp -d); rmdir "$$d"; sh kernel/calculus/check.sh "$$d"
