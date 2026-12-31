@@ -1,0 +1,27 @@
+; PUEIR-003 DemonHole fixture, n=2.
+; Parameters are exact rationals: g=1, beta=1/2, epsilon=1/1000.
+; theta-base = g*beta = 1/2, theta-cross = g/n = 1/2 (n=2).
+; The PUEIR-001 Phase 14 fixture used g=1/2, beta=1, giving
+; theta-base 1/2 and theta-cross 1/4; the angles differ by the
+; fixture parameters, not by the implementation.
+; Source: src/AhmadsPlumbline/DemonHole.hs
+(demonhole
+  (register boundary 2)
+  (register shadow-horizon 2)
+  (parameters
+    (coupling 1)
+    (beta 1/2)
+    (epsilon 1/1000))
+  (geometry
+    (model morris-thorne)
+    (throat-radius r0))
+  (evolution
+    (scramble boundary)
+    (recursive-partition)
+    (cross-couple)
+    (unscramble boundary))
+  (emit
+    circuit
+    manifest
+    trace
+    refinement-obligations))

@@ -1,0 +1,24 @@
+; PUEIR-001 DemonHole fixture, n=1.
+; Parameters are exact rationals: g=1, beta=2, epsilon=1/1000.
+; theta-base = g*beta = 2, theta-cross = g/n = 1.
+; Source: src/AhmadsPlumbline/DemonHole.hs
+(demonhole
+  (register boundary 1)
+  (register shadow-horizon 1)
+  (parameters
+    (coupling 1)
+    (beta 2)
+    (epsilon 1/1000))
+  (geometry
+    (model morris-thorne)
+    (throat-radius r0))
+  (evolution
+    (scramble boundary)
+    (recursive-partition)
+    (cross-couple)
+    (unscramble boundary))
+  (emit
+    circuit
+    manifest
+    trace
+    refinement-obligations))

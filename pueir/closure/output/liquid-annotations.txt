@@ -1,0 +1,185 @@
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:17 LiquidOption LIQUID "--reflection" @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:18 LiquidOption LIQUID "--ple" @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:26 RefinementType type Cell = {v:Int | v == 0 || v == 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:30 RefinementType type GridSize = {v:Int | v > 0 && v <= 1024} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:33 RefinementType type NeighbourCount = {v:Int | 0 <= v && v <= 8} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:36 Predicate predicate IsBirth N = N == 3 @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:39 Predicate predicate IsSurvival N = N == 2 || N == 3 @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:42 FunctionSpec nextState :: Cell -> NeighbourCount -> Cell @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:50 FunctionSpec countNeighbours :: Cell -> Cell -> Cell -> Cell
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:58 FunctionSpec stepCell :: Cell -> Cell -> Cell -> Cell
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:70 FunctionSpec dexStepFlat :: {n:Int | n > 0} -> [Cell] -> [Cell] @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:84 RefinementType type Generation = {v:Int | v >= 0} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:89 FunctionSpec runGenerations :: Generation -> [Cell] -> [Cell] @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:99 Predicate predicate IsStillLife C N = nextState C N == C @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:102 Predicate predicate IsPeriod2 C1 C2 = nextState C1 3 == C2 && nextState C2 3 == C1 @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:106 FunctionSpec offset1 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:111 FunctionSpec popBound1 :: {v:Int | 0 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:117 FunctionSpec offset2 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:122 FunctionSpec popBound2 :: {v:Int | 0 <= v && v <= 2} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:128 FunctionSpec offset3 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:133 FunctionSpec popBound3 :: {v:Int | 0 <= v && v <= 3} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:139 FunctionSpec offset4 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:144 FunctionSpec popBound4 :: {v:Int | 0 <= v && v <= 4} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:150 FunctionSpec offset5 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:155 FunctionSpec popBound5 :: {v:Int | 0 <= v && v <= 5} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:161 FunctionSpec offset6 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:166 FunctionSpec popBound6 :: {v:Int | 0 <= v && v <= 6} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:172 FunctionSpec offset7 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:177 FunctionSpec popBound7 :: {v:Int | 0 <= v && v <= 7} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:183 FunctionSpec offset8 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:188 FunctionSpec popBound8 :: {v:Int | 0 <= v && v <= 8} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:194 FunctionSpec offset9 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:199 FunctionSpec popBound9 :: {v:Int | 0 <= v && v <= 9} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:205 FunctionSpec offset10 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:210 FunctionSpec popBound10 :: {v:Int | 0 <= v && v <= 10} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:216 FunctionSpec offset11 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:221 FunctionSpec popBound11 :: {v:Int | 0 <= v && v <= 11} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:227 FunctionSpec offset12 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:232 FunctionSpec popBound12 :: {v:Int | 0 <= v && v <= 12} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:238 FunctionSpec offset13 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:243 FunctionSpec popBound13 :: {v:Int | 0 <= v && v <= 13} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:249 FunctionSpec offset14 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:254 FunctionSpec popBound14 :: {v:Int | 0 <= v && v <= 14} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:260 FunctionSpec offset15 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:265 FunctionSpec popBound15 :: {v:Int | 0 <= v && v <= 15} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:271 FunctionSpec offset16 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:276 FunctionSpec popBound16 :: {v:Int | 0 <= v && v <= 16} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:282 FunctionSpec offset17 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:287 FunctionSpec popBound17 :: {v:Int | 0 <= v && v <= 17} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:293 FunctionSpec offset18 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:298 FunctionSpec popBound18 :: {v:Int | 0 <= v && v <= 18} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:304 FunctionSpec offset19 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:309 FunctionSpec popBound19 :: {v:Int | 0 <= v && v <= 19} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:315 FunctionSpec offset20 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:320 FunctionSpec popBound20 :: {v:Int | 0 <= v && v <= 20} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:326 FunctionSpec offset21 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:331 FunctionSpec popBound21 :: {v:Int | 0 <= v && v <= 21} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:337 FunctionSpec offset22 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:342 FunctionSpec popBound22 :: {v:Int | 0 <= v && v <= 22} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:348 FunctionSpec offset23 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:353 FunctionSpec popBound23 :: {v:Int | 0 <= v && v <= 23} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:359 FunctionSpec offset24 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:364 FunctionSpec popBound24 :: {v:Int | 0 <= v && v <= 24} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:370 FunctionSpec offset25 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:375 FunctionSpec popBound25 :: {v:Int | 0 <= v && v <= 25} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:381 FunctionSpec offset26 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:386 FunctionSpec popBound26 :: {v:Int | 0 <= v && v <= 26} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:392 FunctionSpec offset27 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:397 FunctionSpec popBound27 :: {v:Int | 0 <= v && v <= 27} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:403 FunctionSpec offset28 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:408 FunctionSpec popBound28 :: {v:Int | 0 <= v && v <= 28} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:414 FunctionSpec offset29 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:419 FunctionSpec popBound29 :: {v:Int | 0 <= v && v <= 29} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:425 FunctionSpec offset30 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:430 FunctionSpec popBound30 :: {v:Int | 0 <= v && v <= 30} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:436 FunctionSpec offset31 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:441 FunctionSpec popBound31 :: {v:Int | 0 <= v && v <= 31} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:447 FunctionSpec offset32 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:452 FunctionSpec popBound32 :: {v:Int | 0 <= v && v <= 32} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:458 FunctionSpec offset33 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:463 FunctionSpec popBound33 :: {v:Int | 0 <= v && v <= 33} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:469 FunctionSpec offset34 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:474 FunctionSpec popBound34 :: {v:Int | 0 <= v && v <= 34} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:480 FunctionSpec offset35 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:485 FunctionSpec popBound35 :: {v:Int | 0 <= v && v <= 35} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:491 FunctionSpec offset36 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:496 FunctionSpec popBound36 :: {v:Int | 0 <= v && v <= 36} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:502 FunctionSpec offset37 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:507 FunctionSpec popBound37 :: {v:Int | 0 <= v && v <= 37} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:513 FunctionSpec offset38 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:518 FunctionSpec popBound38 :: {v:Int | 0 <= v && v <= 38} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:524 FunctionSpec offset39 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:529 FunctionSpec popBound39 :: {v:Int | 0 <= v && v <= 39} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:535 FunctionSpec offset40 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:540 FunctionSpec popBound40 :: {v:Int | 0 <= v && v <= 40} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:546 FunctionSpec offset41 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:551 FunctionSpec popBound41 :: {v:Int | 0 <= v && v <= 41} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:557 FunctionSpec offset42 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:562 FunctionSpec popBound42 :: {v:Int | 0 <= v && v <= 42} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:568 FunctionSpec offset43 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:573 FunctionSpec popBound43 :: {v:Int | 0 <= v && v <= 43} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:579 FunctionSpec offset44 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:584 FunctionSpec popBound44 :: {v:Int | 0 <= v && v <= 44} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:590 FunctionSpec offset45 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:595 FunctionSpec popBound45 :: {v:Int | 0 <= v && v <= 45} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:601 FunctionSpec offset46 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:606 FunctionSpec popBound46 :: {v:Int | 0 <= v && v <= 46} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:612 FunctionSpec offset47 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:617 FunctionSpec popBound47 :: {v:Int | 0 <= v && v <= 47} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:623 FunctionSpec offset48 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:628 FunctionSpec popBound48 :: {v:Int | 0 <= v && v <= 48} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:634 FunctionSpec offset49 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:639 FunctionSpec popBound49 :: {v:Int | 0 <= v && v <= 49} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:645 FunctionSpec offset50 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:650 FunctionSpec popBound50 :: {v:Int | 0 <= v && v <= 50} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:656 FunctionSpec offset51 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:661 FunctionSpec popBound51 :: {v:Int | 0 <= v && v <= 51} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:667 FunctionSpec offset52 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:672 FunctionSpec popBound52 :: {v:Int | 0 <= v && v <= 52} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:678 FunctionSpec offset53 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:683 FunctionSpec popBound53 :: {v:Int | 0 <= v && v <= 53} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:689 FunctionSpec offset54 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:694 FunctionSpec popBound54 :: {v:Int | 0 <= v && v <= 54} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:700 FunctionSpec offset55 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:705 FunctionSpec popBound55 :: {v:Int | 0 <= v && v <= 55} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:711 FunctionSpec offset56 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:716 FunctionSpec popBound56 :: {v:Int | 0 <= v && v <= 56} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:722 FunctionSpec offset57 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:727 FunctionSpec popBound57 :: {v:Int | 0 <= v && v <= 57} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:733 FunctionSpec offset58 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:738 FunctionSpec popBound58 :: {v:Int | 0 <= v && v <= 58} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:744 FunctionSpec offset59 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:749 FunctionSpec popBound59 :: {v:Int | 0 <= v && v <= 59} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:755 FunctionSpec offset60 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:760 FunctionSpec popBound60 :: {v:Int | 0 <= v && v <= 60} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:766 FunctionSpec offset61 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:771 FunctionSpec popBound61 :: {v:Int | 0 <= v && v <= 61} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:777 FunctionSpec offset62 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:782 FunctionSpec popBound62 :: {v:Int | 0 <= v && v <= 62} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:788 FunctionSpec offset63 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:793 FunctionSpec popBound63 :: {v:Int | 0 <= v && v <= 63} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:799 FunctionSpec offset64 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:804 FunctionSpec popBound64 :: {v:Int | 0 <= v && v <= 64} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:810 FunctionSpec offset65 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:815 FunctionSpec popBound65 :: {v:Int | 0 <= v && v <= 65} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:821 FunctionSpec offset66 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:826 FunctionSpec popBound66 :: {v:Int | 0 <= v && v <= 66} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:832 FunctionSpec offset67 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:837 FunctionSpec popBound67 :: {v:Int | 0 <= v && v <= 67} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:843 FunctionSpec offset68 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:848 FunctionSpec popBound68 :: {v:Int | 0 <= v && v <= 68} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:854 FunctionSpec offset69 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:859 FunctionSpec popBound69 :: {v:Int | 0 <= v && v <= 69} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:865 FunctionSpec offset70 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:870 FunctionSpec popBound70 :: {v:Int | 0 <= v && v <= 70} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:876 FunctionSpec offset71 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:881 FunctionSpec popBound71 :: {v:Int | 0 <= v && v <= 71} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:887 FunctionSpec offset72 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:892 FunctionSpec popBound72 :: {v:Int | 0 <= v && v <= 72} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:898 FunctionSpec offset73 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:903 FunctionSpec popBound73 :: {v:Int | 0 <= v && v <= 73} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:909 FunctionSpec offset74 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:914 FunctionSpec popBound74 :: {v:Int | 0 <= v && v <= 74} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:920 FunctionSpec offset75 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:925 FunctionSpec popBound75 :: {v:Int | 0 <= v && v <= 75} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:931 FunctionSpec offset76 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:936 FunctionSpec popBound76 :: {v:Int | 0 <= v && v <= 76} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:942 FunctionSpec offset77 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:947 FunctionSpec popBound77 :: {v:Int | 0 <= v && v <= 77} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:953 FunctionSpec offset78 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:958 FunctionSpec popBound78 :: {v:Int | 0 <= v && v <= 78} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:964 FunctionSpec offset79 :: {v:Int | -1 <= v && v <= 1} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/GameOfLifeBinder.hs:969 FunctionSpec popBound79 :: {v:Int | 0 <= v && v <= 79} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:17 LiquidOption LIQUID "--reflection" @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:18 LiquidOption LIQUID "--ple" @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:30 RefinementType type Amp = {v:Double | v >= -1.0 && v <= 1.0} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:39 FunctionSpec bellPlus :: State @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:49 FunctionSpec calcDeg :: State -> {v:Double | v >= 0.0 && v <= 1.0} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:54 FunctionSpec theorem_cnot_entangle :: {v:Bool | v == True} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/CNOTTheorem.hs:60 FunctionSpec cnot_preserves_max_entanglement :: State -> {v:Bool | calcDeg v == 1.0} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/WorkBudget.hs:17 LiquidOption LIQUID "--reflection" @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/WorkBudget.hs:18 LiquidOption LIQUID "--ple" @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/WorkBudget.hs:31 RefinementType type Joules = {v:Double | v >= 0.0} @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/WorkBudget.hs:45 FunctionSpec coherentDemonWorkPerBit :: T:Double -> omega:Double -> hbar:Double -> WorkBudget @-}
+/home/hatch/workspace/ahmads-plumbline/src/Liquid/WorkBudget.hs:70 FunctionSpec netIsNegativeTwo :: b:WorkBudget -> {v:Bool | v <=> (netInclPrep b == -2.0 * landauerLimit b)} @-}

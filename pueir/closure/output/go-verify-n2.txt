@@ -1,0 +1,3 @@
+circuit id=1 gates=38 wires=4 depth=17 qubits=4 classical=0
+circuit hash sha256=22e0fa14668190b85df80681cc62dcdf8fa39676eba6dc3504f78d5f0adf01be crc32=1610018763 fnv64=2573506376685821343
+GO_VERIFY2_PASS

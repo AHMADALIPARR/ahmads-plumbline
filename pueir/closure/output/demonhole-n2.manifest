@@ -1,0 +1,6 @@
+circuit-id 1
+logical-gates 26
+lowered-gates 38
+logical-depth 11
+lowered-depth 17
+representation pueir-003-v2

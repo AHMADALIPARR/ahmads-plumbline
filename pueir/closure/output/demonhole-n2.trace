@@ -1,0 +1,7 @@
+recurse n=2: scramble both registers
+recurse left n=1
+recurse right n=1
+cross-couple theta-cross=1 % 2
+unscramble both registers (reverse_geometry; T -> T-dagger)
+base n=1: gjw theta-base=1 % 2; swap
+base n=1: gjw theta-base=1 % 2; swap

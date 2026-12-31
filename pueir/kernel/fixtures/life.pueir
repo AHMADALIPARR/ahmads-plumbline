@@ -1,0 +1,10 @@
+; Game of Life fixture: 3x3 blinker, 2 steps (period 2).
+; Binder source: src/Liquid/GameOfLifeBinder.hs nextState/stepCell.
+; Haskell reference evaluation; Dex mooreStep is an identity
+; placeholder in source and is not executed.
+(game-of-life
+  (grid 3
+    (0 0 0)
+    (1 1 1)
+    (0 0 0))
+  (steps 2))

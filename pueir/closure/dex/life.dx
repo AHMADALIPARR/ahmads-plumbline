@@ -1,0 +1,2 @@
+def mooreStep(grid: (Fin 9)=>Bool) -> (Fin 9)=>Bool = grid
+mooreStep (for i. ordinal i == 1 || ordinal i == 4 || ordinal i == 7)

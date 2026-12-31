@@ -1,0 +1,3 @@
+def kron(a: (Fin 2)=>(Fin 2)=>Float, b: (Fin 2)=>(Fin 2)=>Float) -> (Fin 2)=>(Fin 2)=>(Fin 2)=>(Fin 2)=>Float =
+  for i1 i2 j1 j2. a[i1, j1] .* b[i2, j2]
+kron (for i j. if ordinal i == 0 then (if ordinal j == 0 then 1.0 else 2.0) else (if ordinal j == 0 then 3.0 else 4.0)) (for i j. if ordinal i == 0 then (if ordinal j == 0 then 5.0 else 6.0) else (if ordinal j == 0 then 7.0 else 8.0))
