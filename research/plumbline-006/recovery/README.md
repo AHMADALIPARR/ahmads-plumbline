@@ -52,3 +52,18 @@ sh research/plumbline-006/recovery/restore-index-prior39.sh RETENTION_DIR DEX_RO
 
 Regenerate the package registry cache and check it before use. Full native
 Dex qualification remains uncredited until the executable runs the gate.
+
+The second bounded build reached 121/121 Stack dependencies, 61/61 Dex
+library modules, and Main. Exit 124 interrupted final linking. The zero-byte
+file is INCOMPLETE_OUTPUT, not an executable. No previous peak RSS
+measurement exists and no out-of-memory event has been established.
+The full quiescent build state (3,769 files, package registry check exit 0)
+is retained outside the VM; restore parts and manifests from the Library
+before resuming. See `link-stage.tsv` and `dependency-inventory.tsv`.
+
+```sh
+# In a verified retention directory, extract plumbline-006-stack-quiescent-meta-124.tar.
+# Restore into the original absolute build root after the pinned tools and source.
+sh research/plumbline-006/recovery/restore-quiescent.sh RETENTION_DIR \
+  eb239f53f60055a565ff2ceeda44f533b3401e4fe68f0bf36add809a76c7b992 DEX_ROOT
+```

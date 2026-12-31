@@ -1,0 +1,149 @@
+NAME	VERSION	CLASSIFICATION	PROVIDER	ARTIFACT_ID
+Cabal	3.2.1.0	PRESENT_VERIFIED	GHC-8.10.7	Cabal-3.2.1.0
+HUnit	1.6.2.0	PRESENT_VERIFIED	Stack snapshot	HUnit-1.6.2.0-pZ2DzHy81437nxk32y5Fo.conf
+QuickCheck	2.14.2	PRESENT_VERIFIED	Stack snapshot	QuickCheck-2.14.2-9znbJPXXIAU5zq9aq8lWOx.conf
+StateVar	1.2.2	PRESENT_VERIFIED	Stack snapshot	StateVar-1.2.2-E5VfLD39xuSBKKtL6sMcfd.conf
+aeson	1.5.6.0	PRESENT_VERIFIED	Stack snapshot	aeson-1.5.6.0-DkwLMaMFAoKEbTeMR8x6ex.conf
+ansi-terminal	0.11.1	PRESENT_VERIFIED	Stack snapshot	ansi-terminal-0.11.1-7Ay3GOLqEx054eLPVC3r8i.conf
+ansi-wl-pprint	0.6.9	PRESENT_VERIFIED	Stack snapshot	ansi-wl-pprint-0.6.9-84j7xkMFlNYBG1zxksVI1T.conf
+appar	0.1.8	PRESENT_VERIFIED	Stack snapshot	appar-0.1.8-72W6N9gXvhIB0sBNca9XOC.conf
+array	0.5.4.0	PRESENT_VERIFIED	GHC-8.10.7	array-0.5.4.0
+asn1-encoding	0.9.6	PRESENT_VERIFIED	Stack snapshot	asn1-encoding-0.9.6-97resDz9R0W6fEenzlgJDv.conf
+asn1-parse	0.9.5	PRESENT_VERIFIED	Stack snapshot	asn1-parse-0.9.5-GZVMYafxVYG1NJ47ETwYiY.conf
+asn1-types	0.3.4	PRESENT_VERIFIED	Stack snapshot	asn1-types-0.3.4-20hYLrhQiOjG8vvHVfc6bb.conf
+assoc	1.0.2	PRESENT_VERIFIED	Stack snapshot	assoc-1.0.2-FO3kYyJ6cRwHTKF3ByR1X2.conf
+async	2.2.4	PRESENT_VERIFIED	Stack snapshot	async-2.2.4-B4xxtVOPdOz6OKTj0mT3eQ.conf
+attoparsec	0.13.2.5	PRESENT_VERIFIED	Stack snapshot	attoparsec-0.13.2.5-8izDPW0DwnMA1uBRNCYnOn.conf
+auto-update	0.1.6	PRESENT_VERIFIED	Stack snapshot	auto-update-0.1.6-2g1r3hKPpMALEmPisJGOCh.conf
+base	4.14.3.0	PRESENT_VERIFIED	GHC-8.10.7	base-4.14.3.0
+base-compat	0.11.2	PRESENT_VERIFIED	Stack snapshot	base-compat-0.11.2-64avUlpGAIHCFD33W605el.conf
+base-compat-batteries	0.11.2	PRESENT_VERIFIED	Stack snapshot	base-compat-batteries-0.11.2-HPR8QMODFI5Gebhw95qXlx.conf
+base-orphans	0.8.6	PRESENT_VERIFIED	Stack snapshot	base-orphans-0.8.6-8jdORGUoOgxDxHbvgXV8Fx.conf
+base64-bytestring	1.1.0.0	PRESENT_VERIFIED	Stack snapshot	base64-bytestring-1.1.0.0-HDz0kgl0nD2AMCL7uo2RNp.conf
+basement	0.0.12	PRESENT_VERIFIED	Stack snapshot	basement-0.0.12-CTZ777ail2hHOrDOpE5nxE.conf
+bifunctors	5.5.11	PRESENT_VERIFIED	Stack snapshot	bifunctors-5.5.11-6ByCeOvxMtnKvFRagZEFvr.conf
+binary	0.8.8.0	PRESENT_VERIFIED	GHC-8.10.7	binary-0.8.8.0
+blaze-builder	0.4.2.2	PRESENT_VERIFIED	Stack snapshot	blaze-builder-0.4.2.2-9YgzN2pqYG4eorbcqWPzo.conf
+blaze-html	0.9.1.2	PRESENT_VERIFIED	Stack snapshot	blaze-html-0.9.1.2-DSu6cYCOj6a1GInTQYGYKR.conf
+blaze-markup	0.8.2.8	PRESENT_VERIFIED	Stack snapshot	blaze-markup-0.8.2.8-1XfQBWgbs6b1ZUMC642PoS.conf
+bsb-http-chunked	0.0.0.4	PRESENT_VERIFIED	Stack snapshot	bsb-http-chunked-0.0.0.4-DO9pgRVQotG85nmYSufpO5.conf
+byteable	0.1.1	PRESENT_VERIFIED	Stack snapshot	byteable-0.1.1-9wXy4BSvfFTBOLEIrkxw17.conf
+byteorder	1.0.4	PRESENT_VERIFIED	Stack snapshot	byteorder-1.0.4-KBzJQZ64OHx2ZXVS18pBq5.conf
+bytestring	0.10.12.0	PRESENT_VERIFIED	GHC-8.10.7	bytestring-0.10.12.0
+call-stack	0.3.0	PRESENT_VERIFIED	Stack snapshot	call-stack-0.3.0-7pVkO7EyIfwF2lorHgBZ1Z.conf
+case-insensitive	1.2.1.0	PRESENT_VERIFIED	Stack snapshot	case-insensitive-1.2.1.0-Aud1dYUx3VRxPvqIHL8VT.conf
+clock	0.8.2	PRESENT_VERIFIED	Stack snapshot	clock-0.8.2-EVVH8cIbwqh2hnz6tgzXsf.conf
+cmark	0.6	PRESENT_VERIFIED	Stack snapshot	cmark-0.6-9io5nEJRUGR7Up735jlv4s.conf
+colour	2.3.6	PRESENT_VERIFIED	Stack snapshot	colour-2.3.6-2cl6zeh1tuv4LM4jVThjAx.conf
+comonad	5.0.8	PRESENT_VERIFIED	Stack snapshot	comonad-5.0.8-JCC8ZHJpGKdB9Y7ptpELB.conf
+containers	0.6.5.1	PRESENT_VERIFIED	GHC-8.10.7	containers-0.6.5.1
+contravariant	1.5.5	PRESENT_VERIFIED	Stack snapshot	contravariant-1.5.5-23upgW3VytRAJTNj9lwrwr.conf
+cryptohash	0.11.9	PRESENT_VERIFIED	Stack snapshot	cryptohash-0.11.9-JXy5Rc8hFddLM00NlpUhDM.conf
+cryptonite	0.29	PRESENT_VERIFIED	Stack snapshot	cryptonite-0.29-GFd644B6YUCBdIzFt3KBX0.conf
+data-fix	0.3.2	PRESENT_VERIFIED	Stack snapshot	data-fix-0.3.2-76ZOVqlzfd36ysdLOvsMiH.conf
+deepseq	1.4.4.0	PRESENT_VERIFIED	GHC-8.10.7	deepseq-1.4.4.0
+dex	0.1.0.0	NEVER_COMPLETED	local project	executable link interrupted
+directory	1.3.6.0	PRESENT_VERIFIED	GHC-8.10.7	directory-1.3.6.0
+distributive	0.6.2.1	PRESENT_VERIFIED	Stack snapshot	distributive-0.6.2.1-DxrgkOXBeDJ6nqGkynKF9s.conf
+dlist	1.0	PRESENT_VERIFIED	Stack snapshot	dlist-1.0-Q0EloVGbxo56qRCXLrvwb.conf
+exceptions	0.10.4	PRESENT_VERIFIED	GHC-8.10.7	exceptions-0.10.4
+fail	4.9.0.0	PRESENT_VERIFIED	Stack snapshot	fail-4.9.0.0-BAHmj60kS5K7NVhhKpm9J5.conf
+filepath	1.4.2.1	PRESENT_VERIFIED	GHC-8.10.7	filepath-1.4.2.1
+floating-bits	0.3.0.0	PRESENT_VERIFIED	Stack snapshot	floating-bits-0.3.0.0-3DNkg2IW4ZYevI5yVFIVO.conf
+free	5.1.7	PRESENT_VERIFIED	Stack snapshot	free-5.1.7-1lCed9xQavUDtlQQKrZIlh.conf
+ghc-boot-th	8.10.7	PRESENT_VERIFIED	GHC-8.10.7	ghc-boot-th-8.10.7
+ghc-prim	0.6.1	PRESENT_VERIFIED	GHC-8.10.7	ghc-prim-0.6.1
+hashable	1.3.0.0	PRESENT_VERIFIED	Stack snapshot	hashable-1.3.0.0-48nQGhB14xmEiMcOs1PHxb.conf
+haskeline	0.8.2	PRESENT_VERIFIED	GHC-8.10.7	haskeline-0.8.2
+hourglass	0.2.12	PRESENT_VERIFIED	Stack snapshot	hourglass-0.2.12-B9iviRsd5fJAvtJ32CsOFG.conf
+hspec	2.7.10	PRESENT_VERIFIED	Stack snapshot	hspec-2.7.10-7NYElG34KvgHlzFZMFa75j.conf
+hspec-core	2.7.10	PRESENT_VERIFIED	Stack snapshot	hspec-core-2.7.10-LkKZYM2WtU7FhGk55zQyOD.conf
+hspec-discover	2.7.10	PRESENT_VERIFIED	Stack snapshot	hspec-discover-2.7.10-3LwQypLGw3GL4mCgTTC0gJ.conf
+hspec-expectations	0.8.2	PRESENT_VERIFIED	Stack snapshot	hspec-expectations-0.8.2-KhCBXXgLrJop2wmDTFmAN.conf
+hspec-smallcheck	0.5.2	PRESENT_VERIFIED	Stack snapshot	hspec-smallcheck-0.5.2-989LvL5EzlWHLmY684t5mQ.conf
+http-date	0.0.11	PRESENT_VERIFIED	Stack snapshot	http-date-0.0.11-JpPWtyDkqKaAdZzr7g295f.conf
+http-types	0.12.3	PRESENT_VERIFIED	Stack snapshot	http-types-0.12.3-E1oA8uft96c5PHWwTqfwVU.conf
+http2	3.0.2	PRESENT_VERIFIED	Stack snapshot	http2-3.0.2-A9Dx3C66pVNSJmyE9BucM.conf
+indexed-traversable	0.1.2	PRESENT_VERIFIED	Stack snapshot	indexed-traversable-0.1.2-Eo535BQju5EJMNNLLeinJ3.conf
+integer-gmp	1.0.3.0	PRESENT_VERIFIED	GHC-8.10.7	integer-gmp-1.0.3.0
+integer-logarithms	1.0.3.1	PRESENT_VERIFIED	Stack snapshot	integer-logarithms-1.0.3.1-B2X6TI3td2TBvYGtMbi9Tl.conf
+iproute	1.7.12	PRESENT_VERIFIED	Stack snapshot	iproute-1.7.12-3ONMMh0k1ZAClhG6uCpvUn.conf
+lifted-base	0.2.3.12	PRESENT_VERIFIED	Stack snapshot	lifted-base-0.2.3.12-HhDEk2jUv0J2SSxyr8rCgA.conf
+llvm-hs	12.0.0	PRESENT_VERIFIED	Stack snapshot	llvm-hs-12.0.0-F0XNjNRhV7wHPhIw4LWYlm.conf
+llvm-hs-pure	12.0.0	PRESENT_VERIFIED	Stack snapshot	llvm-hs-pure-12.0.0-J0c1eQQiMYAEVFL2BTVz9t.conf
+logict	0.7.1.0	PRESENT_VERIFIED	Stack snapshot	logict-0.7.1.0-LbEQSuVDp53Fv83TiLeWFY.conf
+megaparsec	8.0.0	PRESENT_VERIFIED	Stack snapshot	megaparsec-8.0.0-J2vA3rBk6ek7uzdnE2trJi.conf
+memory	0.15.0	PRESENT_VERIFIED	Stack snapshot	memory-0.15.0-12G9mJuoNajBX4ohDjVYqb.conf
+monad-control	1.0.3.1	PRESENT_VERIFIED	Stack snapshot	monad-control-1.0.3.1-5pNnCK6kVuG7SXDLJdwBXs.conf
+mono-traversable	1.0.15.3	PRESENT_VERIFIED	Stack snapshot	mono-traversable-1.0.15.3-HTaMPd9VTxtE5Y4BULwO4t.conf
+mtl	2.2.2	PRESENT_VERIFIED	GHC-8.10.7	mtl-2.2.2
+network	3.1.1.1	PRESENT_VERIFIED	Stack snapshot	network-3.1.1.1-3xFSBe7XCrO7SWRn35NgL3.conf
+network-byte-order	0.1.6	PRESENT_VERIFIED	Stack snapshot	network-byte-order-0.1.6-d9EhRH83lj35CAIc966k7.conf
+old-locale	1.0.0.7	PRESENT_VERIFIED	Stack snapshot	old-locale-1.0.0.7-Imy8BjOomMC1ZfvTA3Dz4y.conf
+old-time	1.1.0.3	PRESENT_VERIFIED	Stack snapshot	old-time-1.1.0.3-8bWuu5pHupwIQWcnGKO5m9.conf
+optparse-applicative	0.16.1.0	PRESENT_VERIFIED	Stack snapshot	optparse-applicative-0.16.1.0-J9pe7lIyD46z3hHrAJC9C.conf
+parsec	3.1.14.0	PRESENT_VERIFIED	GHC-8.10.7	parsec-3.1.14.0
+parser-combinators	1.2.1	PRESENT_VERIFIED	Stack snapshot	parser-combinators-1.2.1-IbT4qyHauK0Ahn9nXuH97m.conf
+pem	0.2.4	PRESENT_VERIFIED	Stack snapshot	pem-0.2.4-K4VlLEUPdr7L7JqYklg1gv.conf
+pretty	1.1.3.6	PRESENT_VERIFIED	GHC-8.10.7	pretty-1.1.3.6
+prettyprinter	1.6.2	PRESENT_VERIFIED	Stack snapshot	prettyprinter-1.6.2-G0msURuYeSo2ufwLvwZTfw.conf
+primitive	0.7.3.0	PRESENT_VERIFIED	Stack snapshot	primitive-0.7.3.0-HMedJdQUTCQ79SiIUfisnA.conf
+process	1.6.13.2	PRESENT_VERIFIED	GHC-8.10.7	process-1.6.13.2
+profunctors	5.6.2	PRESENT_VERIFIED	Stack snapshot	profunctors-5.6.2-ENzwg0liCYjBWiMoIO8XFj.conf
+psqueues	0.2.7.3	PRESENT_VERIFIED	Stack snapshot	psqueues-0.2.7.3-AkiWY3VoCM2IqX1PXlMnVI.conf
+quickcheck-io	0.2.0	PRESENT_VERIFIED	Stack snapshot	quickcheck-io-0.2.0-DABK57to2wM2sqyJoX6nBo.conf
+random	1.2.0	PRESENT_VERIFIED	Stack snapshot	random-1.2.0-GAV679NMk7iDELNoxF99p4.conf
+resourcet	1.2.4.3	PRESENT_VERIFIED	Stack snapshot	resourcet-1.2.4.3-EZpbKEiS8a8G4IXFok6D1M.conf
+rts	1.0.1	PRESENT_VERIFIED	GHC-8.10.7	rts-1.0.1
+safe	0.3.19	PRESENT_VERIFIED	Stack snapshot	safe-0.3.19-8luuMyFSOlL6dBNapMpYT1.conf
+scientific	0.3.7.0	PRESENT_VERIFIED	Stack snapshot	scientific-0.3.7.0-EUZZqwADHqZGCpstxNmUR7.conf
+semigroupoids	5.3.7	PRESENT_VERIFIED	Stack snapshot	semigroupoids-5.3.7-HvHR4ZQOpXvIHGi4yRnTvS.conf
+setenv	0.1.1.3	PRESENT_VERIFIED	Stack snapshot	setenv-0.1.1.3-HK5QtY9e5OiHjAYZJOd5Lt.conf
+simple-sendfile	0.2.30	PRESENT_VERIFIED	Stack snapshot	simple-sendfile-0.2.30-4kBmYR8G8NUFRFPuvQ7DjS.conf
+smallcheck	1.2.1	PRESENT_VERIFIED	Stack snapshot	smallcheck-1.2.1-74YQP27yLww2svMLUdT29f.conf
+split	0.2.3.4	PRESENT_VERIFIED	Stack snapshot	split-0.2.3.4-IUvATEEGVazHDL4WYDj96v.conf
+splitmix	0.1.0.4	PRESENT_VERIFIED	Stack snapshot	splitmix-0.1.0.4-Udb1gWOWPT4ftIqVxSbTF.conf
+stm	2.5.0.1	PRESENT_VERIFIED	GHC-8.10.7	stm-2.5.0.1
+store	0.7.8	PRESENT_VERIFIED	Stack snapshot	store-0.7.8-7GuiqXbXJ1r9ml8MbERWLb.conf
+store-core	0.4.4.4	PRESENT_VERIFIED	Stack snapshot	store-core-0.4.4.4-EzhMMZ7uIjiA7Tn1CtoI8X.conf
+streaming-commons	0.2.2.3	PRESENT_VERIFIED	Stack snapshot	streaming-commons-0.2.2.3-AQIpgNlfUfQ17AfvJCMo3o.conf
+strict	0.4.0.1	PRESENT_VERIFIED	Stack snapshot	strict-0.4.0.1-1aHAlXNc3zpJLTL7d8gALJ.conf
+syb	0.7.2.1	PRESENT_VERIFIED	Stack snapshot	syb-0.7.2.1-8lo4SrTozT6GYOMzTH5Fgq.conf
+tagged	0.8.6.1	PRESENT_VERIFIED	Stack snapshot	tagged-0.8.6.1-HAjNeIkiYpIE28bnkAmrHX.conf
+template-haskell	2.16.0.0	PRESENT_VERIFIED	GHC-8.10.7	template-haskell-2.16.0.0
+temporary	1.3	PRESENT_VERIFIED	Stack snapshot	temporary-1.3-2lA4jHS48kD92CbTzomggF.conf
+terminfo	0.4.1.4	PRESENT_VERIFIED	GHC-8.10.7	terminfo-0.4.1.4
+text	1.2.4.1	PRESENT_VERIFIED	GHC-8.10.7	text-1.2.4.1
+tf-random	0.5	PRESENT_VERIFIED	Stack snapshot	tf-random-0.5-LSHIVYu6t7B1rUhQU3HnbS.conf
+th-abstraction	0.4.3.0	PRESENT_VERIFIED	Stack snapshot	th-abstraction-0.4.3.0-FMje8SMcvo6Ej3bhfOvFnc.conf
+th-compat	0.1.3	PRESENT_VERIFIED	Stack snapshot	th-compat-0.1.3-5V8hDdHCkmaDnfC7yeUenV.conf
+th-expand-syns	0.4.8.0	PRESENT_VERIFIED	Stack snapshot	th-expand-syns-0.4.8.0-CappYi20WeADd9Wa2yzCzM.conf
+th-lift	0.8.2	PRESENT_VERIFIED	Stack snapshot	th-lift-0.8.2-EmF6OPegFnxAO3VF1AVTdy.conf
+th-lift-instances	0.1.19	PRESENT_VERIFIED	Stack snapshot	th-lift-instances-0.1.19-Aaoyc14iAPGANLrUZtK2XP.conf
+th-orphans	0.13.12	PRESENT_VERIFIED	Stack snapshot	th-orphans-0.13.12-9dNiu6rO7GG7i7MapbpSjh.conf
+th-reify-many	0.1.10	PRESENT_VERIFIED	Stack snapshot	th-reify-many-0.1.10-ASBiM97einf3OiOJO28cbm.conf
+th-utilities	0.2.4.1	PRESENT_VERIFIED	Stack snapshot	th-utilities-0.2.4.1-LqdHCHlvYSV85Spa5jaaPP.conf
+these	1.1.1.1	PRESENT_VERIFIED	Stack snapshot	these-1.1.1.1-KEl34bEIDAEbPk5nietj6.conf
+time	1.9.3	PRESENT_VERIFIED	GHC-8.10.7	time-1.9.3
+time-compat	1.9.5	PRESENT_VERIFIED	Stack snapshot	time-compat-1.9.5-Es4ydaKWBKl95RJnH6F0cM.conf
+time-manager	0.0.0	PRESENT_VERIFIED	Stack snapshot	time-manager-0.0.0-Kb5yI6JNBS2ERwgsAd2C8F.conf
+transformers	0.5.6.2	PRESENT_VERIFIED	GHC-8.10.7	transformers-0.5.6.2
+transformers-base	0.4.6	PRESENT_VERIFIED	Stack snapshot	transformers-base-0.4.6-3SBVB6dLOQaACDAM0hIbQJ.conf
+transformers-compat	0.6.6	PRESENT_VERIFIED	Stack snapshot	transformers-compat-0.6.6-2n2ZcZX4vJd2AtYTQ38plK.conf
+unix	2.7.2.2	PRESENT_VERIFIED	GHC-8.10.7	unix-2.7.2.2
+unix-compat	0.5.4	PRESENT_VERIFIED	Stack snapshot	unix-compat-0.5.4-42q854cKxYaH3wxXruWVyo.conf
+unix-time	0.4.7	PRESENT_VERIFIED	Stack snapshot	unix-time-0.4.7-JAUc7mYKL8u76woUeNUYIA.conf
+unliftio	0.2.20	PRESENT_VERIFIED	Stack snapshot	unliftio-0.2.20-2ZRkJUKwXPUAI4CnAgjUwW.conf
+unliftio-core	0.2.0.1	PRESENT_VERIFIED	Stack snapshot	unliftio-core-0.2.0.1-Hy41KxS3ore3s5ACrFOvp6.conf
+unordered-containers	0.2.16.0	PRESENT_VERIFIED	Stack snapshot	unordered-containers-0.2.16.0-EMrI0SeLsJ94BixPwZpYrq.conf
+utf8-string	1.0.2	PRESENT_VERIFIED	Stack snapshot	utf8-string-1.0.2-Dcs5HO3nG6SCnaLrgefWwG.conf
+uuid-types	1.0.5	PRESENT_VERIFIED	Stack snapshot	uuid-types-1.0.5-7ZQexJPxNWwLPUlSo11fm.conf
+vault	0.3.1.5	PRESENT_VERIFIED	Stack snapshot	vault-0.3.1.5-GKMwNbMTQwT4hU5s0JySjH.conf
+vector	0.12.3.1	PRESENT_VERIFIED	Stack snapshot	vector-0.12.3.1-2QhxFayEJrmJ3PNYTgAmQ3.conf
+vector-algorithms	0.8.0.4	PRESENT_VERIFIED	Stack snapshot	vector-algorithms-0.8.0.4-3WF1ozzbnt49uEwsFiy0Id.conf
+void	0.7.3	PRESENT_VERIFIED	Stack snapshot	void-0.7.3-G5MdgOk5J35F7MPIUFZNM0.conf
+wai	3.2.3	PRESENT_VERIFIED	Stack snapshot	wai-3.2.3-11TvQNeLIDpLjuhhSBw2zq.conf
+warp	3.3.18	PRESENT_VERIFIED	Stack snapshot	warp-3.3.18-CE2mtiLvd5WJxa1EhHM9HM.conf
+word8	0.1.3	PRESENT_VERIFIED	Stack snapshot	word8-0.1.3-1Uj41hQObMSJIa9RhcRH9W.conf
+x509	1.7.6	PRESENT_VERIFIED	Stack snapshot	x509-1.7.6-JvCuZTHGzc0Ypgwow5Jpz.conf
+zlib	0.6.2.3	PRESENT_VERIFIED	Stack snapshot	zlib-0.6.2.3-CuwNeMoOGkhAM4DkSe0Y42.conf

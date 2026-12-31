@@ -123,3 +123,5 @@ rebuilt-stack-package/memory-0.15.0-12G9mJuoNajBX4ohDjVYqb.conf	PRESENT_VERIFIED
 rebuilt-stack-package/network-byte-order-0.1.6-d9EhRH83lj35CAIc966k7.conf	PRESENT_VERIFIED	rebuilt package config identity; 1168-file Library-verified escrow
 rebuilt-stack-package/old-locale-1.0.0.7-Imy8BjOomMC1ZfvTA3Dz4y.conf	PRESENT_VERIFIED	rebuilt package config identity; 1168-file Library-verified escrow
 pantry-index-snapshot	PRESENT_VERIFIED	a344db86b37b05d9f4f8d5546a7b31f9d3dd4f6fd2f45b551c0615bff071d684 (consistent SQLite backup)
+native-dex-final-link-output	INCOMPLETE_OUTPUT	0 bytes; link timeout=124; not a compiler artifact
+full-quiescent-build-state	PRESENT_VERIFIED	eb239f53f60055a565ff2ceeda44f533b3401e4fe68f0bf36add809a76c7b992 (3769 files; 121 registrations; externally retained and read back)
