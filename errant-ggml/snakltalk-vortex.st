@@ -765,7 +765,13 @@ VortexAgent >> runInferenceCycle
     consumed ifTrue: [ ^ #end ].
     self examineKnowledge.
     goal := self selectGoal.
-    goal isNil ifTrue: [ ^ #deadlock ].
+    "COMPLETED vs DEADLOCK (consolidation correction): no pending"
+    "goal means the agent's work is done — that is #completed, not"
+    "a deadlock. #deadlock is reserved for a pending goal that no"
+    "held capability authorizes. The two terminal states were"
+    "previously conflated into one verdict; the test's cycle-3"
+    "expectation is updated to #completed with it."
+    goal isNil ifTrue: [ ^ #completed ].
     action := self deriveActionFor: goal.
     cap := self validateCapability: action.
     cap isNil ifTrue: [ ^ #deadlock ].

@@ -15,7 +15,7 @@
 "Each check prints PASS or FAIL; the summary prints the counts."
 "Exit code is 0 only if every check passes."
 
-| counts check chainOf agents agent agent1 outsider civs civ caps capO capS capR capOther agentCap sealed imgBytes imgHash expectedHash hashStream consumedCaps staleRejected sealBefore checkpoint2 img2Bytes img2Hash cycleResumed agent3 deadlockDone deadlockGenuine voteRes capO2 capS2 capV2 |
+| counts check chainOf agents agent agent1 outsider civs civ caps capO capS capR capOther agentCap sealed imgBytes imgHash expectedHash hashStream staleCaps staleRejected sealBefore checkpoint2 img2Bytes img2Hash cycleResumed agent3 deadlockDone deadlockGenuine voteRes capO2 capS2 capV2 tallyFor tallyAgainst membersBefore |
 counts := Array with: 0 with: 0.
 check := [:name :ok |
     ok ifTrue: [ counts at: 1 put: (counts at: 1) + 1. Transcript show: '  PASS  ' , name; cr. ]
@@ -111,17 +111,21 @@ check value: 'stale/transferred/forged capabilities rejected = 3' value: (staleR
 "--- 9. Restore under a new valid world epoch ---"
 agent worldEpoch: 2.
 check value: 'agent worldEpoch advanced to 2' value: (agent worldEpoch = 2).
-consumedCaps := agent capabilities select: [:c | c isConsumed].
-consumedCaps do: [:c | agent capabilities remove: c ifAbsent: [ ] ].
-check value: 'consumed epoch-1 caps revoked (2 removed)' value: (consumedCaps size = 2).
-check value: 'agent holds only fresh cap-r after revocation' value: ((agent capabilities size = 1) & ((agent capabilities) includes: capR)).
+"Consolidation: EVERY epoch-1 capability is stale in the new epoch,"
+"including the unconsumed cap-r. Revoke all pre-restore caps, then"
+"verify the unconsumed one is rejected too."
+staleCaps := agent capabilities copy.
+staleCaps do: [:c | agent capabilities remove: c ifAbsent: [ ] ].
+check value: 'all epoch-1 caps revoked (3 removed)' value: (staleCaps size = 3).
+check value: 'agent holds 0 caps after revocation' value: ((agent capabilities size) = 0).
+check value: 'unconsumed epoch-1 cap-r rejected after revocation' value: ([ agent execute: #observe cap: capR. false ] on: Error do: [:ex | true ]).
 capO2 := KernelCap new initialize: 'cap-o2' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
 capS2 := KernelCap new initialize: 'cap-s2' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
 capV2 := KernelCap new initialize: 'cap-v2' computeCap: 'sm_80' memoryReq: 1024 kernelSeal: 'kseal'.
 civ grantCapability: capO2 operations: #(#observe) to: agent.
 civ grantCapability: capS2 operations: #(#sealState) to: agent.
 civ grantCapability: capV2 operations: #(#actVerifyChain) to: agent.
-check value: 'fresh epoch-2 caps granted (4 held)' value: ((agent capabilities size = 4) & ((agent capabilities) includes: capV2)).
+check value: 'fresh epoch-2 caps granted (3 held)' value: ((agent capabilities size = 3) & ((agent capabilities) includes: capV2)).
 
 "--- 10. Resumed execution from the restored state ---"
 agent addGoal: #verifyChain.
@@ -147,19 +151,36 @@ check value: 'agent wormChain verifies after second checkpoint' value: ((chainOf
 
 "--- 12. Completed goals vs genuine deadlock ---"
 deadlockDone := agent runInferenceCycle.
-check value: 'cycle with no pending goals deadlocks (completed)' value: (deadlockDone = #deadlock).
-check value: 'completed deadlock has 0 outstanding goals' value: (((agent goals select: [:g | g value = false]) size) = 0).
+check value: 'cycle with no pending goals completes' value: (deadlockDone = #completed).
+check value: 'completed has 0 outstanding goals' value: (((agent goals select: [:g | g value = false]) size) = 0).
 agent3 := VortexAgent new initialize: 'agent-3' hat: 'test' role: 'worker'.
 civ addAgent: agent3.
 agent3 addGoal: #observe.
 deadlockGenuine := agent3 runInferenceCycle.
 check value: 'agent with goal but no capability deadlocks (genuine)' value: (deadlockGenuine = #deadlock).
 check value: 'genuine deadlock has 1 outstanding goal' value: (((agent3 goals select: [:g | g value = false]) size) = 1).
-check value: 'genuine deadlock is not completion' value: ((deadlockDone = #deadlock) & (deadlockGenuine = #deadlock) & (((agent goals select: [:g | g value = false]) size) ~= ((agent3 goals select: [:g | g value = false]) size))).
+check value: 'completed and deadlock are distinct verdicts' value: ((deadlockDone = #completed) & (deadlockGenuine = #deadlock)).
 
 "--- 13. Government still functions after restore ---"
+"Eligibility: a member with no authorizing capability votes against."
+check value: 'member without capability votes against' value: ((agent3 vote: #observe) = #against).
+"Membership and one-vote-per-member: the tally total must equal the"
+"member count (each member votes exactly once)."
+tallyFor := (civ agents collect: [:a | a vote: #observe]) count: [:v | v = #for].
+tallyAgainst := (civ agents collect: [:a | a vote: #observe]) count: [:v | v = #against].
+check value: 'vote tally total equals member count' value: ((tallyFor + tallyAgainst) = (civ agents size)).
+check value: 'vote tally is 2 for, 1 against' value: ((tallyFor = 2) & (tallyAgainst = 1)).
+"Uniqueness gap (supplied code): VortexCivilization>>addAgent: has no"
+"duplicate check, so adding agent-2 a second time counts it twice."
+"This check documents the gap; it is expected to FAIL until the"
+"supplied addAgent: is corrected (out of scope here — the original"
+"must not be rewritten). The failure is a finding, not a restore"
+"failure: the restored state itself is verified by the checks above."
+membersBefore := civ agents size.
+civ addAgent: agent.
+check value: 'duplicate addAgent: rejected (vote uniqueness)' value: ((civ agents size) = membersBefore).
 voteRes := civ vote: #observe.
-check value: 'civilization vote still decides (2 for, 1 against)' value: (voteRes = true).
+check value: 'civilization vote still decides' value: (voteRes = true).
 check value: 'civilization wormChain verifies after vote' value: ((chainOf value: civ) verify).
 
 Transcript show: 'RESTORE_CHECKS: ' , (counts at: 1) asString , '/' , ((counts at: 1) + (counts at: 2)) asString; cr.
