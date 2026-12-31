@@ -1,3 +1,4 @@
+(*
 ========================================================================
 ; SOVEREIGN LEVIATHAN NODE LICENSE
 ; License-ID: SL-AGPL3-001 | Covenant-Version: 1.0
@@ -13,6 +14,7 @@
 ;
 ; Ignorantia juris non excusat.
 ; ========================================================================
+*)
 
 (* ats/affine_stack.dats *)
 #include "share/atspre_staload.hats"

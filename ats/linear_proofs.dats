@@ -1,3 +1,4 @@
+(*
 ========================================================================
 ; SOVEREIGN LEVIATHAN NODE LICENSE
 ; License-ID: SL-AGPL3-001 | Covenant-Version: 1.0
@@ -13,6 +14,7 @@
 ;
 ; Ignorantia juris non excusat.
 ; ========================================================================
+*)
 
 (* ats/linear_proofs.dats
  *
@@ -26,27 +28,21 @@
  *   - linear consumption: no double-free, no leak
  *)
 
+#define ATS_DYNLOADFLAG 0
 #include "share/atspre_staload.hats"
+staload "./linear_proofs.sats"
+%{^
+#include "wire_boundary.h"
+%}
 
 (* -------------------------------------------------------------------------
  * 1. Linear stack with exact length index
  * ------------------------------------------------------------------------- *)
 
-dataviewtype lin_stack (n: int) =
+dataviewtype lin_stack_rep (n:int) =
   | LinNil (0) of ()
-  | {n:nat} LinCons (n + 1) of (int, lin_stack (n))
-
-(* Linear constructor: consumes the tail, produces a longer stack *)
-extern fun lin_push {n:nat}
-  (s: lin_stack(n), x: int): lin_stack(n + 1)
-
-(* Linear destructor: consumes a non-empty stack, returns the head and the shorter rest *)
-extern fun lin_pop {n:pos}
-  (s: lin_stack(n)): @(int, lin_stack(n - 1))
-
-(* Linear drop: consumes any stack exactly once (no residual linear values) *)
-extern fun lin_drop {n:nat}
-  (s: lin_stack(n)): void
+  | {n:nat} LinCons (n + 1) of (int, lin_stack_rep (n))
+assume lin_stack(n:int) = lin_stack_rep(n)
 
 implement lin_push (s, x) = LinCons (x, s)
 
@@ -63,8 +59,6 @@ implement lin_drop (s) =
  * ------------------------------------------------------------------------- *)
 
 (* Theorem: push then pop is identity on the length and the value *)
-extern fun theorem_push_pop {n:nat}
-  (s: lin_stack(n), x: int): @(int, lin_stack(n))
 
 implement theorem_push_pop (s, x) =
   let
@@ -75,7 +69,6 @@ implement theorem_push_pop (s, x) =
   end
 
 (* Theorem: empty stack has length 0 and can only be dropped *)
-extern fun theorem_nil_length (): lin_stack(0)
 
 implement theorem_nil_length () = LinNil ()
 
@@ -83,14 +76,11 @@ implement theorem_nil_length () = LinNil ()
  * 3. Linear buffer for dense arena indices (resource ownership)
  * ------------------------------------------------------------------------- *)
 
-dataviewtype lin_arena (cap: int) =
+dataviewtype lin_arena_rep (cap:int) =
   | LinArena (cap) of (int)           // holds the current top index
+assume lin_arena(cap:int) = lin_arena_rep(cap)
 
-extern fun arena_alloc {cap:nat}
-  (a: lin_arena(cap)): @(int, lin_arena(cap))
-
-extern fun arena_free {cap:nat}
-  (a: lin_arena(cap)): void
+implement arena_start (cap) = LinArena (0)
 
 implement arena_alloc (a) =
   let
@@ -106,16 +96,10 @@ implement arena_free (a) =
  * 4. Linear goal slot (consumed exactly once when scheduled)
  * ------------------------------------------------------------------------- *)
 
-dataviewtype lin_goal (ready: bool) =
+dataviewtype lin_goal_rep (ready:bool) =
   | LinReady (true) of (int)          // predicate id
   | LinWait  (false) of (int, int)    // predicate id, blocking var
-
-extern fun goal_spawn (pid: int): lin_goal(false)
-
-extern fun goal_wake {b:bool}
-  (g: lin_goal(b)): lin_goal(true)
-
-extern fun goal_run (g: lin_goal(true)): void
+assume lin_goal(ready:bool) = lin_goal_rep(ready)
 
 implement goal_spawn (pid) = LinWait (pid, 0)
 
@@ -131,9 +115,6 @@ implement goal_run (g) =
  * 5. Composition: linear pipeline that cannot leak resources
  * ------------------------------------------------------------------------- *)
 
-extern fun linear_pipeline {n:nat}
-  (s: lin_stack(n), x: int): void
-
 implement linear_pipeline (s, x) =
   let
     val s1 = lin_push (s, x)
@@ -142,3 +123,84 @@ implement linear_pipeline (s, x) =
   in
     ()                                // all linear values consumed
   end
+
+primplement datum_invariant () = DatumInvariant ()
+primplement authority_conservation () = AuthorityConserved ()
+primplement epoch_isolation () = EpochIsolated ()
+primplement semantic_symmetry (p) =
+  case+ p of
+  | SwapLeft () => SwapRight ()
+  | SwapRight () => SwapLeft ()
+primplement strict_recovery_descent () = RecoveryDescends ()
+primplement fitness_admissibility (p) = FitnessAdmissible p
+
+dataview CAPABILITY_NON_DUPLICATION (int,int) =
+  | {d,e:nat} CapabilityOwned (d,e) of ()
+
+dataviewtype world_rep (int,int,int) =
+  | {d,e:nat} Pending (d,e,0) of (LINEAR_AUTHORITY_CONSERVATION(1,0) | int(d),int(e))
+  | {d,e:nat} Committed (d,e,1) of (LINEAR_AUTHORITY_CONSERVATION(0,1) | int(d),int(e))
+  | {d,e:nat} Cancelled (d,e,2) of (LINEAR_AUTHORITY_CONSERVATION(0,1) | int(d),int(e))
+dataviewtype cap_rep (int,int) =
+  | {d,e:nat} Capability (d,e) of (CAPABILITY_NON_DUPLICATION(d,e) | int(d),int(e))
+dataviewtype recovery_rep (int) =
+  | {n:nat} Recovery (n) of int(n)
+dataprop admission_rep (bool,bool) =
+  | EpistemicAdmission (true,true) of ()
+assume EPISTEMIC_ADMISSION(v:bool,a:bool) = admission_rep(v,a)
+
+assume constitutional_world(d:int,e:int,p:int) = world_rep(d,e,p)
+assume capability(d:int,e:int) = cap_rep(d,e)
+assume recovery(n:int) = recovery_rep(n)
+assume checked_verdict(d:int,e:int) = int(1)
+
+implement episode_begin (d,e) =
+  @(Pending(authority_conservation{1,0}() | d,e), Capability(CapabilityOwned() | d,e))
+
+extern fun plumb_check_wire (d: int, e: int, digest: string, candidate: string, reference: string): int = "mac#plumb_check_wire"
+
+implement verdict_from_wire {d,e} (d,e,digest,candidate,reference) =
+  if plumb_check_wire(d,e,digest,candidate,reference) = 1 then
+    Some_vt{checked_verdict(d,e)}(1)
+  else None_vt()
+
+implement verdict_knowledge (v) = (EpistemicAdmission() | true)
+
+implement episode_commit {d,e} (w,c,v) = let
+  val ~Pending(initial | datum,epoch) = w
+  prval AuthorityConserved() = initial
+  val ~Capability(p | _,_) = c
+  prval CapabilityOwned() = p
+  val (k | _) = verdict_knowledge{d,e}(v)
+  prval inv = datum_invariant{d}()
+  prval iso = epoch_isolation{e}()
+  prval con = authority_conservation{0,1}()
+  prval fit = fitness_admissibility(k)
+  prval eq = ConstitutionalEquilibrium(inv,iso,con,fit)
+in
+  (eq | Committed(con | datum,epoch))
+end
+
+implement episode_cancel (w,c) = let
+  val ~Pending(initial | d,e) = w
+  prval AuthorityConserved() = initial
+  val ~Capability(p | _,_) = c
+  prval CapabilityOwned() = p
+in Cancelled(authority_conservation{0,1}() | d,e) end
+
+implement episode_close (w) =
+  case+ w of
+  | ~Committed(_ | _,_) => ()
+  | ~Cancelled(_ | _,_) => ()
+
+implement episode_next (w) =
+  case+ w of
+  | ~Committed(_ | d,e) => episode_begin(d,e+1)
+  | ~Cancelled(_ | d,e) => episode_begin(d,e+1)
+
+implement recovery_start (n) = Recovery n
+implement recovery_step {n}{m} (r,m) = let
+  val ~Recovery(_) = r
+  prval descent = strict_recovery_descent{n}{m}()
+in (descent | Recovery m) end
+implement recovery_finish (r) = let val ~Recovery 0 = r in () end

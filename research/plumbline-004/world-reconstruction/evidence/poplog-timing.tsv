@@ -1,0 +1,2 @@
+journal_events	journal_bytes	image_bytes	save_ns	restore_ns	full_replay_ns
+13	293	209216	103353202	44030340	63351895

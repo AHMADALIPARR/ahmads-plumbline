@@ -1,0 +1,6 @@
+datum	error(3): unsolved constraint: C3NSTRprop(C3TKmain(); S2Eeqeq(S2Evar(d(8537)); S2Eapp(S2Ecst(add_int_int); S2Evar(d(8537)), S2Eintinf(1))))
+descent	error(3): unsolved constraint: C3NSTRprop(C3TKmain(); S2Eapp(S2Ecst(<); S2EVar(5245->S2Evar(n(8537))), S2EVar(5244->S2Evar(n(8537)))))
+duplicate	error(3): the linear dynamic variable [c$4740(-1)] is no longer available.
+fitness	error(3): the dynamic expression cannot be assigned the type [S2Eapp(S2Ecst(checked_verdict); S2Evar(d(8537)), S2Evar(e(8538)))].
+stale	error(3): unsolved constraint: C3NSTRprop(C3TKmain(); S2Eeqeq(S2Evar(e(8538)); S2Eapp(S2Ecst(add_int_int); S2Evar(e(8538)), S2Eintinf(1))))
+unsupported	error(3): the dynamic expression cannot be assigned the type [S2Eapp(S2Ecst(checked_verdict); S2Evar(d(8537)), S2Evar(e(8538)))].
