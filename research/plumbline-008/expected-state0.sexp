@@ -1,0 +1,1 @@
+(world (definitions (x 3/4) (y (add x 1/4))) (attributes (bag orderless) (raw hold)) (rules ((square $a) (mul $a $a)) ((same $a $a) 1) ((same $a $b) 0) ((raw (add $a $b)) (bag $a $b)) ((loop $a) (loop $a))) (authority unadmitted))

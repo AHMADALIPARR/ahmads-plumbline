@@ -1,0 +1,78 @@
+(define x 3/4)	ok
+(define y (add x 1/4))	ok
+(attribute raw hold)	ok
+(attribute bag orderless)	ok
+(rule (square $a) (mul $a $a))	ok
+(rule (same $a $a) 1)	ok
+(rule (same $a $b) 0)	ok
+(rule (raw (add $a $b)) (bag $a $b))	ok
+(rule (loop $a) (loop $a))	ok
+(state)	(world (definitions (x 3/4) (y (add x 1/4))) (attributes (bag orderless) (raw hold)) (rules ((square $a) (mul $a $a)) ((same $a $a) 1) ((same $a $b) 0) ((raw (add $a $b)) (bag $a $b)) ((loop $a) (loop $a))) (authority unadmitted))
+(authority)	unadmitted
+(eval y)	value 1
+(eval (square y))	value 1
+(eval (add z 0 x 1/4))	value (add 1 z)
+(eval (mul z 0 x))	value 0
+(eval (div 1 3))	value 1/3
+(eval (same x 3/4))	value 1
+(eval (same x 1))	value 0
+(eval (raw (add 1 2)))	value (bag 1 2)
+(eval (bag z x a))	value (bag 3/4 a z)
+(state)	(world (definitions (x 3/4) (y (add x 1/4))) (attributes (bag orderless) (raw hold)) (rules ((square $a) (mul $a $a)) ((same $a $a) 1) ((same $a $b) 0) ((raw (add $a $b)) (bag $a $b)) ((loop $a) (loop $a))) (authority unadmitted))
+(eval (loop 1))	limit
+(eval (div 1 0))	reject
+(rule (bad $a) $b)	reject
+(define forbidden $a)	reject
+(attribute add hold)	reject
+(admit x)	reject
+(state)	(world (definitions (x 3/4) (y (add x 1/4))) (attributes (bag orderless) (raw hold)) (rules ((square $a) (mul $a $a)) ((same $a $a) 1) ((same $a $b) 0) ((raw (add $a $b)) (bag $a $b)) ((loop $a) (loop $a))) (authority unadmitted))
+(authority)	unadmitted
+(define x 5/4)	ok
+(eval y)	value 3/2
+(eval (square y))	value 9/4
+(define cycle cycle)	ok
+(eval cycle)	limit
+(eval (add z a))	value (add a z)
+(eval (add a z))	value (add a z)
+(eval (add a (add z 3) 2))	value (add 5 a z)
+(eval (add (add 2 a) (add 3 z)))	value (add 5 a z)
+(eval (mul (mul a 2) (mul 3 z)))	value (mul 6 a z)
+(eval (mul z a 6))	value (mul 6 a z)
+(eval (raw (div 1 0)))	value (raw (div 1 0))
+(eval (bag (div 1 0)))	reject
+(eval (div z 2))	value (div z 2)
+(eval (div -9 6))	value -3/2
+(eval (add 1/6 1/3))	value 1/2
+(eval (mul 12345678901234567890 10))	value 123456789012345678900
+(eval (square (div 1 3)))	value 1/9
+(eval (add))	value 0
+(eval (mul))	value 1
+(eval (same (bag x z) (bag z x)))	value 1
+(eval (same (bag x z) (bag y z)))	value 0
+(rule (identity $t) $t)	ok
+(eval (identity 42))	value 42
+(attribute raw eager)	ok
+(eval (raw (add 1 2)))	value (raw 3)
+(attribute raw hold)	ok
+(eval (raw (add 2 1)))	value (bag 1 2)
+(rule (firstmatch $a) 7)	ok
+(rule (firstmatch $a) 8)	ok
+(eval (firstmatch 0))	value 7
+(eval (unknown 1))	value (unknown 1)
+(eval (div 1))	reject
+(eval (add 1 2)) trailing	reject
+(eval 1/0)	reject
+(eval #.(+ 1 2))	reject
+(eval (square $a))	reject
+(authority 1)	reject
+(state)	(world (definitions (cycle cycle) (x 5/4) (y (add x 1/4))) (attributes (bag orderless) (raw hold)) (rules ((square $a) (mul $a $a)) ((same $a $a) 1) ((same $a $b) 0) ((raw (add $a $b)) (bag $a $b)) ((loop $a) (loop $a)) ((identity $t) $t) ((firstmatch $a) 7) ((firstmatch $a) 8)) (authority unadmitted))
+(authority)	unadmitted
+(eval (square x))	value 25/16
+(eval (square y))	value 9/4
+(eval (raw (add x y)))	value (bag 3/2 5/4)
+(eval (firstmatch 99))	value 7
+(eval (identity (div 2 7)))	value 2/7
+(eval cycle)	limit
+(eval (bag y x))	value (bag 3/2 5/4)
+(state)	(world (definitions (cycle cycle) (x 5/4) (y (add x 1/4))) (attributes (bag orderless) (raw hold)) (rules ((square $a) (mul $a $a)) ((same $a $a) 1) ((same $a $b) 0) ((raw (add $a $b)) (bag $a $b)) ((loop $a) (loop $a)) ((identity $t) $t) ((firstmatch $a) 7) ((firstmatch $a) 8)) (authority unadmitted))
+(authority)	unadmitted
