@@ -1,0 +1,91 @@
+SOVEREIGN SOURCE LICENSE v1.0 — COVER STATEMENT
+===============================================
+
+This file is the Sovereign Source License v1.0 under which the
+panic-mode FSM derivative port in this directory is released
+(Sovereign Source License v1.0 §4, share-alike).
+
+The full, unaltered text of the license follows below, copied
+verbatim from the source repository
+(SNAPKITTYWEST/panic-mode-fsm, pinned head
+302a51d10612d37596338cc4594424f8296147d6, file `dual-license`).
+
+Files covered by this release under Sovereign Source License
+v1.0 (the derivative port, based on the supplied source):
+  - StateMachine.hs (base-only Haskell port of quipper/StateMachine.hs)
+  - PanicDriver.hs
+  - PanicRefinements.hs
+  - PanicRefinementCheck.hs
+  - verify-liquid.sh
+  - panic-gst-loader.st
+  - panic-gst-test.st
+
+The supplied source files themselves are NOT modified and retain
+their original licensing (see LICENSE-FSL-1.1 and the NOTICE file):
+  - smalltalk/StateMachine.st (supplied, byte-identical)
+  - spec/transitions.md (supplied, byte-identical)
+
+The attribution chain is preserved in PANIC-MODE-FSM-2026-12-30.md
+(source repository, pinned head, and SHA-256 hashes of the supplied
+files).
+
+--- LICENSE TEXT (verbatim from source `dual-license`) ---
+SOVEREIGN SOURCE LICENSE v1.0
+Copyright (c) 2026 Ahmad Ali Parr -- Bel Esprit D'Accord Trust
+SnapKitty Collective -- All Sovereign Rights Reserved
+
+WORM SEALED -- Evidence or Silence
+
+GRANT OF RIGHTS
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Work"), to use, study, copy, and modify the Work
+for personal, educational, and non-commercial purposes, subject
+to the following conditions:
+
+1. ATTRIBUTION
+   All copies, modifications, or derivative works must carry
+   the following notice, visibly and without alteration:
+
+   "Built on Sovereign Source -- Bel Esprit D'Accord Trust
+    (c) 2026 Ahmad Ali Parr -- snapkittywest.github.io"
+
+2. NON-COMMERCIAL USE
+   Commercial use of this Work -- including but not limited to
+   use in products, services, training datasets, or AI model
+   training -- requires express written permission from
+   Bel Esprit D'Accord Trust.
+
+3. TRAINING DATA RESTRICTION
+   This Work and its contents may NOT be used to train, fine-tune,
+   evaluate, or benchmark any machine learning model, large language
+   model, or AI system without express written permission from
+   Bel Esprit D'Accord Trust. This restriction applies regardless
+   of whether the use is commercial or non-commercial.
+
+4. SHARE-ALIKE
+   Any derivative work distributed publicly must be released
+   under this same Sovereign Source License v1.0 or later,
+   with full attribution chain preserved.
+
+5. WORM INTEGRITY
+   Any redistribution must preserve all WORM chain seals,
+   cryptographic hashes, and audit trail entries present in
+   the original Work.
+
+6. NO INSTITUTIONAL CAPTURE
+   No government agency, corporation, non-profit organization,
+   or institutional body may claim ownership, exclusive licensing,
+   or derivative rights over this Work without express written
+   trust agreement with Bel Esprit D'Accord Trust.
+
+DISCLAIMER
+
+THIS WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED.
+
+Bel Esprit D'Accord Trust
+SnapKitty Collective
+snapkittywest.github.io
+Evidence or Silence -- 2026

@@ -1,0 +1,99 @@
+[1 of 2] Compiling StateMachine     ( StateMachine.hs, StateMachine.o )
+[2 of 2] Compiling Main             ( PanicDriver.hs, PanicDriver.o )
+Linking panic-driver ...
+== encoding round-trip ==
+PASS: stateToBits/bitsToState inverse: Normal
+PASS: stateToBits/bitsToState inverse: Overload
+PASS: stateToBits/bitsToState inverse: Recovery
+PASS: stateToBits/bitsToState inverse: Escalate
+PASS: bitsToState covers bit pair: (False,False)
+PASS: bitsToState covers bit pair: (False,True)
+PASS: bitsToState covers bit pair: (True,False)
+PASS: bitsToState covers bit pair: (True,True)
+PASS: eventToInt in 0..5: Shift
+PASS: eventToInt in 0..5: Reduce
+PASS: eventToInt in 0..5: NoAction
+PASS: eventToInt in 0..5: Sync
+PASS: eventToInt in 0..5: EscalateReq
+PASS: eventToInt in 0..5: Timeout
+PASS: eventToInt is injective (gives 0..5 in order)
+== exhaustive transition table (24 pairs) ==
+PASS: nextState NORMAL SHIFT == NORMAL
+PASS: nextState NORMAL REDUCE == NORMAL
+PASS: nextState NORMAL NO_ACTION == OVERLOAD
+PASS: nextState NORMAL SYNC == NORMAL
+PASS: nextState NORMAL ESCALATE_REQ == NORMAL
+PASS: nextState NORMAL TIMEOUT == NORMAL
+PASS: nextState OVERLOAD SHIFT == OVERLOAD
+PASS: nextState OVERLOAD REDUCE == OVERLOAD
+PASS: nextState OVERLOAD NO_ACTION == RECOVERY
+PASS: nextState OVERLOAD SYNC == OVERLOAD
+PASS: nextState OVERLOAD ESCALATE_REQ == ESCALATE
+PASS: nextState OVERLOAD TIMEOUT == OVERLOAD
+PASS: nextState RECOVERY SHIFT == RECOVERY
+PASS: nextState RECOVERY REDUCE == RECOVERY
+PASS: nextState RECOVERY NO_ACTION == RECOVERY
+PASS: nextState RECOVERY SYNC == NORMAL
+PASS: nextState RECOVERY ESCALATE_REQ == RECOVERY
+PASS: nextState RECOVERY TIMEOUT == ESCALATE
+PASS: nextState ESCALATE SHIFT == ESCALATE
+PASS: nextState ESCALATE REDUCE == ESCALATE
+PASS: nextState ESCALATE NO_ACTION == ESCALATE
+PASS: nextState ESCALATE SYNC == ESCALATE
+PASS: nextState ESCALATE ESCALATE_REQ == ESCALATE
+PASS: nextState ESCALATE TIMEOUT == ESCALATE
+== buffering in RECOVERY (bare nextState stays; machine enqueues) ==
+PASS: setup: NORMAL --NoAction--> OVERLOAD --NoAction--> RECOVERY
+PASS: RECOVERY buffers SHIFT (state stays RECOVERY)
+PASS: RECOVERY buffers REDUCE (state stays RECOVERY)
+PASS: RECOVERY buffers NO_ACTION (state stays RECOVERY)
+PASS: RECOVERY buffers ESCALATE_REQ (state stays RECOVERY)
+PASS: RECOVERY does not buffer SYNC
+PASS: RECOVERY does not buffer TIMEOUT
+== example trace (spec/transitions.md) ==
+PASS: trace SHIFT,SHIFT,NO_ACTION,NO_ACTION,SYNC ends NORMAL
+PASS: trace log lines are the spec's Example Trace verbatim
+== buffer drain ==
+PASS: drain: buffer empty after SYNC
+PASS: drain: deferred tokens re-processed in FIFO order
+PASS: drain: drained NO_ACTION moves NORMAL -> OVERLOAD (final state OVERLOAD)
+PASS: drain (SHIFT,REDUCE only): SYNC -> NORMAL, buffer drained
+PASS: drain (SHIFT,REDUCE only): log ends with the two drained transitions
+== escalation paths ==
+PASS: OVERLOAD + ESCALATE_REQ -> ESCALATE
+PASS: RECOVERY + TIMEOUT -> ESCALATE
+== ESCALATE terminal ==
+PASS: ESCALATE + SHIFT stays ESCALATE
+PASS: ESCALATE + REDUCE stays ESCALATE
+PASS: ESCALATE + NO_ACTION stays ESCALATE
+PASS: ESCALATE + SYNC stays ESCALATE
+PASS: ESCALATE + ESCALATE_REQ stays ESCALATE
+PASS: ESCALATE + TIMEOUT stays ESCALATE
+== measurement equivalence (24 pairs) ==
+PASS: measured bits == nextState bits: NORMAL SHIFT
+PASS: measured bits == nextState bits: NORMAL REDUCE
+PASS: measured bits == nextState bits: NORMAL NO_ACTION
+PASS: measured bits == nextState bits: NORMAL SYNC
+PASS: measured bits == nextState bits: NORMAL ESCALATE_REQ
+PASS: measured bits == nextState bits: NORMAL TIMEOUT
+PASS: measured bits == nextState bits: OVERLOAD SHIFT
+PASS: measured bits == nextState bits: OVERLOAD REDUCE
+PASS: measured bits == nextState bits: OVERLOAD NO_ACTION
+PASS: measured bits == nextState bits: OVERLOAD SYNC
+PASS: measured bits == nextState bits: OVERLOAD ESCALATE_REQ
+PASS: measured bits == nextState bits: OVERLOAD TIMEOUT
+PASS: measured bits == nextState bits: RECOVERY SHIFT
+PASS: measured bits == nextState bits: RECOVERY REDUCE
+PASS: measured bits == nextState bits: RECOVERY NO_ACTION
+PASS: measured bits == nextState bits: RECOVERY SYNC
+PASS: measured bits == nextState bits: RECOVERY ESCALATE_REQ
+PASS: measured bits == nextState bits: RECOVERY TIMEOUT
+PASS: measured bits == nextState bits: ESCALATE SHIFT
+PASS: measured bits == nextState bits: ESCALATE REDUCE
+PASS: measured bits == nextState bits: ESCALATE NO_ACTION
+PASS: measured bits == nextState bits: ESCALATE SYNC
+PASS: measured bits == nextState bits: ESCALATE ESCALATE_REQ
+PASS: measured bits == nextState bits: ESCALATE TIMEOUT
+== overload-recovery cycle ==
+PASS: cycle states+bits: OVERLOAD (0,1), RECOVERY (1,0), NORMAL (0,0)
+TOTAL: PASS 86, FAIL 0

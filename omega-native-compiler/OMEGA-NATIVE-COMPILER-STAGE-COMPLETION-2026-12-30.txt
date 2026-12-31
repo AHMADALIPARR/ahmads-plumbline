@@ -1,0 +1,733 @@
+OMEGA-NONREC — NATIVE COMPILER STAGE COMPLETION
+Evidence record — 2026-12-30
+Workspace: ~/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sedp-006-execution/omega-native-compiler/
+Status: ACCEPTANCE_STATUS=DEADLOCK (unchanged). HISTORICAL_DEBT=156 (unchanged).
+No push, no merge, no repo edit by this work. PRs #1–#5 are all merged;
+Plumbline main is at 8b4eada0 (PR #5 merged 2026-12-30 21:46 PST).
+The compiler-replacement worktree and the panic-mode-fsm / PR #6 target
+are the main chat's work; not touched here.
+
+================================================================
+0. SCOPE, AUTHORITY, AND WHAT THIS RECORD DOES NOT CLAIM
+================================================================
+- Base-only Haskell (GHC 8.10.7). No Python. No new PUEIR version.
+  No duplicate compiler (the frozen Omega GADT/Stage graph is reused,
+  not rewritten). No new external application dependencies.
+- Frozen Omega acceptance modules were NOT modified and no refinement
+  was weakened. OmegaNonRecursive.hs and OmegaRank.hs were re-run
+  (see §9) and are unchanged. OmegaCompiler.hs was NOT modified:
+  its compileOmega still stops at S1 (8 bodies remain
+  Left StageUnimplemented). The runnable 12-stage pipeline is
+  NativeCompiler.runPipeline / compileNative, which chains the real
+  stage functions through the frozen GADT/Phase types.
+- One change was made to a stage module: OmegaPaper.hs gained a
+  parseCircuitPayload fallback for the native Circ S-expression
+  (see §7). No refinement annotation was weakened (parseCircuitPayload
+  had none); Liquid on the modified module is SAFE (114 constraints,
+  same count as before the change).
+- Rust is the reference authority, read as plain text only, pinned
+  head 1071e10357339c28f8443c98d6c456a7d1715812. No cargo/rustc is
+  installed; Rust was NOT executed. Differential tests compare the
+  Haskell port against Rust source/test vectors and label Rust as
+  NOT RUN. No Rust file was copied into the Haskell tree.
+- A check that could not run is recorded UNRUN, not passed.
+- The paper release word on the successful full run is NOT-ACCEPTED
+  (see §8). Do not claim final acceptance from this record.
+
+================================================================
+1. PER-STAGE RECORDS (8 recovered stages)
+   Each stage: SOURCE_PROVENANCE, TYPED_INPUT, TYPED_OUTPUT,
+   NATIVE_EXECUTION, DIFFERENTIAL_TESTS, LIQUID_REFINEMENTS,
+   DETERMINISM_CHECKS, SHA256_SEAL, NEGATIVE_CONTROLS,
+   DIRECT_RECURSION, TRANSITIVE_RECURSION, BENCHMARK_RESULTS.
+   Full detail lives in each stage's own evidence file, cited
+   below; this section records the values.
+================================================================
+
+--- S1 sovereign-field-simd (OmegaField.hs) ---
+SOURCE_PROVENANCE: sovereign-field-simd/src/lib.rs (SimdGoldilocks,
+  P/ZERO/ONE) and utqc-goldilocks (Goldilocks::P), pinned head
+  1071e10. Ported: field add/sub/mul/neg/inv/div/pow, canonical
+  reduction mod p. Full detail: S1-EVIDENCE-2026-12-30.md.
+TYPED_INPUT: Artifact 'Raw (F:<n>:<e1>,...,<en>, field elements).
+TYPED_OUTPUT: Artifact 'Field (same canonical F: payload).
+NATIVE_EXECUTION: GHC 8.10.7 --make -Wall -O2 -hide-all-packages
+  -package base, 0 warnings, exit 0. Driver OmegaFieldDriver.hs
+  82/82 PASS, 0 failed, exit 0.
+DIFFERENTIAL_TESTS: 82 driver checks include all 4 concrete
+  utqc-goldilocks #[test] vectors replayed exactly and all 7
+  sovereign-field-simd proptest properties (replayed as exact
+  cases). Rust NOT RUN (no cargo/rustc).
+LIQUID_REFINEMENTS: LIQUID: SAFE (131 constraints checked), exit 0,
+  module-only (--no-check-imports). Goldilocks
+  p = 18446744069414584321 (2^64 - 2^32 + 1).
+DETERMINISM_CHECKS: two consecutive driver runs, byte-identical
+  output (driver log).
+SHA256_SEAL: OmegaSeal.sealStage 1 genesis prev, policy 1, world
+  digest c3e78ce0...7834; verified by recomputation.
+NEGATIVE_CONTROLS: 7, all rejected by a real failure path
+  (invalid field element, wrong count, non-canonical, bad prefix).
+DIRECT_RECURSION: 1 — powGo (binary square-and-multiply).
+TRANSITIVE_RECURSION: YES via base library combinators only
+  (map/foldl'/words/intercalate).
+BENCHMARK_RESULTS: NOT_RUN (no benchmark performed).
+SIMD_EXECUTION: NOT_RUN. Scalar field arithmetic correctness only.
+  No SIMD instructions execute; no SIMD performance is claimed.
+  The Rust "SIMD" batch paths are scalar u128 arithmetic in pairs
+  (documented in the S1 evidence, D2). A documented correction:
+  Rust pow takes u64 only (no negative exponent); fieldPow on a
+  negative exponent = inv then pow, fieldPow 0 negative = fieldZero.
+
+--- S2 sovereign-poly (OmegaPoly.hs) ---
+SOURCE_PROVENANCE: sovereign-poly (canonical normalized polynomial
+  arithmetic over the field), pinned head 1071e10. Full detail:
+  S2-EVIDENCE-2026-12-30.md.
+TYPED_INPUT: Artifact 'Field (F:<n>:<coeffs>).
+TYPED_OUTPUT: Artifact 'Polynomial (P:<n>:<coeffs>, normalized:
+  trailing zeros removed).
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaPolyDriver.hs 47/47 PASS, 0 failed, exit 0.
+DIFFERENTIAL_TESTS: 47/47 PASS (all 3 Rust test vectors replayed
+  from source; Rust NOT RUN).
+LIQUID_REFINEMENTS: LIQUID: SAFE (795 constraints checked), exit 0.
+  A measure attempt fails at elaboration (LIQUID: ERROR "Bad
+  Measure sort error") — the degree invariant is enforced by
+  construction and driver-tested, NOT Liquid-verified. No refinement
+  was weakened; no assume used.
+DETERMINISM_CHECKS: polyStage run twice on "F:2:2,3" gives identical
+  payload "P:2:2,3"; seal recomputed twice gives the identical hash.
+SHA256_SEAL: OmegaSeal.sealStage 2 genesis prev, policy 1, world
+  digest c3e78ce0...7834; verified by recomputation.
+NEGATIVE_CONTROLS: 7/7 rejected by real failure paths.
+DIRECT_RECURSION: 0.
+TRANSITIVE_RECURSION: YES via base library combinators only.
+BENCHMARK_RESULTS: NOT_RUN.
+
+--- S3 sovereign-resonance-word (OmegaResonance.hs) ---
+SOURCE_PROVENANCE: sovereign-resonance-word, pinned head 1071e10;
+  reuses the Clojure resonance math where equivalent (TRS =
+  174.4φ + 106.8, norm exact -1916/5 — cited, not re-derived).
+  Clojure itself NOT executed (other chat's work); the Haskell
+  verification stands. Full detail: S3-EVIDENCE-2026-12-30.md.
+TYPED_INPUT: Artifact 'Polynomial (P:<n>:<coeffs>).
+TYPED_OUTPUT: Artifact 'Resonance
+  (R:<word>:<a>/<b>:approx=<dec>, exact rationals).
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaResonanceDriver.hs 51/51 checks, exit 0.
+DIFFERENTIAL_TESTS: 51/51 (Rust equivalents 20, including exhaustive
+  R96; Rust NOT RUN). TRS = 872/5 φ + 534/5; norm = -1916/5
+  (exact); DINGIR = 282/5 φ + 347/10.
+LIQUID_REFINEMENTS: LIQUID: ERROR, exit 1 — a Rational-sort
+  limitation in Liquid 0.8.10.7, NOT a math failure (log
+  build-s3/liquid-s3.log). Recorded exactly; the stage is
+  execution-verified, not Liquid-verified.
+DETERMINISM_CHECKS: driver run twice, byte-identical output
+  (diff clean).
+SHA256_SEAL: OmegaSeal.sealStage 3 genesis prev, policy 1, world
+  digest c3e78ce0...7834; verified by recomputation. (For
+  "P:3:1,2,3" the seal is recorded in the S3 evidence.)
+NEGATIVE_CONTROLS: 11 rejected (9 malformed/non-canonical payloads
+  plus 2 seal rejections), each by a real failure path.
+DIRECT_RECURSION: 0.
+TRANSITIVE_RECURSION: via base combinators (foldl', replicate, zip,
+  map) only.
+BENCHMARK_RESULTS: NOT_RUN.
+
+--- S4 sovereign-prime-mask (OmegaPrimeMask.hs) ---
+SOURCE_PROVENANCE: sovereign-prime-mask (prime masking), pinned
+  head 1071e10. Full detail: S4-PRIME-MASK-EVIDENCE-2026-12-30.md.
+TYPED_INPUT: Artifact 'Resonance (R:<word>:<a>/<b>:approx=<dec>).
+TYPED_OUTPUT: Artifact 'PrimeMask
+  (PM:<maskBits>:<primes below 100>:<masked a>/<b>).
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaPrimeMaskDriver.hs 78/78 PASS, 0 failed, exit 0.
+DIFFERENTIAL_TESTS: 78 driver checks (15 stage + 12 determinism +
+  3 seal + 10 negative + others; Rust vectors replayed from
+  source; Rust NOT RUN).
+LIQUID_REFINEMENTS: LIQUID: UNSAFE, exit 1, 7 failing constraints
+  — ALL from the imported Sha256.hs constraints, NOT from the
+  target module. OmegaPrimeMask.hs itself: SAFE with 0 checked
+  constraints and two execution-verified annotations. Reported
+  exactly; no refinement weakened. (Log /tmp/s4-liquid.log.)
+DETERMINISM_CHECKS: two driver runs, byte-identical output.
+SHA256_SEAL: OmegaSeal.sealStage 4 genesis prev, policy 1, world
+  digest c3e78ce0...7834; verified by recomputation. (Example seal
+  for a test payload: 2a38ab469df762c53f973ddf2b0e063fbb481b60b1ea4f4da5686ba881b9fdfc.)
+NEGATIVE_CONTROLS: 10/10 rejected by real failure paths.
+DIRECT_RECURSION: 0.
+TRANSITIVE_RECURSION: none at module level; only base-library
+  combinators (map/foldl'/foldr/intercalate/zip/reads/show) whose
+  library definitions are recursive.
+BENCHMARK_RESULTS: NOT_RUN.
+NOTE: the mask is deterministic XOR obfuscation, not encryption.
+  Masked resonance values are sealed in the S4 output but are NOT
+  consumed by S5 (information loss, see §6).
+
+--- S5 sovereign-boundary-lattice (OmegaBoundary.hs) ---
+SOURCE_PROVENANCE: sovereign-boundary-lattice (boundary lattice),
+  pinned head 1071e10. Full detail: S5-BOUNDARY-EVIDENCE-2026-12-30.md.
+TYPED_INPUT: Artifact 'PrimeMask (PM:<maskBits>:<primes>:<a>/<b>).
+TYPED_OUTPUT: Artifact 'Boundary
+  (boundary:v1|seed=<s>,<m>|anchor=<a>|orbit=<o>|total=<t>|
+   orbits=[...]|free=<bool>).
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaBoundaryDriver.hs 67 grouped checks PASS, 0 failed
+  (36,928 individual assertions), exit 0.
+DIFFERENTIAL_TESTS: Rust #[test] vectors replayed from source
+  (NOT RUN as Rust); the 67 grouped checks / 36,928 assertions
+  cover them.
+LIQUID_REFINEMENTS: LIQUID: SAFE (5213 constraints checked), exit 0.
+  Annotations: ValidP/ValidB/ValidIndex/ValidMask. Two branches
+  (lines 692, 695) are execution-verified; verdict still SAFE. No
+  refinement weakened (three genuinely-failing specs were corrected,
+  not weakened — see the S5 evidence).
+DETERMINISM_CHECKS: 4/4 PASS — stage run twice on masks 0 and
+  123456789; payload and seal bit-for-bit identical both times.
+SHA256_SEAL: OmegaSeal.sealStage 5 genesis prev, policy 1, world
+  digest c3e78ce0...7834; verified by recomputation.
+NEGATIVE_CONTROLS: 12/12 rejected by real failure paths (reject
+  index 12288, p 48, mask 2048, etc.).
+DIRECT_RECURSION: 0 (audit script over all 45 top-level definitions).
+TRANSITIVE_RECURSION: none (no top-level function in the module is
+  transitively recursive).
+BENCHMARK_RESULTS: NOT_RUN.
+NOTE: discrete lattice only. The continuous geometry obligations
+  b(r), Phi(r), throat, embedding remain 0 verified — not claimed.
+
+--- S6 sovereign-pirtm (OmegaPirtm.hs) ---
+SOURCE_PROVENANCE: sovereign-pirtm (PIRTM compilation), pinned head
+  1071e10. Full detail: S6-PIRTM-EVIDENCE-2026-12-30.md.
+  The earlier "spec only" report is WRONG: the Rust lowering is
+  executable, so S6 is IMPLEMENTED, not SPEC_ONLY. Corrections to
+  defective Rust semantics are documented in the S6 evidence
+  (D5: PirtnLower::run swallows every PirtnError into
+  CircuitError::EmptyCircuit — corrected, the specific error is
+  preserved; D9: QubitOutOfBounds names the offending index).
+TYPED_INPUT: Artifact 'Boundary (boundary:v1|...|).
+TYPED_OUTPUT: Artifact 'Pirtm (gate sequence "C<c>,<t>;...").
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaPirtmDriver.hs 43/43 PASS, 0 failed, exit 0.
+DIFFERENTIAL_TESTS: 12/12 against the 8 Rust #[test] vectors
+  (gate sequences compared exactly; Rust NOT RUN).
+LIQUID_REFINEMENTS: LIQUID: SAFE (11 constraints checked), exit 0.
+DETERMINISM_CHECKS: driver re-run, byte-identical output.
+SHA256_SEAL: OmegaSeal.sealStage 6 genesis prev, policy 1, world
+  digest c3e78ce0...7834; verified by recomputation.
+NEGATIVE_CONTROLS: 9/9 rejected by real failure paths.
+DIRECT_RECURSION: 0.
+TRANSITIVE_RECURSION: YES, through reused code only.
+BENCHMARK_RESULTS: 10000 MatMul ops -> 20000 gates in 5026399000
+  CPU picoseconds (clean-rebuild run; varies run to run; an
+  informational timing, NOT a SIMD claim).
+
+--- S8 utqc-quantum (OmegaQuantum.hs) ---
+SOURCE_PROVENANCE: utqc-quantum/src/lib.rs (246 lines),
+  utqc-bdd/src/lib.rs, utqc-core/src/lib.rs (182 lines), pinned
+  head 1071e10357339c28f8443c98d6c456a7d1715812; Haskell
+  sovereign-utqc/hs/Bdd.hs; native PUEIR Circ
+  (/home/hatch/tmp/pr5/pueir/native/circuit/{Circ,CircuitSExpr,
+  SExpr,Quipper/Circuit,Quipper/Gates,Quipper/Turing}.hs); frozen
+  omega-acceptance/{OmegaCompiler,OmegaSeal}.hs; governance
+  evidence §2 (14 corrections, read first). No Rust file copied;
+  no Rust executed. Full detail: S8-EVIDENCE-2026-12-30.md.
+  The earlier "no BDD→Circ adapter" gap is CLOSED: the adapter
+  is built (lowerNode/lowerGateCount + circEncode/circDecode
+  round-trip), not a stub. Note the Rust crate has no BDD→circuit
+  lowering (gate_to_bdd is one-way), so the adapter is new
+  construction, not a port.
+TYPED_INPUT: Artifact 'Bdd (S7 BDD S-expression string).
+TYPED_OUTPUT: Artifact 'Quantum (native Circ S-expression
+  "(circuit (id 1) (gates ...))").
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaQuantumDriver.hs 55/55 PASS, exit 0 (verified by a clean
+  rebuild + re-run; an earlier 55/55 print from a stale binary
+  after a build error was discarded).
+DIFFERENTIAL_TESTS: 19 differential + 15 adapter = 34 checks, all
+  PASS. Rust #[test] vectors checked by exact expected values from
+  the Rust source (Rust NOT RUN): QFT(3,0) 10 gates + validates,
+  QFT(2,0) goldilocks [3,100,1570,3,102] + 5 gates, QFT(3,0)
+  goldilocks [3,100,1570,100,785,3,100,1570,3,102], Grover(3,1)
+  iterations 2 + 31 gates + validates + 3 measurements, QPE(2,2)
+  7 gates + validates, Shor(4) 7 gates, QFT real wire depth 6
+  (native circuitDepth; Rust depth is gate count, C13/D-CORE-1).
+  Adapter tests on real BDDs: single PauliX (X0), single CNOT
+  (C0,1), multi-gate (X0;C0,1;X2 -> 3 gates in order),
+  DemonHole-pattern (C0,1;C1,2;C2,3 -> 3 CNOTs); every Circ output
+  verified by parse-back round-trip (circDecode (circEncode c) == c).
+LIQUID_REFINEMENTS: LIQUID: SAFE (1788 constraints checked), exit 0
+  (liquid --no-termination). Verified annotations: lowerGateCount
+  :: BddNode -> {v:Int | v == 0 || v == 1}; qftGateCount;
+  groverIterations; pow2. The hasLowering <=> lowerNodeOk
+  equivalence is verified by EXECUTION (driver: every S7 node lowers
+  to exactly 1 gate), NOT by Liquid.
+DETERMINISM_CHECKS: quantumStage run twice on the same S7 output
+  gives bit-identical payloads; quantumSeal run twice gives
+  bit-identical seal hashes. PASS.
+SHA256_SEAL: OmegaSeal (sealStage, stage id 8, genesis prev seal,
+  evidence "quantumStage:PASS", policy 1, world digest
+  c3e78ce0…7834); example seal hash
+  bcf27577a710286c36298ce52be1eeba82da56ccdbd5972bca3e651877f53257,
+  verified by recomputation (verifySeal == True). No timestamp hashed.
+NEGATIVE_CONTROLS: 11/11 rejected by a real failure path:
+  truncated payload, garbage payload, [Terminal True], identity
+  node, Hadamard constant-True node (C11 enforced), degenerate CNOT
+  (control == target), empty BDD list [], corrupted seal hash, seal
+  with tampered artifact field, empty gate list to the circuit
+  builder, lowerNode error names the unlowerable node. Plus S7
+  negative: bddEquivalence rejects non-Boolean H0.
+DIRECT_RECURSION: 6 — tokenizeBdd, parseBddNode, parseBddItems,
+  nodeVars, bddNodeCount, pow2.
+TRANSITIVE_RECURSION: parseBddList -> parseBddItems; bddParse ->
+  tokenizeBdd/parseBddList/parseBddNode; quantumStage -> bddParse
+  (parser) — transitively recursive via the parser only.
+BENCHMARK_RESULTS: NOT_RUN.
+FINDING D-BDD-3 (carried): legacy Bdd.gateToBdd CNOT BDD evaluates
+  to c AND t, not t XOR c. The adapter accepts the correct XOR
+  shape as semantics-preserving and the legacy shape only as a
+  structural inverse. Bdd.hs was not edited.
+
+--- S12 utqc-paper (OmegaPaper.hs) ---
+SOURCE_PROVENANCE: utqc-paper (paper export / sealed theorem
+  export), pinned head 1071e10. Full detail:
+  S12-OMEGA-PAPER-2026-12-30.md. Corrections to defective Rust
+  semantics are documented in the S12 evidence (D1: utqc-worm
+  WormSeal::verify recomputes over a different string than seal()
+  — corrected to OmegaSeal.sealStage, computed AFTER the document
+  body is fixed and chained to the S10 seal; D2: to_latex() NEVER
+  emits the seal — the Haskell paper DOES emit seal, vote and
+  verdict).
+TYPED_INPUT: Artifact 'Governed (S11 payload, a sealed S10
+  payload string).
+TYPED_OUTPUT: Artifact 'Exported (LaTeX document string, with
+  embedded PAPER-SEAL, S10-SEAL, vote tally, and release verdict).
+NATIVE_EXECUTION: GHC 8.10.7, 0 warnings, exit 0. Driver
+  OmegaPaperDriver.hs 31/31 PASS, exit 0 (re-run 31/31, same seals).
+DIFFERENTIAL_TESTS: 31 driver checks; Rust vectors replayed from
+  source (Rust NOT RUN). The paper is a sealed export, not a
+  correctness proof.
+LIQUID_REFINEMENTS: LIQUID: SAFE (114 constraints checked), exit 0
+  (liquid --no-termination), re-verified AFTER the Circ-parser
+  extension (same count as before the change).
+DETERMINISM_CHECKS: driver re-run 31/31, same seals.
+SHA256_SEAL: OmegaSeal.sealStage 12, chained to the S10 seal
+  (prev == S10 hash); PAPER-SEAL recorded in the S12 evidence for
+  the worker's test input:
+  86034416bc35ff81266942fcdf47a3f46972df5a6a445df2b23df97c0dc2e47f;
+  S10-SEAL
+  1ea83d367b210e87a2e6b2b06a26c922f4a0963877f01974cceda6f3463f8cf6.
+  (The pipeline run's own paper seal is in §5.)
+NEGATIVE_CONTROLS: 8/8 rejected by real failure paths: malformed
+  payload, corrupted S10 hash, tampered PAPER-SEAL, tampered
+  S10-SEAL, RELEASE flipped to ACCEPTED, non-Boolean gate payload
+  (H0;X1), empty inner payload, tampered vote.
+DIRECT_RECURSION: 0.
+TRANSITIVE_RECURSION: YES — Governance.lookupAgent (via
+  registerAgent/castVote), Sha256.chunksOf (via sha256Hex).
+BENCHMARK_RESULTS: NOT_RUN.
+
+--- S7, S9, S10, S11 (already wired; not re-ported) ---
+S7 bddEquivalence (utqc-bdd, gateToBdd): frozen in OmegaCompiler.
+S9 linearCheck (LinearObject): frozen in OmegaCompiler.
+S10 wormSeal (OmegaSeal, native Sha256): frozen in OmegaCompiler.
+S11 agentGovernance (sovereign-covenant / utqc-agent): frozen in
+  OmegaCompiler. These four stages execute in the pipeline (§5)
+  and are covered by the frozen acceptance evidence.
+
+================================================================
+2. INTEGRATION DESIGN (NativeCompiler.hs)
+================================================================
+Files: omega-native-compiler/NativeCompiler.hs,
+  NativeCompilerDriver.hs, verify.sh.
+- Frozen OmegaCompiler.hs was NOT modified. runPipeline /
+  compileNative chain the real stage functions through the frozen
+  GADT/Phase types (Artifact 'Raw -> 'Field -> 'Polynomial ->
+  'Resonance -> 'PrimeMask -> 'Boundary -> 'Pirtm -> 'Bdd ->
+  'Quantum -> 'Linear -> 'Sealed -> 'Governed -> 'Exported).
+  This is the runnable 12-stage pipeline; frozen compileOmega
+  still stops at S1.
+- Stage artifacts are constructed through the stage modules'
+  documented unsafeTestArtifact hatch because MkArtifact is private
+  to OmegaCompiler. The value is the same constructor; the
+  authority limitation is stated here plainly: the pipeline's
+  artifacts are test-hatch artifacts, not MkArtifact-constructed
+  ones. Evidence must not claim otherwise.
+- Adapters (explicit, in NativeCompiler.hs; no stage module was
+  rewritten except the S12 parser extension in §7):
+  * S3->S4: validates S3's full R:<word>:<a>/<b>:approx=<dec>
+    with resDecode (including approx), then emits S4's short
+    R:<a>/<b>.
+  * S4->S5: validates S4's PM:... payload with maskDecode, then
+    emits primemask:<maskBits>. Masked resonance values are sealed
+    in S4 output but NOT consumed by S5 — information loss, recorded.
+  * S5->S6: validates the lattice certificate with
+    decodeBoundaryPayload, then maps anchor + orbit mask to a PIRTM
+    program. Mapping is INTEGRATION-DEFINED, not Rust: 12 tensors,
+    base MatMul anchor ((anchor+1) mod 6) 11, plus one
+    MatMul i ((i+1) mod 11) 11 per set orbit-mask bit. All ops lower
+    to CNOTs, so S7 can lower them. (anchor, mask) determines the
+    seed, so the orbit path is encoded.
+- Failure injection design: S1-S8 and S12 use bad-input corruption
+  through real decoder/failure paths. S9/S10/S11 are total /
+  pass-through for payload content, so forced-error propagation
+  checks are used and labeled as such.
+- Seal chain: integration computes 12 chained seals from actual
+  stage payloads using OmegaSeal.sealStage, genesis prev for S1,
+  previous hash thereafter, policy 1, world digest
+  c3e78ce0205adc2dbdcf715d16d8c0d60ace6232035403c14fea9636d5607834;
+  verifyChain checks recomputation, links, and stage IDs +1.
+- Per-stage evidence strings are in NativeCompiler.
+  stageEvidenceStrings; S10 uses linearCheck:PASS to match frozen
+  wormSeal.
+
+================================================================
+3. S12 PARSER EXTENSION (the one stage-module change)
+================================================================
+OmegaPaper.parseCircuitPayload now accepts BOTH the original gate
+sequence and a native Circ S-expression. Gate sequences still parse
+first; the Circ fallback uses OmegaQuantum.circDecode, counts gates
+and 1 + max wire id, and rejects empty circuits. This was necessary
+because the full pipeline delivers S8's Circ S-expression through
+S9/S10/S11, whereas S12 had only been tested in isolation with a
+gate sequence. Imports added to OmegaPaper.hs: OmegaQuantum
+(circDecode), Quipper.Circuit (Circuit (..)), Quipper.Gates
+(Gate (..)). No refinement annotation was weakened
+(parseCircuitPayload had no Liquid annotation). S12 driver re-run
+after the extension: 31/31 PASS, exit 0, same PAPER-SEAL and
+S10-SEAL as the S12 worker reported.
+
+================================================================
+4. END-TO-END PIPELINE (actual circuit artifact)
+================================================================
+Input artifact: real DemonHole N=4 frame from the PUEIR native
+Circ — demonholeGates (1/2) 1 4. 148 logical gates. Encoded
+faithfully as Raw "D:952:<integers>": each gate encoded as
+[typeCode, nControls, controls..., nTargets, targets..., hasParam,
+round(theta*1000000)]. Raw payload length 2045 chars, 952 integers.
+Clean run: 12/12 stages completed, pipeline exit 0.
+  S1 Field:      2045 chars, F:952:...
+  S2 Polynomial: 2041 chars, P:950:... (two trailing zeros
+    normalized away)
+  S3 Resonance:  455 chars, R:12201115129945927680:<a>/<b>:approx=1.325791367714839e199
+  S4 PrimeMask:  486 chars, PM:33554431:<primes below 100>:<masked>
+    (mask 33554431, primes below 100)
+  S5 Boundary:   104 chars,
+    boundary:v1|seed=31,255|anchor=3|orbit=2047|total=12288|
+    orbits=[2048,2048,2048,2048,2048,2048]|free=true
+  S6 PIRTM:      145 chars, 24 CNOT gates
+    (C3,11;C4,11;C0,11;C1,11;C1,11;C2,11;C2,11;C3,11;C3,11;C4,11;
+     C4,11;C5,11;C5,11;C6,11;C6,11;C7,11;C7,11;C8,11;C8,11;C9,11;
+     C9,11;C10,11;C10,11;C0,11)
+  S7 BDD:        1803 chars
+  S8 Quantum:    2538 chars, native Circ S-expression, 24 gates
+  S9 Linear:     2538 chars, payload unchanged
+  S10 Sealed:    2616 chars, embedded seal prefix 32ee2d7316da7db7...
+  S11 Governed:  2616 chars, payload unchanged
+  S12 Exported:  6791 chars, LaTeX paper
+Paper circuit counts verified from Circ: 13 qubits, 24 gates.
+Integration driver summary: 6/6 sections PASS, exit 0.
+GHC build: exit 0, 0 warnings.
+
+================================================================
+5. SEAL CHAIN (verified by recomputation)
+================================================================
+Chained seals (OmegaSeal.sealStage, policy 1, world digest
+c3e78ce0205adc2dbdcf715d16d8c0d60ace6232035403c14fea9636d5607834;
+genesis prev for S1, previous hash thereafter):
+  S1:  20c94d29470a8225e9cb93d06d8aa1f32b2ab895565c1de7e73ffead5658bb83
+  S2:  cd68e5527626e4967ac9a48dff18fb578124e8e087de8043f788f6c5093233ab
+  S3:  988063e1cecb663a313315cee133996e105d82c4f05ad299f167eaad0dbf39e3
+  S4:  5e6eb9ba147512b09e0d0c448544e737da227f8644e9eadebad0df4ce418836c
+  S5:  45a8106d6465c9b7153ecab3ccb01f61e06f97d52b610a9bc2f131a39a485be8
+  S6:  36702c1554938fd16f1badffa00a2b0c6161afcb2c7f31734ca56bd8656d098c
+  S7:  0726337054e1e82aecbdf9597ae082ed99a02429d0c2415f194096199a45d725
+  S8:  a7848d791ea9dd9138c4c31960c64d1d6546d0567ffc113bfbcc38e03a7ffe6f
+  S9:  282b76a74551383449a39af4dc95a555909aba6752cde9a41b03b1c794062fa2
+  S10: 562f707fee2b5d602946cd6b8ab21059244a0c1124c1b012d044582116a74a2f
+  S11: cf90b59814a5c8244fc9a4431ebfc64723fe74909e3775a1be8ee9b165498eb0
+  S12: 9aef4df90a1fe00416cd02ea9fccdf86986e5b8e523c9d1184c753f08a661f9c
+Chain head (S1) prefix 20c94d29470a8225...; tail (S12) prefix
+9aef4df90a1fe004...; full chain verifies (recomputation, links,
+stage IDs +1).
+Per-stage seals verified by recomputation:
+  S4:  7f44bcabd44a3d236ae9faa16122c6acb410af4858ca2f0eca7596ec356706bd
+  S5:  138071dde846bc8f417aa09b2a6f89ee2dcd2e37ebad5d246231136e3a7d2053
+  S6:  756b97a9de88bbb6a6aa8cd249c95f32348af4e07f46f7c99286a333176e5bea
+  S8:  cbb0f7b73a7159a8d358caf8abd548e259d0f47d31d82554861cf571154f4d9e
+  S10 embedded:
+       32ee2d7316da7db7db74928cdcf4389ff97aadaeaa55971bd397e68c5fbba616
+  S12 paper seal:
+       20ca4ce2c66d5129e2f921fbb5026092fba2bce7c0d4ee5e17044b3e7bcc2f2c
+  (stage 12; prev equals S10 hash; verified by verifyPaper.)
+
+================================================================
+6. FAILURE INJECTION (12/12) AND ENFORCEMENT CONTROLS
+================================================================
+Failure injection: 12/12 stages stop at the injected stage and
+produce no Exported artifact. S1-S8 and S12 are real bad-input
+rejections through the stage's decoder/failure path. S9/S10/S11
+are FORCED-ERROR propagation checks (those stages are total /
+pass-through for payload content), labeled as such.
+Separate enforcement controls:
+  S9 duplicate-allocation control: PASS (DUPLICATE_OWNERSHIP).
+  S10 seal-tamper control: PASS, rejected at S12 by verifyS10Seal.
+Determinism: two clean runs have bit-identical 12 payloads and
+bit-identical chained seal hash.
+
+================================================================
+7. QUIPPER-CONSUMER INTEGRATION TABLE
+================================================================
+Reference: the audit was originally run against the /home/hatch/
+tmp/pr5 clean clone at the OLD PR #5 head 4530900 (first commit of
+the PR #5 stack). That clone is stale. A read-only grep on current
+main 8b4eada0 (shallow clone in omega-native-compiler/main-8b4eada0/,
+read-only text inspection only — a system execution-risk notice
+forbids executing, building, testing, importing, loading, sourcing,
+checking out, extracting, applying, installing, copying/moving,
+opening in an editor, or running git/package-manager commands
+inside it) confirms the same count: 10 external Quipper consumer
+modules, 12 external import lines. Other Quipper.* matches are
+repo-local src/Quipper/ modules.
+External consumers on main 8b4eada0: DemonHole.hs (3 imports),
+CNOTEntangle.hs, DemonCycle.hs, GameOfLifeCirc.hs,
+SYK/Hamiltonian.hs, SYK/Majorana.hs, SYK/Scrambling.hs,
+SYK/ThermofieldDouble.hs, SYK/TimeEvolution.hs,
+SYK/WormholeCoupling.hs (1 each).
+Consumer demo (ConsumerDemo.hs): 9/9 PASS, exit 0 (re-run after
+the integration; the demo also confirms frozen compileOmega stops
+at S1 as documented).
+Per-consumer integration (isolated workspace; no repo edit):
+  DemonHole.hs: WIRED. demonholeGates (1/2) 1 4 (148 logical gates)
+    drives the full pipeline (§4); re-run 16/16.
+  CNOTEntangle.hs: PARTIALLY WIRED (Bell state demo; measure
+    NOT wired — measure is execution-blocked, not unitary).
+  Hamiltonian.hs, Majorana.hs, Scrambling.hs, ThermofieldDouble.hs,
+  TimeEvolution.hs, WormholeCoupling.hs, DemonCycle.hs,
+  GameOfLifeCirc.hs: OUTSTANDING (specific reasons recorded in
+  QUIPPER-CONSUMER-INTEGRATION-TABLE.md — e.g. measure is
+  execution-blocked, qinit needs per-call-site checking,
+  reverse_geometry is UNBOUND in Quipper 0.9.0.0, Majorana.hs:46
+  has a genuine type error Circ () vs Circ Qubit). Not silently
+  skipped; not mocked.
+Repo imports discharged: 0. External Quipper dependencies remain
+12 import lines across 10 modules on main 8b4eada0.
+EXTERNAL_QUIPPER_DEPENDENCIES=12.
+
+================================================================
+8. PAPER VERDICT LIMITATION (NOT-ACCEPTED)
+================================================================
+The paper release word is NOT-ACCEPTED even on the successful
+full run. Reason in the paper: "full 11-stage core unestablished:
+S1-S6, S8 unimplemented; S7 evidence not carried; release requires
+core && paper." Cause: OmegaPaper.stageFlags hardcodes S1-S8 flags
+False. S12 cannot verify S1-S8 from the Governed payload alone
+because their seals/payloads are not carried through frozen
+S9/S10/S11. The integration driver independently verifies all 12
+stages and the chained seals, but that is a driver-level core
+verdict, distinct from the paper's conservative verdict.
+OUTSTANDING: evidence-carrying through S9/S10/S11 so the paper
+verdict can reflect the verified core. Do not claim final
+acceptance from the paper.
+
+================================================================
+9. LIQUID RE-VERIFICATION AND verify.sh
+================================================================
+Toolchain: GHC /home/hatch/.ghcup/bin/ghc-8.10.7; Liquid
+/home/hatch/.cabal/store/ghc-8.10.7/liquidhaskell-0.8.10.7.1-e-liquid-89317a4758961f36a70b552c5b963df6325f2b783d1c4104d942f4121898fb1d/bin/liquid;
+fixpoint from the liquid-fixpoint-0.8.10.7 build (in PATH); z3 4.8.12.
+Flags: --make -Wall -O2 -hide-all-packages -package base;
+include paths omega-native-compiler/, omega-acceptance/,
+sovereign-utqc/hs, errant-ggml/, /home/hatch/tmp/pr5/pueir/common/src,
+/home/hatch/tmp/pr5/pueir/native/circuit; -L/home/hatch/tmp/lib
+(GHC linking) and LD_LIBRARY_PATH=/home/hatch/tmp/lib (Liquid
+runtime). LANG=C.utf8, LC_ALL=C.utf8, TMPDIR=/home/hatch/tmp.
+Re-verified 2026-12-30 (this turn, actual runs):
+  OmegaNonRecursive.hs (frozen): LIQUID: SAFE (3 constraints
+    checked), exit 0. OMEGA_CORE_THEOREM=SAFE, OMEGA_RELEASE_THEOREM=SAFE.
+  OmegaRank.hs (frozen): LIQUID: SAFE (14 constraints checked),
+    exit 0.
+  OmegaPaper.hs (modified, --no-termination): LIQUID: SAFE
+    (114 constraints checked), exit 0, 0 mismatches.
+  NativeCompiler.hs (new, --no-termination --no-check-imports,
+    module-only): LIQUID: SAFE (158 constraints checked), exit 0.
+  (NativeCompiler.hs carries no Liquid refinement annotations;
+  the 158 constraints are the module's own code checking cleanly.)
+Frozen omega-acceptance verify.sh re-run: exit 0,
+"OMEGA VERIFY: ALL PASS" (the LIQUID: UNSAFE in its output is the
+expected OmegaFalseClaims deliberately-false controls).
+Integration verify.sh (omega-native-compiler/verify.sh): run from
+a clean build, exit 0, "OMEGA NATIVE COMPILER INTEGRATION VERIFY:
+ALL PASS". Steps: (0) z3 4.8.12 present; (1) GHC build -Wall,
+0 warnings; (2) Liquid OmegaNonRecursive SAFE 3; (3) Liquid
+OmegaPaper SAFE 114; (4) Liquid NativeCompiler SAFE 158;
+(5) integration driver 6/6 PASS; (6) S12 driver 31/31;
+(7) consumer demo 9/9.
+
+================================================================
+10. RECURSION / CALL-GRAPH AUDIT (integration code)
+================================================================
+Direct-recursion audit (frozen omega-audit-direct.awk):
+  NativeCompiler.hs: 0 directly-recursive functions (all
+    top-level functions non-recursive). The stage1..stage12 local
+    functions inside runPipeline form a linear chain (each calls
+    the next only); no cycle.
+  NativeCompilerDriver.hs: 0 directly-recursive functions after
+    the countSub helper was rewritten non-recursively (library
+    fold over Data.List.tails). (Before the fix, countSub was the
+    driver's one directly-recursive function; the compiler module
+    was never affected.)
+Call graph (frozen omega-callgraph2.awk + tsort over
+NativeCompiler.hs): 12 edges; tsort exit 0, no cycle. Mutual
+recursion in the integration module: 0 components.
+TRANSITIVE_CALL_GRAPH_ACYCLIC=NO. The transitive closure contains
+directly-recursive functions (self-loops = cycles), listed below.
+A full mechanical tsort over the entire transitive closure was not
+run (OUTSTANDING as a mechanical check), but the NO follows from
+the direct-recursion findings: a self-recursive function is a
+cycle in the call graph. Recursive functions in the closure:
+  S1 powGo (binary square-and-multiply).
+  S8 tokenizeBdd, parseBddNode, parseBddItems, nodeVars,
+    bddNodeCount, pow2 (parser).
+  Sha256.chunksOf and the schedule go (via sha256Hex).
+  LinearObject lookupRecord/replaceRecord/removeRecord.
+  Governance.lookupAgent (via registerAgent/castVote).
+  Base-library combinators (map/foldl'/foldr/words/intercalate/
+    tails/reads/show) whose library definitions are recursive.
+The frozen Omega modules themselves had 0 direct recursion and
+0 mutual components (84-node call graph, no cycle) — that result
+is about the frozen modules only, not the transitive closure.
+
+================================================================
+11. SMALLTALK BASELINE (preserved; main-chat work, not re-done)
+================================================================
+Authentic GNU Smalltalk 3.2.5 baseline: 38/38 execution PASS.
+Image restoration: 54/54 PASS — the baseline image-restoration
+obligation is now CLOSED (restoration verified, main chat
+21:00/21:28 PST). VORTEX consolidation: 58/59, with one real
+finding — supplied VortexCivilization>>addAgent: has no duplicate
+check, so vote uniqueness is a gap; fixing it needs changing the
+supplied original and is out of scope. Evidence:
+sedp-006-execution/errant-ggml/SNAKLTALK-GST-EXECUTION-2026-12-30.md
+and SNAKLTALK-VORTEX-CONSOLIDATION-2026-12-30.md. Cited here,
+not claimed as this integration's result.
+
+================================================================
+12. ACCEPTANCE ACCOUNTING (from actual runs)
+================================================================
+OMEGA_CORE_THEOREM=SAFE (3 constraints, re-verified this turn)
+OMEGA_RELEASE_THEOREM=SAFE (3 constraints, re-verified this turn)
+NATIVE_STAGES_EXECUTED=S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12
+END_TO_END_COMPILER_EXIT=0
+EXTERNAL_QUIPPER_DEPENDENCIES=12 (external import lines across
+  10 modules on main 8b4eada0; integrated consumers discharged 0
+  repo imports)
+TRANSITIVE_CALL_GRAPH_ACYCLIC=NO (see §10)
+HISTORICAL_DEBT=156
+INDEPENDENT_AUTHORITY_VERIFIED=NO
+ACCEPTANCE_STATUS=DEADLOCK
+DUPLICATE_KERNELS=0
+NEW_APPLICATION_DEPENDENCIES=0
+UNAUTHORIZED_SOURCE_SUBSTITUTIONS=0
+CUMULATIVE_PROTOCOL_VIOLATIONS=6 (5 historical python3
+  invocations plus 1 in the main chat's turn — a single python3 -c
+  arithmetic invocation, recorded in the execution record; this
+  integration used no Python and added 0)
+
+================================================================
+13. TOOLCHAIN NOTES (recorded, not hidden)
+================================================================
+- Z3 4.8.12 is Liquid's SMT solver. A VM replacement wiped the
+  apt-installed z3; it was restored from the local apt cache
+  (z3_4.8.12-3.1build1_amd64.deb, dpkg -i, exit 0), the same
+  version previously authorized and installed. `z3 --version`
+  prints "Z3 version 4.8.12 - 64 bit".
+- libgmp.so (the linker/runtime name) is absent from the system;
+  only libgmp.so.10 exists. /home/hatch/tmp/lib/libgmp.so is a
+  symlink to /usr/lib/x86_64-linux-gnu/libgmp.so.10 (created
+  2026-12-30). GHC links with -L/home/hatch/tmp/lib; the liquid
+  binary runs with LD_LIBRARY_PATH=/home/hatch/tmp/lib. Without
+  it, liquid exits 1 with "libgmp.so: cannot open shared object
+  file". This was the blocker before the re-verification in §9.
+
+================================================================
+14. WHAT IS NOT DONE (plainly stated)
+================================================================
+- Paper release word is NOT-ACCEPTED; evidence-carrying through
+  S9/S10/S11 is outstanding (§8).
+- Frozen compileOmega still stops at S1; the runnable pipeline is
+  NativeCompiler.runPipeline, not compileOmega (§2).
+- Pipeline artifacts are built through the unsafeTestArtifact
+  hatch, not MkArtifact (§2).
+- S4 masked resonance values are sealed but not consumed by S5.
+- S5->S6 mapping is integration-defined, not Rust (§2).
+- S3 Liquid is ERROR (Rational-sort limitation); S4 Liquid is
+  UNSAFE overall (imported Sha256.hs constraints only) — both
+  recorded exactly, not hidden.
+- Geometry obligations b(r), Phi(r), throat, embedding: 0 verified.
+- Exact-algebra formal discharge outstanding: Bell normalization,
+  concurrence, Clifford+T gate identities are execution-verified
+  but Liquid-blocked.
+- General entanglement preservation (CNOT) is not established.
+- CNOTTheorem specification/module remains ERROR in its original form.
+- 8 of 10 Quipper consumers are OUTSTANDING (specific reasons in
+  §7); 0 repo imports discharged; external Quipper dependencies
+  remain 12.
+- Whole-stack transitive call-graph tsort is OUTSTANDING as a
+  mechanical check; the transitive closure is NOT acyclic (§10).
+- SIMD execution NOT RUN; S1 reports scalar correctness only.
+- Rust NOT RUN (no cargo/rustc); differential tests use Rust
+  source/test vectors.
+- The vendored quipper-utils remains part of historical debt /
+  provenance; corrective removal/replacement acceptance is not
+  established by this integration.
+- Independent authority not verified. Status remains DEADLOCK.
+- No push, no merge, no repo edit by this work. The
+  compiler-replacement worktree needs a rebase onto main 8b4eada0
+  (main chat's work). The panic-mode-fsm / PR #6 target is the
+  main chat's work.
+
+================================================================
+15. PHASE A ADDENDUM — STAGED-TREE VERIFICATION AND PUSH
+    (added 2026-12-30 ~22:45 PST by the Phase A worker; this
+    section is a push record only — no stage module, driver, or
+    verify.sh line was changed by Phase A)
+================================================================
+- Clean build in the isolated workspace: ./verify.sh exit 0,
+  "OMEGA NATIVE COMPILER INTEGRATION VERIFY: ALL PASS"
+  (log /tmp/phaseA-clean-verify.log). Build dirs and .liquid
+  removed before the run.
+- Staged-tree verification: the 31 files were copied byte-
+  identical into pr6-compiler-staging/omega-native-compiler/
+  (diff clean) and ./verify.sh was run FROM that staged
+  directory: exit 0, "OMEGA NATIVE COMPILER INTEGRATION
+  VERIFY: ALL PASS" (log /tmp/phaseA-staged-verify.log).
+  The main chat's earlier staged verify.sh failure was NOT
+  reproduced by this run; its cause is not established by
+  Phase A and is not claimed here.
+- SELF-CONTAINMENT LIMITATION (recorded exactly, not hidden):
+  the pushed omega-native-compiler/ tree is NOT self-verifying
+  from a fresh clone. verify.sh resolves four of its five
+  include dirs from this VM only:
+  (1) $GOAL/sedp-006-execution/omega-acceptance — OmegaCompiler.hs,
+  OmegaSeal.hs, OmegaNonRecursive.hs, OmegaRank.hs — NOT present
+  anywhere on Plumbline main 8b4eada0 (confirmed by read-only
+  listing of the main-8b4eada0 inspection clone: no match).
+  Without it the GHC build (step 1) and the Liquid re-check
+  (step 2) cannot run from a fresh clone.
+  (2) $GOAL/sovereign-utqc/hs, (3) $GOAL/sedp-006-execution/
+  errant-ggml, (4) /home/hatch/tmp/pr5/pueir/common/src,
+  (5) /home/hatch/tmp/pr5/pueir/native/circuit — the same
+  modules DO exist on main 8b4eada0 (sovereign-utqc/hs/Bdd.hs,
+  sovereign-utqc/hs/Governance.hs, errant-ggml/LinearObject.hs,
+  pueir/common/src/Sha256.hs, pueir/native/circuit/{Circ,
+  CircuitSExpr,SExpr,Quipper/Circuit,Quipper/Gates,Quipper/
+  Turing}.hs), but verify.sh points at the VM paths, not the
+  repo-relative ones. Making those four repo-relative would NOT
+  make the tree self-verifying while omega-acceptance stays
+  outside the repo. The toolchain itself (GHC 8.10.7, Liquid
+  0.8.10.7, z3 4.8.12, /home/hatch/tmp/lib/libgmp.so symlink)
+  is also VM-local. Do NOT claim the PR tree is self-verifying
+  from a fresh clone unless omega-acceptance is in the repo and
+  verify.sh is re-verified from a clean clone.
+- Snapshot push note: the GitHub snapshot push does NOT preserve
+  file modes; verify.sh lands non-executable on GitHub. Content
+  is intact; run it as `bash verify.sh`.
