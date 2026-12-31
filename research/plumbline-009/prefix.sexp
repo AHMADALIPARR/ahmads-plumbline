@@ -1,0 +1,8 @@
+(define x 99)
+(define p (mul (add x 1) (add x -1)))
+(define q (add (pow x 2) 1/2))
+(define c 3/2)
+(rule (square $a) (mul $a $a))
+(attribute raw hold)
+(state)
+(authority)
