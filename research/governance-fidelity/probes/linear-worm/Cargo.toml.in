@@ -1,0 +1,8 @@
+[package]
+name="linear-worm-fidelity-fixtures"
+version="0.1.0"
+edition="2021"
+[dependencies]
+utqc-core={path="@UPSTREAM@/crates/utqc-core"}
+utqc-linear={path="@UPSTREAM@/crates/utqc-linear"}
+utqc-worm={path="@UPSTREAM@/crates/utqc-worm"}

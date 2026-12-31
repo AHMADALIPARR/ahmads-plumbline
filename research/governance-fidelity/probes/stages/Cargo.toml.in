@@ -1,0 +1,15 @@
+[package]
+name = "stage-audit"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+sovereign-field-simd = { path = "@UPSTREAM@/crates/sovereign-field-simd" }
+sovereign-poly = { path = "@UPSTREAM@/crates/sovereign-poly" }
+sovereign-resonance-word = { path = "@UPSTREAM@/crates/sovereign-resonance-word" }
+sovereign-prime-mask = { path = "@UPSTREAM@/crates/sovereign-prime-mask" }
+sovereign-boundary-lattice = { path = "@UPSTREAM@/crates/sovereign-boundary-lattice" }
+sovereign-pirtm = { path = "@UPSTREAM@/crates/sovereign-pirtm" }
+utqc-core = { path = "@UPSTREAM@/crates/utqc-core" }
+utqc-quantum = { path = "@UPSTREAM@/crates/utqc-quantum" }
+utqc-paper = { path = "@UPSTREAM@/crates/utqc-paper" }
+utqc-goldilocks = { path = "@UPSTREAM@/crates/utqc-goldilocks" }

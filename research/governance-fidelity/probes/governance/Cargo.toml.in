@@ -1,0 +1,7 @@
+[package]
+name = "governance_contract_fixture"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+utqc-agent = { path = "@UPSTREAM@/crates/utqc-agent" }
+sovereign-covenant = { path = "@UPSTREAM@/crates/sovereign-covenant" }

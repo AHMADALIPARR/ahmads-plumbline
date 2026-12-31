@@ -1,0 +1,17 @@
+crate	passed	failed
+sovereign_boundary_lattice	2	0
+sovereign_covenant	2	0
+sovereign_field_simd	7	0
+sovereign_hologram_runtime	1	0
+sovereign_pirtm	8	0
+sovereign_poly	3	0
+sovereign_prime_mask	1	0
+sovereign_resonance_word	3	0
+utqc_agent	2	0
+utqc_bdd	3	0
+utqc_core	0	0
+utqc_goldilocks	4	0
+utqc_linear	2	0
+utqc_paper	1	0
+utqc_quantum	4	0
+utqc_worm	2	0

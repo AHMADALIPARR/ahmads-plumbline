@@ -1,0 +1,11 @@
+field	value
+GHC	9.6.6
+Rust	1.85.1
+Cargo	1.85.1
+original_governance_tests	12/12
+original_stage_tests	33/33
+combined_replay_exit	0
+native_records	187
+native_sha256	6dba9df29c040e6ffcf20bfbdc5ad4bed4224e04d3a8e34efaabba4e800d2557
+original_source_modified	NO
+compiler_modified	NO
