@@ -35,6 +35,6 @@
                                   (episode-id (recall-result-episode r))
                                   (recall-result-hamming-sim r)
                                   (recall-result-dot-product r)
-                                  (check-ratio-text (recall-result-resonance-sq r))))))))))
+                                  (check-ratio-text (recall-result-resonance-sq r)))))))))))
 
 (check-parity)
