@@ -1,0 +1,6 @@
+id	contract	unit	control	status
+KIN-001	mass^2=2*pT1*pT2*(cosh(delta_eta)-cos(delta_phi))	GeV^2	independent Cartesian four-vector sum	TESTED
+KIN-002	individual photon exchange; common azimuth shift; common rapidity shift preserve pair mass	GeV	synthetic control	TESTED
+KIN-003	uniform positive pT scaling scales mass; collinear mass zero; back-to-back equal-pT mass 2*pT	GeV	synthetic control	TESTED
+TRS-001	A=872/5; B=534/5; N(A*phi+B)=-1916/5	dimensionless	OmegaResonance exact reference and existing ResonanceVerify	TESTED
+PHYSICAL-001	No specified mapping from TRS to photon observable; no resonance mass or cross section predicted	unassigned	no post-hoc ratio selection	NOT_TESTABLE_YET
