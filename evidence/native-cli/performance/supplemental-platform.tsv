@@ -1,0 +1,10 @@
+revision	c2bb8f3140ac4d4b78f97decf6ad93043cb6603a
+cpu	INTEL(R) XEON(R) PLATINUM 8573C
+affinity	0
+kernel	Linux 6.18.64 x86_64
+cc	cc (Debian 14.2.0-19) 14.2.0
+node	v24.24.0
+sbcl	SBCL 2.5.2.debian
+gst	GNU Smalltalk version 3.2.5
+native_lisp_core_sha256	1dc9b9575392aad5022c46b755036da67bd54df095afe5892cc6030f91334e16
+native_lisp_core_bytes	32673488

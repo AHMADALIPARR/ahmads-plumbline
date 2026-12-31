@@ -1,0 +1,23 @@
+λ> tick=0 bindings=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce vortex_epoch=1 authority_chain_len=0 scope=isolated-replay
+λ> ok
+λ> value 1
+λ> 1/2
+λ> entailed
+λ> 1
+λ> VORTEX_STATUS epoch=1 knowledge=2 evidence=2 outstanding=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce
+λ> VORTEX_STATUS epoch=1 knowledge=2 evidence=2 outstanding=0 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce
+COMMITTED
+COMMITTED
+COMMITTED
+COMMITTED
+AUTHORITY_RECEIPT_SHA256=1c168413be7d3103f8c0fe22847d17772054a380d266fa857073159c1a2f58c0
+GENERATION_STATUS=0
+GENERATION_RECORDS=1
+GATE_CALLS=1,1,0
+ATS_LEASES=2/2 COMMITTED
+RESEARCH_FIXTURE=TRUE
+PRODUCTION_G7=UNSEALED
+λ> checkpoint=checkpoint-1 hash=726879d964e926fa762474fca716b06f545a72d50bb1893bb30ef26af3826204 components=9 status=UNSEALED (not an atomic world tick)
+λ> tick=1 bindings=1 chain_len=4 hash=fd7674cfed4e41eb665144346bdf96f9a65aa79f1e1a666de8df4b2e027de5ce vortex_epoch=1 authority_chain_len=5 scope=isolated-replay
+λ> value 3/4
+λ> 

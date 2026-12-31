@@ -1,0 +1,53 @@
+runtime/orchestrator/resonance/crypto/vendor/LICENCE.md: OK
+runtime/orchestrator/resonance/crypto/vendor/monocypher-ed25519.c: OK
+runtime/orchestrator/resonance/crypto/vendor/monocypher-ed25519.h: OK
+runtime/orchestrator/resonance/crypto/vendor/monocypher.c: OK
+runtime/orchestrator/resonance/crypto/vendor/monocypher.h: OK
+make: Entering directory '/workspace/scratch/ad7fe78a16e8/plumbline-readme/runtime/orchestrator/resonance'
+mkdir -p /tmp/plumbline-replay-doc/resonance-build
+cc -std=c99 -Wall -Wextra -Werror -pedantic -I. -O2 sovereign_orchestrator.c narray.c deed/deed.c generation/cooling.c crypto/sha256.c crypto/vendor/monocypher.c crypto/vendor/monocypher-ed25519.c tests/test_orchestrator.c -lm -o /tmp/plumbline-replay-doc/resonance-build/test
+/tmp/plumbline-replay-doc/resonance-build/test
+ENTROPY_HISTOGRAMS=15380937
+ENTROPY_ADMITTED=771
+DETERMINISTIC_HEAD=f7ff19d9b2d1084bd312bfc691a8649d863a26d008efc2ff6040f64fc57922ad
+FULL_QUEUE_TICKS=32
+FULL_QUEUE_SIGNED_RECORDS=1313
+CHECKS=84443
+STATUS=PASS
+cc -std=c99 -Wall -Wextra -Werror -pedantic -I. -O2 sovereign_orchestrator.c narray.c deed/deed.c generation/cooling.c crypto/sha256.c crypto/vendor/monocypher.c crypto/vendor/monocypher-ed25519.c demo.c -o /tmp/plumbline-replay-doc/resonance-build/sovereign_orchestrator
+make: Leaving directory '/workspace/scratch/ad7fe78a16e8/plumbline-readme/runtime/orchestrator/resonance'
+make: Entering directory '/workspace/scratch/ad7fe78a16e8/plumbline-readme/runtime/orchestrator/resonance'
+cc -std=c99 -pedantic -Wall -Wextra -O2 tests/original_probe.c -lm -o /tmp/plumbline-replay-doc/resonance-build/original-probe
+In file included from tests/original_probe.c:4:
+tests/../../orchestrator.c: In function ‘original_demo_main’:
+tests/../../orchestrator.c:635:14: warning: unused parameter ‘argc’ [-Wunused-parameter]
+  635 | int main(int argc, char** argv) {
+      |          ~~~~^~~~
+tests/../../orchestrator.c:635:27: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  635 | int main(int argc, char** argv) {
+      |                    ~~~~~~~^~~~
+tests/../../orchestrator.c: At top level:
+tests/../../orchestrator.c:239:13: warning: ‘arena_reset’ defined but not used [-Wunused-function]
+  239 | static void arena_reset(memory_arena_t* arena) {
+      |             ^~~~~~~~~~~
+tests/../../orchestrator.c:225:14: warning: ‘arena_alloc’ defined but not used [-Wunused-function]
+  225 | static void* arena_alloc(memory_arena_t* arena, size_t size) {
+      |              ^~~~~~~~~~~
+/tmp/plumbline-replay-doc/resonance-build/original-probe
+ORIGINAL_MIXED_POPULATION_ONE_HOT_ZERO=REPRODUCED
+ORIGINAL_PAYLOAD_MUTATION_NOT_DETECTED=REPRODUCED
+ORIGINAL_SIGNATURE_MUTATION_NOT_DETECTED=REPRODUCED
+ORIGINAL_LINK_MUTATION_DETECTED=PASS
+make: Leaving directory '/workspace/scratch/ad7fe78a16e8/plumbline-readme/runtime/orchestrator/resonance'
+SOVEREIGN RESONANCE ORCHESTRATOR
+TICKS=4
+ENTROPY_UPPER_MICRONATS=0
+AGENTS=4
+TASKS=4
+AUDIT_RECORDS=25
+TASK_0_FIXED_RESULT=1000000
+TASK_1_FIXED_RESULT=2000000
+TASK_2_FIXED_RESULT=3000000
+TASK_3_FIXED_RESULT=4000000
+SIGNED_CHAIN=VALID
+HEAD=d8dd1f21b4cb90b70a0020ef9cc3d7a048caed44d3d8405132fc1c78b02ac15d

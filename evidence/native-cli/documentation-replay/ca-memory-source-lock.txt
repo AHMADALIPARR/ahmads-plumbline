@@ -1,0 +1,2 @@
+episodic-memory-engine.lisp: OK
+EpisodicMemoryEngine.hs: OK
