@@ -12,13 +12,15 @@
 # Exit 0 = binding holds. Exit 1 = Vortex side broken. Exit 2 = Omega drift.
 set -u
 cd "$(dirname "$0")"
-GOAL=~/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2
-OMEGA_TXT="$GOAL/sedp-006-execution/omega-acceptance/OMEGA-ACCEPTANCE-THEOREM-2026-12-30.txt"
+REPO_ROOT="$(cd .. && pwd)"
+OMEGA_TXT="$REPO_ROOT/omega-acceptance/OMEGA-ACCEPTANCE-THEOREM-2026-12-30.txt"
+CHECKPOINT_DIR="${VORTEX_CHECKPOINT_DIR:-checkpoints}"
 FAIL=0
 DRIFT=0
 
 echo "== 1. Checkpoint manifest hashes =="
-for f in checkpoints/*.im; do
+for f in "$CHECKPOINT_DIR"/*.im; do
+  if [ ! -f "$f" ]; then echo "FAIL: checkpoint image missing: $f"; FAIL=1; continue; fi
   h=$(sha256sum "$f" | awk '{print $1}')
   if grep -q "$h" checkpoint-manifest.md; then
     echo "  OK $f $h"

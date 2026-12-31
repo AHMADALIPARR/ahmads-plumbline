@@ -7,6 +7,7 @@
 //   - each wire via WireDeclaration.UnmarshalBinary (original code)
 //   - gate/wire Validate() (original code)
 //   - SHA-256 / CRC32 / FNV-1a trailer over the payload
+//
 // Turing.go here is a header-fixed copy of
 // src/Quipper/Turing.go: line 1 changed from bare "/" to "//",
 // byte-identical below line 1 (verified by diff in the build log).
@@ -29,6 +30,17 @@ func failf(format string, args ...interface{}) {
 }
 
 func main() {
+	if len(os.Args) == 3 && os.Args[1] == "--omega-trace" {
+		f, err := os.Open(os.Args[2])
+		if err != nil {
+			failf("%v", err)
+		}
+		defer f.Close()
+		if err := reportOmega(f); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
 	data, err := os.ReadFile("output/demonhole-n1.bin")
 	if err != nil {
 		failf("read bin: %v", err)

@@ -9,16 +9,15 @@
 # 6. Check Dex + Go results and write output/report.txt.
 # No Python, no subagents, no cron, no repo edits.
 #
-# Toolchains: GHC 8.10.7 (GHC env var, default ghcup path),
-# Go 1.22 (go on PATH), Dex executable (DEX env var; default is the
-# path in the author's isolated workspace — set DEX to your own
-# stack-built dex 0.1.0.0 binary).
+# Toolchains: GHC 8.10.7 (GHC env var, default ghc on PATH),
+# Go 1.22 (go on PATH), Dex executable (DEX env var; default dex on PATH).
+# Set DEX to a working native executable.
 set -u
-GHC="${GHC:-$HOME/.ghcup/ghc/8.10.7/bin/ghc}"
+GHC="${GHC:-ghc}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 P1="$ROOT/kernel"
 P3="$(cd "$(dirname "$0")" && pwd)"
-DEX="${DEX:-$HOME/workspace/goals/ahmad-s-plumbline-native-symbolic-engine-recovery-2/sedp-006-execution/dex/dex-lang-main/.stack-work/dist/x86_64-linux/ghc-8.10.7/build/dex/dex}"
+DEX="${DEX:-dex}"
 
 echo "=== 1. clean replay of PUEIR-001 kernel ==="
 cd "$P1" || exit 1

@@ -1,0 +1,98 @@
+OMEGA ALIGNMENT CLOSURE — ANALYSIS PROBE
+=========================================
+
+-- 1. Input artifact: DemonHole N=4 frame --
+[PASS] gate count is 148 (demonholeCount 4 == 148)
+    gate-type histogram (gateTypeCode,count): [(0,36),(5,36),(10,12),(11,60),(13,4)]
+[PASS] histogram computed (see above)
+    parameterized gates: 12 thetas: [0.5,0.5,0.25,0.25,0.5,0.5,0.25,0.25,0.125,0.125,0.125,0.125]
+    Raw payload length: 2045 chars
+    Raw payload SHA-256: 5af99bd89f0714f615b107ce427769ef1fb6fe3a1b0ff467beb60cb37151ae2c
+    Raw ints: 952 (first 14: [0,0,1,1,0,0,11,1,1,1,2,0,0,5]; last 8: [0,0,0,0,1,5,0,0])
+[PASS] Raw payload is 2045 chars, 952 ints
+[PASS] Raw payload SHA-256 recorded (see above)
+    last gate: typeCode=0 controls=[] targets=[5] param=Nothing
+[PASS] all 952 ints are non-negative (S1 mod-p is value-identical)
+
+-- 2. Clean pipeline run, DemonHole N=4 --
+    S1 Field (2045 chars): F:952:0,0,1,1,0,0,11,1,1,1,2,0,0,5,0,1,2,0,0,0,0,1,2,0,0,11,1,2,1,3,0,0,5,0,1,3,0,0,0,0,1,3,0,0,11,1,3,1,4,0,0
+    S2 Polynomial (2041 chars): P:950:0,0,1,1,0,0,11,1,1,1,2,0,0,5,0,1,2,0,0,0,0,1,2,0,0,11,1,2,1,3,0,0,5,0,1,3,0,0,0,0,1,3,0,0,11,1,3,1,4,0,0
+    S3 Resonance (455 chars): R:12201115129945927680:592911924438559989323916781214950789671168459500654855877112756742428049782223041112620
+    S4 PrimeMask (486 chars): PM:33554431:2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97:592911924438559989323916781
+    S5 Boundary (104 chars): boundary:v1|seed=31,255|anchor=3|orbit=2047|total=12288|orbits=[2048,2048,2048,2048,2048,2048]|free=true
+    S6 PIRTM (145 chars): C3,11;C4,11;C0,11;C1,11;C1,11;C2,11;C2,11;C3,11;C3,11;C4,11;C4,11;C5,11;C5,11;C6,11;C6,11;C7,11;C7,11;C8,11;C8
+    S7 BDD (1803 chars): [Variable 3 (Terminal False) (Variable 11 (Terminal False) (Terminal True)),Variable 4 (Terminal False) (Varia
+    S8 Quantum (2538 chars): (circuit (id 1) (gates (gate (id 1) (type CNOT) (controls 4) (targets 12) (parameter none)) (gate (id 2) (type
+    S9 Linear (2538 chars): (circuit (id 1) (gates (gate (id 1) (type CNOT) (controls 4) (targets 12) (parameter none)) (gate (id 2) (type
+    S10 Sealed (2616 chars): seal:32ee2d7316da7db7db74928cdcf4389ff97aadaeaa55971bd397e68c5fbba616|payload:(circuit (id 1) (gates (gate (id
+    S11 Governed (2616 chars): seal:32ee2d7316da7db7db74928cdcf4389ff97aadaeaa55971bd397e68c5fbba616|payload:(circuit (id 1) (gates (gate (id
+    S12 Exported (6791 chars): \documentclass{article}
+\usepackage{amsmath,amsthm}
+\newtheorem{theorem}{Theorem}
+
+\title{sovereign-utqc: Non-
+[PASS] pipeline completed: 12/12 stages
+[PASS] S1: 952 ints preserved (D: -> F: only)
+[PASS] S2: 952 -> 950 ints (two trailing zeros normalized away)
+[PASS] S2 dropped exactly the last two ints, both 0
+    S3 word: class=0 payload=95321211952702560
+    S3 PhiVal a=5929119244385599893239167812149507896711684595006548558771127567424280497822230411126202952710862971671489302729388738651020570531044047025977264648847501042185472337864761938384251321107506946199461/1 b=3664397216381394887546411142858631349385514228185171326637050046648722253921006831145613414251737286159650888926757266401788920231768146046168891612668600295166035542533794339114943599821580915639586/1
+[PASS] S3 decodes: one word + two exact rationals from 950 coefficients
+[PASS] S6: 24 CNOT gates: C3,11;C4,11;C0,11;C1,11;C1,11;C2,11;C2,11;C3,11;C3,11;C4,11;C4,11;C5,11;C5,11;C6,11;C6,11;C7,11;C7,11;C8,11;C8,11;C9,11;C9,11;C10,11;C10,11;C0,11
+
+-- 3. Seal verification (recomputation vs record §5) --
+    chain S1: 20c94d29470a8225e9cb93d06d8aa1f32b2ab895565c1de7e73ffead5658bb83
+    chain S2: cd68e5527626e4967ac9a48dff18fb578124e8e087de8043f788f6c5093233ab
+    chain S3: 988063e1cecb663a313315cee133996e105d82c4f05ad299f167eaad0dbf39e3
+    chain S4: 5e6eb9ba147512b09e0d0c448544e737da227f8644e9eadebad0df4ce418836c
+    chain S5: 45a8106d6465c9b7153ecab3ccb01f61e06f97d52b610a9bc2f131a39a485be8
+    chain S6: 36702c1554938fd16f1badffa00a2b0c6161afcb2c7f31734ca56bd8656d098c
+    chain S7: 0726337054e1e82aecbdf9597ae082ed99a02429d0c2415f194096199a45d725
+    chain S8: a7848d791ea9dd9138c4c31960c64d1d6546d0567ffc113bfbcc38e03a7ffe6f
+    chain S9: 282b76a74551383449a39af4dc95a555909aba6752cde9a41b03b1c794062fa2
+    chain S10: 562f707fee2b5d602946cd6b8ab21059244a0c1124c1b012d044582116a74a2f
+    chain S11: cf90b59814a5c8244fc9a4431ebfc64723fe74909e3775a1be8ee9b165498eb0
+    chain S12: 9aef4df90a1fe00416cd02ea9fccdf86986e5b8e523c9d1184c753f08a661f9c
+[PASS] 12-seal chain verifies (verifyChain)
+[PASS] chain hashes match record §5 exactly
+[PASS] S4 own seal matches record §5 and verifies
+[PASS] S5 own seal matches record §5 and verifies
+[PASS] S6 own seal matches record §5 and verifies
+[PASS] S8 own seal matches record §5 and verifies
+[PASS] S10 embedded seal prefix matches record §5 (32ee2d7316da7db7...)
+
+-- 4. Input-independence test: S5/S6 across N=1, N=2, N=4 frames --
+    N=4 S5: boundary:v1|seed=31,255|anchor=3|orbit=2047|total=12288|orbits=[2048,2048,2048,2048,2048,2048]|free=true
+    N=4 S6: C3,11;C4,11;C0,11;C1,11;C1,11;C2,11;C2,11;C3,11;C3,11;C4,11;C4,11;C5,11;C5,11;C6,11;C6,11;C7,11;C7,11;C8,11;C8,11;C9,11;C9,11;C10,11;C10,11;C0,11
+    N=1 gates: 4 S5: boundary:v1|seed=31,255|anchor=3|orbit=2047|total=12288|orbits=[2048,2048,2048,2048,2048,2048]|free=true
+    N=1 S6: C3,11;C4,11;C0,11;C1,11;C1,11;C2,11;C2,11;C3,11;C3,11;C4,11;C4,11;C5,11;C5,11;C6,11;C6,11;C7,11;C7,11;C8,11;C8,11;C9,11;C9,11;C10,11;C10,11;C0,11
+    N=2 gates: 26 S5: boundary:v1|seed=31,255|anchor=3|orbit=2047|total=12288|orbits=[2048,2048,2048,2048,2048,2048]|free=true
+    N=2 S6: C3,11;C4,11;C0,11;C1,11;C1,11;C2,11;C2,11;C3,11;C3,11;C4,11;C4,11;C5,11;C5,11;C6,11;C6,11;C7,11;C7,11;C8,11;C8,11;C9,11;C9,11;C10,11;C10,11;C0,11
+[PASS] S5 payload IDENTICAL for N=1, N=2, N=4 (zero input bits reach S5)
+[PASS] S6 payload IDENTICAL for N=1, N=2, N=4 (zero input bits reach S6)
+[PASS] S1 payloads differ across frames (input enters S1-S4, is cut at S4->S5)
+[PASS] S4 payloads differ across frames (masked values are input-dependent)
+
+-- 5. Contract S4 -> S5 (field by field) --
+    S4 payload: PM:33554431:2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97:5929119244385599893239167812149507896711684595006548558771127567424280497822230411126202952710862971671489302729388738651020570531044047025977264648847501042185472337864761938384251321107506936590426/1:3664397216381394887546411142858631349385514228185171326637050046648722253921006831145613414251737286159650888926757266401788920231768146046168891612668600295166035542533794339114943599821580925729501/1
+    S4 fields: maskBits=33554431 maNum=5929119244385599893239167812149507896711684595006548558771127567424280497822230411126202952710862971671489302729388738651020570531044047025977264648847501042185472337864761938384251321107506936590426 maDen=1 mbNum=3664397216381394887546411142858631349385514228185171326637050046648722253921006831145613414251737286159650888926757266401788920231768146046168891612668600295166035542533794339114943599821580925729501 mbDen=1
+[PASS] S4 maskBits is 33554431 (fixed stageMask 2^25-1, input-independent)
+[PASS] adaptPrimeMask emits primemask:33554431 (maskBits only)
+[PASS] unmask(S4) recovers S3 rationals exactly (masked values retained in S4 payload+seal)
+[PASS] maskDecode REJECTS a tampered primeCSV (CSV is a pure function of maskBits, redundant)
+    boundaryPayloadFor 33554431: seed=(31,255) anchor=3 orbit=2047
+[PASS] boundaryPayloadFor(fixed mask) reproduces pipeline S5 fields
+
+-- 6. Contract S5 -> S6 (field by field) --
+    S5 fields: seed=(31,255) anchor=3 orbit=2047 total=12288 orbits=[2048,2048,2048,2048,2048,2048] free=True
+    S6 program: PIRTMv1|n=12|MUL 3 4 11;MUL 0 1 11;MUL 1 2 11;MUL 2 3 11;MUL 3 4 11;MUL 4 5 11;MUL 5 6 11;MUL 6 7 11;MUL 7 8 11;MUL 8 9 11;MUL 9 10 11;MUL 10 0 11
+    S6 program ops: [MatMul {opA = 3, opB = 4, opC = 11},MatMul {opA = 0, opB = 1, opC = 11},MatMul {opA = 1, opB = 2, opC = 11},MatMul {opA = 2, opB = 3, opC = 11},MatMul {opA = 3, opB = 4, opC = 11},MatMul {opA = 4, opB = 5, opC = 11},MatMul {opA = 5, opB = 6, opC = 11},MatMul {opA = 6, opB = 7, opC = 11},MatMul {opA = 7, opB = 8, opC = 11},MatMul {opA = 8, opB = 9, opC = 11},MatMul {opA = 9, opB = 10, opC = 11},MatMul {opA = 10, opB = 0, opC = 11}]
+[PASS] program has 12 tensors (constant)
+[PASS] base op is MatMul 3 4 11 (anchor=3, (3+1) mod 6=4)
+[PASS] one MatMul per set orbit-mask bit (11 bits of 2047)
+[PASS] 24 gates == 2 CNOTs x (1 base + 11 bit ops)
+[PASS] popcount(orbit 2047) == 11
+[PASS] decode REJECTS a tampered certificate total (cert validated, not carried)
+[PASS] adaptBoundary emits the PIRTM program encoding
+
+ANALYSIS PROBE SECTIONS: 6/6 PASS
