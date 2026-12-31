@@ -1,0 +1,336 @@
+SNAKLTALK — LINEAR OBJECT AND NATIVE WORLD INTEGRATION
+Evidence — 2026-12-30
+Ahmad Ali Parr · SNAPKITTYWEST · ERRANT-GENESIS-001
+
+Preserves the PUEIR consolidation freeze. No new PUEIR
+versions. No duplicate kernel. No push. No merge.
+
+════════════════════════════════════════════════════════
+1. ERRANT-GGML — three defects resolved
+════════════════════════════════════════════════════════
+
+Module: sedp-006-execution/errant-ggml/ErrantGGML.hs
+(base only; native SEDP-002 SHA-256; no new dependencies).
+Compiles with -Wall, 0 warnings, 0 errors.
+
+(a) sealTensor / verifySeal unified.
+    The Seal hash IS the tensor's own allocation seal
+    (SHA-256 of the canonical shape|dtype encoding, via the
+    native Sha256). verifySeal recomputes that same seal and
+    compares it to the expected hash AND to the tensor's seal
+    field. A content hash establishes integrity relative to a
+    trusted reference; it is not ownership authority.
+
+(b) WORM chain canonical framing.
+    The ambiguous whitespace-based format is replaced by
+    length-prefixed canonical framing:
+      <seal> <labelLen>:<label> <payloadLen>:<payload> <prevSeal>
+    The parser reads exactly the framed number of characters,
+    so label and payload may contain spaces, separators, or a
+    fake seal, and the framing stays unambiguous. A malformed
+    line, a truncated field, a bad seal, or a broken link all
+    verify as False.
+
+(c) Deterministic handle closure.
+    Chain reads use readFileStrict (the strict binary
+    readFileBytes from the native Sha256), so the handle is
+    closed before any append/mutation or tamper test. The
+    earlier "resource busy (file is locked)" crash is gone.
+
+Driver: ErrantGGMLDriver.hs, executed from a clean state
+(rm -f errant-driver worm_chain.txt test.wasm test.weights;
+rebuild; run). All checks pass; no crash.
+
+  alloc seals are 64 hex chars; same (shape,dtype) gives the
+  same seal; different dtype gives a different seal.
+  Dimension checks are total (non-2D / non-4D return False,
+  never a pattern-match failure).
+  matmul [2,3]x[3,4] -> [2,4]; incompatible returns Left.
+  flashAttn [1,2,4,8] -> [1,2,4,8].
+  quantizeFp8 -> fp8; quantizeInt4 -> q4_0.
+  rmsNorm same shape -> Right; different shape -> Left.
+  silu, softmax -> same shape.
+  sealTensor steps == size; artifact starts with worm/.
+  verifySeal (correct seal): True.
+  verifySeal (wrong seal): False.
+  verifySeal (modified tensor seal field): False.
+  MoE: route top-2 of 4; wrong expert count -> Left;
+  executeExpert; combine 2 outputs; combine [] -> Left.
+  sealMoE -> Evidence.
+  loadModel: test-model v1.0, layers 12, hidden 4096,
+  experts 8; weights seal is 64 hex. WASM magic+version
+  validated (real bytes, not a placeholder). Missing WASM
+  -> Left.
+  forward [2,4096] -> [2,4096]; generate 16 -> [2,16];
+  generate maxTokens=0 -> Left.
+  sealModel -> Evidence; verifyModel (correct seal): True.
+  WORM chain (canonical framing): append 3 entries
+  (including a payload with spaces, a separator, and a fake
+  seal); wormLength == 3; lastSeal == hash of #3.
+  verifyWorm (untampered, canonical framing): True.
+  verifyWorm (unframed junk appended): False.
+  verifyWorm (truncated framed entry): False.
+  verifyWorm (well-framed, wrong seal): False.
+
+ERRANT_GGML_DRIVER_EXIT=0
+TENSOR_SEAL_VERIFIED=True
+WORM_CHAIN_VERIFIED=True
+
+════════════════════════════════════════════════════════
+2. SNAKLTALK recovered
+════════════════════════════════════════════════════════
+
+File: sedp-006-execution/errant-ggml/snakltalk.st
+SHA-256: 80f38db7a4979ad1dde66e899b8477c512b7e002952c9529acf63651db9a034a
+Lines: 647. The three received copies were identical;
+deduplicated to this single file (no duplicate source tree).
+Source preserved verbatim; no translation.
+
+Discovery (from the source, before any change):
+  15 classes: LinearObject, KernelCap, Tensor, Seal,
+  Verdict, WormChain, Expert, Router, Model, VortexAgent,
+  VortexCivilization, SealedImage, TensorOps, MoEOps,
+  ModelOps.
+  97 methods.
+  Lifecycle: LinearObject consume/isConsumed/move (double
+  consume raises 'Object already consumed'); KernelCap,
+  Tensor, Expert, Router, Model, VortexAgent each carry a
+  `consumed` flag and a consume that raises on reuse;
+  WormChain append/verify/length/lastSeal; VortexAgent
+  execute:cap: (capability check, consume, perform, seal);
+  VortexCivilization vote (agents collect vote:, majority);
+  SealedImage seal/genesis (prints the six genesis phrases
+  and 'Ω').
+
+SMALLTALK_NATIVE_EXECUTION=NOT RUN. No authentic Smalltalk
+runtime is available in this VM (no gst, squeak, pharo,
+cuis, smalltalk, or st in PATH), and installing one is not
+authorized. The Smalltalk was NOT translated into Python,
+Haskell, or another substitute runtime. Its operations are
+mirrored by the executable Haskell module (same shapes and
+linear consume-on-use flow), which is verified by its
+driver; that is a mirror, not a Smalltalk execution.
+
+════════════════════════════════════════════════════════
+3. Linear object semantics
+════════════════════════════════════════════════════════
+
+Module: sedp-006-execution/errant-ggml/LinearObject.hs
+(base only; content seal reuses native SHA-256).
+Every owned resource carries OBJECT_ID, RESOURCE_KIND,
+OWNER_CAPABILITY, WORLD_ID, WORLD_EPOCH, WORKER_LEASE,
+BORROW_STATE, CONTENT_SEAL, LIFECYCLE_STATE.
+Operations: ALLOCATE, BORROW (shared / mutable), RETURN,
+TRANSFER, SEAL, DROP, REVOKE, PRUNE, grantLease.
+
+Enforced:
+- Unique ownership (ALLOCATE rejects a duplicate ObjectId).
+- Bounded borrowing (mutable excludes all other borrows;
+  shared excludes mutable; lease expiry rejects).
+- Deterministic release (DROP/REVOKE/PRUNE are terminal).
+- A reference is not ownership: copying an ObjectId does
+  not duplicate authority; only TRANSFER (by the current
+  owner, unborrowed) changes the owner, and the old owner's
+  capability then authorizes nothing.
+- A content seal is integrity, not ownership.
+
+Driver: LinearObjectDriver.hs. 31/31 checks pass.
+Negative controls rejected (16):
+  DUPLICATE_OWNERSHIP, UNAUTHORIZED_WORKER (non-owner
+  borrow, non-owner transfer, reference-alone drop,
+  seal-no-ownership), EXPIRED_BORROW (return-nothing,
+  borrow-after-expiry), CONFLICTING_MUTABLE_BORROWS
+  (mutable-while-shared, shared-while-mutable,
+  mutable-twice), USE_AFTER_TRANSFER, TRANSFER while
+  borrowed, DOUBLE_DROP, USE_AFTER_DROP, USE_AFTER_REVOKE,
+  STALE_WORLD_HANDLE (unknown ObjectId).
+PRUNE never prunes a live borrowed resource (unresolved
+obligation preserved). liveCount is 0 after DROP + PRUNE.
+
+LINEAR_OBJECT_CHECKS=31/31
+OWNERSHIP_VIOLATIONS_REJECTED=16
+LIVE_RESOURCE_LEAKS=0
+
+════════════════════════════════════════════════════════
+4. WIT integration
+════════════════════════════════════════════════════════
+
+Contract: sedp-006-execution/errant-ggml/errant-ggml.wit
+(package snapkitty:errant-ggml@0.1.0). Preserved verbatim.
+Audit: WIT-AUDIT-2026-12-30.md.
+
+- All five resources (tensor, kernel-cap, expert, router,
+  model) are owned handles in the Component Model, matching
+  the linear consume-on-use flow.
+- Every operation takes resources by value (owned).
+- Audit finding (recorded, not changed): verify-seal and
+  verify-model consume the resource they verify in the WIT
+  signature; verification should borrow, not consume. The
+  supplied contract is preserved verbatim.
+- Stale/forged/transferred/expired capabilities are
+  rejected by the linear ownership model (see §3), not by
+  the contract alone.
+- No WebAssembly component runtime executes this interface
+  here; none is claimed.
+
+WIT_CONTRACT_STATUS=PRESERVED, NOT EXECUTED
+
+════════════════════════════════════════════════════════
+5. Native Lisp world (Poplog)
+════════════════════════════════════════════════════════
+
+World: poplog/world/world.p (Pop-11), world-restore.p,
+endworld-test.p. Durable storage: poplog/world/world.img
+(a saved Poplog system image, native syssave/sysrestore;
+NOT JSON serialization).
+
+Lifecycle executed (single process, save mode):
+  START-WORLD: epoch 1.
+  SPAWN-DEMON: d1 (lease 100), d2 (lease 10), d3 (lease 1000).
+  Negative controls: duplicate spawn of d1 rejected;
+  double execute of d1 rejected; execute d2 at now=50
+  (lease expired at 10) rejected; execute unknown dX
+  rejected.
+  EXECUTE-DEMON: d1 at now=50, evidence
+  demonhole-n4.pueir:148-logical:256-lowered.
+  PRUNE-DEMON at now=50: pruned 2 (d1 done, d2 expired);
+  live workers remaining 1 (d3).
+  SAVE-WORLD: 0 done workers pruned before save; d3
+  quiesced; image saved.
+  Saved state: epoch 1, demon-d3 (1000, quiesced, none),
+  evidence demonhole-n4.pueir:148-logical:256-lowered.
+  WORLD_SHA256=f62f0758c7dbf6d01dfb0cc2215f93dc1d01dff2e0d532bdf6bdeb9a97aad769
+  (first save; re-saved after the `vars` fix as
+  c3e78ce0205adc2dbdcf715d16d8c0d60ace6232035403c14fea9636d5607834;
+  the current durable image is the latter).
+
+RESTORE-WORLD (fresh process, sysrestore):
+  Resumed from the saved image. Epoch (saved) 1 ->
+  epoch (restored, new) 2. d3 re-registered quiesced ->
+  idle (1). Demons in restored world 1. Restored state
+  written; clean exit (sysexit, no mishap). The image
+  SHA-256 is unchanged by restore (c3e78ce0...), so the
+  image is the durable world.
+  Live tensor handles / worker capabilities were NOT
+  blindly restored: d3 was re-registered explicitly under
+  the new epoch, and only because its lease (expiry 1000)
+  was still valid at logical now=50.
+
+END-WORLD (separate test): start, spawn e1/e2, execute e1,
+then END-WORLD. Before: 2 demons (e2 idle, e1 done).
+After: demons [] (empty), started false. The saved image
+file and evidence are untouched (image SHA-256 unchanged).
+
+DEMON_WORKERS_PRUNED=2
+ORPHAN_PROCESSES=0 (no Poplog processes running after the
+runs; workers are records in the image, not OS processes).
+NATIVE_WORLD_SAVED=YES
+NATIVE_WORLD_RESTORED=YES
+WORLD_SHA256=c3e78ce0205adc2dbdcf715d16d8c0d60ace6232035403c14fea9636d5607834
+
+Knowledge preserved:
+  The restored world retains the world id, the epoch, the
+  Demon registry, and the evidence reference
+  (demonhole-n4.pueir:148-logical:256-lowered).
+  The QA5 knowledge files are unchanged (SHA-256):
+    qa5-core.lisp      94cb4e47e1b7a79c024848f27b265e47924a7e130215161e09d4309a26f3f4ac
+    qa5-reactive.lisp  05326211c691c7f045fb0d346ac96ed862864e2542cc3936413b090f53bf5562
+    symbol-interface.lisp 49e3a93395f49a4ce6ac0b86605c2b2691bd5b3b5dd6e7e680dd49082af7e167
+    check-qa5.lisp     7cf8ea5e0538dea6a22cea78bc16b39752f1ccb127d0bcd1bff22fd7708b7349
+  Recorded bridge QA5 status (19:46): 27/27 passed, 0
+  failed (PASS 27 cross-runtime parity); proof replay 7/7;
+  symbol interface 1/7 (1 passed, 6 failed — the known
+  ANSI-only limitation, unchanged). Note: this is 27/27,
+  not the 26/27 in the earlier summary — check 27 now
+  passes in the recorded bridge run (the shim fixed it).
+  The QA5 regression failure is recovered in the recorded
+  run; the symbol-interface limitation remains.
+  KNOWLEDGE_PRESERVED=YES (evidence reference + QA5 files
+  unchanged; QA5 27/27 in the recorded bridge run).
+  QA5_RULES_PRESERVED=YES (27/27 recorded; files unchanged).
+  RESTORE_REGRESSION_FAILURES=0 (epoch, demons, and
+  evidence all match after restore).
+
+Note: the syssave emits a "RUN-TIME ACTIONS DONE, SAVED
+IMAGE MAY BE COMPROMISED" warning (runtime actions ran
+before syssave). The image still saves and restores
+correctly (verified above); the warning is recorded, not
+hidden.
+
+════════════════════════════════════════════════════════
+6. Clojure resonance
+════════════════════════════════════════════════════════
+
+File: sedp-006-execution/errant-ggml/resonance.clj
+(ns sovereign.resonance). Preserved verbatim.
+
+CLOJURE_EXECUTION_STATUS=NOT RUN. No Clojure runtime is
+available (only /usr/bin/java; no `clojure` binary), and
+installing Clojure + sicmutils is not authorized. The
+resonance was NOT executed under Clojure.
+
+Independent verification (Haskell, ResonanceVerify.hs,
+base only, exact Fibonacci reduction):
+  ME     = 41.0phi + 25.0  ~ 91.3393935387457
+  AN     = 36.6phi + 22.6  ~ 81.82004398824616
+  KI     = 40.4phi + 24.5  ~ 89.86857314549574
+  DINGIR = 56.4phi + 34.7  ~ 125.95711696549408
+  TRS exact = 174.4phi + 106.8
+  TRS num   = 388.9851276379817
+  TRS canon = 388.985128
+  canon matches (|num - canon| < 1e-6): True
+  Shadow sigma(TRS) = -0.9851276379816625
+  Norm N(TRS) (double) = -383.2000000000004
+  Norm N(TRS) (exact Rational) = (-1916) % 5 = -383.2
+  (exact: N = -A^2 + A*B + B^2 for A=174.4, B=106.8,
+  using phi*phiHat = -1 and phi+phiHat = 1.)
+The exact symbolic calculation and the numerical
+approximation are kept separate. The resonance value is
+NOT an acceptance credential.
+
+════════════════════════════════════════════════════════
+7. Negative controls (summary)
+════════════════════════════════════════════════════════
+
+Rejected by actual failure paths:
+  DUPLICATE_OWNERSHIP, DOUBLE_DROP, USE_AFTER_DROP,
+  USE_AFTER_TRANSFER, EXPIRED_BORROW,
+  CONFLICTING_MUTABLE_BORROWS, INVALID_TENSOR_SEAL
+  (verifySeal wrong seal; modified tensor seal field),
+  TAMPERED_WORM_CHAIN (unframed junk; truncated framed
+  entry; well-framed wrong seal), STALE_WORLD_HANDLE
+  (unknown ObjectId; unknown demon), UNAUTHORIZED_WORKER
+  (non-owner borrow/transfer/drop; seal-no-ownership),
+  ACCEPTANCE_OVERRIDE (not attempted; acceptance remains
+  DEADLOCK — no override is claimed or granted).
+
+STALE_CAPABILITIES_REJECTED=16 (ownership negative
+controls; plus the seal/WORM/demon rejections above).
+
+════════════════════════════════════════════════════════
+Completion evidence
+════════════════════════════════════════════════════════
+
+ERRANT_GGML_DRIVER_EXIT=0
+TENSOR_SEAL_VERIFIED=True
+WORM_CHAIN_VERIFIED=True
+SMALLTALK_NATIVE_EXECUTION=NOT RUN (no authentic Smalltalk runtime available; source preserved verbatim, deduplicated, discovered: 15 classes, 97 methods)
+LINEAR_OBJECT_CHECKS=31/31
+OWNERSHIP_VIOLATIONS_REJECTED=16
+WIT_CONTRACT_STATUS=PRESERVED, NOT EXECUTED
+NATIVE_WORLD_SAVED=YES
+NATIVE_WORLD_RESTORED=YES
+DEMON_WORKERS_PRUNED=2
+LIVE_RESOURCE_LEAKS=0
+STALE_CAPABILITIES_REJECTED=16
+CLOJURE_EXECUTION_STATUS=NOT RUN (no Clojure runtime available; math independently verified by Haskell)
+HISTORICAL_DEBT=156
+CUMULATIVE_PROTOCOL_VIOLATIONS=5
+NEW_DEPENDENCIES=0
+ACCEPTANCE_STATUS=DEADLOCK
+
+No Python. No duplicate source trees. No new PUEIR
+versions. No unauthorized dependency installation. No
+unauthorized repository edits. No push or merge.
+
+EVIDENCE OR SILENCE.

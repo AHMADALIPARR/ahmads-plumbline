@@ -1,0 +1,11 @@
+(world
+  (id plumbline-world)
+  (epoch 2)
+  (started <true>)
+  (demons
+    (demon-d3 1000 idle none)
+  )
+  (evidence
+    (demonhole-n4.pueir:148-logical:256-lowered)
+  )
+)
