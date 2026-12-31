@@ -104,3 +104,7 @@ The [recovered CRT terminal](frontend/) preserves the original xterm/Tauri HTML 
 ## World ticks
 
 The [world tick contract](ticks/) binds complete supplied snapshot bytes to a deterministic lease-scoped checkpoint manifest using existing C99 SHA-256. Run `make check-world-ticks`. Native snapshot serialization, durable ATS/WORM publication and authenticated restoration remain separate integration obligations.
+
+## Episodic memory
+
+The [recovered Lisp and Haskell episodic memory engines](memory/) retain exact transition evidence, rule induction, ranked recall and per-cell prediction provenance. Run `make check-episodic-memory` for the independent finite replay. Ingest only admitted transitions; live lease-scoped ingestion and authenticated world image restoration remain integration obligations.

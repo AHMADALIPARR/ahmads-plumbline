@@ -51,3 +51,7 @@ check-world-ticks:
 check-plasma-leases:
 	@test -n "$(PLASMA_OUT)" || { echo "set PLASMA_OUT to a new directory"; exit 1; }
 	sh runtime/orchestrator/resonance/plasma/check.sh "$(PLASMA_OUT)"
+
+.PHONY: check-episodic-memory
+check-episodic-memory:
+	sh runtime/orchestrator/memory/check.sh
