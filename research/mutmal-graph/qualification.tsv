@@ -1,0 +1,4 @@
+run	mode	graph_cells	gemm_cells	controls	exit	peak_rss_kib	wall_s
+1	optimized	215040	5184	PASS	0	99316	14.48
+2	optimized	215040	5184	PASS	0	90616	11.49
+3	bounds_ubsan	215040	5184	PASS	0	NA	NA
