@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+# Existing CAReconcile definitions are prepended by check.sh.
+# Fold over little-endian exponent bits. No exponent is converted to a Nat.
+# Offset doubling is always modular and each lattice factor is a shift-XOR.
+def factor(d: Nat, grid: (Fin 11)=>Bool) -> (Fin 11)=>Bool =
+  for i.
+    l = unsafe_from_ordinal(n=Fin 11, ((ordinal i) + 10*d) `rem` 11)
+    r = unsafe_from_ordinal(n=Fin 11, ((ordinal i) + d) `rem` 11)
+    grid[l] /= grid[r]
+def directTicks(bits: (Fin n)=>Bool) -> (Fin 11)=>Bool given (n:Nat) =
+  result = fold((initUser(), 1), bits, (\i active acc.
+    (grid, d) = acc
+    (if active then factor(d, grid) else grid, (d*2) `rem` 11)))
+  (grid, d) = result
+  grid
+def sparse(n: Nat) -> (Fin n)=>Bool = for i. (((ordinal i) + 1) == n)
+def dense(n: Nat) -> (Fin n)=>Bool = for i. True
