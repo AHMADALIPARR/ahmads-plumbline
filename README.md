@@ -46,11 +46,11 @@ Connected-runtime baseline [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-pl
 | II | Connected native execution | Qualified within tested scope |
 | III | Production documentation | Merged (baseline `29dce6b`) |
 | IV | Licensed symbolic CAS integration | Next |
-| V | Go serialization and data sterilization | Planned |
-| VI | Cellular training environments | Planned |
+| V | Go serialization and data sterilization | Bounded [T0 training admission](runtime/orchestrator/training/README.md) qualified; private-estate admission pending |
+| VI | Cellular training environments | T0 exact rule induction; broader environments planned |
 | VII | Bio-Symbolic agents | Research |
 
-Phases IV–VII are development directions, not implemented or qualified capabilities. Private CAS integration remains subject to licensing and source-access boundaries.
+Phase IV and the remaining scope of Phases V–VII are development directions, not implemented or qualified capabilities. T0 is bounded to the recorded elementary cellular fixtures. Private CAS integration remains subject to licensing and source-access boundaries.
 
 ## Engineering history and source recovery
 

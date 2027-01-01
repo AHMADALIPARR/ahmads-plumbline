@@ -1,0 +1,14 @@
+baseline_revision	180919c30d1c445c53dbd727d8605c09f6f175c4
+source_manifest_sha256	7181dea2e563bba49c851acde896159c1e813a1b85f2b155b52e78720bc6602d
+cpu	INTEL(R) XEON(R) PLATINUM 8573C
+affinity	0
+memtotal	10206444 kB
+kernel	Linux 6.18.64 x86_64
+cc	cc (Debian 14.2.0-19) 14.2.0
+ghc	8.10.7
+sbcl	SBCL 2.5.2.debian
+go	go version go1.24.4 linux/amd64
+ghc_flags	-O2 -Wall -Werror -hide-all-packages -package base
+go_flags	-buildvcs=false; offline standard library
+warmup	completed qualification gate; fresh process each sample; warm OS cache
+repetitions	10
