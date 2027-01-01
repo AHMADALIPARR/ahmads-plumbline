@@ -75,3 +75,16 @@ check-vasm001:
 check-vasm001-scale:
 	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE_OUT)" || { echo "set VASM_NATIVE to qualified native output and VASM_SCALE_OUT to a fresh directory"; exit 1; }
 	sh kernel/calculus/vanishing/vasm/scale/check.sh "$(VASM_NATIVE)" "$(VASM_SCALE_OUT)"
+
+.PHONY: check-vasm002-resident check-vasm002-scale check-vasm002-catalog
+check-vasm002-resident:
+	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE)" && test -n "$(VASM002_OUT)" || { echo "set VASM_NATIVE, VASM_SCALE and fresh VASM002_OUT"; exit 1; }
+	sh kernel/calculus/vanishing/vasm002/check-resident.sh "$(VASM_NATIVE)" "$(VASM_SCALE)" "$(VASM002_OUT)"
+
+check-vasm002-scale:
+	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE)" && test -n "$(VASM002_OUT)" || { echo "set VASM_NATIVE, VASM_SCALE and fresh VASM002_OUT"; exit 1; }
+	taskset -c "$${SCALE_CPU:-2}" sh kernel/calculus/vanishing/vasm002/scale/check.sh "$(VASM_NATIVE)" "$(VASM_SCALE)" "$(VASM002_OUT)"
+
+check-vasm002-catalog:
+	@test -n "$(VASM001_ARCHIVE)" && test -n "$(VASM002_RESIDENT)" && test -n "$(VASM002_OUT)" || { echo "set VASM001_ARCHIVE, VASM002_RESIDENT and fresh VASM002_OUT"; exit 1; }
+	sh kernel/calculus/vanishing/vasm002/catalog.sh "$(VASM001_ARCHIVE)" "$(VASM002_RESIDENT)" "$(VASM002_OUT)"
