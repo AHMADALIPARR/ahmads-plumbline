@@ -88,3 +88,8 @@ check-vasm002-scale:
 check-vasm002-catalog:
 	@test -n "$(VASM001_ARCHIVE)" && test -n "$(VASM002_RESIDENT)" && test -n "$(VASM002_OUT)" || { echo "set VASM001_ARCHIVE, VASM002_RESIDENT and fresh VASM002_OUT"; exit 1; }
 	sh kernel/calculus/vanishing/vasm002/catalog.sh "$(VASM001_ARCHIVE)" "$(VASM002_RESIDENT)" "$(VASM002_OUT)"
+
+.PHONY: check-vasm003
+check-vasm003:
+	@test -n "$(VASM001_ARCHIVE)" && test -n "$(VASM003_OUT)" || { echo "set VASM001_ARCHIVE and fresh VASM003_OUT"; exit 1; }
+	sh kernel/calculus/vanishing/vasm003/check.sh "$(VASM001_ARCHIVE)" "$(VASM003_OUT)"
