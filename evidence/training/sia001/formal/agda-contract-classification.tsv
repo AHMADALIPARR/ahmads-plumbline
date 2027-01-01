@@ -1,0 +1,13 @@
+source	declaration	classification	bounded_contract
+AntProjectionInvariant.agda	projectionInvariant	PROVED_SAFE	Conditional graph identity implies equality of the defined beta1 via congruence.
+AntProjectionInvariant.agda	temperatureOneIdentity	PROVED_SAFE	Temperature 1 is definitionally the identity on this graph family.
+AntProjectionInvariant.agda	temperatureOneInvariant	PROVED_SAFE	Temperature 1 preserves the three-edge triangle indicator beta1.
+AntProjectionInvariant.agda	triangleBeta; preservedBeta; brokenBeta	PROVED_SAFE	Concrete triangle has beta1 1, T=1 retains 1 and T=2 gives 0.
+AntProjectionInvariant.agda	oneNotZero; counterexample	PROVED_SAFE	Constructive contradiction for unrestricted beta1 preservation at T=2.
+AntTensorProjectionProof.agda	projectionInvariant	PROVED_SAFE	Tensor's dimension product d*(r*c), independent of every entry, preserved by index-preserving map. Not a proof of general cohomology, CPTP, or integrated information.
+AntTensorProjectionKernelExtension.agda	projectionInvariant	UNRESOLVED_ORIGINAL; IMPORT_ONLY_ADAPTER_SAFE	Original missing imports exit42; independent import-only adapter exit0, proves equivalent shape-cardinality statement only.
+AntTensorProjectionF2Pathway.agda	projectionInvariant_F2	UNRESOLVED	Original missing Nat/Vec imports; import-only adapter reaches explicit unsolved ? goal. No proof of odd-numerator parity invariance credited.
+RecursiveAntTensorProjection/Core.agda	Field; zeroF; oneF	EXPLICIT_POSTULATES	Preserved original postulate declaration; no concrete field axioms/realization proved.
+RecursiveAntTensorProjection/Core.agda	FiniteComplex; TensorMorphism	UNRESOLVED	Original missing equality import; import-only adapter exposes Set1 <= Set universe error in isContinuous field.
+ExperientialFunctorCore.agda	ExperientialStructure; ExperientialFunctor	UNESTABLISHED_EXPERIENTIAL_MAPPING	Dependency Core fails; fields declare object mapping and proposed preservation data, not constructed witness, actual category/functor laws or phenomenal evidence.
+NonReductionistWitness.agda	NonReductionistWitness; proveNonReductionism	UNRESOLVED_EXPERIENTIAL_OBLIGATION	Dependency Core fails; source has a type-valued limitFailureProof field and unresolved underscore, not concrete proof of experienced non-reductionism.

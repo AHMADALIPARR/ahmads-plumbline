@@ -1,0 +1,26 @@
+field	value
+upstream_repo	https://github.com/AHMADALIPARR/consciousness-omega
+upstream_commit	a485781d7df7ab677a37fd32e1436f7dcb8810c9
+original_source_manifest_count	14
+lean_version	4.35.0
+lean_commit	eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+lean_release_url	https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst
+lean_release_bytes	594481375
+lean_release_sha256	7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+mathlib_ref	56a005855ea17e0b0958f73ec801ae140b0a1679
+mathlib_dependency_pins	9/9
+mathlib_cache_files_restored	2005
+mathlib_cache_workspace_exit	0
+mathlib_cache_scope	Recovered compiled dependency artifacts, not fresh proof credit.
+agda_version	2.6.4.3
+agda_bin_package	2.6.4.3-1+b2
+agda_bin_url	https://deb.debian.org/debian/pool/main/a/agda/agda-bin_2.6.4.3-1+b2_amd64.deb
+agda_dev_package	2.6.4.3-1+b2
+agda_dev_url	https://deb.debian.org/debian/pool/main/a/agda/libghc-agda-dev_2.6.4.3-1+b2_amd64.deb
+toolchain_library_readback	PASS_5/5_files_and_whole_Lean_SHA
+lean_project_theorems_fresh	2
+lean_project_explicit_axioms	0
+agda_original_module_default	2/7_exit0
+agda_original_module_safe_withoutK	2/7_exit0
+agda_original_explicit_postulates	3
+agda_experiential_claim	UNESTABLISHED

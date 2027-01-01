@@ -1,0 +1,8 @@
+module	default_exit	safe_withoutK_exit
+agda/AntProjectionInvariant.agda	0	0
+agda/AntTensorProjectionF2Pathway.agda	42	42
+agda/AntTensorProjectionKernelExtension.agda	42	42
+agda/AntTensorProjectionProof.agda	0	0
+agda/ExperientialFunctorCore.agda	42	42
+agda/NonReductionistWitness.agda	42	42
+agda/RecursiveAntTensorProjection/Core.agda	42	42

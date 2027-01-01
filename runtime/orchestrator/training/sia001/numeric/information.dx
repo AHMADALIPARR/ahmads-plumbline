@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SnapKitty-Opaque-1.0
+# Independent finite information reference; not a consciousness metric.
+def div64(x:Float64,y:Float64)->Float64 = %fdiv(x,y)
+def f(x:Float)->Float64 = f_to_f64 x
+def entry(x:Float64)->Float64 =
+  if x == f 0.0 then f 0.0 else (f (-1.0))*x*div64(log x, log(f 2.0))
+def entropy(p:(Fin n)=>Float64)->Float64 given (n:Nat) = sum (for i:(Fin n). entry(p[i]))
+def kl(p:(Fin 2)=>Float64,q:(Fin 2)=>Float64)->Float64 =
+  sum (for i:(Fin 2). p[i]*div64(log(div64(p[i],q[i])),log(f 2.0)))
+def probs(i:Nat)->(Fin 2)=>Float64 =
+  a = div64(n_to_f64 i,f 16.0)
+  [a,(f 1.0)-a]
+def pairData()->(Fin 15)=>(Fin 15)=>(Fin 2)=>Float64 =
+  for i j.
+    p = probs(ordinal i + 1)
+    q = probs(ordinal j + 1)
+    [entropy(p),kl(p,q)]
+def mi(a:Float64,b:Float64,c:Float64,d:Float64)->Float64 =
+  entropy([a+b,c+d])+entropy([a+c,b+d])-entropy([a,b,c,d])
+pairData()
+mi(f 0.25,f 0.25,f 0.25,f 0.25)
+mi(f 0.375,f 0.125,f 0.125,f 0.375)
+entropy([f 0.0,f 1.0])
