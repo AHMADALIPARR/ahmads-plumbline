@@ -1,0 +1,13 @@
+check	result	value
+phase_source_blob	MATCH	339ca2ef64314b2436c14e6789b630e21232a0b6
+fortran_compiler	EXECUTED	14.2.0
+go_compiler	EXECUTED	1.23.2
+native_only_replay	PASS	0
+word_inverse	PASS	5461/5461
+weighted_metric	PASS	5461/5461
+coefficient_parity	PASS	87376/87376
+checked_ubsan	PASS	byte-identical
+canonical_records_sha256	MATCH	37526f4cf7cebe2edb0bdb5a53eba8bfa96ac1ef193b3c87134e695e8fe47f19
+haskell_direct	NOT_RUN	GHC_unavailable
+mutmal_link	NOT_RUN	private_source_not_present
+jcl_dispatch	NOT_RUN	separate_lane
