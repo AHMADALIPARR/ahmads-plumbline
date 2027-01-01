@@ -126,3 +126,8 @@ check-sta002:
 check-sta003:
 	@test -n "$(STA_T1_CORE)" && test -n "$(STA002_PERSISTENCE)" && test -n "$(STA003_OUT)" || { echo "set STA_T1_CORE, STA002_PERSISTENCE and fresh STA003_OUT"; exit 1; }
 	sh runtime/orchestrator/training/sta003/check.sh "$(STA_T1_CORE)" "$(STA002_PERSISTENCE)" "$(STA003_OUT)"
+
+.PHONY: check-sta003-cross
+check-sta003-cross:
+	@test -n "$(STA003_CROSS_OUT)" || { echo "set STA003_CROSS_OUT to a new output directory"; exit 1; }
+	sh runtime/orchestrator/training/sta003-cross/check.sh "$(STA003_CROSS_OUT)"

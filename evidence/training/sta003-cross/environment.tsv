@@ -1,0 +1,18 @@
+field	value
+BASE	452de73d751a7ad905ff469e2658e76c1fd43320
+ORIGINAL_ZIP_SHA256	ab3ca290cd73cf06a215f41d02ce2e97115b0b3c8a5e41cccc86fdbe71a559bb
+GFORTRAN	14.2.0-19
+JAVA	21.0.13.1
+CLOJURE	1.12.0
+GHC	8.10.7
+SBCL	2.5.2
+GO	1.24.4
+DEX	a00c6e98ee5d5cecf8a87f7b3dea1c17cc562d96d47982879ddf123fde6002ab
+CPU	Intel Xeon Platinum 8573C
+PINNED_AFFINITY	CPU 1
+BATCH	8 inputs; 1 warmup+5 measured batches
+PINNED_REPETITIONS	3 processes per method,15 timed batches
+FORTRAN_FLAGS	-O3 -std=f2018 -Wall -Wextra -Werror
+DEX_FLAGS	--backend llvm, DEX_ALLOW_CONTRACTIONS=0
+TIMED_REGION	input read, evaluation, output serialization and flush; compilation excluded
+PROCESS_REGION	48 outputs, startup, compilation where applicable
