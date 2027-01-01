@@ -36,8 +36,8 @@ and explicitly reports HASKELL_DIRECT_PARITY=NOT_RUN.
 
 Executed locally: GNU Fortran 14.2.0 and Go 1.23.2, Linux x86_64.
 Optimized and checked/UBSan native outputs match byte-for-byte.
-The native-only script completed successfully. GHC is unavailable here;
-ExportExact.hs and full three-language replay are supplied but unexecuted.
+The initial native-only script completed successfully; GHC was unavailable in that run;
+the subsequent independent full replay is recorded below.
 
 | Check | Native result |
 |---|---:|
@@ -46,7 +46,7 @@ ExportExact.hs and full three-language replay are supplied but unexecuted.
 | Ring-weighted metric preservation | 5461/5461 |
 | Go/Fortran exact coefficient comparisons | 87376/87376 |
 | Optimized vs bounds/UBSan canonical replay | byte-identical |
-| Direct #51 Haskell replay | NOT_RUN |
+| Direct #51 Haskell replay (GHC 9.6.6) | 87,376/87,376 PASS |
 
 Every canonical row contains word length, base-four code (One, Two,
 OneInv, TwoInv in lexical order), and 16 coefficients in 2x2 row-major
@@ -63,9 +63,29 @@ record serialization, not comparable backend throughput workloads.
 
 ## Remaining integration boundaries
 
-Direct #51 Haskell replay, original private MUTMAL GEMV linkage with
+Original private MUTMAL GEMV linkage with
 checked ternary weight decomposition and activation bounds, and
 typed braid-to-Go JCL dispatch remain unqualified. Do not map braid
 generators onto qubit gates or use the test oracle as another semantic
 engine. Keep the #51 symbolic Guppy/Quipper/Yao path unchanged. No
 ATS, WORM, World Tick, physical ER=EPR, or biological claims.
+
+## Independent full replay — direct Haskell parity closed
+
+On the pinned integration revision `d0ca32b52163e262e609f0c4673e8f5164132e3c`,
+the existing `replay.sh` **full** mode was executed twice from fresh
+processes with recovered GHC 9.6.6, GNU Fortran 14.2.0 and Go 1.24.4.
+Both exits were 0. An additional retained run compared the actual
+native Fortran optimized and checked/UBSan executables, independent Go
+oracle and the original `ExactAnyon.compile` Haskell module through
+`ExportExact.hs`, unchanged. The 5,461 canonical records (87,376 ring
+coefficients per backend) matched byte for byte with SHA-256
+`37526f4cf7cebe2edb0bdb5a53eba8bfa96ac1ef193b3c87134e695e8fe47f19`.
+
+The earlier NOT_RUN entry is historical; the appended results in
+`qualification.tsv` and `direct-evidence/` close the direct parity
+obligation within the specified finite word domain. The private archive
+was read back, all 34 file hashes verified, and the restored Haskell
+executable independently reproduced the canonical rows. No source
+changes to either parent or to the integration algorithms. MUTMAL
+linkage and typed braid-to-JCL dispatch remain outstanding.

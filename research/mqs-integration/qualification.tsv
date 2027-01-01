@@ -8,6 +8,11 @@ weighted_metric	PASS	5461/5461
 coefficient_parity	PASS	87376/87376
 checked_ubsan	PASS	byte-identical
 canonical_records_sha256	MATCH	37526f4cf7cebe2edb0bdb5a53eba8bfa96ac1ef193b3c87134e695e8fe47f19
-haskell_direct	NOT_RUN	GHC_unavailable
+haskell_direct_initial	NOT_RUN	GHC_unavailable
 mutmal_link	NOT_RUN	private_source_not_present
 jcl_dispatch	NOT_RUN	separate_lane
+full_replay_ghc_9.6.6	PASS	2/2_exit_0
+direct_fortran_go_haskell	PASS	87376/87376
+three_language_canonical_sha256	MATCH	37526f4cf7cebe2edb0bdb5a53eba8bfa96ac1ef193b3c87134e695e8fe47f19
+independent_replay_go_compiler	EXECUTED	1.24.4
+archive_restored_haskell	PASS	5461/5461
