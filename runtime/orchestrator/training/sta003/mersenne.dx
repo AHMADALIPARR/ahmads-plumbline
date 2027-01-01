@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+# 170 bits = 17 ten-bit limbs. 4096 bits need at most 25 blocks.
+# End-around carry implements reduction modulo 2^170-1 without converting
+# the whole exponent to a machine integer. Positive multiples retain all ones.
+def normalizeLimbs(xs: (Fin 17)=>Nat, initial: Nat) -> ((Fin 17)=>Nat, Nat) =
+  fold(((for j:(Fin 17). 0), initial), xs, (\j x acc.
+    (digits, carry) = acc
+    v = x + carry
+    ((for k:(Fin 17). (if k == j then v `rem` 1024 else digits[k])), v `idiv` 1024)))
+def reduceMersenne(bits: (Fin n)=>Bool) -> (Fin 170)=>Bool given (n:Nat) =
+  blocks = (n+169) `idiv` 170
+  raw = for j:(Fin 17).
+    fold 0 (for b:(Fin blocks). ()) (\b _ total.
+      value = fold 0 (for k:(Fin 10). ()) (\k _ limb.
+        p = 170*(ordinal b) + 10*(ordinal j) + (ordinal k)
+        active = if p < n then bits[unsafe_from_ordinal(n=Fin n,p)] else False
+        limb + (if active then pow2(ordinal k) else 0))
+      total + value)
+  (d1,c1) = normalizeLimbs(raw,0)
+  (d2,c2) = normalizeLimbs(d1,c1)
+  (d3,c3) = normalizeLimbs(d2,c2)
+  for i:(Fin 170).
+    j = unsafe_from_ordinal(n=Fin 17,(ordinal i) `idiv` 10)
+    bitAt(d3[j],(ordinal i) `rem` 10)
+def compressedTicks(bits: (Fin n)=>Bool) -> (Fin 1021)=>Bool given (n:Nat) =
+  directTicks(reduceMersenne(bits))
+def periodicBits(n: Nat, modn: Nat) -> (Fin n)=>Bool = for i. (ordinal i) `rem` modn == 0
+def zeroBits(n: Nat) -> (Fin n)=>Bool = for i. False
+def stripeBits(n: Nat) -> (Fin n)=>Bool = for i. (((n+(ordinal i)) `rem` 2) == 1)
+def edgeBits(n: Nat) -> (Fin n)=>Bool = for i. (((ordinal i) == 0) || (((ordinal i) + 1) == n))
+def multipleBits(n: Nat) -> (Fin n)=>Bool = for i. (((ordinal i) + 170) >= n)
+def belowBits(n: Nat) -> (Fin n)=>Bool = for i. (ordinal i) /= 0

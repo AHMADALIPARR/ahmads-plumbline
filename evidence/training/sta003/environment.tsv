@@ -1,0 +1,10 @@
+baseline	9242e6bb579fcb3156519f7bf12a86226ea011b5
+CPU	Intel Xeon Platinum 8573C
+GHC	8.10.7
+SBCL	2.5.2
+Go	1.24.4
+GCC	14.2.0
+Dex upstream	25e2e389b90403ae2f8d67fb6d52f47d23c439ee
+Dex binary	a00c6e98ee5d5cecf8a87f7b3dea1c17cc562d96d47982879ddf123fde6002ab
+GHC flags	-O2 -Wall -Werror -hide-all-packages -package base
+Timing environment	Shared cloud CPU, concurrent independent gates; n=3 median and max, no extrapolation

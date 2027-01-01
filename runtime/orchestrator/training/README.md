@@ -196,3 +196,8 @@ this bounded research lane.
 - [STA-002 — polynomial temporal reduction](sta002/README.md): native
   encoded-exponent scaling, exact operator powers and independently
   qualified temporal applicability; no World Tick jump authorization.
+
+### STA-003: adaptive temporal optimization
+
+[Exact Mersenne reduction and measured strategy selection](sta003/README.md)
+separate mathematical equivalence from backend-specific observed cost.

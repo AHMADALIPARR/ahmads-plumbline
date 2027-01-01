@@ -121,3 +121,8 @@ check-sta001:
 check-sta002:
 	@test -n "$(STA_T1_CORE)" && test -n "$(STA001_LEARNING)" && test -n "$(STA002_OUT)" || { echo "set STA_T1_CORE, STA001_LEARNING and fresh STA002_OUT"; exit 1; }
 	sh runtime/orchestrator/training/sta002/check.sh "$(STA_T1_CORE)" "$(STA001_LEARNING)" "$(STA002_OUT)"
+
+.PHONY: check-sta003
+check-sta003:
+	@test -n "$(STA_T1_CORE)" && test -n "$(STA002_PERSISTENCE)" && test -n "$(STA003_OUT)" || { echo "set STA_T1_CORE, STA002_PERSISTENCE and fresh STA003_OUT"; exit 1; }
+	sh runtime/orchestrator/training/sta003/check.sh "$(STA_T1_CORE)" "$(STA002_PERSISTENCE)" "$(STA003_OUT)"
