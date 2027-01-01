@@ -312,6 +312,20 @@ The separately qualified [#55 revision](https://github.com/AHMADALIPARR/ahmads-p
 
 The fixed genome preserves inherited bonds; computational credit units are abstract, not physical metabolism or measured energy. Actual image restoration answers fresh QA5 queries. Reproduction, mutation, adaptive selection, cooperation, learned temporal shortcuts and intergenerational information transmission remain future experiments. Graph-specific deed and lease semantics, live backend dispatch and visual DreamPlanet integration are not implied by finite morphogenesis results. Monarch and the private CAS remain separate. [Pinned native qualification](https://github.com/AHMADALIPARR/ahmads-plumbline/blob/0f2441546583027708d7b97ba78dca622c893b3e/runtime/orchestrator/training/bio001/qualification.tsv).
 
+### GO-SELFPLAY-001 — bounded game-search research
+
+[PR #56 at `dd3e14b`](https://github.com/AHMADALIPARR/ahmads-plumbline/tree/dd3e14b8c0b4913e6ce2b921ce029386f32815f1/research/go-selfplay) is a distinct **source-recovery-only** lane for the board game Go, not the Go programming language. It preserves 21 original C++17/MATLAB source blobs and the independent AGPL-3.0-only license; no maritime components, private CAS or Monarch code are imported.
+
+| Recovered subsystem | Candidate research role |
+|---|---|
+| C++17 GoBoard | Legal board transitions and positional superko |
+| C++17 MCTS and self-play | Budgeted selective search; original self-play uses uniform priors and zero-value evaluation |
+| MATLAB board and features | Independently represented game state; documented simple ko |
+| MATLAB policy/value and manual gradients | Experimental learning and self-play trajectories |
+| MATLAB Transformer core | Preserved reference architecture, not a trained model |
+
+Compare bounded exhaustive multiway exploration with MCTS over the same legal successors and fixed resource budget; heuristic ranking must not alter the underlying rules or authority. The two ko conventions, mutable board-state aliasing, partial golden tests, native replay and combined-work license compatibility remain explicit qualification obligations. No measured self-play throughput, training result, native dependency addition or integration credit is claimed. [Original recovery and replay contract](https://github.com/AHMADALIPARR/ahmads-plumbline/blob/dd3e14b8c0b4913e6ce2b921ce029386f32815f1/research/go-selfplay/README.md).
+
 ## Lease authority and memory ownership
 
 ![Linear lease conservation](docs/svg/lease-conservation.svg)
