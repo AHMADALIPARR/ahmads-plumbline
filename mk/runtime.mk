@@ -96,3 +96,11 @@ check-parr-portable:
 	sh research/oneiric/parrmath/portable/verify.sh "$(PARR_PORTABLE_OUT)"
 check-parr-symbolic:
 	sh research/oneiric/parrmath/portable/symbolic-check.sh "$(PARR_SYMBOLIC_OUT)"
+
+.PHONY: check-dreamplanet-gd
+check-dreamplanet-gd:
+	sh research/oneiric/dreamplanet/check.sh "$(DREAMPLANET_ARCHIVES)" "$(DREAMPLANET_OUT)"
+
+.PHONY: check-dreamplanet-scene
+check-dreamplanet-scene:
+	sh research/oneiric/dreamplanet/scene-check.sh "$(DREAMPLANET_RUN)" "$(DREAMPLANET_SCENE_OUT)"

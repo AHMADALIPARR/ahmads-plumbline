@@ -87,3 +87,10 @@ The existing finite two-endpoint enumeration remains the executed
 reference; future licensed Wolfram real-polynomial constraint verification
 would be independent of it. Native extracted C arithmetic is qualified
 separately from the unexecuted Wolfram WLT and LibraryLink path.
+
+## DreamPlanet host
+
+[DREAMPLANET-GD-001](dreamplanet/README.md) adds an optional Godot
+observation scene using local process IPC to the existing Go verifier
+and bounded native fixture host. Native ParrMath GDExtension timing is
+qualified separately; the primary renderer does not require it.
