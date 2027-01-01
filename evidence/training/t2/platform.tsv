@@ -1,0 +1,8 @@
+baseline_revision	19414fe9973ac1355623c15c76a590f378d9aaf1
+cpu	INTEL(R) XEON(R) PLATINUM 8573C
+affinity	0
+kernel	Linux 6.18.64 x86_64
+ghc	8.10.7
+sbcl	SBCL 2.5.2.debian
+clock	monotonic whole-process wall time; peak RSS from wait4
+T1_CORE_SHA256	f6b559204fab847533f01bd2557d5d210f4483ac6bd702cc8bc6e9dd4e24b9f6
