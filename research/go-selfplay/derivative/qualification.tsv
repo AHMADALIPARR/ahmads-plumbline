@@ -1,0 +1,8 @@
+states=1171 active=1010 pending=161 actions=7070 rejected=4812 captures=536 capture_count_mismatches=0
+search_roots=26
+reference_minimax_nodes=1955 horizon=4 plies cutoff=area-sign komi=0.5
+budget=8 legal=26 biased=26 horizon_optimal=23 regret_sum=6
+budget=32 legal=26 biased=26 horizon_optimal=24 regret_sum=4
+budget=128 legal=26 biased=26 horizon_optimal=26 regret_sum=0
+pending_evaluator_calls=0 finalized_terminal_legal_actions=0 finalized_terminal_play_accepted=0
+terminal_descendant_evaluator_guard=PASS
