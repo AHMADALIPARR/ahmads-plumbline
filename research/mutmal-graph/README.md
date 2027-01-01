@@ -2,7 +2,7 @@
 
 Bounded native research experiment, not a production JCL handler.
 The existing private MUTMAL Fortran 2018 routines are reused through
-their original C ABI. No private source or executable is published.
+their original C ABI. The private contraction source and executable remain unpublished.
 The harness is Go standard library + cgo. No Python or new tensor engine.
 
 ## Source provenance and replay
@@ -84,3 +84,37 @@ authority. No ATS, QA5, WORM, PUEIR, JCL or original source changes.
 No physical retrocausation claim. Follow-on: independent Haskell/CBQN
 parity, actual dispatcher binding, held-out fitness, sparse storage
 and separate GF(3) inverse qualification.
+
+## Owner-supplied MUSE Fortran kernel
+
+`original/muse_f90_kernel.f90` is the byte-identical file supplied by
+Ahmad Ali Parr for inclusion in this PR (10,141 bytes; 278 lines).
+No license header or provenance date was invented. Its SHA-256 is
+`cd84646c92e18cd0af9e83dd2ddb92ebe241f8ff2b132b72aa85083493a48202`.
+The separate private `contraction.f90` is not included, and the graph
+extraction hash, harness and benchmarks above are unchanged.
+
+The MUSE file contains the original module and its original standalone
+verification program. It covers 32-lane ternary packing/unpacking,
+scaled Q4 packing/unpacking, dot products, 128-dimensional matrix-vector
+fixtures, rotary pair rotations, argmax, token transitions and symbolic
+reductions. It is not the five-routine MUTMAL graph C ABI and does not
+replace that source; no C ABI or JCL dispatch is inferred from this file.
+
+    sh research/mutmal-graph/replay-muse.sh /tmp/muse-native-replay
+
+Two fresh runs compiled the **whole unchanged file** using GNU Fortran
+14.2.0 and executed both the checked (-O0 -fcheck=all -fsanitize=undefined
+with floating-point traps) and optimized (-O3) builds. All four compile
+and run pairs returned exit 0. The original verification program
+reported zero L2 and maximum residuals for ternary, Q4 and RoPE on its
+128-dimensional fixture, and passed its three reduction checks.
+Both compiler modes and fresh runs produced identical stdout bytes.
+`muse-evidence/` retains the stdout, compiler version, source digest,
+exit records and replay manifest. Raw stdout preserves the original
+Fortran formatting, including trailing blanks.
+
+These are native original-program self-checks, not independent proof of
+all inputs. The source uses floating-point arithmetic, including RoPE
+trigonometry; no exact field-algebra or arbitrary-input safety credit
+is assigned. The historical graph measurements remain a separate lane.

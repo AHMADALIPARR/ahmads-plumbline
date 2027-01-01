@@ -1,0 +1,12 @@
+ rule=           0 reduced= -0.25000000000000000      state=           0 next_token=           1
+ rule=           1 reduced=   3.8125000000000000      state=           1 next_token=           6
+ rule=           2 reduced=  0.50000000000000000      state=           2 next_token=           7
+ ndim=         128 nlanes=          32 nblocks=           4
+ l2_tern=   0.0000000000000000      max_tern=   0.0000000000000000     
+ l2_q4=   0.0000000000000000      max_q4=   0.0000000000000000     
+ l2_rope=   0.0000000000000000      max_rope=   0.0000000000000000     
+ l2_total=   0.0000000000000000      max_total=   0.0000000000000000     
+ argmax_block_x=           4 next_token=           7
+ y_tern(1)=  0.50000000000000000      y_tern_ref(1)=  0.50000000000000000     
+ y_q4(1)=  -1.5000000000000000      y_q4_ref(1)=  -1.5000000000000000     
+ PASS muse_f90_verify residual within 1.0d-12
