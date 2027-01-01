@@ -1,0 +1,12 @@
+original_upstream_blobs	10/10
+ported_original_test_methods	6/6
+additional_go_test_methods	3/3
+ptm_words	4097/4097
+ptm_output_components	16388/16388
+go_positive	4097
+go_counterexamples	1
+go_binary_readback	4098/4098
+original_go_test_exit	0
+original_go_vet_exit	0
+biological_observations_admitted	0
+world_ticks_committed	0
