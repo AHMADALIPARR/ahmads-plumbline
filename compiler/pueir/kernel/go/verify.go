@@ -30,6 +30,12 @@ func failf(format string, args ...interface{}) {
 }
 
 func main() {
+	if len(os.Args) > 1 && (os.Args[1] == "--training-admit" || os.Args[1] == "--training-check" || os.Args[1] == "--training-export" || os.Args[1] == "--training-export-negative") {
+		if err := runTraining(os.Args[2:], os.Args[1]); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
 	if len(os.Args) == 3 && os.Args[1] == "--omega-trace" {
 		f, err := os.Open(os.Args[2])
 		if err != nil {

@@ -71,3 +71,8 @@ check-openqasm3:
 check-shadow-orchestrator:
 	@test -n "$(SHADOW_OUT)" || { echo "set SHADOW_OUT to a new directory"; exit 1; }
 	sh runtime/orchestrator/shadow/check-orchestrator.sh "$(SHADOW_OUT)"
+
+.PHONY: check-training-admission
+check-training-admission:
+	@test -n "$(TRAINING_OUT)" || { echo "set TRAINING_OUT to a fresh local output directory"; exit 1; }
+	sh runtime/orchestrator/training/check.sh "$(TRAINING_OUT)" $(if $(TRAINING_PLAN),"$(TRAINING_PLAN)")
