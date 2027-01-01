@@ -1,0 +1,6 @@
+source	declaration	classification	bounded_contract	dependencies
+ConsciousnessFormalization.lean	kl_divergence_nonnegative	MACHINE_CHECKED	Finite P,Q strictly positive and each normalized to sum 1; KL is nonnegative. No numerical device, physiological mapping or empirical claim.	propext; Classical.choice; Quot.sound
+ConsciousnessFormalization.lean	physical_experiential_non_equivalence	CONDITIONAL_MACHINE_CHECKED	Assumes E has object whose endomorphism type is equivalent to its own function space, and no such P object exists; rules out P ≌ E under supplied classes. F.FullyFaithful hypothesis unused.	propext; Classical.choice; Quot.sound
+FunctorialBridgeTemplate.lean	PhysicalSystem	ABSTRACT_CONTRACT	Category plus predicates and assumed universal CPTP constraint; no quantum channel realization or trace proof.	class fields
+FunctorialBridgeTemplate.lean	InformationStructure	ABSTRACT_CONTRACT	Category with supplied scalar functions entropy_bound and mutual_info; no connection to actual statistical distributions proved.	class fields
+FunctorialBridgeTemplate.lean	ExperientialMapping	DECLARED_NOT_INSTANTIATED	Structure supplied with a functor P ⥤ I and separate object-level tensor isomorphisms; no constructed witness, naturality or monoidal coherence proof, or mapping to experience.	propext; Classical.choice; Quot.sound

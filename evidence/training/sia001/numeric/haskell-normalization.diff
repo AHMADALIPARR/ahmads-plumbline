@@ -1,0 +1,13 @@
+--- upstream/haskell/AlgebraicTokenProjection.hs	2027-01-01 01:16:33.030076407 -0800
++++ results01/normalized/AlgebraicTokenProjection.hs	2027-01-01 01:18:18.396642388 -0800
+@@ -140,8 +140,8 @@
+ mulGaussianMod :: Integer -> Gaussian -> Gaussian -> Gaussian  
+ mulGaussianMod q (G a b) (G c d) =  
+   let ac = a * c  
+-      bd = b * e -- e corresponds to d in the coordinate binding  
+-      ad = a * e  
++      bd = b * d -- e corresponds to d in the coordinate binding  
++      ad = a * d  
+       bc = b * c  
+       realRes = ac - bd  
+       imagRes = ad + bc  

@@ -1,0 +1,14 @@
+/- SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SnapKitty-Opaque-1.0 -/
+import ConsciousnessFormalization
+import FunctorialBridgeTemplate
+
+#print axioms ConsciousnessFormalization.kl_divergence_nonnegative
+#print axioms ConsciousnessFormalization.physical_experiential_non_equivalence
+#check ConsciousnessFormalization.kl_divergence_nonnegative
+#check ConsciousnessFormalization.physical_experiential_non_equivalence
+#print ConsciousnessFormalization.PhysicalCategory
+#print ConsciousnessFormalization.ExperientialCategory
+#print PhysicalSystem
+#print InformationStructure
+#print ExperientialMapping
+#print axioms ExperientialMapping

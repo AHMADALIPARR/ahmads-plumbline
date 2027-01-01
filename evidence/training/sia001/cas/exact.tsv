@@ -1,0 +1,4 @@
+(information-result (arithmetic EXACT) (before 1) (after 1) (preserved #t) (authority UNADMITTED))
+(information-result (arithmetic EXACT) (before 1) (after 0) (preserved #f) (authority UNADMITTED))
+(information-result (arithmetic EXACT) (residue 0 0) (authority UNADMITTED))
+(information-result (arithmetic EXACT) (residue 0 2) (authority UNADMITTED))

@@ -1,0 +1,96 @@
+'ConsciousnessFormalization.kl_divergence_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsciousnessFormalization.physical_experiential_non_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ConsciousnessFormalization.kl_divergence_nonnegative {n : ℕ} (P Q : Fin n → ℝ) (hP_prob : ∑ i, P i = 1)
+  (hQ_prob : ∑ i, Q i = 1) (hP_pos : ∀ (i : Fin n), 0 < P i) (hQ_pos : ∀ (i : Fin n), 0 < Q i) :
+  0 ≤ ∑ i, P i * Real.log (P i / Q i)
+ConsciousnessFormalization.physical_experiential_non_equivalence.{u, v} (P : Type u) [CategoryTheory.Category.{v, u} P]
+  [ConsciousnessFormalization.PhysicalCategory P] (E : Type u) [CategoryTheory.Category.{v, u} E]
+  [ConsciousnessFormalization.ExperientialCategory E] (F : CategoryTheory.Functor P E) (h_faithful : F.FullyFaithful)
+  (h_P : ¬∃ X, Nonempty ((X ⟶ X) ≃ ((X ⟶ X) → (X ⟶ X)))) : ¬Nonempty (P ≌ E)
+class ConsciousnessFormalization.PhysicalCategory.{u, v} (P : Type u) [CategoryTheory.Category.{v, u} P] : Prop
+number of parameters: 2
+fields:
+  ConsciousnessFormalization.PhysicalCategory.has_forgetful_state : ∃ X Y, Nonempty (X ⟶ Y)
+constructor:
+  ConsciousnessFormalization.PhysicalCategory.mk.{u, v} {P : Type u} [CategoryTheory.Category.{v, u} P]
+    (has_forgetful_state : ∃ X Y, Nonempty (X ⟶ Y)) : ConsciousnessFormalization.PhysicalCategory P
+class ConsciousnessFormalization.ExperientialCategory.{u, v} (E : Type u) [CategoryTheory.Category.{v, u} E] : Prop
+number of parameters: 2
+fields:
+  ConsciousnessFormalization.ExperientialCategory.self_referential_object : ∃ Ω,
+      Nonempty ((Ω ⟶ Ω) ≃ ((Ω ⟶ Ω) → (Ω ⟶ Ω)))
+constructor:
+  ConsciousnessFormalization.ExperientialCategory.mk.{u, v} {E : Type u} [CategoryTheory.Category.{v, u} E]
+    (self_referential_object : ∃ Ω, Nonempty ((Ω ⟶ Ω) ≃ ((Ω ⟶ Ω) → (Ω ⟶ Ω)))) :
+    ConsciousnessFormalization.ExperientialCategory E
+class PhysicalSystem.{u, v, u_1} (P : Type u) : Type (max (max u (u_1 + 1)) (v + 1))
+number of parameters: 1
+parents:
+  PhysicalSystem.toCategory : CategoryTheory.Category.{u_1, u} P
+fields:
+  Quiver.Hom : P → P → Type u_1
+  CategoryTheory.CategoryStruct.id : (X : P) → X ⟶ X
+  CategoryTheory.CategoryStruct.comp : {X Y Z : P} → (X ⟶ Y) → (Y ⟶ Z) → (X ⟶ Z)
+  CategoryTheory.Category.id_comp : ∀ {X Y : P} (f : X ⟶ Y),
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id X) f = f := by
+    cat_disch
+  CategoryTheory.Category.comp_id : ∀ {X Y : P} (f : X ⟶ Y),
+      CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.id Y) = f := by
+    cat_disch
+  CategoryTheory.Category.assoc : ∀ {W X Y Z : P} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z),
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp f g) h =
+        CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.comp g h) := by
+    cat_disch
+  PhysicalSystem.state_transition : P → P → Type v
+  PhysicalSystem.IsCPTP : {x y : P} → (x ⟶ y) → Prop
+  PhysicalSystem.cptp_constraint : ∀ (x y : P) (f : x ⟶ y), PhysicalSystem.IsCPTP f
+constructor:
+  PhysicalSystem.mk.{u, v, u_1} {P : Type u} [toCategory : CategoryTheory.Category.{u_1, u} P]
+    (state_transition : P → P → Type v) (IsCPTP : {x y : P} → (x ⟶ y) → Prop)
+    (cptp_constraint : ∀ (x y : P) (f : x ⟶ y), IsCPTP f) : PhysicalSystem P
+field notation resolution order:
+  PhysicalSystem, CategoryTheory.Category, CategoryTheory.CategoryStruct, Quiver
+class InformationStructure.{u, u_1} (I : Type u) : Type (max u (u_1 + 1))
+number of parameters: 1
+parents:
+  InformationStructure.toCategory : CategoryTheory.Category.{u_1, u} I
+fields:
+  Quiver.Hom : I → I → Type u_1
+  CategoryTheory.CategoryStruct.id : (X : I) → X ⟶ X
+  CategoryTheory.CategoryStruct.comp : {X Y Z : I} → (X ⟶ Y) → (Y ⟶ Z) → (X ⟶ Z)
+  CategoryTheory.Category.id_comp : ∀ {X Y : I} (f : X ⟶ Y),
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id X) f = f := by
+    cat_disch
+  CategoryTheory.Category.comp_id : ∀ {X Y : I} (f : X ⟶ Y),
+      CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.id Y) = f := by
+    cat_disch
+  CategoryTheory.Category.assoc : ∀ {W X Y Z : I} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z),
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp f g) h =
+        CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.comp g h) := by
+    cat_disch
+  InformationStructure.entropy_bound : I → ℝ
+  InformationStructure.mutual_info : I → I → ℝ
+constructor:
+  InformationStructure.mk.{u, u_1} {I : Type u} [toCategory : CategoryTheory.Category.{u_1, u} I]
+    (entropy_bound : I → ℝ) (mutual_info : I → I → ℝ) : InformationStructure I
+field notation resolution order:
+  InformationStructure, CategoryTheory.Category, CategoryTheory.CategoryStruct, Quiver
+structure ExperientialMapping.{u, u_1, u_2, u_3} {P I : Type u} [PhysicalSystem P] [InformationStructure I]
+  [CategoryTheory.MonoidalCategory P] [CategoryTheory.MonoidalCategory I] : Type (max (max u u_2) u_3)
+number of parameters: 6
+fields:
+  ExperientialMapping.F : CategoryTheory.Functor P I
+  ExperientialMapping.preserves_entanglement : (x y : P) →
+      self.F.obj (CategoryTheory.MonoidalCategoryStruct.tensorObj x y) ≅
+        CategoryTheory.MonoidalCategoryStruct.tensorObj (self.F.obj x) (self.F.obj y)
+constructor:
+  ExperientialMapping.mk.{u, u_1, u_2, u_3} {P I : Type u} [PhysicalSystem P] [InformationStructure I]
+    [CategoryTheory.MonoidalCategory P] [CategoryTheory.MonoidalCategory I] (F : CategoryTheory.Functor P I)
+    (preserves_entanglement :
+      (x y : P) →
+        F.obj (CategoryTheory.MonoidalCategoryStruct.tensorObj x y) ≅
+          CategoryTheory.MonoidalCategoryStruct.tensorObj (F.obj x) (F.obj y)) :
+    ExperientialMapping
+'ExperientialMapping' depends on axioms: [propext, Classical.choice, Quot.sound]

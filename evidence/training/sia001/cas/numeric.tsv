@@ -1,0 +1,3 @@
+(information-result (arithmetic APPROXIMATE_BINARY64) (bits "-0.0") (authority UNADMITTED))
+(information-result (arithmetic APPROXIMATE_BINARY64) (bits "0.0") (authority UNADMITTED))
+(information-result (arithmetic APPROXIMATE_BINARY64) (bits "0.1887218755408675") (authority UNADMITTED))

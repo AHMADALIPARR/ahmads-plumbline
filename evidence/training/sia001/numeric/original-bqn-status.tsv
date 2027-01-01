@@ -1,0 +1,10 @@
+file	exit
+entropy_kl_mutual_info	0
+f2_cohomology_telemetry	0
+finite_field_mersenne	1
+finite_field_z_q_extension	1
+functor_loss_swarm	0
+obstruction_extraction	0
+phi_integrated_information	1
+recursive_ant_telemetry	1
+swarm_sweep	1

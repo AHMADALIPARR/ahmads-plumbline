@@ -70,3 +70,13 @@ check-native-cli:
 check-sta005-field:
 	@test -n "$(STA_T1_CORE)" && test -n "$(STA002_PERSISTENCE)" && test -n "$(STA005_FIELD_OUT)" || { echo "set STA_T1_CORE, STA002_PERSISTENCE and fresh STA005_FIELD_OUT"; exit 1; }
 	sh runtime/orchestrator/training/sta005-field/check.sh "$(STA_T1_CORE)" "$(STA002_PERSISTENCE)" "$(STA005_FIELD_OUT)"
+
+.PHONY: check-sia001 check-sia001-formal
+check-sia001:
+	@test -n "$(STA_T1_CORE)" && test -n "$(STA002_PERSISTENCE)" && test -n "$(SIA_OUT)" || { echo "set STA_T1_CORE, STA002_PERSISTENCE and fresh SIA_OUT"; exit 1; }
+	sh runtime/orchestrator/training/sia001/check.sh "$(STA_T1_CORE)" "$(STA002_PERSISTENCE)" "$(SIA_OUT)"
+
+# Exact toolchain/project prerequisites are supplied by the caller.
+# This gate is nonzero while any original module is unresolved.
+check-sia001-formal:
+	sh runtime/orchestrator/training/sia001/formal/replay-formal.sh
