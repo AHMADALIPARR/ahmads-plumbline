@@ -30,6 +30,12 @@ func failf(format string, args ...interface{}) {
 }
 
 func main() {
+	if len(os.Args) > 1 && (os.Args[1] == "--gate-route-readout" || os.Args[1] == "--gate-route-paths") {
+		if err := runGateRoute(os.Args[2:], os.Args[1] == "--gate-route-paths"); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
 	if len(os.Args) > 1 && (os.Args[1] == "--tensor-admit" || os.Args[1] == "--tensor-check") {
 		if err := runTensor(os.Args[2:], os.Args[1]); err != nil {
 			failf("%v", err)

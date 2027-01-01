@@ -1,0 +1,6 @@
+workload	median_ns_per_op
+strict8	91034
+strict32	377123
+strict128	2052655
+tie8	369027
+interference32	1252991
