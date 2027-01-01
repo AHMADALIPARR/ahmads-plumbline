@@ -1,0 +1,5 @@
+C++ self-play: size=5 sims=30 games=3
+ Game 1: moves=35 result=W (782.492 ms)
+ Game 2: moves=43 result=B (1018.82 ms)
+ Game 3: moves=41 result=B (847.762 ms)
+Done.

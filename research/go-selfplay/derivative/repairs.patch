@@ -1,0 +1,50 @@
+--- a/src/go_board.cpp
++++ b/src/go_board.cpp
+@@ -97,6 +97,8 @@
+ MoveResult GoBoard::play(int action) {
+     if (dead_removal_phase_)
+         return {false, 0, "dead removal phase"};
++    if (is_terminal())
++        return {false, 0, "terminal"};
+ 
+     if (action == n_) { // pass
+         ++passes_;
+@@ -143,11 +145,11 @@
+     passes_ = 0;
+     dead_removal_phase_ = false;
+     to_play_ = opponent(to_play_);
+-    return {true, 0, ""};
++    return {true, cap, ""};
+ }
+ 
+ std::vector<int> GoBoard::legal_moves() const {
+-    if (dead_removal_phase_) return {};
++    if (dead_removal_phase_ || is_terminal()) return {};
+     std::vector<int> moves;
+     for (int a = 0; a < n_; ++a) {
+         if (stones_[a] != 0) continue;
+--- a/src/mcts.cpp
++++ b/src/mcts.cpp
+@@ -13,9 +13,12 @@
+       dirichlet_alpha_(dirichlet_alpha), dirichlet_frac_(dirichlet_frac) {}
+ 
+ void MCTS::expand(MCTSNode& node, const GoBoard& board) {
+-    if (board.is_terminal()) {
++    // Search stops at two passes, scoring the current board without
++    // adjudicating dead stones. Keep outcome in the evaluator value range.
++    if (board.is_terminal() || board.in_dead_removal_phase()) {
+         node.terminal = true;
+-        node.terminal_value = board.outcome_to_play();
++        const float score = board.outcome_to_play();
++        node.terminal_value = float((score > 0.f) - (score < 0.f));
+         node.expanded = true;
+         return;
+     }
+@@ -113,6 +116,7 @@
+ std::pair<std::vector<float>, float> random_evaluator(const GoBoard& board) {
+     auto legal = board.legal_moves();
+     std::vector<float> policy(board.n() + 1, 0.f);
++    if (legal.empty()) return {policy, 0.f};
+     float p = 1.f / float(legal.size());
+     for (int a : legal) policy[a] = p;
+     return {policy, 0.f};

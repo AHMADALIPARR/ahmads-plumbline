@@ -49,3 +49,13 @@ Preserve originals and record replay results before changes.
 Status: source recovery only. No native replay, training, cross-language
 parity or runtime integration claimed. No private CAS or Monarch code,
 root build changes, new CI workflows, runtime dependencies or admission.
+
+## Native follow-up (AZ-001 / AZ-004)
+
+The independent [native qualification](native/README.md) compiles and runs the
+original C++ board tests and self-play executable, then compares bounded board
+transitions and MCTS root-action readout to an exact finite test oracle.
+The archived source and license remain unchanged. Root legality passes within
+the tested domain, but original capture accounting, terminal pass handling and
+dead-removal MCTS behavior retain explicit negative evidence. MATLAB execution
+and combined-work license review remain pending.
