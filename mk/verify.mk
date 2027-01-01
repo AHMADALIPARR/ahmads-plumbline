@@ -61,3 +61,13 @@ check-entropy-original:
 	sh verify/entropy-controller/check-original.sh
 check-entropy-revised:
 	sh verify/entropy-controller/check-revised.sh
+
+.PHONY: check-scala-header check-openqasm3 check-shadow-orchestrator
+check-scala-header:
+	sh compiler/scala/check.sh
+check-openqasm3:
+	@test -n "$(QASM_OUT)" || { echo "set QASM_OUT to a new directory"; exit 1; }
+	sh quantum/qasm/check-compile.sh "$(QASM_OUT)"
+check-shadow-orchestrator:
+	@test -n "$(SHADOW_OUT)" || { echo "set SHADOW_OUT to a new directory"; exit 1; }
+	sh runtime/orchestrator/shadow/check-orchestrator.sh "$(SHADOW_OUT)"

@@ -1044,8 +1044,8 @@ graph TD
 | `kernel/` | Lisp/QA5, symbolic world, exact calculus | Native joint world 23/23; symbolic parity 78/78; generated calculus parity 297/297 ([Section 3](#3-persistent-symbolic-kernel)) |
 | `array/dex/` | Original Dex and native qualification | 12/12 native fixtures, 3/3 input controls, 2,048/2,048 ECA rule bits ([Section 7](#7-native-dex-qualification), [entropy evidence](evidence/entropy-controller/qualification.tsv)) |
 | `verify/linear/`, `verify/refinement/` | ATS and Liquid Haskell | 3/3 ATS typechecks, 6/6 static rejections; Liquid PR #14 scoped verification ([Section 6](#6-semantic-verification)) |
-| `quantum/qasm/` | Four original OpenQASM sources | Shadow 56/56 native Haskell gate; three manifold QEC sources lack native QASM compiler evidence (below) |
-| `compiler/scala/` | OpenQASM header processor | Historical `scalac` failure; no successful build or production use recorded |
+| `quantum/qasm/` | Four original OpenQASM sources | Shadow 56/56 native Haskell gate; two signed Shadow receipts; revised manifold sources await native compiler evidence (below) |
+| `compiler/scala/` | OpenQASM header processor | Historical `scalac` failure; revised Scala 2.11-compatible header processor added, fresh compile pending |
 | `runtime/vortex/`, `runtime/poplog/` | Smalltalk and Poplog restoration | Vortex 38/38 initial, 58/59 restored; native Poplog lifecycle replay passed |
 | `archive/upstream/haskell/`, `archive/upstream/quipper/` | Original Haskell, Curry and Quipper sources | Historical preservation; not the active native build |
 | `docs/` | Architecture, theorems, SVGs | Documentation |
@@ -1056,11 +1056,11 @@ graph TD
 | Artifact | Observed status |
 |---|---|
 | [Shadow Operator](quantum/qasm/shadow_operator.qasm) (OpenQASM 2.0) | Original source read by the restricted Haskell parser; exact and independent numerical circuit checks **56/56**, including probabilities and invalid-input rejection. [Native evidence](evidence/entropy-controller/qualification.tsv) · [Model contract](runtime/orchestrator/shadow/README.md) |
-| [Steane](quantum/qasm/manifold_steane_qec.qasm), [Surface-17](quantum/qasm/manifold_surface17_qec.qasm), [Color Code](quantum/qasm/manifold_colorcode_qec.qasm) (OpenQASM 3.0) | Preserved originals; no native OpenQASM compiler or circuit-execution result recorded for these three files. |
+| [Steane](quantum/qasm/manifold_steane_qec.qasm), [Surface-17](quantum/qasm/manifold_surface17_qec.qasm), [Color Code](quantum/qasm/manifold_colorcode_qec.qasm) (OpenQASM 3.0) | Preserved originals and [revised typed-subroutine sources](quantum/qasm/revised/); fresh native compiler evidence pending, QEC semantics unqualified. |
 | [DemonHole n=1](compiler/pueir/kernel/output/demonhole-n1.qasm), [n=2](compiler/pueir/closure/output/demonhole-n2.qasm) | Native Haskell PUEIR generation, gate/trace and Go framing evidence; generated QASM text is not independently compiled or executed as QASM. [Kernel report](compiler/pueir/kernel/output/report.txt) · [Closure report](compiler/pueir/closure/output/report.txt). |
-| [Scala QiskitTranspiler](compiler/scala/QiskitTranspiler.scala) | The preserved header processor was attempted with Scala 2.11.12; the [December 29 audit](evidence/historical/docs/full-audit-2026-12-29.md#5-go--scala--qasm--ua--read-audit-plus-real-runs) records a compiler failure at line 1. The V1 migration preserved its bytes. No subsequent successful compilation or integrated execution is recorded. |
+| [Scala QiskitTranspiler](compiler/scala/QiskitTranspiler.scala) | The preserved header processor was attempted with Scala 2.11.12; the [December 29 audit](evidence/historical/docs/full-audit-2026-12-29.md#5-go--scala--qasm--ua--read-audit-plus-real-runs) records a compiler failure at line 1. The V1 migration preserved its bytes. A separate [revised processor](compiler/scala/revised/QiskitTranspiler.scala) corrects the license syntax and preserves QASM version/includes. Fresh successful compilation and integrated execution are not yet recorded. |
 
-Replay the qualified Shadow circuit with `make check-orchestrator-shadow`. The Scala source implements header extraction, operation hints and text rewriting, not gate lowering or routing. No standalone QASM compilation or hardware-execution claim follows from the native Haskell reference results.
+Replay the qualified Shadow circuit with `make check-orchestrator-shadow`; `make check-shadow-orchestrator SHADOW_OUT=/tmp/shadow-native-new` reuses the existing signed C99 receipt path (two signed receipts in prior evidence). Run `make check-scala-header` and `make check-openqasm3 QASM_OUT=/tmp/qasm-compile-new` using the [native compiler contract](quantum/qasm/README.md). The Scala source is a header processor, not a compiler or router. Fresh Scala and manifold compiler results remain pending; no hardware-execution or G7 credit.
 
 Inspection of the Haskell import lists shows no cycles. `QuantumToDense` imports `DenseMorph`. `DenseMorph` imports the FFI declarations. The DSL imports nothing from the dense runtime.
 
@@ -1502,7 +1502,7 @@ Game-of-Life binder is approximately 950 lines; core logic is in `nextState`, `c
 
 **UA.** `compiler/pueir/frontend/UA/uiee.ua` contains InitState, CNOT, Entangle, CalcDeg, FibSeq, manifold step, and Q# ManifoldGreedyStep. Partitioned by `FibSeq`, `include`, `namespace`.
 
-**Scala.** [Header processor](compiler/scala/QiskitTranspiler.scala): preserved implementation of register extraction and header rewriting. [Recorded build status](#openqasm-and-scala-qualification); not part of the qualified native runtime.
+**Scala.** [Header processor](compiler/scala/QiskitTranspiler.scala): historical source retained; [revised header processor](compiler/scala/revised/QiskitTranspiler.scala) awaits fresh Scala compilation. [Recorded build status](#openqasm-and-scala-qualification); not part of the qualified native runtime.
 
 **Lisp.** The original mixed-language `kernel/logic/qa5/qa5-reactive.lisp` is preserved. Recovered native QA5 and the persistent symbolic evaluator now execute through the connected CLI ([Sections 3](#3-persistent-symbolic-kernel) and [28](#28-qa5-native-symbolic-recovery-branch-plumbline-recovery)).
 
@@ -1552,8 +1552,8 @@ Recorded verification results by tool and tested scope; historical runs are iden
 | Liquid refinements | `verify/refinement/Liquid/*.hs` | Liquid 0.8.10.7.1 | PR #14 verified 192 signature records across required gates, 925 reported constraints (Section 6) |
 | ATS linear types | `verify/linear/*.dats` | ATS/Postiats 0.4.2 | 3/3 indexed typechecks, 6/6 negative controls; relocated ATS gate passed |
 | Shadow QASM / exact model | `quantum/qasm/shadow_operator.qasm` | GHC 8.10.7; restricted QASM reader | [56/56 native checks](evidence/orchestrator/qualification.tsv) |
-| Manifold QEC QASM | `quantum/qasm/manifold_*_qec.qasm` | Native OpenQASM compiler | No recorded compiler or execution result |
-| Scala header processor | `compiler/scala/QiskitTranspiler.scala` | Scala 2.11.12 | Historical compiler failure; no qualified run ([Section 8](#openqasm-and-scala-qualification)) |
+| Manifold QEC QASM | `quantum/qasm/revised/manifold_*_qec.qasm` | Native OpenQASM compiler | Revised source; fresh compilation and QEC execution pending |
+| Scala header processor | `compiler/scala/revised/QiskitTranspiler.scala` | Scala 2.11-compatible candidate | Historical failure preserved; fresh compile pending ([Section 8](#openqasm-and-scala-qualification)) |
 
 The `native-circuits` suite exercises Bell amplitudes, measurement instructions, register-battery coupling and rejection of invalid circuit inputs.
 
