@@ -1,0 +1,1 @@
+{"budget":{"depth":3,"edges":4,"labelings":24,"matches":1000,"occurrences":20,"transitions":20,"vertices":4},"graph":{"edges":{"left":{"ends":["x"],"type":"A"},"right":{"ends":["y"],"type":"A"}},"vertices":{"x":"Cell","y":"Cell"}},"rules":[{"fresh":{},"id":"flip","lhs":[{"ends":["v"],"mode":"consume","name":"p","type":"A"}],"rhs":[{"ends":["v"],"type":"B"}],"vars":{"v":"Cell"}}]}

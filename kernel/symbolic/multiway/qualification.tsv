@@ -1,0 +1,19 @@
+contract	scope	observation	status
+MW-01	typed matching, ordered rules, invalid inputs	79-test native suite	PASS
+MW-02	fresh creation and token snapshots	79-test native suite	PASS
+MW-03	three-vertex typed-renaming fixtures	3072/3072	PASS
+MW-04	all 3-vertex directed graphs including loops	512/512;104 classes	PASS
+MW-05	diamond occurrence retention and replay	3 states;5 occurrences;2 events;4 transitions	PASS
+MW-06	independent schedules and producer dependencies	79-test native suite	PASS
+MW-07	overlapping and read-consume conflict	79-test native suite	PASS
+MW-08	recorded predecessors only	2/2 terminal incoming histories	PASS
+MW-09	depth,occurrence,transition,matching,vertex,edge,labeling limits	79-test native suite;CLI exit 3 cut	PASS
+MW-10	bounded typed positive braid neighbor sets	364/364	PASS
+MW-10	bounded typed positive braid classes	364/364;168 classes;210 edges	PASS
+MW-10	external original PWC frontier functions via separate normalized prefix	364/364 neighbors;364/364 classes	PASS
+MW-10	external MetaCA finite-ring reference	6935/6935	PASS
+NEG-01	external untouched full source parser	original exit 3	PRESERVED
+NEG-02	external normalized full greedy route	Pick unresolved;Sort error;exit 3	PRESERVED
+NATIVE	Perl 5.40.1;core modules only	79/79 plus 5 braid assertions;CLI deterministic replay	PASS
+FORMAL	Coq 8.20.1;abstract token footprints	7/7 closed under global context	PASS
+BOUNDARY	Perl-to-Coq refinement, live SMP/PUEIR/JCL dispatch and ATS admission	no implementation credit	OPEN

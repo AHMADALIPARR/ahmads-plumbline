@@ -93,3 +93,15 @@ check-vasm002-catalog:
 check-vasm003:
 	@test -n "$(VASM001_ARCHIVE)" && test -n "$(VASM003_OUT)" || { echo "set VASM001_ARCHIVE and fresh VASM003_OUT"; exit 1; }
 	sh kernel/calculus/vanishing/vasm003/check.sh "$(VASM001_ARCHIVE)" "$(VASM003_OUT)"
+
+# Bounded typed hypergraph port. No private CAS import or automatic admission.
+.PHONY: check-multiway check-multiway-formal check-multiway-pwc
+check-multiway:
+	@test -n "$(MULTIWAY_OUT)" || { echo "set MULTIWAY_OUT to a fresh output directory"; exit 1; }
+	sh kernel/symbolic/multiway/check.sh "$(MULTIWAY_OUT)"
+check-multiway-formal:
+	@test -n "$(MULTIWAY_FORMAL_OUT)" || { echo "set MULTIWAY_FORMAL_OUT to a fresh output directory"; exit 1; }
+	sh kernel/symbolic/multiway/check-formal.sh "$(MULTIWAY_FORMAL_OUT)"
+check-multiway-pwc:
+	@test -n "$(QLAMBDA_ROOT)" && test -n "$(MULTIWAY_PWC_OUT)" || { echo "set QLAMBDA_ROOT to an authorized local checkout and MULTIWAY_PWC_OUT to a fresh directory"; exit 1; }
+	sh kernel/symbolic/multiway/replay-legacy.sh "$(QLAMBDA_ROOT)" "$(MULTIWAY_PWC_OUT)"
