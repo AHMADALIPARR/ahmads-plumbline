@@ -1,0 +1,13 @@
+ticks	method	mode	samples	median_ns	p95_ns
+16	direct	warm	3	235110	384505
+16	sequential	warm	3	31896916	43529280
+64	direct	warm	3	20181	24138
+64	sequential	warm	3	125949914	128014814
+256	direct	warm	3	18798	22366
+256	sequential	warm	3	331670787	1376194587
+16	direct	cold	3	4382709	6759409
+16	sequential	cold	3	44015360	67691499
+64	direct	cold	3	10098470	17426303
+64	sequential	cold	3	86815399	168195702
+256	direct	cold	3	6746265	7552503
+256	sequential	cold	3	340656140	344010884
