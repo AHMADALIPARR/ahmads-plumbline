@@ -88,3 +88,11 @@ check-oneiric:
 .PHONY: check-oneiric-parrmath
 check-oneiric-parrmath:
 	sh research/oneiric/parrmath/check.sh "$(ONEIRIC_PARR_OUT)"
+
+.PHONY: build-parr-portable check-parr-portable check-parr-symbolic
+build-parr-portable:
+	sh research/oneiric/parrmath/portable/build.sh "$(PARR_PORTABLE_OUT)"
+check-parr-portable:
+	sh research/oneiric/parrmath/portable/verify.sh "$(PARR_PORTABLE_OUT)"
+check-parr-symbolic:
+	sh research/oneiric/parrmath/portable/symbolic-check.sh "$(PARR_SYMBOLIC_OUT)"

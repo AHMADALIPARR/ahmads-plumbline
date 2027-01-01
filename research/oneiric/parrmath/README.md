@@ -42,3 +42,10 @@ are compiled with C99 and tested under the undefined-behavior sanitizer:
 Both independent clean output directories match the deterministic replay
 manifest. This is bounded native arithmetic evidence only, not Wolfram
 paclet qualification. No original upstream code was modified.
+
+## Portable ABI
+
+[PARR-PORTABLE-001](portable/README.md) reuses the very same source-locked
+pure arithmetic extraction in standard C99 static and shared libraries.
+It also offers bounded PUEIR and Z3 symbolic verification adapters without
+Wolfram, while retaining the original paclet as a separate reference.
