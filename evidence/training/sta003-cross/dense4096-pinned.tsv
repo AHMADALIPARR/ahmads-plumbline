@@ -1,0 +1,7 @@
+backend	strategy	median_batch_ns	max_batch_ns
+dex	direct	120786667	139326887
+dex	folded	909301	1825441
+fortran	direct	173810585	276244123
+fortran	folded	8673099	12794603
+jvm	direct	106085286	274489979
+jvm	folded	18801546	38267123

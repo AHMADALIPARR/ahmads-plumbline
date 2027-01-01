@@ -1,0 +1,45 @@
+# Linux x86-64 monotonic clock; timespec is two signed 64-bit words.
+foreign "clock_gettime" clockFFI : (Int32, RawPtr) -> {IO} Int32
+def now() -> {IO} Int64 =
+  with_alloc(Int32, 4, (\p.
+    rc = clockFFI(1, p.val)
+    s = load p
+    sh = load(p +>> 1)
+    ns = load(p +>> 2)
+    nsh = load(p +>> 3)
+    if rc == 0 && sh == 0 && nsh == 0
+      then i_to_i64(s)*1000000000 + i_to_i64(ns)
+      else error "CLOCK_ABI_ERROR"))
+
+def readBits(stream:Stream ReadMode, n:Nat) -> {IO} (Fin n)=>Bool =
+  with_alloc(Word8, n+1, (\p.
+    got = freadFFI(p.val, 1, n_to_i64(n+1), stream.ptr)
+    lf = load(p +>> n)
+    raw = for i:(Fin n). load(p +>> ordinal i)
+    if got == n_to_i64(n+1) && lf == 10 && all(for i:(Fin n). raw[i] == 48 || raw[i] == 49)
+      then for i. raw[i] == 49
+      else error "INVALID_INPUT"))
+
+def writeBits(stream:Stream WriteMode, bits:(Fin 1021)=>Bool) -> {IO} () =
+  with_alloc(Word8, 1022, (\p.
+    for_ i:(Fin 1021). store(p +>> ordinal i, (if bits[i] then 49 else 48))
+    store(p +>> 1021, 10)
+    got = fwriteFFI(p.val, 1, 1022, stream.ptr)
+    if got == 1022 then () else error "SHORT_WRITE"))
+
+def bench(n:Nat, folded:Bool, path:String, dest:String) -> {IO} (Fin 5)=>Int64 =
+  stream = fopen(dest, WriteMode)
+  times = for trial:(Fin 6).
+    input = fopen(path, ReadMode)
+    a = now()
+    for_ k:(Fin 8).
+      raw = readBits(input, n)
+      seed = readBits(input, 1021)
+      grid = if folded then compressedTicksSeed(seed, reverse(raw)) else directTicksSeed(seed, reverse(raw))
+      writeBits(stream, grid)
+    rc = fflushFFI(stream.ptr)
+    b = now()
+    fclose input
+    if rc == 0 && b >= a then b-a else error "TIMER_OR_FLUSH_FAILURE"
+  fclose stream
+  for i:(Fin 5). times[unsafe_from_ordinal(n=Fin 6, (ordinal i)+1)]

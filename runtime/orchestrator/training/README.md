@@ -201,3 +201,9 @@ this bounded research lane.
 
 [Exact Mersenne reduction and measured strategy selection](sta003/README.md)
 separate mathematical equivalence from backend-specific observed cost.
+
+### STA-003 cross-backend fitness
+
+[Fortran polynomial, JVM BigInteger and native Dex timing](sta003-cross/README.md)
+qualifies independent representations and separates in-process cost from
+fresh compiler/process cost.

@@ -1,0 +1,5 @@
+id	chosen	observed_best	median_batch_ns	recall_ns	combined_observed_ns	best_batch_ns	replay_regret
+h00	dex-folded	dex-folded	4706734	58124	4764858	4706734	0.0123491
+h01	dex-folded	dex-folded	308726	54265	362991	308726	0.175771
+h02	dex-folded	dex-folded	1033885	37038	1070923	1033885	0.0358241
+h03	dex-folded	dex-folded	675436	42347	717783	675436	0.0626958
