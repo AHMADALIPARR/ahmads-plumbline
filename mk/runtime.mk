@@ -81,6 +81,30 @@ check-sia001:
 check-sia001-formal:
 	sh runtime/orchestrator/training/sia001/formal/replay-formal.sh
 
+.PHONY: check-oneiric
+check-oneiric:
+	sh research/oneiric/native/check.sh "$(ONEIRIC_ARCHIVES)" "$(ONEIRIC_OUT)"
+
+.PHONY: check-oneiric-parrmath
+check-oneiric-parrmath:
+	sh research/oneiric/parrmath/check.sh "$(ONEIRIC_PARR_OUT)"
+
+.PHONY: build-parr-portable check-parr-portable check-parr-symbolic
+build-parr-portable:
+	sh research/oneiric/parrmath/portable/build.sh "$(PARR_PORTABLE_OUT)"
+check-parr-portable:
+	sh research/oneiric/parrmath/portable/verify.sh "$(PARR_PORTABLE_OUT)"
+check-parr-symbolic:
+	sh research/oneiric/parrmath/portable/symbolic-check.sh "$(PARR_SYMBOLIC_OUT)"
+
+.PHONY: check-dreamplanet-gd
+check-dreamplanet-gd:
+	sh research/oneiric/dreamplanet/check.sh "$(DREAMPLANET_ARCHIVES)" "$(DREAMPLANET_OUT)"
+
+.PHONY: check-dreamplanet-scene
+check-dreamplanet-scene:
+	sh research/oneiric/dreamplanet/scene-check.sh "$(DREAMPLANET_RUN)" "$(DREAMPLANET_SCENE_OUT)"
+
 .PHONY: check-jcl-gate-readout
 check-jcl-gate-readout:
 	sh research/jcl-gate-crossover/readout/check.sh "$(JCL_READOUT_OUT)"
