@@ -80,3 +80,11 @@ check-sia001:
 # This gate is nonzero while any original module is unresolved.
 check-sia001-formal:
 	sh runtime/orchestrator/training/sia001/formal/replay-formal.sh
+
+.PHONY: check-oneiric
+check-oneiric:
+	sh research/oneiric/native/check.sh "$(ONEIRIC_ARCHIVES)" "$(ONEIRIC_OUT)"
+
+.PHONY: check-oneiric-parrmath
+check-oneiric-parrmath:
+	sh research/oneiric/parrmath/check.sh "$(ONEIRIC_PARR_OUT)"

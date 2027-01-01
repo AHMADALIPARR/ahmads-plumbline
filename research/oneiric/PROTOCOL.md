@@ -106,3 +106,23 @@ ATS authority boundary. No new registry or evaluator.
 Qualification requires fresh native execution, independent reference
 parity, documented assumptions, negative controls and archive replay.
 Nothing in this document represents a measured result.
+
+## 6. ParrMath constraint verification (ONEIRIC-002 extension)
+
+The preserved Wolfram paclet exposes a real-polynomial predicate by
+`VerifyPolynomial[expr, vars]` (universal quantification via Resolve).
+It is a candidate independent verification backend, not the trajectory
+enumerator and not itself a solver for the proposed experiential mapping.
+
+For explicit initial and terminal conditions, a later lane can encode
+binary cell variables with x(x−1)=0 and each transition as its qualified
+Boolean polynomial relation. The endpoint constraints and every local
+transition must hold simultaneously; infeasible, unique and nonunique
+cases remain distinct. A supplied witness verifies one feasible path,
+not completeness of the solution set. An unavailable licensed symbolic
+backend must abstain rather than return a fabricated certificate.
+
+The [ParrMath native subgate](parrmath/README.md) isolates arithmetic
+qualification from Wolfram SDK compilation, LibraryLink loading and
+real-polynomial verification. No original paclet or native wrapper
+source is altered.

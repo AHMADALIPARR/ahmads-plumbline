@@ -1,0 +1,3 @@
+partition	modules	assertions_ok	assertions_failed	highwater	cleanup_depth	vm_exit	trace_lines	decoded_digest	trace_exact	authority
+1	16	16	0	19	16	0	321	9acdc3b4c805a07dbb512aca60c99fc1f98a40dabfd36c27f7a1486d3fc55c95	YES	UNADMITTED
+2	65	64	1	68	65	1	1299	8b9bb0ca753fca7b39450ef208ef3f2d944bb9062eff449391cd191b8f6ba542	YES	UNADMITTED

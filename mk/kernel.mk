@@ -56,3 +56,40 @@ check-symbolic:
 	@d=$$(mktemp -d); rmdir "$$d"; sh kernel/symbolic/check.sh "$$d"
 check-calculus:
 	@d=$$(mktemp -d); rmdir "$$d"; sh kernel/calculus/check.sh "$$d"
+
+.PHONY: check-vanishing check-vanishing-upstream
+check-vanishing:
+	@test -n "$(VANISH_OUT)" || { echo "set VANISH_OUT to a fresh output directory"; exit 1; }
+	sh kernel/calculus/vanishing/check.sh "$(VANISH_OUT)"
+
+check-vanishing-upstream:
+	@test -n "$(VANISH_UPSTREAM_OUT)" || { echo "set VANISH_UPSTREAM_OUT to a fresh output directory"; exit 1; }
+	sh kernel/calculus/vanishing/upstream-audit/check.sh archive/upstream/vanishing-calculator/original "$(VANISH_UPSTREAM_OUT)"
+
+.PHONY: check-vasm001
+check-vasm001:
+	@test -n "$(VASM_OUT)" || { echo "set VASM_OUT to a fresh output directory"; exit 1; }
+	sh kernel/calculus/vanishing/vasm/check.sh "$(VASM_OUT)"
+
+.PHONY: check-vasm001-scale
+check-vasm001-scale:
+	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE_OUT)" || { echo "set VASM_NATIVE to qualified native output and VASM_SCALE_OUT to a fresh directory"; exit 1; }
+	sh kernel/calculus/vanishing/vasm/scale/check.sh "$(VASM_NATIVE)" "$(VASM_SCALE_OUT)"
+
+.PHONY: check-vasm002-resident check-vasm002-scale check-vasm002-catalog
+check-vasm002-resident:
+	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE)" && test -n "$(VASM002_OUT)" || { echo "set VASM_NATIVE, VASM_SCALE and fresh VASM002_OUT"; exit 1; }
+	sh kernel/calculus/vanishing/vasm002/check-resident.sh "$(VASM_NATIVE)" "$(VASM_SCALE)" "$(VASM002_OUT)"
+
+check-vasm002-scale:
+	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE)" && test -n "$(VASM002_OUT)" || { echo "set VASM_NATIVE, VASM_SCALE and fresh VASM002_OUT"; exit 1; }
+	taskset -c "$${SCALE_CPU:-2}" sh kernel/calculus/vanishing/vasm002/scale/check.sh "$(VASM_NATIVE)" "$(VASM_SCALE)" "$(VASM002_OUT)"
+
+check-vasm002-catalog:
+	@test -n "$(VASM001_ARCHIVE)" && test -n "$(VASM002_RESIDENT)" && test -n "$(VASM002_OUT)" || { echo "set VASM001_ARCHIVE, VASM002_RESIDENT and fresh VASM002_OUT"; exit 1; }
+	sh kernel/calculus/vanishing/vasm002/catalog.sh "$(VASM001_ARCHIVE)" "$(VASM002_RESIDENT)" "$(VASM002_OUT)"
+
+.PHONY: check-vasm003
+check-vasm003:
+	@test -n "$(VASM001_ARCHIVE)" && test -n "$(VASM003_OUT)" || { echo "set VASM001_ARCHIVE and fresh VASM003_OUT"; exit 1; }
+	sh kernel/calculus/vanishing/vasm003/check.sh "$(VASM001_ARCHIVE)" "$(VASM003_OUT)"

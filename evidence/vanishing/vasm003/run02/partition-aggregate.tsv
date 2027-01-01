@@ -1,0 +1,5 @@
+chunk_modules	partitions_executed	observed_zero	observed_failures	max_stack_highwater	max_cleanup_depth	trace_exact	authority
+n1	16384	16384	0	4	1	16384	UNADMITTED
+n16	1024	16384	0	19	16	1024	UNADMITTED
+n64	256	16384	0	67	64	256	UNADMITTED
+negative	2	80	1	68	65	2	UNADMITTED

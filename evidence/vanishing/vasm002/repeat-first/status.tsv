@@ -1,0 +1,6 @@
+reps_per_batch	batches	timed_successful_calls	image	authority
+256	5	1280	poly01	UNADMITTED
+512	5	2560	poly01	UNADMITTED
+1024	5	5120	poly01	UNADMITTED
+4096	5	20480	poly01	UNADMITTED
+16384	5	81920	poly01	UNADMITTED

@@ -1,0 +1,9 @@
+modules	stage	median_ns_per_call	max_rss_kib	batches
+1	resident	15672.500	640	5
+1	reentry	28318.000	640	5
+16	resident	3392076.400	768	5
+16	reentry	3231629.800	768	5
+64	resident	47697864.200	768	5
+64	reentry	51322370.600	896	5
+128	resident	230169930.333	896	5
+128	reentry	251478466.667	1024	5

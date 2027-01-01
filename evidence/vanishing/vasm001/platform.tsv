@@ -1,0 +1,5 @@
+architecture	x86_64
+cpu_model	INTEL(R) XEON(R) PLATINUM 8573C
+cc	cc (Debian 14.2.0-19) 14.2.0
+go	go version go1.24.4 linux/amd64
+flags	-std=gnu11 -O2 -Wall -Wextra -Werror

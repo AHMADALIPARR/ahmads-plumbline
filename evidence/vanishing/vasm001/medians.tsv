@@ -1,0 +1,15 @@
+run	stage	median_ns	max_rss_kib	samples
+run02	assemble	2041743.5	512	4
+run02	load	1394580.5	512	4
+run02	vm	2459569.0	640	4
+run02	hex-encode	7175290.5	640	4
+run02	hex-restore	3569394.0	1024	4
+run02	warm-load	27099.50	-	5
+run02	warm-vm	59799.70	-	5
+run03	assemble	2738899.5	512	4
+run03	load	1910024.5	512	4
+run03	vm	2991294.0	640	4
+run03	hex-encode	7107393.5	640	4
+run03	hex-restore	5893185.5	1024	4
+run03	warm-load	25649.80	-	5
+run03	warm-vm	84431.60	-	5

@@ -1,0 +1,6 @@
+fixture	result
+odd	REJECTED
+nonhex	REJECTED
+uppercase	REJECTED
+multiline	REJECTED
+tampered_ast	REJECTED

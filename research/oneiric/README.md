@@ -2,8 +2,8 @@
 
 Ahmad's Plumbline · Somatic Wisdom × Consciousness Ω
 
-**Status: proposed mathematical/computational research; no native qualification
-or physical, biological, clinical, experiential or precognition claim.**
+**Status: bounded native mathematical/computational qualification;
+no physical, biological, clinical, experiential or precognition claim.**
 
 This research connects the existing SomaticModel DreamPlanet and dream-symbol
 contracts to qualified episodic memory, temporal computation and structural
@@ -57,14 +57,33 @@ flowchart TD
 
 | ID | Purpose | Status |
 |---|---|---|
-| ONEIRIC-001A | Source and literature provenance | Proposed |
-| ONEIRIC-001B | Constructive episodic prospective simulation | Proposed |
-| ONEIRIC-001C | Retrospective inference and reversible evolution | Proposed |
-| ONEIRIC-001D | Two-boundary finite trajectory constraints | Proposed |
-| ONEIRIC-001E | Information loss, phase and consistency counterexamples | Proposed |
-| ONEIRIC-001F | Frozen held-out learning and replay | Proposed |
+| ONEIRIC-001A | Source and literature provenance | Source-locked |
+| ONEIRIC-001B | Constructive episodic prospective simulation | Native bounded pass |
+| ONEIRIC-001C | Retrospective inference and reversible evolution | Native bounded pass |
+| ONEIRIC-001D | Two-boundary finite trajectory constraints | Partial initial constraint: native pass |
+| ONEIRIC-001E | Information loss, phase and consistency counterexamples | Finite native controls pass |
+| ONEIRIC-001F | Frozen held-out learning and replay | Native pass; stochastic baseline superior |
 
 See [research protocol](PROTOCOL.md), [literature](LITERATURE.md) and
-[source provenance](source-lock.tsv). These documents define experiments,
-not completed experiments. No new evaluator, proof credit, runtime
+[source provenance](source-lock.tsv). These original documents define experiments,
+not completed experiments by themselves. No new evaluator, proof credit, runtime
 dependency, authority registry or World Tick path is introduced.
+
+## Native experiment
+
+The bounded executable experiment is documented in [native qualification](native/README.md).
+It uses the existing episodic, Tier 4, STA, SIA, Lévy, Go, QA5, Shadow,
+Vanish and ATS components. The research interpretation boundaries above
+remain unchanged. See [aggregate evidence](../../evidence/oneiric/) for
+native results and replay identities; the protocol remains the original
+proposed experimental contract.
+
+### ParrMath
+
+The recovered [ParrMath paclet](../../archive/upstream/levy-characterization-lean/original/ParrMath)
+defines a separate Wolfram symbolic verification and native LibraryLink
+boundary. See the [ParrMath qualification lane](parrmath/README.md).
+The existing finite two-endpoint enumeration remains the executed
+reference; future licensed Wolfram real-polynomial constraint verification
+would be independent of it. Native extracted C arithmetic is qualified
+separately from the unexecuted Wolfram WLT and LibraryLink path.

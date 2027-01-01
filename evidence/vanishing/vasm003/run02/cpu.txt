@@ -1,0 +1,2 @@
+Cpus_allowed_list:	4
+model name	: INTEL(R) XEON(R) PLATINUM 8573C

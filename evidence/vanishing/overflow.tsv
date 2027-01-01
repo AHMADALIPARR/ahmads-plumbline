@@ -1,0 +1,4 @@
+fixture	instrumented_exit
+overflow-add	1
+overflow-mul	1
+overflow-neg	1
