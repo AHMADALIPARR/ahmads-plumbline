@@ -1,0 +1,14 @@
+ok
+ok
+ok
+unadmitted
+value (rule90tick 11 17)
+value (rule90tick 11 10)
+value (rule90tick 11 10)
+value (then (rule90tick 11 3) (rule90tick 13 5))
+value (shadowtick 0)
+value (prefixtick 24)
+value (then (shadowtick 3) (prefixtick 1))
+value (then (prefixtick 1) (shadowtick 3))
+value (rule90tick 11 18446744073709551617)
+unadmitted

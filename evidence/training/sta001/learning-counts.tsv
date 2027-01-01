@@ -1,0 +1,4 @@
+fresh	ABSTAIN	10
+pretrained	ABSTAIN	2
+pretrained	MATCH	5
+pretrained	MISMATCH	3

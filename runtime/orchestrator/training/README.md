@@ -188,3 +188,7 @@ and blinded cross-domain hypotheses. The experiment retains negative
 evidence and restores independently verified learned facts in SBCL.
 The licensed private CAS and physical quantum execution remain outside
 this bounded research lane.
+
+- [STA-001 — symbolic time algebra](sta001/README.md): exact temporal
+  operator powers, orbit reduction, independently admitted reasoning and
+  persistent world restoration; separate from committed World Ticks.
