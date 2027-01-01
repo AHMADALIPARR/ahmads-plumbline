@@ -174,8 +174,9 @@ gets the correct rule directly. These are measured small-shard wall times,
 not steady-state petabyte generation or neural accelerator benchmarks.
 No storage compression assumptions or throughput extrapolations.
 
-T1–T7: all 256 learned rules; transfer across unseen widths; incomplete
-and contradictory support; two-dimensional automata; licensed resonance,
+[T1 exhaustive rule acquisition](t1/README.md) now qualifies all 256 rules,
+novel widths, incomplete and contradictory support. Remaining research:
+expanded width and disturbance domains; two-dimensional automata; licensed resonance,
 CAS and physics records; cross-domain generalization; persistent learned
 agent recovery. The private CAS, Monarch, QLAM and proprietary datasets
 are not imported. The authorized operator must establish their source,

@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: pueirphase14
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkT1Admission     	       5	   3442559 ns/op	  28.68 MB/s	       768.0 records/op	 1565606 B/op	   29696 allocs/op
+BenchmarkT1Admission     	       5	  11378755 ns/op	   8.68 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   3417854 ns/op	  28.89 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   2857865 ns/op	  34.55 MB/s	       768.0 records/op	 1565636 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   2909625 ns/op	  33.94 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   7327483 ns/op	  13.48 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   3443448 ns/op	  28.68 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   2702057 ns/op	  36.54 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   3336504 ns/op	  29.59 MB/s	       768.0 records/op	 1565640 B/op	   29697 allocs/op
+BenchmarkT1Admission     	       5	   3857065 ns/op	  25.60 MB/s	       768.0 records/op	 1565643 B/op	   29697 allocs/op
+BenchmarkT1Serialization 	       5	   2338001 ns/op	  77.05 MB/s	       768.0 records/op	 1246299 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2965893 ns/op	  60.74 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   3312668 ns/op	  54.38 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2728546 ns/op	  66.02 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2234087 ns/op	  80.64 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2185242 ns/op	  82.44 MB/s	       768.0 records/op	 1246305 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2581712 ns/op	  69.78 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2390413 ns/op	  75.36 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2556232 ns/op	  70.47 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+BenchmarkT1Serialization 	       5	   2695536 ns/op	  66.83 MB/s	       768.0 records/op	 1246302 B/op	   26894 allocs/op
+PASS
+ok  	pueirphase14	0.516s

@@ -76,3 +76,8 @@ check-shadow-orchestrator:
 check-training-admission:
 	@test -n "$(TRAINING_OUT)" || { echo "set TRAINING_OUT to a fresh local output directory"; exit 1; }
 	sh runtime/orchestrator/training/check.sh "$(TRAINING_OUT)" $(if $(TRAINING_PLAN),"$(TRAINING_PLAN)")
+
+.PHONY: check-training-t1
+check-training-t1:
+	@test -n "$(T1_OUT)" || { echo "set T1_OUT to a fresh local output directory"; exit 1; }
+	sh runtime/orchestrator/training/t1/check.sh "$(T1_OUT)"
