@@ -1,0 +1,6 @@
+width	orbits	recurrent	fixed	max_transient	max_period
+1	512	384	256	1	2
+2	1024	640	384	2	2
+3	2048	1176	448	3	6
+4	4096	1792	576	4	8
+5	8192	3324	656	6	30

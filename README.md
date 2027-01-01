@@ -47,10 +47,10 @@ Connected-runtime baseline [`adf7f57`](https://github.com/AHMADALIPARR/ahmads-pl
 | III | Production documentation | Merged (baseline `29dce6b`) |
 | IV | Licensed symbolic CAS integration | Next |
 | V | Go serialization and data sterilization | Bounded [T0 training admission](runtime/orchestrator/training/README.md) qualified; private-estate admission pending |
-| VI | Cellular training environments | [T1: 256/256 rules](runtime/orchestrator/training/t1/README.md); [T2A: composed transfer](runtime/orchestrator/training/t2/README.md); [T3: exact operator algebra](runtime/orchestrator/training/t3/README.md) |
+| VI | Cellular training environments | [T1: 256/256 rules](runtime/orchestrator/training/t1/README.md); [T2A: composed transfer](runtime/orchestrator/training/t2/README.md); [T3: exact operator algebra](runtime/orchestrator/training/t3/README.md); [T4A: canonical reduction](runtime/orchestrator/training/t4a/README.md) |
 | VII | Bio-Symbolic agents | Research |
 
-Phase IV and the remaining scope of Phases V–VII are development directions, not implemented or qualified capabilities. T0, T1, T2A and T3 are bounded to the recorded elementary cellular fixtures. Private CAS integration remains subject to licensing and source-access boundaries.
+Phase IV and the remaining scope of Phases V–VII are development directions, not implemented or qualified capabilities. T0, T1, T2A, T3 and T4A are bounded to the recorded elementary cellular fixtures. Private CAS integration remains subject to licensing and source-access boundaries.
 
 ## Engineering history and source recovery
 
