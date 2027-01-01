@@ -80,3 +80,7 @@ check-sia001:
 # This gate is nonzero while any original module is unresolved.
 check-sia001-formal:
 	sh runtime/orchestrator/training/sia001/formal/replay-formal.sh
+
+.PHONY: check-jcl-gate-readout
+check-jcl-gate-readout:
+	sh research/jcl-gate-crossover/readout/check.sh "$(JCL_READOUT_OUT)"

@@ -1,0 +1,1 @@
+strict.tsv empty backend displayed as [empty]; exact raw bytes retained in replay archive.

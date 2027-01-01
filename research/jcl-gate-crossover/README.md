@@ -1,6 +1,6 @@
 # JCL-GATE-001 — Algebraic job-control crossover
 
-Status: source-level implementation candidate; native qualification pending.
+Status: native projection and exact readout qualified in the tested scope; full job execution remains pending.
 
 The existing PUEIR v2 fixtures already assign the quantum gate type directly
 to a JCL instruction's opcode (see
@@ -46,7 +46,7 @@ checkout from the repository root:
     go vet ./...
 
 Full existing regression should also be run in a prepared checkout.
-No native test result is claimed by this commit.
+The original gate projection tests and full Go regression pass under Go 1.24.4 in the qualified readout experiment.
 
 ## Reversible/algebraic state machine
 
@@ -70,3 +70,13 @@ ATS refusal controls before any runtime dispatch is admitted. No new
 job executor or gate evaluator is introduced here. No universal-machine
 or quantum hardware execution claim. No Godot dependency: DreamPlanet
 may consume qualified traces through a later optional frontend.
+
+## Exact amplitude routing readout
+
+The [qualified readout lane](readout/README.md) uses exact PUEIR-compatible
+Q(√2,i) coefficients, hard eligibility filtering, strict squared-modulus
+argmax, and optional seeded load balancing across equal maxima. It adds
+two explicit Go readout dispatch operations without interpreting the
+control namespace. The original projection and canonical frame tests
+pass under the pinned native Go compiler; full job dispatch and general
+JCL execution remain separate obligations.
