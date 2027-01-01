@@ -56,3 +56,12 @@ check-symbolic:
 	@d=$$(mktemp -d); rmdir "$$d"; sh kernel/symbolic/check.sh "$$d"
 check-calculus:
 	@d=$$(mktemp -d); rmdir "$$d"; sh kernel/calculus/check.sh "$$d"
+
+.PHONY: check-vanishing check-vanishing-upstream
+check-vanishing:
+	@test -n "$(VANISH_OUT)" || { echo "set VANISH_OUT to a fresh output directory"; exit 1; }
+	sh kernel/calculus/vanishing/check.sh "$(VANISH_OUT)"
+
+check-vanishing-upstream:
+	@test -n "$(VANISH_UPSTREAM_OUT)" || { echo "set VANISH_UPSTREAM_OUT to a fresh output directory"; exit 1; }
+	sh kernel/calculus/vanishing/upstream-audit/check.sh archive/upstream/vanishing-calculator/original "$(VANISH_UPSTREAM_OUT)"

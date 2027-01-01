@@ -1,0 +1,5 @@
+example	writer_exit	loader_exit	vm_exit	residual
+ex1	0	0	0	OK: top is 0
+ex2	0	0	1	FAIL: residual x^4 - 1
+ex3	0	0	1	FAIL: residual x - y
+ex4	0	0	0	OK: top is 0
