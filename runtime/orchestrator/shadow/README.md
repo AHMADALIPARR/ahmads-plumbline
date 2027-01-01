@@ -54,13 +54,17 @@ vectors for the reverse-CX identity and involution, and all six
 unitary prefixes for each of the four basis inputs against the
 independent numerical implementation (56 checks planned).
 
-Status at import: source and test harness added; native GHC execution
-not yet performed. The probability table above is an algebraic
-prediction, not an observed test log or quantum hardware experiment.
+The recorded native GHC 8.10.7 replay passed 56/56 checks; see
+[qualification](../../../evidence/orchestrator/qualification.tsv).
+The probability table is an exact model result, not a quantum hardware experiment.
 
 ## Orchestrator boundary
 
 This is a pure circuit calculation, not an execution capability or a
-proof of G1–G7. It is separate from the C99 task scheduler and ATS
-authority, and cannot grant authority or change the persistent
-journal. No photon experiment or holdout is accessed.
+proof of G1–G7. The existing generation research gate binds the canonical Shadow receipt
+by SHA-256 and appends a typed signed event to its in-memory C99 log;
+prior evidence records two signed receipts and rejection of a changed
+expected digest. Run `make check-shadow-orchestrator SHADOW_OUT=/tmp/shadow-native-new`
+for the same isolated path without Dex. No production ATS authority or
+durable journal mutation is granted by this calculation. No photon
+experiment or holdout is accessed.
