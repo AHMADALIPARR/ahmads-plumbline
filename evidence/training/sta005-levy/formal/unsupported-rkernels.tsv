@@ -1,0 +1,12 @@
+scope	classification	evidence
+Entire RKernels original module	UNRESOLVED	Native Lean 4.36.0 exit 1; 101 diagnostics marked error (including cascades), one linter warning, no compiled .olean.
+Vector kernels Lines 61–91	UNRESOLVED	Explicit RealField argument omitted in vecCumsum/vecLen/vecSum/vecMean; RealField.ofNat absent; abstract equality has no Decidable instance.
+Diagnostic kernels Lines 145–191	UNRESOLVED	List.join not present; missing typeclass; matches is reserved token; F.abs unavailable; abstract ordering not decidable.
+Extended and remaining kernels Lines 235–532	UNRESOLVED	Namespace ended early and later unmatched end; unresolved definitions/fields, cascading type errors; whole module unqualified.
+Windowed QV Lines 247–254	UNRESOLVED	Source recursion drops win elements; win=0 would not decrease; termination/positive-window contract must be addressed, not suppressed.
+Wpre Lines 59–63	SOURCE_DISCREPANCY_NOT_EXECUTED	Comment says drop last; expression takes tail of cumulative sum then prepends zero. Original module does not compile.
+Excess kurtosis Lines 264–266	SOURCE_DISCREPANCY_NOT_EXECUTED	Expression subtracts two times one, not three; comment explicitly flags this.
+KS supremum Lines 269–281	UNRESOLVED	Source marks CDF as placeholder; neither normal CDF nor independent KS agreement established.
+Innovation residual Lines 283–284	UNRESOLVED	List.map partial subtraction creates functions where scalar values are required; original compile fails.
+Concrete R parity	UNRESOLVED	rKernelMatch/compareToR/goodTagMatch/badTagMatch/bothTagsMatch are predicates, not proved agreement for concrete CSV; no native cross-language parity established.
+Theorems in RKernels	UNRESOLVED	12 named theorem declarations; none credited at module level due original exit1.

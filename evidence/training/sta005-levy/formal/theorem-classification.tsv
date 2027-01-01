@@ -1,0 +1,58 @@
+path	line	declaration	kind	status	evidence
+LevyCharacterization/LevyModel.lean	65	LevyModel.rAdd_zero	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.rAdd_zero]
+LevyCharacterization/LevyModel.lean	145	LevyModel.expMartingale_factor	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.expMartingale_factor]
+LevyCharacterization/LevyModel.lean	152	LevyModel.cond_charfun_of_levy_hypotheses	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.cond_charfun_of_levy_hypotheses]
+LevyCharacterization/LevyModel.lean	161	LevyModel.levy_characterization	theorem	AXIOM_DEPENDENT_THEOREM	depends on axioms: [LevyModel.cond_charfun_of_levy_hypotheses]; abstract ScalarModel/StochasticModel assumptions.
+LevyCharacterization/LevyModel.lean	199	LevyModel.innovation_zero	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.innovation_zero]
+LevyCharacterization/LevyModel.lean	202	LevyModel.innovation_is_brownian	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.innovation_is_brownian]
+LevyCharacterization/LevyModel.lean	209	LevyModel.drift_has_unit_quadVar	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.drift_has_unit_quadVar]
+LevyCharacterization/LevyModel.lean	214	LevyModel.scaled_is_martingale	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract ScalarModel/StochasticModel parameters and stated hypotheses.
+LevyCharacterization/LevyModel.lean	219	LevyModel.scaled_not_unit_quadVar	axiom	AXIOM_DECLARATION	depends on axioms: [LevyModel.scaled_not_unit_quadVar]
+LevyCharacterization/LevyModel.lean	223	LevyModel.scaled_not_brownian	theorem	AXIOM_DEPENDENT_THEOREM	depends on axioms: [LevyModel.scaled_not_unit_quadVar]; abstract ScalarModel/StochasticModel assumptions.
+LevyCharacterization/BrayAliModel.lean	65	BrayAli.add_zero	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	68	BrayAli.mul_one	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	71	BrayAli.mul_zero	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	74	BrayAli.right_distrib	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	78	BrayAli.sub_self	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	81	BrayAli.neg_mul_left	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	91	BrayAli.mul_neg_right	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	94	BrayAli.neg_one_mul	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	97	BrayAli.add_neg_cancel_right	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	100	BrayAli.pos_ne_zero	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	105	BrayAli.nonneg_mul_sq_two	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	111	BrayAli.sub_le_self_of_nonneg	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	117	BrayAli.le_add_of_nonneg_right	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	148	BrayAli.ham4_symmetric	theorem	CONDITIONAL_MACHINE_CHECKED	depends on axioms: [propext, Quot.sound]; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	172	BrayAli.ham4_dark_eigenvector	theorem	CONDITIONAL_MACHINE_CHECKED	depends on axioms: [propext, Quot.sound]; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	213	BrayAli.ham3_symmetric	theorem	CONDITIONAL_MACHINE_CHECKED	depends on axioms: [propext, Quot.sound]; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	242	BrayAli.eps_exact_from_eigenvector	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	300	BrayAli.kappa_onshell_le_paper	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	322	BrayAli.eps_lo_le_hi	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	436	BrayAli.cAdd_zero	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	439	BrayAli.cMul_one	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	442	BrayAli.cMul_zero	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	445	BrayAli.cSub_self	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	448	BrayAli.cNeg_mul_left	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	459	BrayAli.cMul_neg_right	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	462	BrayAli.cNeg_one_mul	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	465	BrayAli.cNeg_neg	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	473	BrayAli.cNeg_add	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	532	BrayAli.effective_h2_trace_zero	theorem	CONDITIONAL_MACHINE_CHECKED	depends on axioms: [propext]; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	547	BrayAli.mat2Trace_mul_comm	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	570	BrayAli.dephasing_dissipator_matrix	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	587	BrayAli.lindblad_trace_zero	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	632	BrayAli.innovation_step_eq	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/BrayAliModel.lean	654	BrayAli.matched_filter_zero_drift	theorem	CONDITIONAL_MACHINE_CHECKED	does not depend on any axioms; abstract RealField/ComplexOver parameters and stated hypotheses.
+LevyCharacterization/AesGF256.lean	42	AesGF256.gfInv_0	theorem	NATIVE_DECIDE_FINITE_CHECK	depends on axioms: [propext, Classical.choice, Quot.sound, AesGF256.gfInv_0._native.native_decide.ax_1_1]
+LevyCharacterization/RKernels.lean	216	vecSum_nil	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	218	vecSum_cons	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	221	quadraticVariation_empty	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	223	matched_filter_implies_zero_drift_kernel	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	229	levyDiagnostics_deterministic	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	320	empty_match	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	326	qv_is_sum_of_squares	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	351	matchedResidual_eq_dW	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	397	rZ_eq_zScore	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	453	pow_zero	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	454	pow_succ	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.
+LevyCharacterization/RKernels.lean	496	runningSum_nil	theorem	UNRESOLVED_ORIGINAL_MODULE	Original source compilation exit1; no .olean.

@@ -1,0 +1,6 @@
+name = "levy-characterization-lean"
+version = "0.1.0"
+defaultTargets = ["LevyCharacterization"]
+
+[[lean_lib]]
+name = "LevyCharacterization"
