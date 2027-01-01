@@ -1,0 +1,1 @@
+(app (sym "Genome") (app (sym "Rule") (sym "grow") (list (app (sym "Var") (sym "x") (sym "Cell"))) (list (app (sym "Fresh") (sym "y") (sym "Cell"))) (list (app (sym "LHS") (sym "tip") (sym "consume") (sym "Tip") (list (sym "x")))) (list (app (sym "RHS") (sym "Bond") (list (sym "x") (sym "y"))) (app (sym "RHS") (sym "Tip") (list (sym "y"))))))
