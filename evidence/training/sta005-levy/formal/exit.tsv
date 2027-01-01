@@ -1,0 +1,10 @@
+check	exit
+lake-default	1
+LevyModel	0
+BrayAliModel	0
+AesGF256	0
+RKernels	1
+AxiomAudit	0
+QualifiedImports	0
+AllOriginalImports	1
+IndependentExamples	0

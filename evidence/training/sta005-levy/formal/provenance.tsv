@@ -1,0 +1,16 @@
+field	value
+upstream_repository	https://github.com/AHMADALIPARR/levy-characterization-lean
+upstream_commit	84517561719046f6082bc93846584faf2f5dae8f
+upstream_author	AHMAD ALI PARR
+upstream_author_date	2026-11-22T22:41:41Z
+upstream_license	AGPL-3.0-only (original LICENSE unchanged; preserve source headers)
+upstream_tracked_files	30
+upstream_source_manifest_sha256	1f6cddbec1fe183da9e6ccc454ba8a0966a3fd5843732806421b16d55377ea7d
+lean_release_url	https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+lean_toolchain	leanprover/lean4:v4.36.0
+lean_tag_commit	611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+lean_observed_version	4.36.0 x86_64-unknown-linux-gnu Release
+lean_release_bytes	607649028
+lean_downloaded_archive_sha256	2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+lean_release_digest_scope	Locally measured downloaded archive SHA256; not independently signed release digest.
+origin_proof_checks	Native Lean direct original source checks; no source changes.

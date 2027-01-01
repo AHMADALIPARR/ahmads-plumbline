@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# R's fixed finite diagnostic kernels, with Bessel-corrected sample stddev.
+# Input path matrices use exact dyadic numerator CSV fixtures from R.
+def levyDiv(x:Float64,y:Float64) -> Float64 = %fdiv(x,y)
+def scalar(i: Int) -> Float64 = levyDiv(f_to_f64 (i_to_f i), f_to_f64 4096.0)
+def sq64(x: Float64) -> Float64 = x * x
+def avg(v:(Fin n)=>Float64) -> Float64 given (n:Nat) = levyDiv(sum v,n_to_f64 n)
+def z(v:(Fin n)=>Float64, h:Float64) -> Float64 given (n:Nat) =
+  m = avg(v)
+  ss = sum (for i:(Fin n). sq64(v[i]-m))
+  std = sqrt(levyDiv(ss,(n_to_f64 n - f_to_f64 1.0)))
+  levyDiv(m-h,levyDiv(std,sqrt(n_to_f64 n)))
+def wpre(row:(Fin k)=>Float64) -> (Fin k)=>Float64 given (k:Nat) =
+  (pre, total) = scan(f_to_f64 0.0,row,(\j x c. (c,c+x)))
+  pre
+def preMatrix(dw:(Fin n)=>(Fin k)=>Float64) -> (Fin n)=>(Fin k)=>Float64 given (n:Nat,k:Nat) =
+  for i. wpre(dw[i])
+def pathRecords(dw:(Fin n)=>(Fin k)=>Float64, L:(Fin n)=>(Fin k)=>Float64) -> (Fin n)=>(Fin 6)=>Float64 given (n:Nat,k:Nat) =
+  for i.
+    pre = wpre(dw[i])
+    W = sum(dw[i])
+    QV = sum (for j:(Fin k). sq64(dw[i,j]))
+    S = sum (for j:(Fin k). L[i,j]*dw[i,j])
+    S2 = sum (for j:(Fin k). pre[j]*dw[i,j])
+    m2 = avg(for j:(Fin k). sq64(dw[i,j] * f_to_f64 8.0))
+    m4 = avg(for j:(Fin k). sq64(sq64(dw[i,j] * f_to_f64 8.0)))
+    [W,QV,S,S2,m2,m4]
+def summary(p:(Fin n)=>(Fin 6)=>Float64,T:Float64) -> (Fin 6)=>Float64 given (n:Nat) =
+  W = for i:(Fin n). p[i,unsafe_from_ordinal(n=Fin 6,0)]
+  QV = for i:(Fin n). p[i,unsafe_from_ordinal(n=Fin 6,1)]
+  S = for i:(Fin n). p[i,unsafe_from_ordinal(n=Fin 6,2)]
+  S2 = for i:(Fin n). p[i,unsafe_from_ordinal(n=Fin 6,3)]
+  M2 = avg(for i:(Fin n). p[i,unsafe_from_ordinal(n=Fin 6,4)])
+  M4 = avg(for i:(Fin n). p[i,unsafe_from_ordinal(n=Fin 6,5)])
+  [avg(QV),z(W,f_to_f64 0.0),z((for i:(Fin n). sq64(W[i])),T),z(S,f_to_f64 0.0),z(S2,f_to_f64 0.0),levyDiv(M4,sq64(M2))]
+def filters(n:Nat,k:Nat) -> (Fin n)=>(Fin k)=>Float64 =
+  for i j. (f_to_f64 1.0) + (n_to_f64 (((ordinal i)+(ordinal j)) `rem` 2))*(f_to_f64 0.5)
+def driftInput(dw:(Fin n)=>(Fin k)=>Float64) -> (Fin n)=>(Fin k)=>Float64 given (n:Nat,k:Nat) =
+  for i j. dw[i,j] + f_to_f64 0.0234375
+def varianceInput(dw:(Fin n)=>(Fin k)=>Float64) -> (Fin n)=>(Fin k)=>Float64 given (n:Nat,k:Nat) =
+  for i j. (f_to_f64 2.0) * dw[i,j]
+def observation(dw:(Fin n)=>(Fin k)=>Float64,L:(Fin n)=>(Fin k)=>Float64) -> (Fin n)=>(Fin k)=>Float64 given (n:Nat,k:Nat) =
+  for i j. dw[i,j] + (f_to_f64 0.03125)*L[i,j]
+def innovation(dy:(Fin n)=>(Fin k)=>Float64,L:(Fin n)=>(Fin k)=>Float64,h:Float64) -> (Fin n)=>(Fin k)=>Float64 given (n:Nat,k:Nat) =
+  for i j. dy[i,j] - h*L[i,j]
