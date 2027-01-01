@@ -81,3 +81,8 @@ check-training-admission:
 check-training-t1:
 	@test -n "$(T1_OUT)" || { echo "set T1_OUT to a fresh local output directory"; exit 1; }
 	sh runtime/orchestrator/training/t1/check.sh "$(T1_OUT)"
+
+.PHONY: check-training-t2
+check-training-t2:
+	@test -n "$(T2_T1_SHARD)" && test -n "$(T2_OUT)" || { echo "set T2_T1_SHARD and fresh T2_OUT"; exit 1; }
+	sh runtime/orchestrator/training/t2/check.sh "$(T2_T1_SHARD)" "$(T2_OUT)"

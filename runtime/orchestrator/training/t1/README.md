@@ -182,5 +182,5 @@ cold Lisp prediction 66,020 KiB. Warm native peak RSS is process-wide
 run match 41 deterministic artifacts; timings and runtime image bytes
 are not canonicalized away. No private CAS/physics imports, learned
 neural weights, general intelligence claim, or production execution
-authority. Next research can expand the width and disturbance domains,
-then two-dimensional environments and licensed mathematical sources.
+authority. [T2A](../t2/README.md) expands unseen binary widths, recursive trajectories and composed operators.
+Further disturbance domains, ternary/2D acquisition and licensed mathematical sources remain separate.
