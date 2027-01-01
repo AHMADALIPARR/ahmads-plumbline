@@ -181,3 +181,10 @@ CAS and physics records; cross-domain generalization; persistent learned
 agent recovery. The private CAS, Monarch, QLAM and proprietary datasets
 are not imported. The authorized operator must establish their source,
 license and verification policies before extending domain admission.
+
+[T4B native array and circuit transfer](t4b/README.md) extends the
+existing admission path with typed finite array/circuit observations
+and blinded cross-domain hypotheses. The experiment retains negative
+evidence and restores independently verified learned facts in SBCL.
+The licensed private CAS and physical quantum execution remain outside
+this bounded research lane.

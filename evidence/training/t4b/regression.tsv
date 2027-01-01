@@ -1,0 +1,17 @@
+GATE	EXIT	QUALIFIED_COMPUTATIONAL_RESULT
+T0	0	2147 native rows; 765/765 heldout
+T1	0	256/256 rules; 2048/2048 local bits; 63488 cells
+T2A	0	189824/189824 steps; 7170944/7170944 cells
+T3	0	65792/65792 signatures; 263168/263168 relation witnesses
+T4A	0	65536/65536 reductions; 15872 orbits; 63240 direct ring checks
+T1_SEMANTIC_REPLAY	0	768 admitted semantic rows; 33/41 original full artifact digests
+T2A_SEMANTIC_REPLAY	0	40/41 original full artifact digests
+T3_SEMANTIC_REPLAY	0	263168 sorted relation truth/witness rows; exact canonical map; 211/414 original full artifact digests
+DEX_NATIVE_ORIGINAL	0	12/12 fixture outputs byte-identical; 3/3 input dependence; historical identity mismatch preserved
+DEX_COLD_PRELUDE_ATTEMPT	124	Timeout before native output; warm prelude independently exited 0
+T4B_FIRST_INTEGRATED_ATTEMPT	1	Source-lock rejected changed learning adapter during integration; no admission credit
+T4B_INTEGRATED_RUN2	0	77 positive; 2 refuted; duplicate and malformed isolated; policy tamper rejected
+T4B_INTEGRATED_RUN3	0	68/68 canonical artifacts match run2
+EXPANDED_FIRST_WRAPPER	1	Read-only default Go cache after native/reference execution; resumed from GO_BUILD with writable cache
+EXPANDED_RESUMED_TAIL	0	95/95 canonical artifacts, including 10-fact restored state; both Go streams read back
+EXPANDED_FINAL_CLEAN	0	95/95 canonical files; 10 verified target facts restored; 512 T1 records preserved

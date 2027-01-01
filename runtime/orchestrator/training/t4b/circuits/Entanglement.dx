@@ -1,0 +1,21 @@
+def basis4(k: Nat) -> (Fin 4)=>Float = for i. if ordinal i == k then 1.0 else 0.0
+def cnot2(state: (Fin 4)=>Float) -> (Fin 4)=>Float =
+  for i. if ordinal i == 0 then state[unsafe_from_ordinal(n=Fin 4, 0)] else if ordinal i == 1 then state[unsafe_from_ordinal(n=Fin 4, 1)] else if ordinal i == 2 then state[unsafe_from_ordinal(n=Fin 4, 3)] else state[unsafe_from_ordinal(n=Fin 4, 2)]
+def hmsb(state: (Fin 4)=>Float) -> (Fin 4)=>Float =
+  for i. if ordinal i == 0 then 0.70710678118 .* (state[unsafe_from_ordinal(n=Fin 4, 0)] + state[unsafe_from_ordinal(n=Fin 4, 2)]) else if ordinal i == 1 then 0.70710678118 .* (state[unsafe_from_ordinal(n=Fin 4, 1)] + state[unsafe_from_ordinal(n=Fin 4, 3)]) else if ordinal i == 2 then 0.70710678118 .* (state[unsafe_from_ordinal(n=Fin 4, 0)] - state[unsafe_from_ordinal(n=Fin 4, 2)]) else 0.70710678118 .* (state[unsafe_from_ordinal(n=Fin 4, 1)] - state[unsafe_from_ordinal(n=Fin 4, 3)])
+def p4(state: (Fin 4)=>Float) -> (Fin 4)=>Float = for i. state[i] .* state[i]
+ghz3 : (Fin 8)=>Float = for i. if ordinal i == 0 || ordinal i == 7 then 0.70710678118 else 0.0
+def p8(state: (Fin 8)=>Float) -> (Fin 8)=>Float = for i. state[i] .* state[i]
+p4 (hmsb (basis4 0))
+p4 (hmsb (basis4 1))
+p4 (hmsb (basis4 2))
+p4 (hmsb (basis4 3))
+p4 (cnot2 (basis4 0))
+p4 (cnot2 (basis4 1))
+p4 (cnot2 (basis4 2))
+p4 (cnot2 (basis4 3))
+p4 (cnot2 (hmsb (basis4 0)))
+p4 (cnot2 (hmsb (basis4 1)))
+p4 (cnot2 (hmsb (basis4 2)))
+p4 (cnot2 (hmsb (basis4 3)))
+p8 ghz3

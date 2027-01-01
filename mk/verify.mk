@@ -72,6 +72,21 @@ check-shadow-orchestrator:
 	@test -n "$(SHADOW_OUT)" || { echo "set SHADOW_OUT to a new directory"; exit 1; }
 	sh runtime/orchestrator/shadow/check-orchestrator.sh "$(SHADOW_OUT)"
 
+.PHONY: check-training-t4b-persist
+check-training-t4b-persist:
+	@test -n "$(T4B_T1_SHARD)" && test -n "$(T4B_CONTINUATION)" && test -n "$(T4B_OUT)" || { echo "set T4B_T1_SHARD, T4B_CONTINUATION and fresh T4B_OUT"; exit 1; }
+	sh runtime/orchestrator/training/t4b/learning/persist-admitted.sh "$(T4B_T1_SHARD)/learned.core" "$(T4B_CONTINUATION)" "$(T4B_OUT)"
+
+.PHONY: check-training-t4b-expanded
+check-training-t4b-expanded:
+	@test -n "$(T4B_T1_SHARD)" && test -n "$(T4B_T3_SHARD)" && test -n "$(T4B_OUT)" || { echo "set T4B_T1_SHARD, T4B_T3_SHARD and fresh T4B_OUT"; exit 1; }
+	sh runtime/orchestrator/training/t4b/learning/expanded-check.sh "$(T4B_T3_SHARD)/qualified.tsv" "$(T4B_T1_SHARD)/learned.core" "$(T4B_OUT)"
+
+.PHONY: check-training-t4b
+check-training-t4b:
+	@test -n "$(T4B_T1_SHARD)" && test -n "$(T4B_T3_SHARD)" && test -n "$(T4B_OUT)" || { echo "set T4B_T1_SHARD, T4B_T3_SHARD and fresh T4B_OUT"; exit 1; }
+	sh runtime/orchestrator/training/t4b/check.sh "$(T4B_T1_SHARD)" "$(T4B_T3_SHARD)" "$(T4B_OUT)"
+
 .PHONY: check-training-admission
 check-training-admission:
 	@test -n "$(TRAINING_OUT)" || { echo "set TRAINING_OUT to a fresh local output directory"; exit 1; }
