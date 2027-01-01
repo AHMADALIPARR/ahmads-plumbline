@@ -65,3 +65,13 @@ check-vanishing:
 check-vanishing-upstream:
 	@test -n "$(VANISH_UPSTREAM_OUT)" || { echo "set VANISH_UPSTREAM_OUT to a fresh output directory"; exit 1; }
 	sh kernel/calculus/vanishing/upstream-audit/check.sh archive/upstream/vanishing-calculator/original "$(VANISH_UPSTREAM_OUT)"
+
+.PHONY: check-vasm001
+check-vasm001:
+	@test -n "$(VASM_OUT)" || { echo "set VASM_OUT to a fresh output directory"; exit 1; }
+	sh kernel/calculus/vanishing/vasm/check.sh "$(VASM_OUT)"
+
+.PHONY: check-vasm001-scale
+check-vasm001-scale:
+	@test -n "$(VASM_NATIVE)" && test -n "$(VASM_SCALE_OUT)" || { echo "set VASM_NATIVE to qualified native output and VASM_SCALE_OUT to a fresh directory"; exit 1; }
+	sh kernel/calculus/vanishing/vasm/scale/check.sh "$(VASM_NATIVE)" "$(VASM_SCALE_OUT)"

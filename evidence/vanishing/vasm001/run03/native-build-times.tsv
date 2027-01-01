@@ -1,0 +1,5 @@
+stage	elapsed_ns	peak_rss_kib
+vanish-elf	2904763403	22784
+vanish-load	1598789782	22016
+vanish-link	1272466641	22272
+vanish-vm	2013782171	23264

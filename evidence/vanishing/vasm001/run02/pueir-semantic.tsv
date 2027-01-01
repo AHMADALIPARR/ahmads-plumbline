@@ -1,0 +1,40 @@
+image	expression	reference_expression	reference_scope	result	authority
+ex1	(vanish (- x x))	(vanish (- x x))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+ex2	(vanish (- (pow x 4) 1))	(vanish (- (pow x 4) 1))	unconditional; archived conditional witness separate	NOT_IDENTICALLY_ZERO	UNADMITTED
+ex3	(vanish (- x y))	(vanish (- 1 0))	nonzero witness x=1,y=0	NOT_IDENTICALLY_ZERO	UNADMITTED
+ex4	(vanish (* x 0))	(vanish (* x 0))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly01	(vanish (- (* (+ x -2) (+ x -2)) (+ (+ (pow x 2) (* -4 x)) 4)))	(vanish (- (* (+ x -2) (+ x -2)) (+ (+ (pow x 2) (* -4 x)) 4)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly02	(vanish (- (* (+ x -2) (+ x -2)) (+ (+ (pow x 2) (* -4 x)) 5)))	(vanish (- (* (+ x -2) (+ x -2)) (+ (+ (pow x 2) (* -4 x)) 5)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly03	(vanish (- (* (+ x -2) (+ x -1)) (+ (+ (pow x 2) (* -3 x)) 2)))	(vanish (- (* (+ x -2) (+ x -1)) (+ (+ (pow x 2) (* -3 x)) 2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly04	(vanish (- (* (+ x -2) (+ x -1)) (+ (+ (pow x 2) (* -3 x)) 3)))	(vanish (- (* (+ x -2) (+ x -1)) (+ (+ (pow x 2) (* -3 x)) 3)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly05	(vanish (- (* (+ x -2) (+ x 1)) (+ (+ (pow x 2) (* -1 x)) -2)))	(vanish (- (* (+ x -2) (+ x 1)) (+ (+ (pow x 2) (* -1 x)) -2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly06	(vanish (- (* (+ x -2) (+ x 1)) (+ (+ (pow x 2) (* -1 x)) -1)))	(vanish (- (* (+ x -2) (+ x 1)) (+ (+ (pow x 2) (* -1 x)) -1)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly07	(vanish (- (* (+ x -2) (+ x 2)) (+ (+ (pow x 2) (* 0 x)) -4)))	(vanish (- (* (+ x -2) (+ x 2)) (+ (+ (pow x 2) (* 0 x)) -4)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly08	(vanish (- (* (+ x -2) (+ x 2)) (+ (+ (pow x 2) (* 0 x)) -3)))	(vanish (- (* (+ x -2) (+ x 2)) (+ (+ (pow x 2) (* 0 x)) -3)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly09	(vanish (- (* (+ x -1) (+ x -2)) (+ (+ (pow x 2) (* -3 x)) 2)))	(vanish (- (* (+ x -1) (+ x -2)) (+ (+ (pow x 2) (* -3 x)) 2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly10	(vanish (- (* (+ x -1) (+ x -2)) (+ (+ (pow x 2) (* -3 x)) 3)))	(vanish (- (* (+ x -1) (+ x -2)) (+ (+ (pow x 2) (* -3 x)) 3)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly11	(vanish (- (* (+ x -1) (+ x -1)) (+ (+ (pow x 2) (* -2 x)) 1)))	(vanish (- (* (+ x -1) (+ x -1)) (+ (+ (pow x 2) (* -2 x)) 1)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly12	(vanish (- (* (+ x -1) (+ x -1)) (+ (+ (pow x 2) (* -2 x)) 2)))	(vanish (- (* (+ x -1) (+ x -1)) (+ (+ (pow x 2) (* -2 x)) 2)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly13	(vanish (- (* (+ x -1) (+ x 1)) (+ (+ (pow x 2) (* 0 x)) -1)))	(vanish (- (* (+ x -1) (+ x 1)) (+ (+ (pow x 2) (* 0 x)) -1)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly14	(vanish (- (* (+ x -1) (+ x 1)) (+ (+ (pow x 2) (* 0 x)) 0)))	(vanish (- (* (+ x -1) (+ x 1)) (+ (+ (pow x 2) (* 0 x)) 0)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly15	(vanish (- (* (+ x -1) (+ x 2)) (+ (+ (pow x 2) (* 1 x)) -2)))	(vanish (- (* (+ x -1) (+ x 2)) (+ (+ (pow x 2) (* 1 x)) -2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly16	(vanish (- (* (+ x -1) (+ x 2)) (+ (+ (pow x 2) (* 1 x)) -1)))	(vanish (- (* (+ x -1) (+ x 2)) (+ (+ (pow x 2) (* 1 x)) -1)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly17	(vanish (- (* (+ x 1) (+ x -2)) (+ (+ (pow x 2) (* -1 x)) -2)))	(vanish (- (* (+ x 1) (+ x -2)) (+ (+ (pow x 2) (* -1 x)) -2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly18	(vanish (- (* (+ x 1) (+ x -2)) (+ (+ (pow x 2) (* -1 x)) -1)))	(vanish (- (* (+ x 1) (+ x -2)) (+ (+ (pow x 2) (* -1 x)) -1)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly19	(vanish (- (* (+ x 1) (+ x -1)) (+ (+ (pow x 2) (* 0 x)) -1)))	(vanish (- (* (+ x 1) (+ x -1)) (+ (+ (pow x 2) (* 0 x)) -1)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly20	(vanish (- (* (+ x 1) (+ x -1)) (+ (+ (pow x 2) (* 0 x)) 0)))	(vanish (- (* (+ x 1) (+ x -1)) (+ (+ (pow x 2) (* 0 x)) 0)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly21	(vanish (- (* (+ x 1) (+ x 1)) (+ (+ (pow x 2) (* 2 x)) 1)))	(vanish (- (* (+ x 1) (+ x 1)) (+ (+ (pow x 2) (* 2 x)) 1)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly22	(vanish (- (* (+ x 1) (+ x 1)) (+ (+ (pow x 2) (* 2 x)) 2)))	(vanish (- (* (+ x 1) (+ x 1)) (+ (+ (pow x 2) (* 2 x)) 2)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly23	(vanish (- (* (+ x 1) (+ x 2)) (+ (+ (pow x 2) (* 3 x)) 2)))	(vanish (- (* (+ x 1) (+ x 2)) (+ (+ (pow x 2) (* 3 x)) 2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly24	(vanish (- (* (+ x 1) (+ x 2)) (+ (+ (pow x 2) (* 3 x)) 3)))	(vanish (- (* (+ x 1) (+ x 2)) (+ (+ (pow x 2) (* 3 x)) 3)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly25	(vanish (- (* (+ x 2) (+ x -2)) (+ (+ (pow x 2) (* 0 x)) -4)))	(vanish (- (* (+ x 2) (+ x -2)) (+ (+ (pow x 2) (* 0 x)) -4)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly26	(vanish (- (* (+ x 2) (+ x -2)) (+ (+ (pow x 2) (* 0 x)) -3)))	(vanish (- (* (+ x 2) (+ x -2)) (+ (+ (pow x 2) (* 0 x)) -3)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly27	(vanish (- (* (+ x 2) (+ x -1)) (+ (+ (pow x 2) (* 1 x)) -2)))	(vanish (- (* (+ x 2) (+ x -1)) (+ (+ (pow x 2) (* 1 x)) -2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly28	(vanish (- (* (+ x 2) (+ x -1)) (+ (+ (pow x 2) (* 1 x)) -1)))	(vanish (- (* (+ x 2) (+ x -1)) (+ (+ (pow x 2) (* 1 x)) -1)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly29	(vanish (- (* (+ x 2) (+ x 1)) (+ (+ (pow x 2) (* 3 x)) 2)))	(vanish (- (* (+ x 2) (+ x 1)) (+ (+ (pow x 2) (* 3 x)) 2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly30	(vanish (- (* (+ x 2) (+ x 1)) (+ (+ (pow x 2) (* 3 x)) 3)))	(vanish (- (* (+ x 2) (+ x 1)) (+ (+ (pow x 2) (* 3 x)) 3)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+poly31	(vanish (- (* (+ x 2) (+ x 2)) (+ (+ (pow x 2) (* 4 x)) 4)))	(vanish (- (* (+ x 2) (+ x 2)) (+ (+ (pow x 2) (* 4 x)) 4)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+poly32	(vanish (- (* (+ x 2) (+ x 2)) (+ (+ (pow x 2) (* 4 x)) 5)))	(vanish (- (* (+ x 2) (+ x 2)) (+ (+ (pow x 2) (* 4 x)) 5)))	univariate degree<=32	NOT_IDENTICALLY_ZERO	UNADMITTED
+dup-square	(vanish (- (* x x) (pow x 2)))	(vanish (- (* x x) (pow x 2)))	univariate degree<=32	IDENTICALLY_ZERO	UNADMITTED
+yzero	(vanish (- y y))	(vanish (- x x))	consistent alpha-renaming y to x	IDENTICALLY_ZERO	UNADMITTED
+linked	(sequence (vanish (- x x)) (vanish (- y y)))	(vanish (- x x))	both ex1 and yzero separately qualified as zero	IDENTICALLY_ZERO	UNADMITTED
