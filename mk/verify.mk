@@ -111,3 +111,8 @@ check-training-t3:
 check-training-t4a:
 	@test -n "$(T4A_T3_SHARD)" && test -n "$(T4A_OUT)" || { echo "set T4A_T3_SHARD and fresh T4A_OUT"; exit 1; }
 	sh runtime/orchestrator/training/t4a/check.sh "$(T4A_T3_SHARD)" "$(T4A_OUT)"
+
+.PHONY: check-sta001
+check-sta001:
+	@test -n "$(STA_T1_CORE)" && test -n "$(STA_T4B_OBSERVED)" && test -n "$(STA_OUT)" || { echo "set STA_T1_CORE, STA_T4B_OBSERVED and fresh STA_OUT"; exit 1; }
+	sh runtime/orchestrator/training/sta001/check.sh "$(STA_T1_CORE)" "$(STA_T4B_OBSERVED)" "$(STA_OUT)"

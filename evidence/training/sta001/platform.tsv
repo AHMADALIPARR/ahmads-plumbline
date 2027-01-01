@@ -1,0 +1,7 @@
+GHC	8.10.7
+SBCL	SBCL 2.5.2.debian
+GO	go version go1.24.4 linux/amd64
+CC	cc (Debian 14.2.0-19) 14.2.0
+ATS	ATS/Postiats version 0.4.2 with Copyright (c) 2011-2020 Hongwei Xi
+BASE	9666324c2cb8212918baf62196771bc8c75499bf
+CPU	INTEL(R) XEON(R) PLATINUM 8573C

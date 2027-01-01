@@ -1,0 +1,14 @@
+(rule (then (rule90tick $w $a) (rule90tick $w $b)) (rule90tick $w (add $a $b)))	ok
+(rule (then (shadowtick $a) (shadowtick $b)) (shadowtick (add $a $b)))	ok
+(rule (then (prefixtick $a) (prefixtick $b)) (prefixtick (add $a $b)))	ok
+(authority)	unadmitted
+(eval (then (rule90tick 11 0) (rule90tick 11 17)))	value (rule90tick 11 17)
+(eval (then (then (rule90tick 11 2) (rule90tick 11 3)) (rule90tick 11 5)))	value (rule90tick 11 10)
+(eval (then (rule90tick 11 2) (then (rule90tick 11 3) (rule90tick 11 5))))	value (rule90tick 11 10)
+(eval (then (rule90tick 11 3) (rule90tick 13 5)))	value (then (rule90tick 11 3) (rule90tick 13 5))
+(eval (then (shadowtick 3) (shadowtick -3)))	value (shadowtick 0)
+(eval (then (prefixtick 25) (prefixtick -1)))	value (prefixtick 24)
+(eval (then (shadowtick 3) (prefixtick 1)))	value (then (shadowtick 3) (prefixtick 1))
+(eval (then (prefixtick 1) (shadowtick 3)))	value (then (prefixtick 1) (shadowtick 3))
+(eval (then (rule90tick 11 18446744073709551616) (rule90tick 11 1)))	value (rule90tick 11 18446744073709551617)
+(authority)	unadmitted

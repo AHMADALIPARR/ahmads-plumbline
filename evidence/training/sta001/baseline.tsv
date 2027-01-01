@@ -1,0 +1,17 @@
+NATIVE_BASE	9666324c2cb8212918baf62196771bc8c75499bf
+DELIVERY_BASE	05b7d70e2f1e9f58e66d2a2861f4ec3c028de7a6
+M	README.md
+A	evidence/training/t4a/archive.tsv
+A	evidence/training/t4a/finite-ring-orbits.tsv
+A	evidence/training/t4a/fresh-replay.tsv
+A	evidence/training/t4a/qualification.tsv
+A	evidence/training/t4a/replay.sha256
+A	evidence/training/t4a/sources.sha256
+M	mk/verify.mk
+A	runtime/orchestrator/training/t4a/Periodicity.hs
+A	runtime/orchestrator/training/t4a/README.md
+A	runtime/orchestrator/training/t4a/Reference.hs
+A	runtime/orchestrator/training/t4a/check.sh
+A	runtime/orchestrator/training/t4a/periodicity.lisp
+A	runtime/orchestrator/training/t4a/reduce.awk
+A	runtime/orchestrator/training/t4a/reference.lisp
