@@ -1,0 +1,10 @@
+metric	sample	elapsed_ns	peak_process_rss_kib	units
+haskell-signatures	1	507236589	7848	65536
+haskell-signatures	2	490511360	7848	65536
+haskell-signatures	3	522083018	7848	65536
+sbcl-restored-signatures	1	232026805	77952	65536
+sbcl-restored-signatures	2	387177786	77952	65536
+sbcl-restored-signatures	3	326344458	77952	65536
+go-admission	1	130380083	NA	8192
+go-admission	2	137904575	NA	8192
+go-admission	3	139187599	NA	8192

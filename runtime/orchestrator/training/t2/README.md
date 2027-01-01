@@ -104,7 +104,7 @@ different rules, the fixed width-23 seed yields:
 | Identity rule 204 controls, either order | 511/511 |
 | Concrete Rule 30 / Rule 90 reverse-order witness | Preserved in private shard |
 
-The 1,620 agreements are not universal commutativity claims. The
+The 1,620 agreements are not universal commutativity claims. [T3 exact operator algebra](../t3/README.md) preserves these historical counts and separately qualifies all remaining candidate pairs, including a correction to the historical aggregate comparator. The
 eight-rule schedules are supplied as opaque operator handles, so
 this demonstrates composition and transfer of learned local rules,
 not discovery of the schedule or a new mathematical abstraction.

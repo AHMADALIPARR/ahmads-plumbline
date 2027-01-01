@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: pueirphase14
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkT3OperatorAdmission 	       3	 130380083 ns/op	   2.62 MB/s	      8192 relations/op	42563072 B/op	 1149250 allocs/op
+BenchmarkT3OperatorAdmission 	       3	 137904575 ns/op	   2.47 MB/s	      8192 relations/op	42563066 B/op	 1149250 allocs/op
+BenchmarkT3OperatorAdmission 	       3	 139187599 ns/op	   2.45 MB/s	      8192 relations/op	42563056 B/op	 1149250 allocs/op
+PASS
+ok  	pueirphase14	2.065s

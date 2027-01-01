@@ -86,3 +86,8 @@ check-training-t1:
 check-training-t2:
 	@test -n "$(T2_T1_SHARD)" && test -n "$(T2_OUT)" || { echo "set T2_T1_SHARD and fresh T2_OUT"; exit 1; }
 	sh runtime/orchestrator/training/t2/check.sh "$(T2_T1_SHARD)" "$(T2_OUT)"
+
+.PHONY: check-training-t3
+check-training-t3:
+	@test -n "$(T3_T1_SHARD)" && test -n "$(T3_T2_SHARD)" && test -n "$(T3_OUT)" || { echo "set T3_T1_SHARD, T3_T2_SHARD and fresh T3_OUT"; exit 1; }
+	sh runtime/orchestrator/training/t3/check.sh "$(T3_T1_SHARD)" "$(T3_T2_SHARD)" "$(T3_OUT)"

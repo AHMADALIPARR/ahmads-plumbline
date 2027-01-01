@@ -1,0 +1,8 @@
+baseline_revision	a31550caa275b73f0eeb08084b4584ed77fb4502
+cpu	INTEL(R) XEON(R) PLATINUM 8573C
+affinity	0
+kernel	Linux 6.18.64 x86_64
+ghc	8.10.7
+sbcl	SBCL 2.5.2.debian
+go	go version go1.24.4 linux/amd64
+repetitions	3
