@@ -1,0 +1,5 @@
+experiment	cohort	match	mismatch	abstain
+initial	fresh	5	0	8
+initial	pretrained	9	2	2
+expanded	fresh	6	0	10
+expanded	pretrained	10	5	1

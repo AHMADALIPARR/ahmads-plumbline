@@ -1,0 +1,48 @@
+; SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+; Copyright (C) 2026 SnapKittyWest. Ahmad Ali Parr, Bel Esprit D'Accord Irrevocable Trust.
+(push :epistemic-library *features*)
+(load "kernel/inhibition/measure.lisp")
+(defvar *transfer-before* nil)
+
+(defun transfer-state ()
+  (let ((*print-pretty* nil) (*print-case* :upcase) (*package* (find-package :cl-user)))
+    (format nil "~s~%~s~%~s~%~s~%~s~%~s~%"
+            (supported) *seeds* *rules* *hypotheses* *conflicts* (sort (copy-list *rows*) #'string<))))
+(defun transfer-write (path content)
+  (with-open-file (f path :direction :output :if-exists :supersede)
+    (write-string content f)))
+(defun transfer-t1-replay (path)
+  (unless (= (length episodic-memory-engine::*t1-checkpoint*) 256)
+    (error "missing T1 learned contexts"))
+  (with-open-file (*standard-output* path :direction :output :if-exists :supersede)
+    (episodic-memory-engine::t1-restored)))
+(defun transfer-restore ()
+  (handler-case
+      (destructuring-bind (continuation ledger events spec after t1-after) (cdr sb-ext:*posix-argv*)
+        (let ((snapshot (transfer-state)))
+          (unless (string= snapshot *transfer-before*) (error "QA5 restored state drift"))
+          (transfer-write after snapshot)
+          (transfer-t1-replay t1-after)
+          ;; Continue the same saved knowledge world, without run-lane reset.
+          (with-open-file (f continuation)
+            (loop for line = (read-line f nil nil) while line do (process-record (split-tabs line))))
+          (write-lines ledger (sort (copy-list *rows*) #'string<))
+          (write-lines events (reverse *events*))
+          (write-lines spec (sort (copy-list *speculative-rows*) #'string<))
+          (when (intersection (supported) *hypotheses*) (error "hypothesis admitted")))
+        (sb-ext:exit :code 0))
+    (error (e) (format *error-output* "~a~%" e) (sb-ext:exit :code 1))))
+
+(destructuring-bind (fixture ledger events spec core before t1-before reference) (cdr sb-ext:*posix-argv*)
+  (run-lane fixture ledger events spec)
+  ;; Verify the emitted ledger against independent Horn semantics before saving.
+  (flet ((lines (path)
+           (with-open-file (f path)
+             (loop for line = (read-line f nil nil) while line collect line))))
+    (let ((native (lines ledger)))
+      (unless (equal native (lines reference)) (error "canonical ledger mismatch"))
+      (setf *rows* native)))
+  (setf *transfer-before* (transfer-state))
+  (transfer-write before *transfer-before*)
+  (transfer-t1-replay t1-before)
+  (sb-ext:save-lisp-and-die core :toplevel #'transfer-restore))
