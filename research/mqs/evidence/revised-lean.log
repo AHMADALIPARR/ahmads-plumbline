@@ -1,0 +1,6 @@
+'MQSVoxel.unpack_div' depends on axioms: [propext, Quot.sound]
+'MQSVoxel.unpack_mod' depends on axioms: [propext]
+'MQSVoxel.address_roundtrip' depends on axioms: [propext, Quot.sound]
+'MQSVoxel.address_injective' depends on axioms: [propext, Quot.sound]
+'MQSVoxel.nonnegative_noise' depends on axioms: [propext, Quot.sound]
+'MQSVoxel.negative_noise_counterexample' depends on axioms: [propext, Quot.sound]

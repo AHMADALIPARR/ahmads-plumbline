@@ -1,0 +1,17 @@
+✔ coordinate and chunk keys are deterministic (2.300754ms)
+✔ voxel insertion, replacement, and removal preserve canonical state (4.320338ms)
+✔ chunk boundaries organize voxels across chunks (2.164525ms)
+✔ world serialization round-trips without hidden render state (1.860603ms)
+✔ selection and interaction transitions are explicit actions (4.666142ms)
+✔ Bell-state quantum mapping keeps operation semantics (0.817997ms)
+✔ 15 quantum digital twin agents use the supplied character skin set (0.395537ms)
+✔ execution event creates a visible world update without fabricating backend results (0.920156ms)
+✔ end-to-end action flow mutates state and visualizable event data (8.555937ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.780297

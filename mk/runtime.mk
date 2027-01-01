@@ -108,3 +108,7 @@ check-dreamplanet-scene:
 .PHONY: check-jcl-gate-readout
 check-jcl-gate-readout:
 	sh research/jcl-gate-crossover/readout/check.sh "$(JCL_READOUT_OUT)"
+
+.PHONY: check-mqs-recovery
+check-mqs-recovery:
+	sh research/mqs/check.sh "$(MQS_OUT)"
