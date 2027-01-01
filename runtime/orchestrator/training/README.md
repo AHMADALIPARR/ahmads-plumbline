@@ -192,3 +192,7 @@ this bounded research lane.
 - [STA-001 — symbolic time algebra](sta001/README.md): exact temporal
   operator powers, orbit reduction, independently admitted reasoning and
   persistent world restoration; separate from committed World Ticks.
+
+- [STA-002 — polynomial temporal reduction](sta002/README.md): native
+  encoded-exponent scaling, exact operator powers and independently
+  qualified temporal applicability; no World Tick jump authorization.

@@ -1,0 +1,11 @@
+;; SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+(in-package #:episodic-memory-engine)
+(assert (= (sta-learn) 90))
+(loop for w in '(11 23 37)
+      for seed = (loop for i below w collect (if (or (= i 4) (and (/= w 11) (< (mod (+ (* i i) (* 13 i)) 7) 3))) 1 0))
+      do (loop for b in '(0 1 8 16 51 128 512 2048 4096)
+               do (loop for form in '("sparse" "dense")
+                        for n = (cond ((zerop b) 0) ((equal form "sparse") (ash 1 (1- b))) (t (1- (ash 1 b))))
+                        for count = (logcount n)
+                        for p = (sta-jump n seed)
+                        do (sta-print w b form count b (* count w) (sta-render p)))))
