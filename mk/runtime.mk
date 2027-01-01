@@ -112,3 +112,8 @@ check-jcl-gate-readout:
 .PHONY: check-mqs-recovery
 check-mqs-recovery:
 	sh research/mqs/check.sh "$(MQS_OUT)"
+
+.PHONY: check-bio001
+check-bio001:
+	@test -n "$(BIO_OUT)" || { echo "set BIO_OUT to a fresh output directory"; exit 1; }
+	sh runtime/orchestrator/training/bio001/check.sh "$(BIO_OUT)"

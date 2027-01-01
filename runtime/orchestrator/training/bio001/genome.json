@@ -1,0 +1,1 @@
+[{"fresh":{"y":"Cell"},"id":"grow","lhs":[{"ends":["x"],"mode":"consume","name":"tip","type":"Tip"}],"rhs":[{"ends":["x","y"],"type":"Bond"},{"ends":["y"],"type":"Tip"}],"vars":{"x":"Cell"}}]
