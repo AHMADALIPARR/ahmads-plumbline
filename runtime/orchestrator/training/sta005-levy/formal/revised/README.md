@@ -31,6 +31,9 @@ From repository root, with an installed Lean 4.36.0 distribution:
 
     LEAN_BIN=/absolute/path/to/lean make check-sta005-levy-formal STA005_FORMAL_OUT=/new/output
 
+The full `make check-sta005-levy` target also requires this revised gate
+in addition to the historical scoped qualification.
+
 The gate builds a new staged package with Lake, checks all four compiled
 modules and the root import, prints assumptions for all 16 named
 declarations, rejects project axioms/admissions, and verifies the

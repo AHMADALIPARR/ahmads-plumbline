@@ -6,7 +6,7 @@
   scripts/levy_diagnostics.R so they can be matched recursively
   against the R outputs on the same CSV records.
 
-  Revised derivative of the frozen Ahmad Ali Parr source; see ../README.md.
+  Revised derivative of the frozen Ahmad Ali Parr source; see README.md.
   All real arithmetic is performed through the existing RealField
   interface from BrayAliModel.
 -/
@@ -309,10 +309,10 @@ structure MatchReport where
   allWithin : Bool
 
 def recursiveMatch
-    (lean : List (DiagStats F))
+    (observed : List (DiagStats F))
     (rref : List (DiagStats F))
     (ε : F.R) : MatchReport F :=
-  let rec go (ls rs : List (DiagStats F)) (n : Nat) (mx : F.R) (ok : Bool) :=
+  let rec go (ls rs : List (DiagStats F)) (n : Nat) (mx : F.R) (ok : Bool) : MatchReport F :=
     match ls, rs with
     | [], [] => { nMatched := n, maxAbsErr := mx, allWithin := ok }
     | l :: ls, r :: rs =>
@@ -327,7 +327,7 @@ def recursiveMatch
       let stillOk := ok && decide (F.le localMax ε)
       go ls rs (n + 1) newMax stillOk
     | _, _ => { nMatched := n, maxAbsErr := mx, allWithin := false }
-  go lean rref 0 F.zero true
+  go observed rref 0 F.zero true
 
 /-- Kernel that extracts the exact quantities printed by the R script. -/
 def rScriptQuantities

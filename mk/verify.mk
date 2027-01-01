@@ -136,6 +136,7 @@ check-sta003-cross:
 check-sta005-levy:
 	@test -n "$(STA_T1_CORE)" && test -n "$(STA002_PERSISTENCE)" && test -n "$(STA005_LEVY_OUT)" || { echo "set STA_T1_CORE, STA002_PERSISTENCE and fresh STA005_LEVY_OUT"; exit 1; }
 	sh runtime/orchestrator/training/sta005-levy/check.sh "$(STA_T1_CORE)" "$(STA002_PERSISTENCE)" "$(STA005_LEVY_OUT)"
+	sh runtime/orchestrator/training/sta005-levy/formal/revised/check.sh "$(STA005_LEVY_OUT)/revised-formal"
 
 # Revised STA-005 formal gate; independent of archived upstream failure.
 .PHONY: check-sta005-levy-formal
