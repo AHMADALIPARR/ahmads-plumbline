@@ -104,3 +104,7 @@ check-dreamplanet-gd:
 .PHONY: check-dreamplanet-scene
 check-dreamplanet-scene:
 	sh research/oneiric/dreamplanet/scene-check.sh "$(DREAMPLANET_RUN)" "$(DREAMPLANET_SCENE_OUT)"
+
+.PHONY: check-jcl-gate-readout
+check-jcl-gate-readout:
+	sh research/jcl-gate-crossover/readout/check.sh "$(JCL_READOUT_OUT)"

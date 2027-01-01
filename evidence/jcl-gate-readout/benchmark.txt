@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: pueirphase14
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkGateRouteStrict8        	    1868	    148568 ns/op	   22720 B/op	     793 allocs/op
+BenchmarkGateRouteStrict8        	    3667	     85480 ns/op	   22720 B/op	     793 allocs/op
+BenchmarkGateRouteStrict8        	    4724	     91034 ns/op	   22720 B/op	     793 allocs/op
+BenchmarkGateRouteStrict32       	     807	    377123 ns/op	   91832 B/op	    3079 allocs/op
+BenchmarkGateRouteStrict32       	     766	    366159 ns/op	   91832 B/op	    3079 allocs/op
+BenchmarkGateRouteStrict32       	     823	    427488 ns/op	   91832 B/op	    3079 allocs/op
+BenchmarkGateRouteStrict128      	     204	   2052655 ns/op	  365560 B/op	   12201 allocs/op
+BenchmarkGateRouteStrict128      	     166	   1726396 ns/op	  365560 B/op	   12201 allocs/op
+BenchmarkGateRouteStrict128      	     148	   2653798 ns/op	  365560 B/op	   12201 allocs/op
+BenchmarkGateRouteTie8           	    1226	    369027 ns/op	   28168 B/op	     792 allocs/op
+BenchmarkGateRouteTie8           	    1300	    375717 ns/op	   28168 B/op	     792 allocs/op
+BenchmarkGateRouteTie8           	    1153	    242660 ns/op	   28168 B/op	     792 allocs/op
+BenchmarkGateRouteInterference32 	     265	   1007194 ns/op	  127763 B/op	    4391 allocs/op
+BenchmarkGateRouteInterference32 	     364	   1436138 ns/op	  127754 B/op	    4391 allocs/op
+BenchmarkGateRouteInterference32 	     296	   1252991 ns/op	  127787 B/op	    4392 allocs/op
+PASS
+ok  	pueirphase14	6.874s
