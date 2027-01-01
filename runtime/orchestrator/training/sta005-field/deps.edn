@@ -1,0 +1,4 @@
+{:mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"}
+             "clojars" {:url "https://repo.clojars.org/"}}
+ :deps {org.clojure/clojure {:mvn/version "1.10.1"}
+        sicmutils/sicmutils {:mvn/version "0.22.0"}}}

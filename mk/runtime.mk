@@ -65,3 +65,8 @@ check-trust-episodic-memory:
 check-native-cli:
 	@test -n "$(CLI_OUT)" || { echo "set CLI_OUT to a new directory"; exit 1; }
 	sh runtime/orchestrator/frontend/check.sh "$(CLI_OUT)"
+
+.PHONY: check-sta005-field
+check-sta005-field:
+	@test -n "$(STA_T1_CORE)" && test -n "$(STA002_PERSISTENCE)" && test -n "$(STA005_FIELD_OUT)" || { echo "set STA_T1_CORE, STA002_PERSISTENCE and fresh STA005_FIELD_OUT"; exit 1; }
+	sh runtime/orchestrator/training/sta005-field/check.sh "$(STA_T1_CORE)" "$(STA002_PERSISTENCE)" "$(STA005_FIELD_OUT)"
