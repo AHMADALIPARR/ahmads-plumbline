@@ -1,0 +1,36 @@
+original_monad_exit=1
+[1 of 2] Compiling MQS.BraidMonad   ( research/mqs/original/mqs/haskell/src/MQS/BraidMonad.hs, nothing )
+
+research/mqs/original/mqs/haskell/src/MQS/BraidMonad.hs:83:26: error: [GHC-25897]
+    * Couldn't match type `b' with `a'
+      Expected: FusionSpace a
+        Actual: FusionSpace b
+      `b' is a rigid type variable bound by
+        the type signature for:
+          fmap :: forall a b. (a -> b) -> BraidM a -> BraidM b
+        at research/mqs/original/mqs/haskell/src/MQS/BraidMonad.hs:82:3-6
+      `a' is a rigid type variable bound by
+        the type signature for:
+          fmap :: forall a b. (a -> b) -> BraidM a -> BraidM b
+        at research/mqs/original/mqs/haskell/src/MQS/BraidMonad.hs:82:3-6
+    * In the first argument of `m', namely `space'
+      In the expression: m space
+
+original_Coq_exit=1
+File "./TopologicalProtection.v", line 35, characters 6-10:
+Error: The reference Rexp was not found in the current environment.
+
+
+original_Lean_exit=1
+SparseVoxelEncoding.lean:8:5: error: unknown namespace `Real`
+SparseVoxelEncoding.lean:10:12: error: unknown namespace `Real`
+SparseVoxelEncoding.lean:15:40: error(lean.unknownIdentifier): Unknown identifier `ℕ`
+
+Hint: Perhaps you meant `Nat` in place of `ℕ`:
+  [apply] `Nat`
+SparseVoxelEncoding.lean:17:20: error: unexpected token ','; expected '//', '}' or structInstFieldDecl
+SparseVoxelEncoding.lean:20:33: error(lean.unknownIdentifier): Unknown identifier `ℕ`
+
+Hint: Perhaps you meant `Nat` in place of `ℕ`:
+  [apply] `Nat`
+SparseVoxelEncoding.lean:21:35: error(lean.unknownIdentifier): Unknown identifier `ℂ`

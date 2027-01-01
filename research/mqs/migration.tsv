@@ -1,0 +1,28 @@
+lane	original	target	status
+Guppy	guppy/*.py	Go/PUEIR	exact_structural_port
+Quipper	quipper/src/Quipper/*.hs	Go Turing gate frame	flattened_QIR_port_original_counterexample
+Yao	yao_jl/*.jl	Go Turing gate frame	flattened_Bell_fixture_only
+Voxel emitter	voxel/emitter/*.py	Go binary writer	exact_legacy_layout
+NASM	assembly/quantum_nasm_bridge.asm	PUEIR Haskell	bounded_exact_Qsqrt2_port
+Braid compiler	mqs/haskell/src/MQS/AnyonModel/BraidCompiler.hs	Haskell Z10	bounded_exact_revision
+Braid monad	mqs/haskell/src/MQS/BraidMonad.hs	Haskell BraidProgram	type_correct_revised_local_trace
+Rust coupling	mqs/crates/mqs-substrate/src/hamiltonian.rs	Haskell rational map	bounded_representation_only
+Rust octree	sovereign-voxel-civilization/src/world/octree.rs	Prolog sparse state	port_lookup_replace_remove_radius_no_octree_performance
+Mercury	sovereign-voxel-civilization/src/mercury/*.m	Prolog DCG	discrete_actions_only
+Sparse encoding	quantum-world/voxel/cartesian_voxelizer.py	Haskell rational integer	bounded_address_quantization_port
+Coupon recovery	quantum-world/recovery/coupon_collector.py	Haskell rational	uniform_exact_slice
+Measurement	quantum-world/quantum/measurement.py	PUEIR exact	more_noise_and_sampling_pending
+Preparation	quantum-world/quantum/sparse_preparation.py	symbolic	heuristic_resources_pending
+Cognition	quantum-world/agents/cognition.py	Lisp/QA5	pending
+AOQD	quantum-world/aoqd/algorithm.py	existing Go graph	independent_replay_pending
+Engine	quantum-world/engine/*.py	PUEIR/QA5	cloud_LLM_QPU_replacement_pending
+Agents	sovereign-voxel-civilization/src/agent_runtime/*.py	Lisp/QA5	pending
+Rust ledger	sovereign-voxel-civilization/src/ledger/*.rs	existing WorldTick/ATS	no_new_registry_pending_adapter
+Rust reason	sovereign-voxel-civilization/src/reasoning/*.rs	existing exact Go router	stochastic_equivalence_pending
+Rust pipeline	sovereign-voxel-civilization/src/pipeline/*.rs	existing Go JCL	no_dispatch_credit
+Rust physics	mqs/crates/*/src/*.rs	symbolic_unadmitted	physical_models_open
+Original Coq	mqs/coq/MQS/TopologicalProtection.v	Coq corrected contracts	original_failure_retained
+Original Lean	formal/SparseVoxelEncoding.lean	Lean Std address contracts	original_failure_retained
+QASM	quantum-world/engine/granite_quantum_compiler.py	PUEIR emitter	exact_prefix_emission_only
+Frontend	voxel/frontend/src/*.js	original Node tests	model_only
+Hazard lane	upstream-only	none	not_imported_or_executed

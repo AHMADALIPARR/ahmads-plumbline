@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: MPL-2.0
+:- use_module('voxel-world.pl').
+check(Name,Goal):- (once(Goal)->format('~w\tPASS~n',[Name]);format('~w\tFAIL~n',[Name]),halt(1)).
+main:-
+ W=world(bounds(0,4,0,4,0,4),[v(coord(2,1,1),solid)],
+ [entity(1,coord(0,0,0),vel(0,0,0),north,idle,none),entity(2,coord(1,1,1),vel(0,0,0),north,idle,none)],
+ [object(1,coord(0,1,0),resource(food),available)],0),
+ check(initial_valid,world_valid(W)),
+ check(grammar_move,parse_action(['(',move,1,'(',1,0,0,')',')'],move(1,coord(1,0,0)))),
+ check(grammar_invalid,\+parse_action(['(',call,1,')'],_)),
+ check(grammar_ground,\+parse_action(['(',move,_,')'],_)),
+ check(move,apply_action(move(1,coord(1,0,0)),W,WM,[entity_moved(1,coord(0,0,0),coord(1,0,0))])),
+ apply_action(move(1,coord(1,0,0)),W,WM,_),
+ check(boundary,apply_action(move(1,coord(-1,0,0)),WM,WM,[rejected(1,out_of_bounds(coord(-1,0,0)))])),
+ check(blocked_voxel,apply_action(move(1,coord(2,1,1)),WM,WM,[collision(1,coord(2,1,1),voxel_collision)])),
+ check(entity_collision,apply_action(move(1,coord(1,1,1)),WM,WM,[collision(1,coord(1,1,1),entity_collision(2))])),
+ check(object_collision,apply_action(move(1,coord(0,1,0)),WM,WM,[collision(1,coord(0,1,0),object_collision(1))])),
+ check(interaction,apply_action(interact(1,1),W,WI,[interaction_started(1,1),object_state_changed(1,occupied),interaction_completed(1,1)])),
+ apply_action(interact(1,1),W,WI,_),
+ check(no_double_interaction,apply_action(interact(1,1),WI,WI,[rejected(1,interaction_failed(1))])),
+ check(no_entity,apply_action(stop(99),W,W,[rejected(99,entity_not_found(99))])),
+ check(turn_stop_tick,simulation_tick([turn(1,west),stop(1),wait(1)],W,WT,[tick_completed(1),entity_stopped(1,coord(0,0,0))])),
+ simulation_tick([turn(1,west),stop(1),wait(1)],W,WT,_),
+ check(determinism,findall(O,simulation_tick([turn(1,west),stop(1)],W,O,_),[WT])),
+ check(sparse_replace,(put_voxel(W,coord(2,1,1),floor,WR),WR=world(_, [v(coord(2,1,1),floor)],_,_,_))),
+ check(sparse_remove,(remove_voxel(W,coord(2,1,1),WO),voxel_at(WO,coord(2,1,1),air))),
+ check(radius, radius_voxels(W,coord(2,1,0),1,[v(coord(2,1,1),solid)])),
+ check(no_overlapping_states,\+world_valid(world(bounds(0,1,0,1,0,1),[],[entity(1,coord(0,0,0),vel(0,0,0),north,idle,none),entity(2,coord(0,0,0),vel(0,0,0),north,idle,none)],[],0))),
+ check(authority_not_part_of_model,\+parse_action(['(',commit,1,')'],_)),
+ halt(0).

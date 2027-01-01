@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapKitty Quantum Voxel UX</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <aside id="tool-panel" aria-label="World tools">
+      <div class="brand-block">
+        <div class="brand-title">Quantum Voxel UX</div>
+        <div class="brand-meta">15 digital twin agents</div>
+      </div>
+
+      <section class="tool-section">
+        <div class="section-label">Mode</div>
+        <div class="segmented" role="group" aria-label="Interaction mode">
+          <button class="mode-button active" data-mode="select" title="Select voxel or agent">Select</button>
+          <button class="mode-button" data-mode="place" title="Place a voxel">Place</button>
+          <button class="mode-button" data-mode="remove" title="Remove a voxel">Remove</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-label">Material</div>
+        <div id="material-grid" class="material-grid"></div>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-label">Actions</div>
+        <div class="command-grid">
+          <button data-command="execute" title="Add a simulated execution marker">Execute</button>
+          <button data-command="measure" title="Measure selected voxel or agent">Measure</button>
+          <button data-command="pause" title="Pause world updates">Pause</button>
+          <button data-command="resume" title="Resume world updates">Resume</button>
+          <button data-command="reset" title="Reset to canonical sample world">Reset</button>
+          <button data-command="save" title="Persist world to localStorage">Save</button>
+          <button data-command="load" title="Load world from localStorage">Load</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-label">Backend</div>
+        <p class="status-note">
+          Browser is visualization only. Quantum-world backend and QPU execution are not connected.
+        </p>
+      </section>
+    </aside>
+
+    <main id="canvas-wrap">
+      <canvas id="c" aria-label="Interactive voxel world"></canvas>
+      <div id="hud" aria-live="polite">
+        <div class="hud-title">SnapKitty Quantum Voxel World</div>
+        <div class="hud-grid">
+          <span>World</span><strong id="hud-status">-</strong>
+          <span>Voxels</span><strong id="hud-voxels">-</strong>
+          <span>Chunks</span><strong id="hud-chunks">-</strong>
+          <span>Agents</span><strong id="hud-agents">-</strong>
+          <span>Event</span><strong id="hud-event">-</strong>
+        </div>
+      </div>
+      <div id="feedback" role="status"></div>
+    </main>
+
+    <aside id="inspect-panel" aria-label="State inspector">
+      <section class="panel-section">
+        <div class="section-label">Selection</div>
+        <div id="selection-card" class="inspection-card">Nothing selected.</div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Digital Twins</div>
+        <div id="agent-list" class="agent-list"></div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Task Routing</div>
+        <div id="task-list" class="task-list"></div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Execution Events</div>
+        <div id="event-log" class="event-log"></div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Camera</div>
+        <div class="stat-grid">
+          <span>Mode</span><strong>Orbit</strong>
+          <span>X</span><strong id="cam-x">-</strong>
+          <span>Y</span><strong id="cam-y">-</strong>
+          <span>Z</span><strong id="cam-z">-</strong>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -30,6 +30,24 @@ func failf(format string, args ...interface{}) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "--mqs-qir" {
+		if err := runMQSQuipper(os.Args[2:]); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "--mqs-guppy" {
+		if err := runMQSGuppy(os.Args[2:]); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "--mqs-vox" {
+		if err := runMQSVox(os.Args[2:]); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
 	if len(os.Args) > 1 && (os.Args[1] == "--gate-route-readout" || os.Args[1] == "--gate-route-paths") {
 		if err := runGateRoute(os.Args[2:], os.Args[1] == "--gate-route-paths"); err != nil {
 			failf("%v", err)
