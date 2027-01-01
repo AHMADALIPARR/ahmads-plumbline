@@ -1,0 +1,13 @@
+'Vanish.correspondence' depends on axioms: [propext, Quot.sound]
+'Vanish.correspondence_wf' depends on axioms: [propext, Quot.sound]
+'Vanish.decode_encode' depends on axioms: [propext]
+'Vanish.encode_decode' depends on axioms: [propext, Quot.sound]
+'Vanish.lowerXml_encode' depends on axioms: [propext]
+'Vanish.lowerProgram_encode' depends on axioms: [propext]
+'Vanish.compile_deterministic' does not depend on any axioms
+'Vanish.lowerXml_deterministic' does not depend on any axioms
+'Vanish.boundedRun_agree' depends on axioms: [propext, Quot.sound]
+'Vanish.stack_safe' depends on axioms: [propext, Quot.sound]
+'Vanish.stack_bound' depends on axioms: [propext, Quot.sound]
+'Vanish.semantic_preservation' depends on axioms: [propext, Quot.sound]
+'Vanish.compile_correct' depends on axioms: [propext, Quot.sound]

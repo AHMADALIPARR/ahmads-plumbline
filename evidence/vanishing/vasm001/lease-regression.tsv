@@ -1,0 +1,9 @@
+case	native_exit	generation_commits	issued	live	committed	cancelled
+admitted	0	1	2	0	2	0
+replay	1	0	2	0	2	0
+expired	1	0	2	0	0	2
+revoked	1	0	2	0	0	2
+out-of-scope	1	0	2	0	0	2
+swapped-workers	1	0	2	0	0	2
+insufficient-deed	1	0	0	0	0	0
+stale-epoch	1	0	0	0	0	0
