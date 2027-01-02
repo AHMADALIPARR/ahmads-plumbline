@@ -1,0 +1,4 @@
+attempt	status	root
+initial	2	shell function shadowed batch lane; discarded
+first	0	fresh verified baseline and resident replay
+fresh	0	canonical 10/10 and seed hashes 32/32 exact

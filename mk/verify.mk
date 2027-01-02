@@ -182,3 +182,9 @@ CONNECTIVE_OUT ?= /tmp/plumbline-connective-compiler
 .PHONY: check-connective-compiler
 check-connective-compiler:
 	sh research/learning-math-intake/derivative/connective-compiler/replay.sh "$(CONNECTIVE_OUT)"
+
+# Resident retrieval is isolated from the frozen learning baseline.
+RESIDENT_QA5_OUT ?= /tmp/plumbline-resident-qa5
+.PHONY: check-resident-qa5
+check-resident-qa5:
+	sh runtime/orchestrator/training/morphogenesis/ternary-agent/learning/resident/replay.sh "$(LEARNING_OUT)" "$(RESIDENT_QA5_OUT)"
