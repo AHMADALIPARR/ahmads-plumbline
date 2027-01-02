@@ -1,0 +1,16 @@
+source_hashes	4/4
+valid_balanced_addition_inputs	27/27
+illegal_binary_addition_inputs_rejected	37/37
+sti_involution	3/3
+packed_byte_roundtrips	243/243
+invalid_packed_bytes_rejected	13/13
+five_trit_binary_patterns_classified	1024/1024
+c_fortran_output_rows	4851/4851
+c_fortran_ubsan_output_rows	4851/4851
+energy_inequality_rows	4851
+unique_minima	4704
+ambiguous_minima	147
+ambiguous_nonminimum_retention	48
+energy_increases	0
+oracle_negative_controls_rejected	2/2
+world_tick_commitments	0
