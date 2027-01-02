@@ -1,0 +1,6 @@
+9.6.6
+source_blobs=26
+parity_rows=1760
+type_rejections=4
+unsupported_rejections=5
+34a10001505dc27b1cff41b1f151332058418c2107ed9e64e8b08f643d2c806b
