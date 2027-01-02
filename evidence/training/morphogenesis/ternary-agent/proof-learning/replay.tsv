@@ -1,0 +1,8 @@
+contract	result
+first_make_exit	0
+fresh_make_exit	0
+fresh_canonical_artifacts	73/73
+fresh_native_core_restores	2/2
+private_archive_integrity	214/214
+private_archive_actual_core_restores	2/2
+private_archive_recovered_proofs	18/18_closed_assumption_audits

@@ -156,3 +156,7 @@ check-ternary-coupling:
 .PHONY: check-ternary-symbolic-life
 check-ternary-symbolic-life:
 	sh verify/ternary-agent/life-replay.sh "$(SYMBOLIC_LIFE_OUT)"
+
+.PHONY: check-ternary-proof-learning
+check-ternary-proof-learning:
+	sh verify/ternary-agent/reverse-replay.sh "$(REVERSE_OUT)"
