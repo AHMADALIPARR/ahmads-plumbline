@@ -153,3 +153,9 @@ COMPOSITION_OUT ?= /tmp/plumbline-composition
 .PHONY: check-sovereign-composition
 check-sovereign-composition:
 	sh runtime/orchestrator/training/morphogenesis/ternary-agent/composition/replay.sh "$(COMPOSITION_OUT)"
+
+# Frozen symbolic learning baseline; additional runtimes are separate lanes.
+LEARNING_OUT ?= /tmp/plumbline-learning
+.PHONY: check-sovereign-learning
+check-sovereign-learning:
+	sh runtime/orchestrator/training/morphogenesis/ternary-agent/learning/blind/replay.sh "$(LEARNING_OUT)"
