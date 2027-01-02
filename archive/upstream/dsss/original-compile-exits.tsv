@@ -1,0 +1,7 @@
+src/Dsss/Circuit/DSL.hs	1
+src/Dsss/Circuit/TypeNat.hs	1
+src/Dsss/Circuit/Vec.hs	1
+src/Dsss/Circuit/Core.hs	1
+src/Dsss/Circuit/Gate.hs	1
+src/Dsss/Circuit/Builder.hs	1
+src/Dsss/Circuit/Lower/Pass.hs	1
