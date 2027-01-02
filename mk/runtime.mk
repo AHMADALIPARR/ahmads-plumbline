@@ -117,3 +117,15 @@ check-mqs-recovery:
 check-bio001:
 	@test -n "$(BIO_OUT)" || { echo "set BIO_OUT to a fresh output directory"; exit 1; }
 	sh runtime/orchestrator/training/bio001/check.sh "$(BIO_OUT)"
+
+# Stable training and semantic entry points. Historical replay scripts retain
+# their pinned paths and source-digest contracts; implementation lives by role.
+.PHONY: check-selfplay-generation check-selfplay-admission check-selfplay-persistence check-semantic-observations
+check-selfplay-generation:
+	sh research/go-selfplay/experience/replay.sh "$(SELFPLAY_OUT)"
+check-selfplay-admission:
+	sh research/go-selfplay/experience/admission/replay.sh "$(SELFPLAY_RECORDS)" "$(SELFPLAY_ADMISSION_OUT)"
+check-selfplay-persistence:
+	sh research/go-selfplay/persistence/replay.sh "$(SELFPLAY_ADMISSION_DIR)" "$(SELFPLAY_PERSIST_OUT)"
+check-semantic-observations:
+	sh research/bio-semantics/replay.sh "$(BIO_SEMANTICS_UPSTREAM)" "$(BIO_SEMANTICS_OUT)"
