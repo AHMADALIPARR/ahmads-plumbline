@@ -1,0 +1,4 @@
+lane	selected	new	redundant_prior	abstained	budget_spent	refill	final_budget	valid_decisions	correct_cells	wrong_cells	abstained_cells
+uniform	28	25	3	20	390000	200000	10000	48	857	0	1351
+fixed	28	27	1	20	400000	200000	0	48	828	0	1380
+knowledge	27	27	0	21	400000	210000	10000	48	1062	0	1146
