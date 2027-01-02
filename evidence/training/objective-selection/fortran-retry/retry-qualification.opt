@@ -1,0 +1,4 @@
+retry_rows=512
+normalized_amplitude_components=512000
+max_scaled_error=3.4694469519536142e-17
+max_norm_error=3.3306690738754696e-15

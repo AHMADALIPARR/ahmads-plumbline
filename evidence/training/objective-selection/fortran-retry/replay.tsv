@@ -1,0 +1,6 @@
+upstream=be30c8558d441f0c6e89176e877187a6b852596e
+base=93cb5d6bea16d8528416defdef3782913d3ac727
+replays=2
+canonical_artifacts=20
+canonical_sha256=6c1931ad03452b05cb4664e027c45038e8ce44d8b9d230a8b1e81141e18353a4
+window_table_serialized_bytes=15485

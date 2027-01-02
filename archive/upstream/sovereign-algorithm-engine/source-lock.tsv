@@ -1,0 +1,6 @@
+355228072aec90f3db393ff8a3456d37c66b1fab	LICENSE
+e3dd3db10b03de7a39fdcb0b58866faa420862c8	README.md
+7357e178b978019403852785c25d874a35a95f3b	kernels/fortran/modexp_dynamic_odd.f90
+f1fcb90146122e65925a0f9340f822270e354cf6	kernels/fortran/modinv.f90
+854683874fb9a20f6a8e59e076ea2bc459d2b770	kernels/fortran/retry_daemon.f90
+9a8bc0099a3b6d39c6a60591d184b9296a30f359	benchmarks/fortran_bench.f90
