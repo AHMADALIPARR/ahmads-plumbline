@@ -1,0 +1,8 @@
+canonical_plan_roundtrip	1/1
+malformed_binding_and_frame_controls	14/14
+cross_namespace_rejection	1/1
+conditional_status_cases	15/15
+original_go_test_exit	0
+original_go_vet_exit	0
+artifact_copies_executed	0
+world_ticks_committed	0
