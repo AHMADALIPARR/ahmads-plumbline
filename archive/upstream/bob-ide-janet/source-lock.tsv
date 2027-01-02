@@ -1,0 +1,9 @@
+fc0009e28b1d1f7082d962a384f96acbb3617fa2	LICENSE
+61e3c57db40494cdf28cd69590ec270a10ae742c	quantum-piper/bindings/janet/bob_quantum.janet
+e5cb42eaae6897008e64b3642ca89b0054c89a39	quantum-piper/kernels/fortran/bob_quantum.h
+a2bd0c3bbeba59588e826200c010aeaf588fa9d6	quantum-piper/kernels/fortran/src/bob_abi.f90
+9f4547c64fd51395620725617dde10faf6947b41	quantum-piper/kernels/fortran/src/bob_errors.f90
+107d069672493fc24b888b90393293e642ef59f0	quantum-piper/kernels/fortran/src/bob_gates.f90
+4944991badfbabedd1ac73fb97ef67441166dc9a	quantum-piper/kernels/fortran/src/bob_kinds.f90
+57c805eb5ae5e5b51047e433ec97e0f208d8f446	quantum-piper/kernels/fortran/src/bob_rng.f90
+df53e9c38b584fa6f09989278a75406cf7bc9a27	quantum-piper/kernels/fortran/src/bob_state.f90

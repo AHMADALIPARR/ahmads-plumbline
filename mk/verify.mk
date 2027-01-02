@@ -159,3 +159,9 @@ LEARNING_OUT ?= /tmp/plumbline-learning
 .PHONY: check-sovereign-learning
 check-sovereign-learning:
 	sh runtime/orchestrator/training/morphogenesis/ternary-agent/learning/blind/replay.sh "$(LEARNING_OUT)"
+
+# Separate Janet reference ABI and supplied pure numerical array qualification.
+JANET_OUT ?= /tmp/plumbline-janet
+.PHONY: check-janet-bob
+check-janet-bob:
+	sh runtime/janet/bob-reference/replay.sh "$(JANET_OUT)"
