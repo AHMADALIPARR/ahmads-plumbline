@@ -137,3 +137,10 @@ check-objective-selection:
 .PHONY: check-adaptive-objective-selection
 check-adaptive-objective-selection:
 	sh runtime/orchestrator/training/objective-selection/adaptive/replay.sh "$(OBJECTIVE_PRIOR)" "$(ADAPTIVE_OUT)"
+
+.PHONY: check-adaptive-objective-robustness bench-adaptive-objective-robustness
+check-adaptive-objective-robustness:
+	sh runtime/orchestrator/training/objective-selection/evaluation/replay.sh "$(OBJECTIVE_PRIOR)" "$(ROBUSTNESS_OUT)"
+
+bench-adaptive-objective-robustness:
+	sh runtime/orchestrator/training/objective-selection/evaluation/benchmark.sh "$(OBJECTIVE_PRIOR)" "$(ROBUSTNESS_OUT)"

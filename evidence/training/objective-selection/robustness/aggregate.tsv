@@ -1,0 +1,4 @@
+lane	selected	new	redundant_prior	abstained	budget_spent	refill	final_budget	valid_decisions	correct_cells	wrong_cells	abstained_cells	trajectories	coverage_pct	correct_per_1000
+uniform	855	727	128	681	13030000	6810000	180000	1536	27799	0	38377	4136	42.007676	2.133461
+fixed	852	794	58	684	13040000	6840000	200000	1536	26636	0	39540	4136	40.250242	2.042638
+knowledge	859	819	40	677	12970000	6770000	200000	1536	34603	0	31573	4136	52.289350	2.667926
