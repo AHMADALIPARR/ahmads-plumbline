@@ -159,3 +159,9 @@ LEARNING_OUT ?= /tmp/plumbline-learning
 .PHONY: check-sovereign-learning
 check-sovereign-learning:
 	sh runtime/orchestrator/training/morphogenesis/ternary-agent/learning/blind/replay.sh "$(LEARNING_OUT)"
+
+# Independent native arithmetic and numerical retry qualification.
+SAE_OUT ?= /tmp/plumbline-sae
+.PHONY: check-sovereign-fortran
+check-sovereign-fortran:
+	sh kernel/math/fortran/sovereign-algorithm/replay.sh "$(SAE_OUT)"

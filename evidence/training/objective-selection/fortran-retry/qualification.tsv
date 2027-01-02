@@ -1,0 +1,8 @@
+source_blobs=6
+arithmetic_rows=8203
+retry_steps=512
+retry_components=512000
+retry_controls=8
+window_rows=2048
+restored_tables=32
+corrupt_table_rejected=1
