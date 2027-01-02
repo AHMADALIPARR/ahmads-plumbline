@@ -1,0 +1,8 @@
+research/go-selfplay/experience/experience.cpp	runtime/orchestrator/training/selfplay/generation/experience.cpp	42788f0ca3dee26985272f14c20e84680a60051a
+research/go-selfplay/experience/admission/verify.go	runtime/orchestrator/training/selfplay/admission/verify.go	d3b2128fa502925cdad3e739aa49d3f14790f424
+research/go-selfplay/experience/admission/verify_test.go	runtime/orchestrator/training/selfplay/admission/verify_test.go	c224ffac0614309e155f77507b8be97535605256
+research/go-selfplay/experience/admission/native/history.cpp	runtime/orchestrator/training/selfplay/admission/native/history.cpp	e8301f0868cb782c395a134207163732928623ee
+research/go-selfplay/persistence/memory.lisp	runtime/orchestrator/training/selfplay/persistence/memory.lisp	c0ef1cc8986d9bdc5ac199c0a08464eac2b955e2
+research/bio-semantics/native/semantics.go	compiler/pueir/semantics/observation/semantics.go	5a3d2678e8992ae8acb5eb9d683cdecd811c3b4e
+research/bio-semantics/native/semantics_test.go	compiler/pueir/semantics/observation/semantics_test.go	5a0fb5aeebe2ce94f463b6d9abf3acb072a749f4
+research/bio-semantics/native/reference/parity.c	compiler/pueir/semantics/observation/reference/parity.c	bb97113e1b635c56bba193dc92d99d9718e6f406

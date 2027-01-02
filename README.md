@@ -326,6 +326,10 @@ The fixed genome preserves inherited bonds; computational credit units are abstr
 
 Compare bounded exhaustive multiway exploration with MCTS over the same legal successors and fixed resource budget; heuristic ranking must not alter the underlying rules or authority. The two ko conventions, mutable board-state aliasing, partial golden tests, native replay and combined-work license compatibility remain explicit qualification obligations. No measured self-play throughput, training result, native dependency addition or integration credit is claimed. [Original recovery and replay contract](https://github.com/AHMADALIPARR/ahmads-plumbline/blob/dd3e14b8c0b4913e6ce2b921ce029386f32815f1/research/go-selfplay/README.md).
 
+### Qualified training code layout
+
+The merged bounded experience generator, verifier and Lisp persistence now live under [training/selfplay](runtime/orchestrator/training/selfplay/README.md). The native flat observation validator and abstract parity machine live under [PUEIR observation semantics](compiler/pueir/semantics/observation/README.md). Historical source, replay and evidence remain accessible at their existing paths. See [training code promotion](docs/training-code-layout.md) for stable make targets and qualification boundaries. No learned network or new dependency is implied.
+
 ## Lease authority and memory ownership
 
 ![Linear lease conservation](docs/svg/lease-conservation.svg)

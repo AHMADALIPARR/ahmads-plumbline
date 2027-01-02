@@ -1,0 +1,10 @@
+exact_source_blobs_relocated	8/8
+historical_aliases_resolve	8/8
+selfplay_generation_canonical	4/4
+selfplay_admission_canonical	16/16
+selfplay_persistence_canonical	10/10
+observation_semantics_canonical	18/18
+all_canonical_artifacts	48/48
+restored_selfplay_episodes	335/335
+abstract_parity_binary_readback	4098/4098
+world_ticks_committed	0
