@@ -1,0 +1,6 @@
+lane	measured_batches	learner_plus_restore_ms	max_learner_rss_kib
+cold_linear	32	7685.807	768
+cold_indexed	32	8254.545	768
+resident_cold	3	3456.878	640
+resident_linear	3	3931.063	768
+resident_indexed	3	3968.700	768

@@ -1,0 +1,12 @@
+paired_seeds=32
+complete_per_lane=78208
+controls_per_lane=288
+resident_repetitions=3
+resident_restores_per_batch=1
+cache_matches=512
+false_certifications=0
+budget_violations=0
+corrupt_cache_rejected=1
+ubsan_batch_matches=1
+unique_admitted=2444
+world_ticks=0

@@ -1,0 +1,11 @@
+prior_training_units=35336
+core_bytes=32575160
+cache_bytes=2152
+verified_evidence_bytes=6233
+index_startup_units=2715
+cold_linear_fee=223
+cold_indexed_fee=224
+resident_linear_fee=7
+resident_indexed_fee=7
+nonlow_tasks_per_seed=2450
+nonlow_tasks_per_batch=78400
