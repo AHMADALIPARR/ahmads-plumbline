@@ -1,0 +1,64 @@
+#
+# Copyright (c) 2026 BEL ESPRIT D ACCORD TRUST HOLDINGS INC
+# All rights reserved.
+
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO INVX2_TID
+  CLASS CORE ;
+  ORIGIN 0 0 ;
+  # Width = 4 CPP (2 core + 2 dummy), CPP = 54nm
+  SIZE 0.216 BY 0.288 ;
+  SYMMETRY X Y ;
+  SITE core ;
+
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER M1 ;
+      RECT 0 0.270 0.216 0.288 ;
+    END
+  END VDD
+
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER M1 ;
+      RECT 0 0.000 0.216 0.018 ;
+    END
+  END VSS
+
+  PIN A
+    DIRECTION INPUT ;
+    PORT
+      LAYER M1 ;
+      RECT 0.081 0.072 0.135 0.108 ;
+    END
+  END A
+
+  PIN Y
+    DIRECTION OUTPUT ;
+    PORT
+      LAYER M1 ;
+      RECT 0.081 0.162 0.135 0.198 ;
+    END
+  END Y
+
+  OBS
+    LAYER M1 ;
+    RECT 0.000 0.018 0.054 0.270 ;
+    RECT 0.162 0.018 0.216 0.270 ;
+  END
+
+  # Enforce continuous fin (Active/RX) across the boundary
+  PROPERTY string "FIN_ABUTMENT" "TRUE" ;
+
+END INVX2_TID
+
+END LIBRARY

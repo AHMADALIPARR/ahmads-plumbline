@@ -1,0 +1,86 @@
+/*
+ * Copyright (c) 2026 BEL ESPRIT D ACCORD TRUST HOLDINGS INC
+ * All rights reserved.
+ */
+/* TID-Hardened Standard Cell Liberty Library (TSMC N7FFC) */
+/* Re-characterized with dummy gate capacitance penalties */
+
+library(marlborg_tid_hard) {
+  technology(cmos);
+  delay_model : table_lookup;
+  time_unit : "1ps";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  leakage_power_unit : "1nW";
+  capacitive_load_unit(1, pf);
+  pulling_resistance_unit : "1kohm";
+
+  nom_process : 1.0;
+  nom_voltage : 0.72;
+  nom_temperature : 25.0;
+
+  operating_conditions(typical) {
+    process : 1.0;
+    voltage : 0.72;
+    temperature : 25.0;
+  }
+
+  cell(INVX2_TID) {
+    area : 0.0576;
+    cell_leakage_power : 0.00045;
+
+    pin(A) {
+      direction : input;
+      capacitance : 0.00185;
+      fall_capacitance : 0.00182;
+      rise_capacitance : 0.00188;
+    }
+
+    pin(Y) {
+      direction : output;
+      function : "(!A)";
+      max_capacitance : 0.0450;
+
+      timing() {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        cell_fall(delay_template_7x7) {
+          index_1("0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32");
+          index_2("0.001, 0.002, 0.005, 0.01, 0.02, 0.04, 0.08");
+          values( \
+            "12.4, 15.2, 21.8, 35.1, 62.4, 115.8, 224.5", \
+            "13.1, 16.0, 22.6, 36.0, 63.5, 117.2, 226.4", \
+            "14.5, 17.4, 24.1, 37.6, 65.2, 119.2, 228.8", \
+            "17.3, 20.2, 27.0, 40.5, 68.4, 122.6, 232.8", \
+            "22.8, 25.8, 32.6, 46.2, 74.5, 129.4, 240.6", \
+            "33.9, 36.9, 43.8, 57.5, 86.1, 141.6, 253.8", \
+            "56.1, 59.1, 66.0, 79.8, 108.8, 164.8, 278.2"  \
+          );
+        }
+        cell_rise(delay_template_7x7) {
+          index_1("0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32");
+          index_2("0.001, 0.002, 0.005, 0.01, 0.02, 0.04, 0.08");
+          values( \
+            "11.8, 14.6, 21.2, 34.4, 61.5, 114.6, 222.8", \
+            "12.5, 15.4, 22.0, 35.3, 62.5, 116.0, 224.5", \
+            "13.9, 16.8, 23.5, 36.9, 64.2, 118.0, 226.9", \
+            "16.7, 19.6, 26.4, 39.8, 67.3, 121.4, 230.9", \
+            "22.2, 25.2, 32.0, 45.5, 73.4, 128.2, 238.7", \
+            "33.3, 36.3, 43.2, 56.8, 85.0, 140.4, 251.9", \
+            "55.5, 58.5, 65.4, 79.1, 107.7, 163.6, 276.3"  \
+          );
+        }
+      }
+    }
+
+    pin(VDD) {
+      direction : inout;
+      use : power;
+    }
+
+    pin(VSS) {
+      direction : inout;
+      use : ground;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+//
+// Copyright (c) 2026 BEL ESPRIT D ACCORD TRUST HOLDINGS INC
+// All rights reserved.
+
+* ====================================================================
+* Radiation-Hardened Standard Cell Library (TSMC N7FFC Pseudo-ELT)
+* Uses Continuous Fin with Electrostatic Dummy Gate Isolation
+* Eliminates STI-boundary TID leakage paths
+* ====================================================================
+
+* ====================================================================
+* Inverter (INVX2_TID)
+* 2 core gates + 2 dummy gates = 4 CPP wide
+* ====================================================================
+.SUBCKT INVX2_TID A Y VDD VSS
+
+* 1. Core Switching Transistors (2 Fins each for X2 drive strength)
+MP_CORE Y A VDD VDD pfet_n7 l=0.008u nfin=2
+MN_CORE Y A VSS VSS nfet_n7 l=0.008u nfin=2
+
+* 2. Edge Isolation Dummy Transistors (TID Hardening)
+* PMOS dummies tied to VDD (keeps channel permanently OFF)
+MP_DUMMY_L VDD VDD VDD VDD pfet_n7 l=0.008u nfin=2
+MP_DUMMY_R VDD VDD VDD VDD pfet_n7 l=0.008u nfin=2
+
+* NMOS dummies tied to VSS (keeps channel permanently OFF)
+MN_DUMMY_L VSS VSS VSS VSS nfet_n7 l=0.008u nfin=2
+MN_DUMMY_R VSS VSS VSS VSS nfet_n7 l=0.008u nfin=2
+
+.ENDS INVX2_TID
+
+* ====================================================================
+* NAND2 (NAND2X2_TID)
+* ====================================================================
+.SUBCKT NAND2X2_TID A B Y VDD VSS
+
+* Core logic
+MP_A Y A VDD VDD pfet_n7 l=0.008u nfin=2
+MP_B Y B VDD VDD pfet_n7 l=0.008u nfin=2
+MN_A Y A NET1 VSS nfet_n7 l=0.008u nfin=2
+MN_B NET1 B VSS VSS nfet_n7 l=0.008u nfin=2
+
+* Isolation dummies
+MP_DUMMY_L VDD VDD VDD VDD pfet_n7 l=0.008u nfin=2
+MP_DUMMY_R VDD VDD VDD VDD pfet_n7 l=0.008u nfin=2
+MN_DUMMY_L VSS VSS VSS VSS nfet_n7 l=0.008u nfin=2
+MN_DUMMY_R VSS VSS VSS VSS nfet_n7 l=0.008u nfin=2
+
+.ENDS NAND2X2_TID
+
+* ====================================================================
+* NOR2 (NOR2X2_TID)
+* ====================================================================
+.SUBCKT NOR2X2_TID A B Y VDD VSS
+
+* Core logic
+MP_A NET1 A VDD VDD pfet_n7 l=0.008u nfin=2
+MP_B Y B NET1 VDD pfet_n7 l=0.008u nfin=2
+MN_A Y A VSS VSS nfet_n7 l=0.008u nfin=2
+MN_B Y B VSS VSS nfet_n7 l=0.008u nfin=2
+
+* Isolation dummies
+MP_DUMMY_L VDD VDD VDD VDD pfet_n7 l=0.008u nfin=2
+MP_DUMMY_R VDD VDD VDD VDD pfet_n7 l=0.008u nfin=2
+MN_DUMMY_L VSS VSS VSS VSS nfet_n7 l=0.008u nfin=2
+MN_DUMMY_R VSS VSS VSS VSS nfet_n7 l=0.008u nfin=2
+
+.ENDS NOR2X2_TID
