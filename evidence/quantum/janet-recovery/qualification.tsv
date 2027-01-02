@@ -1,0 +1,11 @@
+supplied_artifacts=3
+bob_ide_original_blobs=9
+rng_exact=1024
+state_amplitude_pairs=392
+state_invalid_controls=33
+bh_rows=512
+bh_components=4608
+bh_invalid_controls=5
+original_abi_qualified=0
+new_dependencies=0
+world_ticks=0

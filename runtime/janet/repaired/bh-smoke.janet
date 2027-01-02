@@ -1,0 +1,15 @@
+(import ./bh_arrays :as bh)
+(bh/use-fortran (get (dyn :args) 1))
+(for m 1 17
+  (for i 0 16
+    (def M (/ m 4)) (def a (* M (/ i 16))) (def r (+ (bh/kerr-outer-horizon M a) 2))
+    (def metric (bh/verified-metric M a r)) (def inv (bh/metric-inverse metric))
+    (assert (< (math/abs (- 1 (* (bh/metric-determinant metric) (bh/metric-determinant inv)))) 1e-12))
+    (assert (< (math/abs (- 1 (+ (* (metric :g_tt) (inv :g_tt)) (* (metric :g_tph) (inv :g_tph))))) 1e-12))
+    (assert (< (math/abs (+ (* (metric :g_tt) (inv :g_tph)) (* (metric :g_tph) (inv :g_phph)))) 1e-12))
+    (assert ((bh/cross-check-entropy M a) :agrees))
+    (assert ((bh/first-law-check M 0.01 a 0.001) :satisfied))))
+(assert (= 0 (bh/verified-temperature 1 1)))
+(assert (try (do (bh/first-law-check 1 0.01 1 0) false) ([err] true)))
+(print "metric_inverse=256 entropy_crosscheck=256 first_law=256 extremal_controls=2")
+(spit (get (dyn :args) 2) (bh/example-coq-export))
