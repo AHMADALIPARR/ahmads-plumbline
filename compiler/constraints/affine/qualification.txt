@@ -1,0 +1,5 @@
+perl=v5.40.1 Math::BigRat=2.003002
+affine_pair_comparisons=11664
+edge_cases=6
+negative_controls=7
+a8a2c62c3e5ffd7381cfe178cef7cba322c6178d3c63166b509dcfee13f92b57
