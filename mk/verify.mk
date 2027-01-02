@@ -188,3 +188,8 @@ RESIDENT_QA5_OUT ?= /tmp/plumbline-resident-qa5
 .PHONY: check-resident-qa5
 check-resident-qa5:
 	sh runtime/orchestrator/training/morphogenesis/ternary-agent/learning/resident/replay.sh "$(LEARNING_OUT)" "$(RESIDENT_QA5_OUT)"
+
+# Public, abstract proof binding; private GGUF and private proofs excluded.
+.PHONY: check-mutmal-proof-binding
+check-mutmal-proof-binding:
+	sh verify/ternary-agent/proof-binding/replay.sh
