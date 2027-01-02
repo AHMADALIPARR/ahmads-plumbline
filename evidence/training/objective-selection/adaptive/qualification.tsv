@@ -1,0 +1,16 @@
+prior_archive_files	22/22
+restored_prior_observations	34/34
+candidate_plan_rows	384
+native_transition_parity	336/336
+unique_positive_readback	322
+negative_readback	1
+budget_admission_decisions	144/144
+heldout_queries	138
+heldout_cells_per_lane	2208
+restored_lanes_per_run	3/3
+fresh_canonical_artifacts	25/25
+independent_runs	3
+make_entrypoint_exit	0
+original_go_test_exit	0
+original_go_vet_exit	0
+world_ticks_committed	0

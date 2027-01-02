@@ -133,3 +133,7 @@ check-semantic-observations:
 .PHONY: check-objective-selection
 check-objective-selection:
 	sh runtime/orchestrator/training/objective-selection/replay.sh "$(OBJECTIVE_UPSTREAM)" "$(OBJECTIVE_OUT)"
+
+.PHONY: check-adaptive-objective-selection
+check-adaptive-objective-selection:
+	sh runtime/orchestrator/training/objective-selection/adaptive/replay.sh "$(OBJECTIVE_PRIOR)" "$(ADAPTIVE_OUT)"
