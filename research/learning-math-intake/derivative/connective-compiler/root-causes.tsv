@@ -1,0 +1,14 @@
+area	root	correction	qualification_boundary
+Haskell toolchain	existing package modules absent or relocated outside GHC package database	restore original imported packages only in isolated compiler environment	no application dependency change
+Agent goals	invalid constructor names; missing record selector imports	use existing typed constructors and selectors	compile only for agent execution
+Consensus	duplicate record selectors; grouped tuples versus observations; shadowed selector names	separate selectors and flatten admissible groups	no consensus or WORM authority
+AToKio	invalid terminal state accepted; negative counters; inconsistent protocol order	validate initial, intermediate and terminal states and order sample counters	bounded monad fixtures only
+Polynomial	zero coefficients retained; wrong right-only subtraction sign; overflowing leading-term sentinel	canonical zero filtering, correct subtraction, actual first-term fold and exact degree comparison	finite exact and Hspec fixtures
+Mora and translation	monomial difference reversed; translated exponents negative	correct exponent subtraction and binomial powers	no general genus or Jacobian proof
+Fortran text bridge	coefficient parser rejected decimals and mixed factors	bounded exact rational parser, negative controls	native FFI only, mock quantum witness excluded
+QuantumPiper	wrong JSON classes, binary serialization, FFI types, missing exports and configuration fields	lossless byte-array encoding, correct existing ABI declarations, typed configuration	compiler only; unsupported stage authority fails closed
+Fortran declaration ordering	array dimensions referenced before integer declaration	declare sizes first	object compilation
+Fortran C ABI	unsigned byte type unavailable; noninteroperable logical kinds	C-compatible byte and Boolean types	object compilation, no cryptographic security credit
+Hamiltonian	missing state application; rank mismatch; case-insensitive result collision; complex inner-product conjugation	real matrix application, generic single/multi term methods, correct result identifiers and inner product	bounded numerical fixtures
+Fortran diagnostics	undeclared error code; complex comparison	use existing explicit error and norm comparison	object compilation
+Source format	free-form lines exceed compiler default	use explicit free-form line length flag	no type-check weakening

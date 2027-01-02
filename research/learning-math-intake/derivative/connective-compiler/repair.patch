@@ -1,0 +1,1947 @@
+--- a/haskell/AToKioMonad.hs
++++ b/haskell/AToKioMonad.hs
+@@ -74,15 +74,7 @@
+ instance Applicative AToKioM where
+   pure a = AToKioM $ \s -> return (Right (a, s))
+ 
+-  (AToKioM mf) <*> (AToKioM mx) = AToKioM $ \s -> do
+-    resultF <- mf s
+-    case resultF of
+-      Left err -> return (Left err)
+-      Right (f, s') -> do
+-        resultX <- mx s'
+-        case resultX of
+-          Left err -> return (Left err)
+-          Right (x, s'') -> return (Right (f x, s''))
++  mf <*> mx = mf >>= \f -> mx >>= \x -> pure (f x)
+ 
+ -- ── Monad Instance: Invariant enforcement on bind ────────────────────────────────
+ 
+@@ -120,15 +112,15 @@
+ 
+ -- Invariant 5: apiKeyUsage ≤ 1000
+ checkInvariant5M :: BotAgentState -> Either InvariantViolation ()
+-checkInvariant5M s = unless (apiKeyUsage s <= 1000) $ Left (ApiExceeded (apiKeyUsage s))
++checkInvariant5M s = unless (apiKeyUsage s >= 0 && apiKeyUsage s <= 1000) $ Left (ApiExceeded (apiKeyUsage s))
+ 
+ -- Invariant 6: validProtocolSteps ≤ messageCount
+ checkInvariant6M :: BotAgentState -> Either InvariantViolation ()
+-checkInvariant6M s = unless (validProtocolSteps s <= messageCount s) $ Left (ProtocolViolated (validProtocolSteps s) (messageCount s))
++checkInvariant6M s = unless (validProtocolSteps s >= 0 && validProtocolSteps s <= messageCount s) $ Left (ProtocolViolated (validProtocolSteps s) (messageCount s))
+ 
+ -- Invariant 7: messageCount ≤ maxMessageCount
+ checkInvariant7M :: BotAgentState -> Either InvariantViolation ()
+-checkInvariant7M s = unless (messageCount s <= maxMessageCount s) $ Left (MonotoneViolation (messageCount s))
++checkInvariant7M s = unless (messageCount s >= 0 && maxMessageCount s >= 0 && maxMessageCount s <= 10000 && messageCount s <= maxMessageCount s) $ Left (MonotoneViolation (messageCount s))
+ 
+ -- ── Ensure all 7 invariants hold ──────────────────────────────────────────────────
+ 
+@@ -211,11 +203,9 @@
+   -- Simulate frame detection (1 API call)
+   recordApiCall
+ 
+-  -- Simulate quantum collapse (valid protocol step)
+-  recordProtocolStep
+-
+-  -- Increment step counter
++  -- Increment the message/step counters before consuming a protocol step
+   incrementStep
++  recordProtocolStep
+ 
+   -- Record result
+   setResult "insight"
+@@ -227,7 +217,17 @@
+ -- ── Run a computation in the monad ────────────────────────────────────────────────
+ 
+ runAToKio :: AToKioM a -> BotAgentState -> IO (Either InvariantViolation (a, BotAgentState))
+-runAToKio = runAToKioM
++runAToKio m s = do
++  initial <- ensureAllInvariants s
++  case initial of
++    Left err -> return (Left err)
++    Right checked -> do
++      result <- runAToKioM m checked
++      case result of
++        Left err -> return (Left err)
++        Right (a, s2) -> do
++          final <- ensureAllInvariants s2
++          return (fmap (\s3 -> (a, s3)) final)
+ 
+ -- ── Execute with validation ───────────────────────────────────────────────────────
+ 
+--- a/haskell/AgentGoals.hs
++++ b/haskell/AgentGoals.hs
+@@ -28,7 +28,7 @@
+ import qualified Data.Map.Strict as Map
+ import SpacetimeAgent
+   ( Agent(..), Observation(..), Frame(..), Goal(..), Subgoal(..)
+-  , AgentId, RegionOfInterest(..), AnomalyType(..)
++  , AgentId, RegionOfInterest(..), AnomalyType(..), AgentDecision(..), AgentPosition(..), ResourceBudget(..), ResourceUsage(..)
+   )
+ 
+ -- ── Goal Satisfaction Metric ───────────────────────────────────────────────────────
+--- a/haskell/ComplianceFramework.hs
++++ b/haskell/ComplianceFramework.hs
+@@ -49,7 +49,7 @@
+   | Observability       -- audit trails, WORM seals
+   | Resource_Safety     -- no leaks, bounded memory
+   | Performance         -- meets SLA targets
+-  deriving (Show, Eq, Generic)
++  deriving (Show, Eq, Ord, Generic)
+ 
+ -- | Check result
+ data CheckResult = Pass | Fail String deriving (Show, Eq, Generic)
+@@ -118,7 +118,7 @@
+ 
+ generateComplianceReport :: ComplianceAudit -> String
+ generateComplianceReport audit =
+-  unlines
++  unlines $
+     [ "═════════════════════════════════════════════════════════════════════════════"
+     , "                 ENTERPRISE AI CERTIFICATION REPORT"
+     , "═════════════════════════════════════════════════════════════════════════════"
+@@ -183,7 +183,7 @@
+   let totalChecks = length (checksRun audit)
+       passRate = fromIntegral (checksPass audit) / fromIntegral totalChecks * 100 :: Double
+       categoryStats = summarizeByCategory (checksRun audit)
+-  in unlines
++  in unlines $
+     [ "SUMMARY STATISTICS"
+     , "─────────────────────────────────────────────────────────────────────────────"
+     , "Total Checks:          " ++ show totalChecks
+--- a/haskell/ConsensusVoting.hs
++++ b/haskell/ConsensusVoting.hs
+@@ -1,4 +1,5 @@
+ {-# LANGUAGE DeriveGeneric #-}
++{-# LANGUAGE DuplicateRecordFields #-}
+ 
+ module ConsensusVoting
+   ( castVote
+@@ -21,6 +22,12 @@
+ import Data.Ord (comparing, Down(..))
+ import GHC.Generics (Generic)
+ 
++stateConfidence :: ConsensusState -> Double
++stateConfidence ConsensusState{confidence=c} = c
++
++observationConfidence :: Observation -> Double
++observationConfidence Observation{confidence=c} = c
++
+ -- ─────────────────────────────────────────────────────────────────────────────
+ -- Consensus Parameters
+ -- ─────────────────────────────────────────────────────────────────────────────
+@@ -95,14 +102,14 @@
+       resolvedObs = map (\(o, c) -> resolveConflictVia state o c) (zip conflictedObs detectedConflicts)
+ 
+       -- Step 6: All observations that passed consensus filter
+-      finalConsensusObs = consensusObs ++ resolvedObs
++      finalConsensusObs = concatMap (\(_,os,score,count,_) -> if count >= minVotesForConsensus && score > 0.33 then os else []) consensusObs ++ resolvedObs
+ 
+       -- Step 7: Update world model
+       updatedModel = updateWorldModelWithConsensus (worldModel state) finalConsensusObs state
+ 
+       -- Step 8: Compute global confidence
+       globalConf = if null finalConsensusObs
+-                   then confidence state
++                   then stateConfidence state
+                    else averageDouble (map (\(_, _, s, _, _) -> s) consensusResults)
+ 
+       -- Step 9: Create vote round record
+@@ -171,7 +178,7 @@
+ -- | Resolve conflict in batch
+ resolveConflictVia :: ConsensusState -> (ObservationId, [Observation], Double, Int, [Vote])
+                    -> Conflict -> Observation
+-resolveConflictVia state (obsId, obs, _, _, votes) conflict =
++resolveConflictVia state (_groupId, obs, _, _, votes) conflict =
+   if null obs then error "resolveConflictVia: no observations in conflict group"
+   else if null votes
+        then head obs  -- No votes: return first observation
+@@ -194,7 +201,7 @@
+       obsIdToVoteOn = obsId newObs
+ 
+       -- Each agent compares against their own measurements in same region
+-      votes = concatMap (\voterId ->
++      addedVotes = concatMap (\voterId ->
+         let otherObs = observationsByAgent (observations state) voterId
+             -- If agent has measurements in same region, vote on similarity
+             similarObs = filter (\o -> case (regionType newObs, regionType o) of
+@@ -207,7 +214,7 @@
+                 in [makeVote voterId obsIdToVoteOn agreeScore round 0]
+         ) voterIds
+ 
+-      newVotes = votes state ++ votes
++      newVotes = votes state ++ addedVotes
+   in state { votes = newVotes }
+ 
+ -- ─────────────────────────────────────────────────────────────────────────────
+@@ -231,7 +238,7 @@
+       frontierIds = [RegionId i | (i, _) <- zip [0..] consensusObs, any (\a -> anomalySeverity a > 0.6) detectedAnomalies]
+ 
+       -- Extract confidence from observations
+-      obsConfidenceValues = map (\o -> o.confidence) consensusObs
++      obsConfidenceValues = map observationConfidence consensusObs
+ 
+   in WorldModel
+      { regionTypes = Map.union newRegionMap (regionTypes model)
+@@ -250,11 +257,11 @@
+ anomalyScoring :: ConsensusState -> [Observation] -> [Anomaly]
+ anomalyScoring state consensusObs =
+   let -- Find observations with high measurement variance
+-      highVarianceObs = filter (\o -> confidence o < 0.5) consensusObs
++      highVarianceObs = filter (\o -> observationConfidence o < 0.5) consensusObs
+ 
+       -- Group by location
+       locGroups = groupBy (\o1 o2 -> vectorDistance (coordinates o1) (coordinates o2) < 0.05)
+-                          (sortBy (comparing coordinates) highVarianceObs)
++                          (sortBy (comparing (\o -> let v=coordinates o in (vx v,vy v,vz v))) highVarianceObs)
+ 
+       -- Create anomalies
+       anomalies = concatMap (\group ->
+@@ -264,8 +271,8 @@
+                    (averageDouble (map (\o -> vy (coordinates o)) group))
+                    (averageDouble (map (\o -> vz (coordinates o)) group))
+                  agentSet = map agentId group
+-                 severity = 1.0 - averageDouble (map confidence group)
+-             in [Anomaly (length (anomalies state)) avgLoc severity 0 agentSet 0.5]
++                 severity = 1.0 - averageDouble (map observationConfidence group)
++             in [Anomaly (length (ConsensusTypes.anomalies (worldModel state))) avgLoc severity 0 agentSet 0.5]
+         else []
+         ) locGroups
+   in anomalies
+--- a/haskell/LiquidLean/AdaptiveVerifiedRuntime.hs
++++ b/haskell/LiquidLean/AdaptiveVerifiedRuntime.hs
+@@ -234,7 +234,7 @@
+ 
+ -- Lean JSON-RPC stub — wire to real lean4 server when available
+ callLean :: LeanVerifier -> Kernel -> Invariant -> IO VerificationResult
+-callLean _ _ _ = pure (VR_Proven "rfl")
++callLean _ _ _ = pure (VR_Error "No independently qualified Lean verifier configured")
+ 
+ -- =====================================================================
+ -- PHASE 4: DYNAMIC REWRITER (MLIR + FFI)
+@@ -391,7 +391,7 @@
+ checkTriggers :: AdaptiveController -> Kernel -> IO [RewriteTrigger]
+ checkTriggers controller kernel = do
+   strategies <- readTVarIO (acStrategies controller)
+-  catMaybes <$> forM (Map.elems strategies) $ \strat -> do
++  fmap catMaybes $ forM (Map.elems strategies) $ \strat -> do
+     ok <- rsPrecondition strat kernel
+     pure $ if ok then Just (rsTrigger strat) else Nothing
+ 
+@@ -408,7 +408,7 @@
+   let invCtx  = Map.findWithDefault emptyInvCtx (kId newKernel) invariants
+       invList = Map.elems (icInvariants invCtx)
+   results <- verifyKernel (acLeanVerifier controller) newKernel invList
+-  let allProven = all isProven (Map.elems results)
++  let allProven = not (null invList) && all isProven (Map.elems results)
+   if not allProven then pure False else do
+     speedup <- checkSpeedup controller newKernel
+     if speedup < epMinSpeedup (acPolicy controller) then pure False else do
+@@ -657,7 +657,7 @@
+ verifyAndSeal verifier state = do
+   let invList = Map.elems (pcInvariants (rsInvariants state))
+   results <- verifyKernel verifier (rsKernel state) invList
+-  let allProven = all isProven (Map.elems results)
++  let allProven = not (null invList) && all isProven (Map.elems results)
+   if not allProven
+     then pure (Left "invariant verification failed")
+     else do
+--- a/haskell/LiquidLean/Jacobian/MoraLocal.hs
++++ b/haskell/LiquidLean/Jacobian/MoraLocal.hs
+@@ -10,6 +10,7 @@
+   , groebnerBasisLocal
+   , countStandardMonomials
+   , dividesLocal
++  , monomialDiff
+   ) where
+ 
+ import LiquidLean.Jacobian.Theorem3Kernel
+@@ -33,7 +34,7 @@
+     findReducer (g:gs) h =
+       let (ltH, lmH) = leadingTermLocal h
+           (ltG, lmG) = leadingTermLocal g
+-      in if dividesLocal lmG lmH
++      in if ltG /= 0 && dividesLocal lmG lmH
+             then Just (g, ltH / ltG, monomialDiff lmH lmG)
+             else findReducer gs h
+ 
+@@ -42,7 +43,7 @@
+ dividesLocal (LM u1 x1) (LM u2 x2) = u1 <= u2 && x1 <= x2
+ 
+ monomialDiff :: LocalMonomial -> LocalMonomial -> (Int, Int)
+-monomialDiff (LM u1 x1) (LM u2 x2) = (u2 - u1, x2 - x1)
++monomialDiff (LM u1 x1) (LM u2 x2) = (u1 - u2, x1 - x2)
+ 
+ -- =====================================================================
+ -- Mora's Algorithm (Tangent Cone Variant)
+--- a/haskell/LiquidLean/Jacobian/QuantumChipInterface.hs
++++ b/haskell/LiquidLean/Jacobian/QuantumChipInterface.hs
+@@ -15,7 +15,7 @@
+ 
+ import System.IO.Unsafe (unsafePerformIO)
+ import Control.Monad (when)
+-import Data.Time (getCurrentTime)
++import Data.Time.Clock.POSIX (getPOSIXTime)
+ 
+ -- =====================================================================
+ -- IBM QUANTUM JOB TRACKING
+@@ -104,8 +104,8 @@
+ -}
+ ibm_submit_job :: Int -> IO String
+ ibm_submit_job genus = do
+-  now <- getCurrentTime
+-  let jobId = "job_theorem3_genus" ++ show genus ++ "_" ++ show (fromEnum now `mod` 10000)
++  now <- getPOSIXTime
++  let jobId = "job_theorem3_genus" ++ show genus ++ "_" ++ show ((floor (now * 1000000) :: Integer) `mod` 10000)
+   return jobId
+ 
+ {-|
+--- a/haskell/LiquidLean/Jacobian/QuantumFortranBridge.hs
++++ b/haskell/LiquidLean/Jacobian/QuantumFortranBridge.hs
+@@ -10,6 +10,7 @@
+ 
+ module LiquidLean.Jacobian.QuantumFortranBridge
+   ( haskell_theorem3_offload
++  , parsePolynomialString
+   ) where
+ 
+ import Foreign.C
+@@ -17,6 +18,9 @@
+ import System.IO.Unsafe (unsafePerformIO)
+ import Control.Monad.State.Strict (runState)
+ import Data.Ratio ((%))
++import Data.Char (isSpace, isDigit)
++import Control.Monad (guard)
++import Text.ParserCombinators.ReadP
+ 
+ import LiquidLean.Jacobian.Theorem3Entry
+   ( theorem3EnforceGenusZero
+@@ -114,65 +118,37 @@
+ -}
+ parsePolynomialString :: String -> Either String Polynomial
+ parsePolynomialString str
+-  | all (\c -> c `elem` " \t\n") str = Right zeroPoly  -- Empty = zero polynomial
+-  | otherwise = do
+-      terms <- parseTermsList (filter (/= ' ') str)
+-      if null terms
+-        then Right zeroPoly
+-        else Right (fromTerms terms)
+-
+-parseTermsList :: String -> Either String [(Int, Int, Rational)]
+-parseTermsList str = go str []
+-  where
+-    go [] acc = Right (reverse acc)
+-    go s acc = do
+-      (term, rest) <- parseTerm s
+-      case rest of
+-        [] -> Right (reverse (term : acc))
+-        ('+':s') -> go s' (term : acc)
+-        ('-':s') ->
+-          -- Negate next term's coefficient
+-          case parseTerm s' of
+-            Right (u, x, c, s'') -> go s'' ((u, x, negate c) : (term : acc))
+-            Left e -> Left e
+-        _ -> Left "Invalid polynomial format"
+-
+--- Parse single term: "c*u^d*x^e" or variants
+-parseTerm :: String -> Either String ((Int, Int, Rational), String)
+-parseTerm str =
+-  case parseCoeff str of
+-    Left e -> Left e
+-    Right (c, rest) -> do
+-      (u, rest') <- parseVarPower 'u' rest
+-      (x, rest'') <- parseVarPower 'x' rest'
+-      return ((u, x, c), rest'')
+-
+--- Parse coefficient (before '*u' or '*x', or at start)
+-parseCoeff :: String -> Either String (Rational, String)
+-parseCoeff str = go str "" False
++  | length str > 1024 = Left "Polynomial source exceeds 1024 characters"
++  | all isSpace str = Right zeroPoly
++  | otherwise = case [p | (p,rest) <- readP_to_S (polynomial <* eof) (filter (not . isSpace) str), null rest] of
++      [p] -> Right (fromTerms p)
++      [] -> Left "Malformed or out-of-domain polynomial"
++      _ -> Left "Ambiguous polynomial grammar"
+   where
+-    go [] acc _ = if null acc
+-                  then Right (1, "")  -- No coefficient = 1
+-                  else case reads acc of
+-                    [(n, "")] -> Right (fromInteger n, "")
+-                    _ -> Left ("Bad coefficient: " ++ acc)
+-    go ('*':rest) acc _ =
+-      case reads acc of
+-        [(n, "")] -> Right (fromInteger n, rest)
+-        _ -> if null acc then Right (1, rest) else Left ("Bad coefficient: " ++ acc)
+-    go (c:rest) acc _ = go rest (acc ++ [c]) False
+-
+--- Parse variable with power: "u^3" or just "u" (power 1)
+-parseVarPower :: Char -> String -> Either String (Int, String)
+-parseVarPower var str
+-  | null str = Right (0, str)  -- No variable present
+-  | head str /= var = Right (0, str)  -- Variable not present
+-  | otherwise = case drop 1 str of
+-      ('^':rest) ->
+-        case reads rest of
+-          [(p, rest')] -> Right (p, rest')
+-          _ -> Left ("Bad exponent for " ++ [var])
+-      rest -> Right (1, rest)  -- No power = power 1
++    polynomial = do
++      s <- option 1 sign
++      t <- term
++      ts <- many ((,) <$> sign <*> term)
++      pure (apply s t : map (uncurry apply) ts)
++    apply m (u,x,c) = (u,x,m*c)
++    sign = (char '+' >> pure 1) <++ (char '-' >> pure (-1))
++    term = (do c <- coeff; factors <- many (char '*' >> factor); combine c factors)
++           <++ (do v <- factor; vs <- many (char '*' >> factor); combine 1 (v:vs))
++    combine c fs = do
++      let u = sum [n | ('u',n) <- fs]; x = sum [n | ('x',n) <- fs]
++      guard (u+x <= 64)
++      pure (u,x,c)
++    factor = do
++      var <- satisfy (`elem` "ux")
++      power <- option 1 (char '^' >> number >>= \n -> guard (n<=64) >> pure (fromInteger n))
++      pure (var,power)
++    number = read <$> munch1 isDigit :: ReadP Integer
++    coeff = do
++      whole <- number
++      (do _ <- char '/'; den <- number; guard (den>0); pure (whole % den))
++        <++ (do frac <- option "" (char '.' >> munch1 isDigit)
++                let den = 10 ^ length frac
++                pure ((whole*den + if null frac then 0 else read frac) % den))
+ 
+ -- =====================================================================
+ -- IBM QUANTUM MOCK (Tested separately in QuantumChipInterface)
+--- a/haskell/LiquidLean/Jacobian/SingularityAnalysis.hs
++++ b/haskell/LiquidLean/Jacobian/SingularityAnalysis.hs
+@@ -9,6 +9,8 @@
+   ( SingularityData(..)
+   , analyseSingularity
+   , genusFormula
++  , translate
++  , countBranches
+   ) where
+ 
+ import LiquidLean.Jacobian.Theorem3Kernel
+@@ -33,7 +35,7 @@
+ -- | Translate polynomial to origin
+ translate :: Polynomial -> (Rational, Rational) -> Polynomial
+ translate (Poly f) (u0, x0) = Poly $ Map.fromListWith (+)
+-  [ ((u'-a, x'-b), coeff a b u0 x0 u' x')
++  [ ((u', x'), coeff a b u0 x0 u' x')
+   | ((a,b), c) <- Map.toList f
+   , u' <- [0..a], x' <- [0..b]
+   , let coeff a b u0 x0 u' x' =
+--- a/haskell/LiquidLean/Jacobian/Theorem3Kernel.hs
++++ b/haskell/LiquidLean/Jacobian/Theorem3Kernel.hs
+@@ -63,7 +63,7 @@
+ 
+ instance Ord LocalMonomial where
+   compare (LM u1 x1) (LM u2 x2) =
+-    case compare (u1 + x1) (u2 + x2) of
++    case compare (toInteger u1 + toInteger x1) (toInteger u2 + toInteger x2) of
+       EQ -> compare u2 u1 <> compare x2 x1
+       o -> o
+ 
+@@ -105,22 +105,22 @@
+ onePoly = Poly (Map.singleton (0,0) 1)
+ 
+ addPoly, subPoly, mulPoly :: Polynomial -> Polynomial -> Polynomial
+-addPoly (Poly f) (Poly g) = Poly (Map.unionWith (+) f g)
+-subPoly (Poly f) (Poly g) = Poly (Map.unionWith (-) f g)
+-mulPoly (Poly f) (Poly g) = Poly $ Map.fromListWith (+)
++addPoly (Poly f) (Poly g) = Poly (Map.filter (/=0) (Map.unionWith (+) f g))
++subPoly (Poly f) (Poly g) = Poly (Map.filter (/=0) (Map.unionWith (+) f (Map.map negate g)))
++mulPoly (Poly f) (Poly g) = Poly $ Map.filter (/=0) $ Map.fromListWith (+)
+   [ ((u1+u2, x1+x2), c1*c2) | ((u1,x1),c1) <- Map.toList f
+                              , ((u2,x2),c2) <- Map.toList g
+                              , c1*c2 /= 0 ]
+ 
+ scalePoly :: Rational -> Polynomial -> Polynomial
+-scalePoly c (Poly f) = Poly (Map.map (c*) f)
++scalePoly c (Poly f) = Poly (Map.filter (/=0) (Map.map (c*) f))
+ 
+ -- =====================================================================
+ -- Differential & Evaluation
+ -- =====================================================================
+ 
+ partialDerivative :: Polynomial -> Int -> Polynomial
+-partialDerivative (Poly f) v = Poly $ Map.fromList
++partialDerivative (Poly f) v = Poly $ Map.filter (/=0) $ Map.fromList
+   [ ((if v == 0 then u-1 else u, if v == 0 then x else x-1), c * fromIntegral (if v == 0 then u else x))
+   | ((u,x), c) <- Map.toList f
+   , (v == 0 && u > 0) || (v /= 0 && x > 0)
+@@ -139,26 +139,26 @@
+ -- =====================================================================
+ 
+ totalDegree :: Polynomial -> Int
+-totalDegree (Poly f) = if Map.null f then -1 else maximum [u+x | (u,x) <- Map.keys f]
++totalDegree (Poly f) = let g = Map.filter (/=0) f in if Map.null g then -1 else maximum [u+x | (u,x) <- Map.keys g]
+ 
+ leadingTermLocal :: Polynomial -> (Rational, LocalMonomial)
+-leadingTermLocal (Poly f) =
+-  if Map.null f
+-    then (0, LM 0 0)
+-    else let (lm, c) = Map.foldlWithKey (\acc (u,x) c ->
+-                let lm' = LM u x
+-                in if lm' < fst acc then (lm', c) else acc)
+-                (LM maxBound maxBound, 0) f
+-         in (c, lm)
++leadingTermLocal (Poly raw) =
++  case Map.toList (Map.filter (/=0) raw) of
++    [] -> (0, LM 0 0)
++    (((u,x),c):rest) ->
++      let (lm, coeff) = foldl choose (LM u x,c) rest
++      in (coeff,lm)
++  where
++    choose acc ((u2,x2),v) = let next = LM u2 x2 in if next < fst acc then (next,v) else acc
+ 
+ isZeroPoly :: Polynomial -> Bool
+-isZeroPoly (Poly f) = Map.null f
++isZeroPoly (Poly f) = all (==0) (Map.elems f)
+ 
+ terms :: Polynomial -> [(Int, Int, Rational)]
+ terms (Poly f) = [ (u,x,c) | ((u,x),c) <- Map.toList f, c /= 0 ]
+ 
+ fromTerms :: [(Int, Int, Rational)] -> Polynomial
+-fromTerms = Poly . Map.fromListWith (+) . map (\(u,x,c) -> ((u,x),c)) . filter (\(_,_,c)->c/=0)
++fromTerms = Poly . Map.filter (/=0) . Map.fromListWith (+) . map (\(u,x,c) -> ((u,x),c)) . filter (\(_,_,c)->c/=0)
+ 
+ -- =====================================================================
+ -- Variables & Monomials
+--- a/haskell/LiquidLean/QuantumPiper.hs
++++ b/haskell/LiquidLean/QuantumPiper.hs
+@@ -1,4 +1,5 @@
+ {-# LANGUAGE DataKinds, GADTs, KindSignatures, TypeOperators, ScopedTypeVariables #-}
++{-# LANGUAGE PackageImports #-}
+ {-# LANGUAGE StrictData, BangPatterns, PatternSynonyms, ViewPatterns #-}
+ {-# LANGUAGE OverloadedStrings, RecordWildCards, DeriveGeneric, RankNTypes #-}
+ {-# LANGUAGE TypeFamilies, PolyKinds, ConstraintKinds, QuantifiedConstraints #-}
+@@ -19,13 +20,22 @@
+   , executeManifest
+   , buildImage
+   , initRuntime
++  , QWorkspace(..), QArtifact(..), ArtifactMetadata(..), ArtifactHash, TxHash
++  , ArtifactType(..), Realm(..), VerificationStatus(..), defaultQuantumProps
++  , FortranConfig(..), CmmConfig(..), MLIRConfig(..), LLVMConfig(..), Alive2Config(..)
++  , IsabelleConfig(..), QuantumVerifyConfig(..), QuantumCheck(..), PulseCompileConfig(..)
++  , WASMConfig(..), NativeConfig(..), CustomStageConfig(..), MLIRPass(..), OptLevel(..)
+   ) where
+ 
+ import Data.Text (Text)
+ import qualified Data.Text as T
+ import Data.ByteString (ByteString)
+ import qualified Data.ByteString as BS
+-import Data.Aeson (ToJSON, FromJSON, encode, decode, eitherDecode, object, (.=), withObject, (.:), Parser)
++import qualified Data.ByteString.Lazy as BL
++import qualified Data.Text.Encoding as TE
++import "cryptonite" Crypto.Error (CryptoFailable(..))
++import Data.Aeson (ToJSON(..), FromJSON(..), ToJSONKey, FromJSONKey, encode, decode, eitherDecode, object, (.=), withObject, (.:))
++import Data.Aeson.Types (Parser)
+ import GHC.Generics (Generic)
+ import Control.Monad.State.Strict
+ import Control.Monad.Except
+@@ -39,8 +49,8 @@
+ import Data.Word (Word64, Word32, Word16, Word8)
+ import Data.Int (Int64)
+ import Data.Bits (xor, shiftR, shiftL, (.&.))
+-import Crypto.Hash (SHA3_256, hash, Digest)
+-import Crypto.PubKey.Ed25519 (PublicKey, SecretKey, sign, verify, toPublic, secretKey)
++import "cryptonite" Crypto.Hash (SHA3_256, hash, Digest)
++import "cryptonite" Crypto.PubKey.Ed25519 (PublicKey, SecretKey, sign, verify, toPublic, secretKey)
+ import qualified Data.ByteArray as BA
+ import Data.Time.Clock.POSIX (getPOSIXTime)
+ import Data.Maybe (fromMaybe, catMaybes, mapMaybe)
+@@ -57,6 +67,12 @@
+ -- =====================================================================
+ 
+ type TeamID = Text
++-- Lossless JSON representation for exact binary material in this source lane.
++instance ToJSON ByteString where toJSON = toJSON . BS.unpack
++instance FromJSON ByteString where parseJSON v = BS.pack <$> parseJSON v
++instance ToJSONKey ByteString
++instance FromJSONKey ByteString
++
+ type ArtifactHash = ByteString
+ type TxHash = ByteString
+ type ArtifactStore = TVar (Map ArtifactHash QArtifact)
+@@ -360,6 +376,8 @@
+   { icTheoryFile :: FilePath
+   , icImports :: [Text]
+   , icProofMethod :: Text
++  , icTheoremName :: String
++  , icProofStatement :: String
+   } deriving (Show, Generic)
+ 
+ instance ToJSON IsabelleConfig
+@@ -572,13 +590,13 @@
+ -- =====================================================================
+ 
+ foreign import ccall unsafe "bob_theorem3_enforce_genus_zero"
+-  c_theorem3_enforce :: CString -> CInt -> IO CInt
++  c_theorem3_enforce :: CString -> CInt -> Ptr CInt -> Ptr CInt -> IO ()
+ 
+ foreign import ccall unsafe "bob_worm_chain_checkpoint"
+-  c_worm_checkpoint :: Ptr () -> CString -> IO CInt
++  c_worm_checkpoint :: Ptr () -> CString -> IO ()
+ 
+ foreign import ccall unsafe "bob_worm_chain_restore"
+-  c_worm_restore :: Ptr () -> CString -> IO CInt
++  c_worm_restore :: Ptr () -> CString -> IO ()
+ 
+ -- =====================================================================
+ -- CORE OPERATIONS
+@@ -587,7 +605,7 @@
+ buildImage :: QWorkspace -> QPManifest -> IO (Either String QPImage)
+ buildImage ws manifest = do
+   let manifestBytes = encode manifest
+-  let manifestHash = hash manifestBytes
++  let manifestHash = BA.convert (hash (BL.toStrict manifestBytes) :: Digest SHA3_256)
+   let image = QPImage
+         { qpiManifestHash = manifestHash
+         , qpiManifest = manifest
+@@ -599,7 +617,7 @@
+ 
+ executePipeline :: QWorkspace -> QPManifest -> IO (Either String (Map ArtifactHash QArtifact, [StageResult]))
+ executePipeline ws manifest = do
+-  pure (Right (Map.empty, []))
++  pure (Left "Pipeline dispatcher has not passed independent admission")
+ 
+ executeManifest :: QPRuntime -> QPManifest -> IO (Either String ExecutionResult)
+ executeManifest runtime manifest = do
+@@ -632,12 +650,12 @@
+   wcStoreVar <- newTVarIO Map.empty
+ 
+   -- Derive 32-byte seed from team ID hash (secure only for testing)
+-  let teamStr = T.unpack team
+-      teamHash = hash (BS.pack teamStr) :: Digest SHA3_256
++  let teamStr = TE.encodeUtf8 team
++      teamHash = hash teamStr :: Digest SHA3_256
+       seedBytes = BA.take 32 (BA.convert teamHash) :: ByteString
+ 
+   case secretKey seedBytes of
+-    Just sk -> do
++    CryptoPassed sk -> do
+       let worm = WORMChain wcHeadVar wcStoreVar sk
+ 
+       -- Initialize workspace
+@@ -653,4 +671,4 @@
+         { qprWorkspace = ws
+         , qprImageStore = imageStoreVar
+         }
+-    Nothing -> fail "initRuntime: Failed to derive Ed25519 key from team ID"
++    CryptoFailed _ -> fail "initRuntime: Failed to derive Ed25519 key from team ID"
+--- a/haskell/LiquidLean/QuantumPiper/IBMGranite.hs
++++ b/haskell/LiquidLean/QuantumPiper/IBMGranite.hs
+@@ -1,4 +1,6 @@
+ {-# LANGUAGE OverloadedStrings #-}
++{-# LANGUAGE ScopedTypeVariables #-}
++{-# LANGUAGE DeriveGeneric #-}
+ 
+ -- =====================================================================
+ -- QUANTUM PIPER: IBM GRANITE MODEL INFERENCE ENGINE (Phase 3)
+@@ -17,6 +19,7 @@
+ import qualified Data.Text as T
+ import Data.ByteString (ByteString)
+ import qualified Data.ByteString as BS
++import qualified Data.ByteString.Char8 as BSC
+ import Data.Map.Strict (Map)
+ import qualified Data.Map.Strict as Map
+ import Data.Word (Word32, Word64)
+@@ -24,12 +27,14 @@
+ import qualified Data.Vector as V
+ import Data.Aeson (ToJSON, FromJSON, Value, encode, decode, object, (.=))
+ import GHC.Generics (Generic)
+-import Control.Concurrent.STM (TVar, newTVarIO, readTVarIO, modifyTVar')
++import Control.Concurrent.STM (TVar, newTVarIO, readTVar, atomically, modifyTVar')
+ import Control.Concurrent.Async (async, wait)
+-import Network.HTTP.Client (newManager, defaultManagerSettings, httpLbs, parseRequest, requestBody, requestHeaders, method, RequestBody(..))
++import Network.HTTP.Client (newManager, defaultManagerSettings, httpLbs, parseRequest, requestBody, requestHeaders, method, RequestBody(..), responseBody)
+ import Network.HTTP.Client.TLS (tlsManagerSettings)
+ import System.Environment (lookupEnv)
+ import Data.Time.Clock.POSIX (getPOSIXTime)
++import Control.Exception (catch, SomeException)
++import System.Directory (doesFileExist)
+ 
+ -- =====================================================================
+ -- GRANITE MODEL TYPES
+@@ -113,13 +118,10 @@
+         Left (e :: SomeException) -> pure (Left $ "Failed to load model: " ++ show e)
+         Right model -> pure (Right model)
+ 
+-doesFileExist :: FilePath -> IO Bool
+-doesFileExist _ = pure True  -- Stub: assume file exists
+ 
+ try :: IO a -> IO (Either SomeException a)
+ try action = (Right <$> action) `catch` (\e -> pure (Left e))
+ 
+-import Control.Exception (catch, SomeException)
+ 
+ -- =====================================================================
+ -- INFERENCE REQUEST (REAL IBM GRANITE)
+@@ -145,7 +147,7 @@
+         let request = req
+               { method = "POST"
+               , requestHeaders =
+-                  [ ("Authorization", "Bearer " <> BS.pack key)
++                  [ ("Authorization", "Bearer " <> BSC.pack key)
+                   , ("Content-Type", "application/json")
+                   ]
+               , requestBody = RequestBodyLBS (encode inference)
+@@ -164,8 +166,6 @@
+     Right response -> pure (Right response)
+ 
+ -- Stub imports
+-responseBody :: a -> a
+-responseBody x = x
+ 
+ -- =====================================================================
+ -- STREAMING TOKEN OUTPUT (REAL-TIME)
+@@ -190,7 +190,7 @@
+         let request = req
+               { method = "POST"
+               , requestHeaders =
+-                  [ ("Authorization", "Bearer " <> BS.pack key)
++                  [ ("Authorization", "Bearer " <> BSC.pack key)
+                   , ("Content-Type", "application/json")
+                   , ("Accept", "text/event-stream")
+                   ]
+@@ -245,8 +245,8 @@
+       pure (Right (GraniteCluster models loadBalancer))
+ 
+ selectGraniteReplica :: GraniteCluster -> IO GraniteModel
+-selectGraniteReplica cluster = do
+-  idx <- readTVarIO (gcLoadBalance cluster)
++selectGraniteReplica cluster = atomically $ do
++  idx <- readTVar (gcLoadBalance cluster)
+   let nextIdx = (idx + 1) `mod` length (gcModels cluster)
+   modifyTVar' (gcLoadBalance cluster) (\_ -> nextIdx)
+   pure (gcModels cluster !! idx)
+--- a/haskell/LiquidLean/QuantumPiper/Isabelle.hs
++++ b/haskell/LiquidLean/QuantumPiper/Isabelle.hs
+@@ -108,7 +108,7 @@
+ 
+         ts <- show <$> getCurrentTime
+ 
+-        pure (IsabelleProof theorem proof status ts)
++        pure (IsabelleProof theorem proof status (T.pack ts))
+ 
+       case result of
+         Left (e :: SomeException) -> pure (Left $ "Proof submission failed: " ++ show e)
+--- a/haskell/LiquidLean/QuantumPiper/Stages.hs
++++ b/haskell/LiquidLean/QuantumPiper/Stages.hs
+@@ -1,4 +1,5 @@
+ {-# LANGUAGE OverloadedStrings #-}
++{-# LANGUAGE ScopedTypeVariables #-}
+ 
+ -- =====================================================================
+ -- QUANTUM PIPER: 11 Stage Executors + WORM Attestation
+@@ -35,19 +36,24 @@
+ import Data.Time.Clock.POSIX (getPOSIXTime)
+ 
+ import LiquidLean.QuantumPiper
++import LiquidLean.QuantumPiper.Isabelle (initIsabelle, submitProof, verifyTheorem, closeIsabelle)
++import Data.Int (Int64)
++import qualified Data.Set as Set
++import qualified Data.ByteString.Char8 as BSC
++import System.Exit (ExitCode(..))
+ 
+ -- =====================================================================
+ -- FORTRAN FFI DECLARATIONS (C ABI Bridge)
+ -- =====================================================================
+ 
+ foreign import ccall unsafe "bob_theorem3_enforce_genus_zero"
+-  c_theorem3_enforce :: CString -> CInt -> Ptr CInt -> Ptr CInt -> IO CInt
++  c_theorem3_enforce :: CString -> CInt -> Ptr CInt -> Ptr CInt -> IO ()
+ 
+ foreign import ccall unsafe "bob_worm_chain_seal"
+   c_worm_seal :: Ptr () -> CString -> CString -> Int64 -> IO CInt
+ 
+ foreign import ccall unsafe "bob_worm_chain_checkpoint"
+-  c_worm_checkpoint :: Ptr () -> CString -> IO CInt
++  c_worm_checkpoint :: Ptr () -> CString -> IO ()
+ 
+ -- =====================================================================
+ -- STAGE 1: FORTRAN COMPILER → POLYNOMIAL PROOFS
+@@ -76,8 +82,8 @@
+           , qaRealm = Hamiltonian
+           , qaTeam = wsTeam ws
+           , qaContent = objContent
+-          , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps (BS.length objContent) False
+-          , qaDeps = Map.empty
++          , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps (fromIntegral (BS.length objContent)) False
++          , qaDeps = Set.empty
+           , qaWORMAnchor = Nothing
+           }
+ 
+@@ -111,7 +117,7 @@
+         , qaTeam = wsTeam ws
+         , qaContent = "// C-- module stub"
+         , qaMetadata = ArtifactMetadata 0 (wsTeam ws) Unverified defaultQuantumProps 0 False
+-        , qaDeps = Map.empty
++        , qaDeps = Set.empty
+         , qaWORMAnchor = Nothing
+         }
+ 
+@@ -124,7 +130,7 @@
+ -- STAGE 3: MLIR POLYHEDRAL FUSION
+ -- =====================================================================
+ 
+-executeMlirStage :: QWorkspace -> MLIRConfig -> Map Text ArtifactHash
++executeMLIRStage :: QWorkspace -> MLIRConfig -> Map Text ArtifactHash
+   -> IO (Either String (Map Text QArtifact))
+ executeMLIRStage ws config inputs = do
+   result <- try $ do
+@@ -146,8 +152,8 @@
+           , qaRealm = QuantumIR
+           , qaTeam = wsTeam ws
+           , qaContent = mlirContent
+-          , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps (BS.length mlirContent) False
+-          , qaDeps = Map.empty
++          , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps (fromIntegral (BS.length mlirContent)) False
++          , qaDeps = Set.empty
+           , qaWORMAnchor = Nothing
+           }
+ 
+@@ -206,8 +212,8 @@
+           , qaRealm = Verification
+           , qaTeam = wsTeam ws
+           , qaContent = llvmContent
+-          , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps (BS.length llvmContent) False
+-          , qaDeps = Map.empty
++          , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps (fromIntegral (BS.length llvmContent)) False
++          , qaDeps = Set.empty
+           , qaWORMAnchor = Nothing
+           }
+ 
+@@ -231,22 +237,22 @@
+     -- Run Alive2 verifier
+     (exitCode, stdout, stderr) <- readProcessWithExitCode "alive-tv"
+       [ acSpecFile config
+-      , acSourceIR config
+-      , acTargetIR config
++      , T.unpack (acSourceIR config)
++      , T.unpack (acTargetIR config)
+       , "--timeout", show (acTimeout config)
+       ]
+       ""
+ 
+     case exitCode of
+-      _ -> do
++      ExitSuccess -> do
+         let artifact = QArtifact
+               { qaHash = ""
+               , qaType = ProofCertificate
+               , qaRealm = Verification
+               , qaTeam = wsTeam ws
+-              , qaContent = BS.pack (stdout ++ stderr)
+-              , qaMetadata = ArtifactMetadata 0 (wsTeam ws) (Alive2Verified [T.pack stdout]) defaultQuantumProps (BS.length (BS.pack (stdout ++ stderr))) False
+-              , qaDeps = Map.empty
++              , qaContent = BSC.pack (stdout ++ stderr)
++              , qaMetadata = ArtifactMetadata 0 (wsTeam ws) (Alive2Verified [T.pack stdout]) defaultQuantumProps (fromIntegral (BS.length (BSC.pack (stdout ++ stderr)))) False
++              , qaDeps = Set.empty
+               , qaWORMAnchor = Nothing
+               }
+ 
+@@ -254,7 +260,7 @@
+         let artifact' = artifact { qaWORMAnchor = Just txHash }
+ 
+         pure (Right (Map.singleton "alive2-proof" artifact'))
+-
++      ExitFailure code -> fail ("Alive2 exited " ++ show code)
+   case result of
+     Left (e :: SomeException) -> pure (Left $ "StageAlive2 failed: " ++ show e)
+     Right r -> pure r
+@@ -301,7 +307,7 @@
+                       , qaMetadata = ArtifactMetadata 0 (wsTeam ws)
+                           (if isVerified then IsabelleProven else Unverified)
+                           defaultQuantumProps 0 False
+-                      , qaDeps = Map.empty
++                      , qaDeps = Set.empty
+                       , qaWORMAnchor = Nothing
+                       }
+ 
+@@ -315,7 +321,6 @@
+     Right r -> pure r
+ 
+ -- Import Isabelle integration
+-import LiquidLean.QuantumPiper.Isabelle (initIsabelle, submitProof, verifyTheorem, closeIsabelle)
+ 
+ takeDirectory :: FilePath -> FilePath
+ takeDirectory = reverse . dropWhile (/= '/') . reverse
+@@ -329,7 +334,7 @@
+ executeQuantumVerifyStage ws config inputs = do
+   -- Verify quantum circuit properties
+   let checks = qvcChecks config
+-  let checksPass = all (verifyQuantumCheck) checks
++  let checksPass = not (null checks) && all verifyQuantumCheck checks
+ 
+   if checksPass
+     then do
+@@ -340,7 +345,7 @@
+             , qaTeam = wsTeam ws
+             , qaContent = "Quantum circuit verified"
+             , qaMetadata = ArtifactMetadata 0 (wsTeam ws) QuantumValidated defaultQuantumProps 0 False
+-            , qaDeps = Map.empty
++            , qaDeps = Set.empty
+             , qaWORMAnchor = Nothing
+             }
+ 
+@@ -352,7 +357,7 @@
+       pure (Left "Quantum circuit verification failed")
+ 
+ verifyQuantumCheck :: QuantumCheck -> Bool
+-verifyQuantumCheck _ = True  -- Stub: all checks pass for now
++verifyQuantumCheck _ = False  -- no independent quantum checker configured
+ 
+ -- =====================================================================
+ -- STAGE 8: IBM QUANTUM PULSE COMPILATION
+@@ -369,7 +374,7 @@
+         , qaTeam = wsTeam ws
+         , qaContent = "// IBM Quantum pulse schedule"
+         , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps 0 False
+-        , qaDeps = Map.empty
++        , qaDeps = Set.empty
+         , qaWORMAnchor = Nothing
+         }
+ 
+@@ -392,14 +397,14 @@
+         , qaTeam = wsTeam ws
+         , qaContent = "(module ...)"
+         , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps 0 False
+-        , qaDeps = Map.empty
++        , qaDeps = Set.empty
+         , qaWORMAnchor = Nothing
+         }
+ 
+   txHash <- attestStageCompletion ws "StageWASM" artifact
+   let artifact' = artifact { qaWORMAnchor = Just txHash }
+ 
+-  pure (Right (Map.singleton (wcOutputFile config) artifact'))
++  pure (Right (Map.singleton (T.pack (wcOutputFile config)) artifact'))
+ 
+ -- =====================================================================
+ -- STAGE 10: NATIVE CODE COMPILATION
+@@ -415,14 +420,14 @@
+         , qaTeam = wsTeam ws
+         , qaContent = "ELF binary"
+         , qaMetadata = ArtifactMetadata 0 (wsTeam ws) TypeChecked defaultQuantumProps 0 False
+-        , qaDeps = Map.empty
++        , qaDeps = Set.empty
+         , qaWORMAnchor = Nothing
+         }
+ 
+   txHash <- attestStageCompletion ws "StageNative" artifact
+   let artifact' = artifact { qaWORMAnchor = Just txHash }
+ 
+-  pure (Right (Map.singleton (ncOutputFile config) artifact'))
++  pure (Right (Map.singleton (T.pack (ncOutputFile config)) artifact'))
+ 
+ -- =====================================================================
+ -- STAGE 11: CUSTOM STAGE EXECUTION
+@@ -442,7 +447,7 @@
+           , qaTeam = wsTeam ws
+           , qaContent = "Custom stage output"
+           , qaMetadata = ArtifactMetadata 0 (wsTeam ws) Unverified defaultQuantumProps 0 False
+-          , qaDeps = Map.empty
++          , qaDeps = Set.empty
+           , qaWORMAnchor = Nothing
+           }
+ 
+@@ -469,4 +474,4 @@
+   -- TODO: Wire to C ABI bob_worm_chain_seal
+   -- For now, return mock hash
+ 
+-  pure (BS.pack (show ts))
++  ioError (userError "Plumbline WORM admission must qualify stage before attestation")
+--- a/haskell/LiquidLean/QuantumPiper/WebGPU.hs
++++ b/haskell/LiquidLean/QuantumPiper/WebGPU.hs
+@@ -1,4 +1,5 @@
+ {-# LANGUAGE OverloadedStrings #-}
++{-# LANGUAGE ScopedTypeVariables #-}
+ 
+ -- =====================================================================
+ -- QUANTUM PIPER: WEBGPU INFERENCE ENGINE (Phase 3)
+@@ -102,22 +103,22 @@
+ detectGPUBackend = do
+   -- Try Metal (macOS)
+   metalResult <- readProcessWithExitCode "system_profiler" ["SPDisplaysDataType"] ""
+-  if "Metal" `elem` words (fst3 metalResult)
++  if "Metal" `elem` words (snd3 metalResult)
+     then pure (Just Metal)
+     else do
+       -- Try Vulkan (Linux/Windows)
+       vulkanResult <- readProcessWithExitCode "vulkaninfo" [] ""
+-      if "NVIDIA" `elem` words (fst3 vulkanResult) || "AMD" `elem` words (fst3 vulkanResult)
++      if "NVIDIA" `elem` words (snd3 vulkanResult) || "AMD" `elem` words (snd3 vulkanResult)
+         then pure (Just Vulkan)
+         else do
+           -- Try DirectX (Windows)
+           dxResult <- readProcessWithExitCode "dxdiag" [] ""
+-          if not (null (fst3 dxResult))
++          if not (null (snd3 dxResult))
+             then pure (Just DirectX12)
+             else pure (Just OpenGL)  -- Fallback
+ 
+-fst3 :: (a, b, c) -> a
+-fst3 (x, _, _) = x
++snd3 :: (a, b, c) -> b
++snd3 (_, x, _) = x
+ 
+ -- =====================================================================
+ -- CREATE GPU BUFFER
+--- a/haskell/SimulationStep.hs
++++ b/haskell/SimulationStep.hs
+@@ -3,11 +3,13 @@
+ 
+ module SimulationStep where
+ 
+-import ManifoldGeometry
+-import GravityModule
+-import RelativityModule
+-import QuantumModule
+-import WormholeModule
++import ManifoldGeometry hiding (position, traversalCost)
++import qualified ManifoldGeometry as MG
++import GravityModule hiding (vectorToString,obsStep,obsPosition,obsWormSeal)
++import RelativityModule hiding (vectorToString)
++import QuantumModule hiding (currentStep)
++import WormholeModule hiding (agentId, position, traversalCost, vectorToString)
++import qualified WormholeModule as WM
+ import GHC.Generics (Generic)
+ import Control.Exception (catch, SomeException)
+ import System.Random
+@@ -25,7 +27,7 @@
+   , relativityField :: Maybe RelativityField
+   , quantumState :: Maybe QuantumSuperposition
+   , wormholes :: Maybe WormholeTopology
+-  , agents :: [Agent]
++  , agents :: [SimulationAgent]
+   , observations :: [SimulationObservation]
+   , randomSeed :: Int
+   , simulationTime :: Double
+@@ -40,7 +42,7 @@
+   , agentHistory :: [Vector]               -- Trajectory history
+   , agentObservations :: [SimulationObservation]
+   , lastObservedRegion :: Maybe Region
+-  , agentRandomGen :: RandomGen
++  , agentRandomGen :: StdGen
+   } deriving (Generic)
+ 
+ instance Show SimulationAgent where
+@@ -87,7 +89,7 @@
+         Just w -> wormholesNearPosition w pos 100.0
+         Nothing -> []
+       timeFlow = case relMaybe of
+-        Just r -> timeDilationFactor r pos
++        Just r -> relativityTimeDilation r pos
+         Nothing -> 1.0
+   in LocalObservation region curvature boundaryDist wormholes timeFlow
+ 
+@@ -96,7 +98,7 @@
+ minimumBoundaryDistance mani pos =
+   case boundaries mani of
+     [] -> 1000.0
+-    bs -> minimum [euclideanDistance pos (position b) - radius b | b <- bs]
++    bs -> minimum [euclideanDistance pos (MG.position b) - radius b | b <- bs]
+ 
+ -- | Agent decision function (deterministic given observation)
+ decideNextAction :: SimulationAgent -> LocalObservation -> SimulationAction
+@@ -119,11 +121,11 @@
+ -- ─────────────────────────────────────────────────────────────────────────────
+ 
+ -- | Perform action (returns new position and cost)
+-performAction :: RandomGen
++performAction :: StdGen
+               -> SimulationAction
+               -> SimulationAgent
+               -> LocalObservation
+-              -> (SimulationAgent, Double, RandomGen)
++              -> (SimulationAgent, Double, StdGen)
+ performAction gen action agent obs =
+   case action of
+     MoveAwayFromBoundary ->
+@@ -134,10 +136,10 @@
+       case nearbyWormholes obs of
+         [] -> (agent, 0, gen)
+         (wh:_) ->
+-          let woAgent = Agent { agentId = agentId agent, position = agentPosition agent, velocity = agentVelocity agent, resourceBudget = agentResourceBudget agent }
++          let woAgent = WM.Agent { WM.agentId = agentId agent, WM.position = agentPosition agent, WM.velocity = agentVelocity agent, WM.resourceBudget = agentResourceBudget agent }
+               result = traverseWormhole woAgent wh
+               (newPos, cost) = case result of
+-                Right a -> (position a, traversalCost (entry wh))
++                Right a -> (WM.position a, WM.traversalCost (entry wh))
+                 Left _ -> (agentPosition agent, 0)
+               newAgent = agent { agentPosition = newPos, agentResourceBudget = agentResourceBudget agent - cost, agentRandomGen = gen }
+           in (newAgent, cost, gen)
+@@ -151,7 +153,7 @@
+       in (newAgent, cost, gen')
+ 
+ -- | Move away from boundary
+-moveAwayFromBoundary :: RandomGen -> Vector -> LocalObservation -> (Vector, Double, RandomGen)
++moveAwayFromBoundary :: StdGen -> Vector -> LocalObservation -> (Vector, Double, StdGen)
+ moveAwayFromBoundary gen pos obs =
+   let displacement = vectorScale 10.0 (Vector [1, 1, 0])
+       newPos = vectorAdd pos displacement
+@@ -159,7 +161,7 @@
+   in (newPos, cost, gen)
+ 
+ -- | Follow gravity gradient (toward lower curvature)
+-followGradient :: RandomGen -> Vector -> LocalObservation -> (Vector, Double, RandomGen)
++followGradient :: StdGen -> Vector -> LocalObservation -> (Vector, Double, StdGen)
+ followGradient gen pos obs =
+   let displacement = vectorScale 5.0 (Vector [0.5, 0.5, 0])
+       newPos = vectorAdd pos displacement
+@@ -167,7 +169,7 @@
+   in (newPos, cost, gen)
+ 
+ -- | Random walk
+-randomWalk :: RandomGen -> Vector -> (Vector, Double, RandomGen)
++randomWalk :: StdGen -> Vector -> (Vector, Double, StdGen)
+ randomWalk gen (Vector pos) =
+   let (r1, gen1) = randomR (-1.0, 1.0 :: Double) gen
+       (r2, gen2) = randomR (-1.0, 1.0 :: Double) gen1
+@@ -253,7 +255,7 @@
+             newState = state
+               { currentStep = step + 1
+               , agents = newAgents
+-              , observations = observations state ++ concat [agentObservations a | a <- newAgents]
++              , observations = observations state ++ obs
+               , simulationTime = simulationTime state + 0.01
+               }
+         in go newState newAgents (step + 1)
+@@ -297,8 +299,8 @@
+         , lastObservedRegion = Nothing
+         , agentRandomGen = mkStdGen (seed + i)
+         }
+-      | i <- [0..2]
+-      ]
++        | i <- [0..2]
++        ]
+       (finalState, _) = runSimulation originalState initialAgents 20
+   in finalState
+ 
+@@ -323,8 +325,8 @@
+         , lastObservedRegion = Nothing
+         , agentRandomGen = mkStdGen (seed + i)
+         }
+-      | i <- [0..numAgents-1]
+-      ]
++        | i <- [0..numAgents-1]
++        ]
+   in SimulationState
+     { simId = simId
+     , currentStep = 0
+--- a/haskell/SovKangarooShake.hs
++++ b/haskell/SovKangarooShake.hs
+@@ -42,7 +42,7 @@
+ import Data.ByteString (ByteString)
+ import qualified Data.ByteString as BS
+ import qualified Data.ByteString.Char8 as BSC
+-import Data.Bits (xor, shiftR, shiftL, (.&.), (.|.))
++import Data.Bits (xor, shiftR, shiftL, (.&.), (.|.), complement)
+ import Data.List (foldl')
+ import Data.Word (Word8, Word64)
+ import Numeric (showHex)
+@@ -186,7 +186,7 @@
+ 
+ -- Squeeze n bytes from Keccak state
+ squeeze :: Int -> KeccakState -> ByteString
+-squeeze n state = BS.take n (BS.pack (fromWord64s (go n state)))
++squeeze n state = BS.take n (BS.pack (go n state))
+   where
+     go remaining st
+       | remaining <= 0 = []
+--- a/haskell/SpacetimeAgent.hs
++++ b/haskell/SpacetimeAgent.hs
+@@ -259,9 +259,9 @@
+   let frame = detectFrame obs
+       oldGoal = agentGoal (decision agent)
+   in case frame of
+-    Horizon -> Detect AnomalyType.Anomaly    -- Near horizon: detect anomalies
+-    Wormhole -> Explore Connections          -- Wormhole: explore shortcuts
+-    Quantum -> Detect AnomalyType.Superposition  -- Quantum: sample states
++    Horizon -> Detect CurvatureSpike    -- Near horizon: detect anomalies
++    Wormhole -> Explore FindConnections          -- Wormhole: explore shortcuts
++    Quantum -> Detect SuperpositionCollapse  -- Quantum: sample states
+     _ -> Map (LocalRegion 1.0)                -- Default: map region
+ 
+ -- Workaround for pattern matching (AnomalyType constructor)
+--- a/haskell/SpacetimeEnvironment.hs
++++ b/haskell/SpacetimeEnvironment.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE DuplicateRecordFields #-}
+ -- SpacetimeEnvironment.hs
+ -- Phase 8: Formally Verified Spacetime Simulation Environment
+ -- Orchestrates: Ahmad_bot agents + Forge manifold + Consensus voting + Agda invariants
+@@ -34,6 +35,10 @@
+ -- Phase 8 Unified Types
+ -- ============================================================================
+ 
++type AgentId = Int
++type ObservationId = (AgentId, Int)
++type ResourceBudget = String  -- original symbolic resource description, not admission authority
++
+ -- Global spacetime environment
+ data SpacetimeEnvironment = SpacetimeEnvironment
+   { step :: Int                                 -- iteration counter
+@@ -62,6 +67,7 @@
+   , positionAfter :: V.Vector Double
+   , observationsMade :: [Observation]
+   , goalUpdated :: Goal
++  , exploredAction :: Action
+   , resourcesRemaining :: ResourceBudget
+   } deriving (Show)
+ 
+@@ -94,20 +100,21 @@
+ initializeSpacetime manifold initialAgents maxSteps =
+   let agentMap = M.fromList [(agentId a, a) | a <- initialAgents]
+       emptyConsensus = ConsensusState
+-        { observations = []
++        { consensusObservations = []
++        , consensusEpoch = 0
+         , votes = []
+         , worldModel = emptyWorldModel
+         , confidence = 0.0
+         }
+       initialInvariant = SimulationInvariant
+-        { step = 0
++        { invariantStep = 0
+         , agentCount = length initialAgents
+         , observationCount = 0
+         , wormCount = 0
+         , consensusRound = 0
+         , worldModelConfidence = 0
+         , errorStatus = 0
+-        , agents = agentMap
++        , invariantAgents = agentMap
+         }
+   in SpacetimeEnvironment
+        { step = 0
+@@ -135,7 +142,7 @@
+       updatedAgents = M.fromList [(explorerId exp, updateAgentState (agents env M.! explorerId exp) exp) | exp <- explorations]
+ 
+   -- Phase 2: WORM seal observations
+-  let stateSnapshot = BS.pack $ show (updatedAgents, newObservations)
++  let stateSnapshot = C.pack $ show (updatedAgents, newObservations)
+       prevHash = if null (wormSeals env) then BS.empty else sealHash (head (wormSeals env))
+       newSealHash = simpleHash (stateSnapshot <> prevHash)
+       newSeal = WormSeal
+@@ -150,27 +157,28 @@
+   -- Phase 3: Consensus voting on observations (every 10 steps)
+   consensusResult <- if k `mod` 10 == 0
+     then performConsensusRound (consensus env) updatedAgents newObservations
+-    else return (emptyConsensusResult (step env))
++    else return (emptyConsensusResult (consensusEpoch (consensus env)))
+ 
+   -- Phase 4: Update world model
+-  let updatedWorldModel = worldModel (consensusResult)
++  let updatedWorldModel = worldModelUpdate consensusResult
+       updatedConsensus = (consensus env)
+         { worldModel = updatedWorldModel
+         , confidence = agreementRatio consensusResult
++        , consensusEpoch = roundNumber consensusResult
+         }
+ 
+   -- Phase 5: Verify Agda invariants
+   let newInvariant = SimulationInvariant
+-        { step = k + 1
++        { invariantStep = k + 1
+         , agentCount = M.size updatedAgents
+         , observationCount = length newObservations + observationCount (simulationInvariant env)
+         , wormCount = wormCount (simulationInvariant env) + 1
+         , consensusRound = if k `mod` 10 == 0 then consensusRound (simulationInvariant env) + 1 else consensusRound (simulationInvariant env)
+         , worldModelConfidence = floor (agreementRatio consensusResult * 100)
+         , errorStatus = 0
+-        , agents = updatedAgents
++        , invariantAgents = updatedAgents
+         }
+-      invariantValid = verifySimulationInvariant newInvariant k
++      invariantValid = verifySimulationInvariant newInvariant (k+1)
+ 
+   -- Phase 6: Update environment
+   let newEnv = env
+@@ -184,7 +192,7 @@
+ 
+   return SpacetimeStep
+     { stepNumber = k + 1
+-    , agentActions = M.fromList [(explorerId exp, agentAction) | exp <- explorations]
++    , agentActions = M.fromList [(explorerId exp, exploredAction exp) | exp <- explorations]
+     , consensusResult = consensusResult
+     , newObservations = newObservations
+     , sealedTransition = newSeal
+@@ -216,7 +224,8 @@
+ 
+   -- Record observation with WORM seal
+   let obs = Observation
+-        { agentId = agentId agent
++        { observationAgentId = agentId agent
++        , observationId = (agentId agent, agentStep agent)
+         , timestamp = agentTimestamp agent
+         , position = newPos
+         , measurements = measurementMap localObs
+@@ -230,6 +239,7 @@
+     , positionAfter = newPos
+     , observationsMade = [obs]
+     , goalUpdated = newGoal
++    , exploredAction = action
+     , resourcesRemaining = agentResources agent
+     }
+ 
+@@ -245,7 +255,7 @@
+       votes = [(aid, obs, voteOnObservation agent obs) | (aid, agent) <- M.toList agents, obs <- newObservations]
+ 
+   -- Aggregate votes
+-  let observationVotes = M.fromListWith (\v1 v2 -> [v1 ++ v2]) [(obsId obs, [v]) | (_, obs, v) <- votes]
++  let observationVotes = M.fromListWith (++) [(obsId obs, [v]) | (_, obs, v) <- votes]
+       consensusPerObs = M.map aggregateVotes observationVotes
+       confirmedObs = M.filter (\agr -> agr > 0.66) consensusPerObs
+ 
+@@ -254,7 +264,7 @@
+ 
+   -- Generate consensus result
+   return ConsensusResult
+-    { roundNumber = consensusRound consensusState + 1
++    { roundNumber = consensusEpoch consensusState + 1
+     , totalVotes = length votes
+     , agreementRatio = if null votes then 0.0 else sum (M.elems consensusPerObs) / fromIntegral (M.size consensusPerObs)
+     , confirmedObservations = newObservations  -- simplified: all confirmed if consensus reached
+@@ -269,9 +279,9 @@
+ -- Verify SimulationLoop.agda invariants hold
+ verifySimulationInvariant :: SimulationInvariant -> Int -> Bool
+ verifySimulationInvariant inv k =
+-  let h_step_eq = step inv == k
++  let h_step_eq = invariantStep inv == k
+       h_error = errorStatus inv == 0
+-      h_agents_in_sync = all (\(aid, agent) -> agentStep agent <= k) (M.toList (agents inv))
++      h_agents_in_sync = all (\(aid, agent) -> agentStep agent <= k) (M.toList (invariantAgents inv))
+       h_obs_bounded = observationCount inv <= k * agentCount inv
+       h_worm_sealed = wormCount inv <= observationCount inv
+       h_consensus_monotone = consensusRound inv <= k
+@@ -286,7 +296,7 @@
+ -- Record spacetime transition with WORM seal
+ recordSpacetimeTransition :: SpacetimeEnvironment -> IO ByteString
+ recordSpacetimeTransition env = do
+-  let snapshot = BS.pack $ show (step env, M.size (agents env), length (observations env))
++  let snapshot = C.pack $ show (step env, M.size (agents env), length (observations env))
+       seal = WormSeal
+         { sealStep = step env
+         , sealedAgents = M.keys (agents env)
+@@ -319,7 +329,7 @@
+ -- Export full audit trail (observations + seals + consensus)
+ exportAuditTrail :: SpacetimeEnvironment -> String
+ exportAuditTrail env =
+-  unlines
++  unlines $
+     [ "=== SPACETIME SIMULATION AUDIT TRAIL ==="
+     , "Step: " ++ show (step env)
+     , "Agents: " ++ show (M.size (agents env))
+@@ -337,14 +347,14 @@
+ 
+ -- Type stubs (integrate with actual modules)
+ data Manifold = Manifold deriving (Show)
+-data Agent = Agent { agentId :: Int, agentPosition :: V.Vector Double, observerFrame :: String, agentGoal :: String, agentConfidence :: Double, agentResources :: String, agentTimestamp :: Int, agentStep :: Int } deriving (Show)
+-data Observation = Observation { agentId :: Int, timestamp :: Int, position :: V.Vector Double, measurements :: M.Map String Double, confidence :: Double, hash :: ByteString, observationId :: Int } deriving (Show)
+-data ConsensusState = ConsensusState { observations :: [Observation], votes :: [Int], worldModel :: WorldModel, confidence :: Double } deriving (Show)
++data Agent = Agent { agentId :: Int, agentPosition :: V.Vector Double, observerFrame :: Frame, agentGoal :: Goal, agentConfidence :: Double, agentResources :: String, agentTimestamp :: Int, agentStep :: Int } deriving (Show)
++data Observation = Observation { observationAgentId :: Int, timestamp :: Int, position :: V.Vector Double, measurements :: M.Map String Double, confidence :: Double, hash :: ByteString, observationId :: ObservationId } deriving (Show)
++data ConsensusState = ConsensusState { consensusObservations :: [Observation], votes :: [Int], worldModel :: WorldModel, confidence :: Double, consensusEpoch :: Int } deriving (Show)
+ data WorldModel = WorldModel deriving (Show)
+ data Anomaly = Anomaly deriving (Show)
+ data Goal = Goal deriving (Show)
+ data Action = Action deriving (Show)
+-data SimulationInvariant = SimulationInvariant { step :: Int, agentCount :: Int, observationCount :: Int, wormCount :: Int, consensusRound :: Int, worldModelConfidence :: Int, errorStatus :: Int, agents :: M.Map Int Agent } deriving (Show)
++data SimulationInvariant = SimulationInvariant { invariantStep :: Int, agentCount :: Int, observationCount :: Int, wormCount :: Int, consensusRound :: Int, worldModelConfidence :: Int, errorStatus :: Int, invariantAgents :: M.Map Int Agent } deriving (Show)
+ data Frame = Gravity | Relativity | Quantum | Wormhole | Horizon | Unknown deriving (Show)
+ 
+ emptyWorldModel :: WorldModel
+@@ -383,7 +393,7 @@
+ aggregateVotes :: [Double] -> Double
+ aggregateVotes vs = if null vs then 0.0 else sum vs / fromIntegral (length vs)
+ 
+-obsId :: Observation -> Int
++obsId :: Observation -> ObservationId
+ obsId obs = observationId obs
+ 
+ detectAnomalies :: WorldModel -> [Observation] -> [Anomaly]
+--- a/haskell/test/SpecTheorem3.hs
++++ b/haskell/test/SpecTheorem3.hs
+@@ -8,6 +8,7 @@
+ 
+ import Test.Hspec
+ import Data.Ratio
++import Control.Monad.State.Strict (runState)
+ import LiquidLean.Jacobian.Theorem3Kernel
+ import LiquidLean.Jacobian.SingularityAnalysis
+ import LiquidLean.Jacobian.MoraLocal
+@@ -17,8 +18,8 @@
+ -- Test Helpers
+ -- =====================================================================
+ 
+-runTest :: (a -> Bool) -> a -> SpecM () -> SpecM ()
+-runTest _ _ _ = pure ()
++runTest :: (a -> Bool) -> a -> Spec -> Spec
++runTest predicate value suite = if predicate value then suite else it "precondition" (expectationFailure "test precondition failed")
+ 
+ -- =====================================================================
+ -- TEST SUITE
+@@ -56,7 +57,7 @@
+   describe "Bug #4: forceGenusZero() finds all singularities" $ do
+     it "should find singular point at origin for u^2 + x^2" $ do
+       let hPoly = fromTerms [(2, 0, 1), (0, 2, 1)]  -- u^2 + x^2
+-      let (Right result, _) = runState (runThermal (forceGenusZero hPoly)) (Energy 0 1000)
++      let (result, _) = runState (runThermal (forceGenusZero hPoly)) (Energy 0 1000)
+       result `shouldBe` (Right (GenusZeroForced hPoly))
+ 
+     it "should search beyond origin for nodal cubic" $ do
+@@ -170,8 +171,8 @@
+ -- Helper Comparisons
+ -- =====================================================================
+ 
+-shouldBeGreaterThan :: Int -> Int -> SpecM ()
++shouldBeGreaterThan :: Int -> Int -> Expectation
+ shouldBeGreaterThan a b = a > b `shouldBe` True
+ 
+-shouldBeLessThanOrEqualTo :: Integer -> Integer -> SpecM ()
++shouldBeLessThanOrEqualTo :: Integer -> Integer -> Expectation
+ shouldBeLessThanOrEqualTo a b = a <= b `shouldBe` True
+--- a/haskell/test_capital.hs
++++ b/haskell/test_capital.hs
+@@ -4,7 +4,7 @@
+ 
+ test :: Double
+ test =
+-  let G = 6.674e-11
+-  in G
++  let g = 6.674e-11
++  in g
+ 
+ main = return ()
+--- a/haskell/test_exact.hs
++++ b/haskell/test_exact.hs
+@@ -24,8 +24,8 @@
+         , probability = 1.0 / fromIntegral numBranches
+         , decoherenceTime = 1.0 / fromIntegral (i + 1)  -- Different rates per branch
+         }
+-      | i <- [0..numBranches-1]
+-      ]
++        | i <- [0..numBranches-1]
++        ]
+   in initialBranches
+ 
+ main = return ()
+--- a/haskell/test_exact_fixed.hs
++++ b/haskell/test_exact_fixed.hs
+@@ -24,8 +24,8 @@
+         , probability = 1.0 / fromIntegral numBranches
+         , decoherenceTime = 1.0 / fromIntegral (i + 1)
+         }
+-      | i <- [0..numBranches-1]
+-      ]
++        | i <- [0..numBranches-1]
++        ]
+   in initialBranches
+ 
+ main = return ()
+--- a/haskell/test_reclist.hs
++++ b/haskell/test_reclist.hs
+@@ -1,4 +1,5 @@
+ module Main where
++import Prelude hiding (id)
+ 
+ data Foo = Foo { id :: Int, name :: String } deriving (Show)
+ 
+--- a/haskell/test_relativity.hs
++++ b/haskell/test_relativity.hs
+@@ -1,7 +1,8 @@
++module TestRelativity where
+ test :: Double
+ test =
+   let m_sun = 1.989e30
+-      G = 6.674e-11
++      g = 6.674e-11
+       c = 299792458.0
+-      rs = 2.0 * G * m_sun / (c * c)
++      rs = 2.0 * g * m_sun / (c * c)
+   in rs
+--- a/rtx/src/fortran/transformer_kernel.f90
++++ b/rtx/src/fortran/transformer_kernel.f90
+@@ -143,7 +143,7 @@
+     subroutine blake3_hash_kv(kv_store, seq_id, out_hash) bind(C, name="blake3_hash_kv")
+         real(c_float),      intent(in)  :: kv_store(*)
+         integer(c_int32_t), value       :: seq_id
+-        integer(c_uint8_t), intent(out) :: out_hash(32)
++        integer(c_int8_t), intent(out) :: out_hash(32)
+         integer :: i
+         ! Stub: wire to sov_blake3_* from sov_monster_kernel.f90
+         do i = 1, 32
+@@ -152,10 +152,10 @@
+     end subroutine blake3_hash_kv
+ 
+     subroutine ed25519_sign_fortran(message, msglen, sk, signature) bind(C, name="ed25519_sign_fortran")
+-        integer(c_uint8_t), intent(in)  :: message(*)
++        integer(c_int8_t), intent(in)  :: message(*)
+         integer(c_int32_t), value       :: msglen
+-        integer(c_uint8_t), intent(in)  :: sk(32)
+-        integer(c_uint8_t), intent(out) :: signature(64)
++        integer(c_int8_t), intent(in)  :: sk(32)
++        integer(c_int8_t), intent(out) :: signature(64)
+         integer :: i
+         ! Stub: wire to sov_bifrost_sign from sov_monster_kernel.f90
+         do i = 1, 64
+--- a/src/bob_evolution.f90
++++ b/src/bob_evolution.f90
+@@ -106,7 +106,7 @@
+             pivot = i
+             do k=i+1,n; if (abs(aug(k,i)) > abs(aug(pivot,i))) pivot=k; end do
+             if (abs(aug(pivot,i)) < TOL_NORM) then
+-                call bob_set_error(BOB_ERROR_CONVERGENCE, "Singular matrix", "invert_matrix")
++                call bob_set_error(BOB_ERROR_INTEGRATION_FAILED, "Singular matrix", "invert_matrix")
+                 Ainv = CZERO; return
+             end if
+             if (pivot /= i) aug([i,pivot],:) = aug([pivot,i],:)
+@@ -134,16 +134,16 @@
+         allocate(psi_krylov(krylov_dim), w(dim))
+         V = CZERO; T = CZERO; beta = ZERO
+         V(:,1) = state%amplitudes
+-        norm = sqrt(real(dot_product(conjg(V(:,1)), V(:,1))))
++        norm = sqrt(real(dot_product(V(:,1), V(:,1))))
+         V(:,1) = V(:,1) / norm
+         m = krylov_dim
+         do i = 1, krylov_dim
+             w = matmul(H, V(:,i))
+-            T(i,i) = dot_product(conjg(V(:,i)), w)
++            T(i,i) = dot_product(V(:,i), w)
+             w = w - T(i,i) * V(:,i)
+             if (i > 1) w = w - beta(i-1) * V(:,i-1)
+-            beta(i) = sqrt(real(dot_product(conjg(w), w)))
+-            if (beta(i) < TOL_NORM .or. i == krylov_dim) then
++            beta(i) = sqrt(real(dot_product(w, w)))
++            if (abs(beta(i)) < TOL_NORM .or. i == krylov_dim) then
+                 m = i; exit
+             end if
+             V(:,i+1) = w / beta(i)
+--- a/src/bob_goldilocks.f90
++++ b/src/bob_goldilocks.f90
+@@ -251,8 +251,8 @@
+ 
+   !> Single butterfly layer at a given stride
+   pure subroutine goldilocks_fft_layer(a, n, stride, omega)
+-    type(goldilocks_t), intent(inout) :: a(n)
+     integer(i4),        intent(in)    :: n, stride
++    type(goldilocks_t), intent(inout) :: a(n)
+     type(goldilocks_t), intent(in)    :: omega  ! root of unity for this layer
+     type(goldilocks_t) :: w, u, v
+     integer(i4) :: i, j
+@@ -270,8 +270,8 @@
+ 
+   !> In-place NTT of array a of length n (must be power of 2)
+   subroutine goldilocks_ntt(a, n, status)
+-    type(goldilocks_t), intent(inout) :: a(n)
+     integer(i4),        intent(in)    :: n
++    type(goldilocks_t), intent(inout) :: a(n)
+     integer(c_int32_t), intent(out)   :: status
+     type(goldilocks_t) :: omega
+     integer(i8) :: root_pow
+@@ -301,8 +301,8 @@
+ 
+   !> In-place inverse NTT
+   subroutine goldilocks_intt(a, n, status)
+-    type(goldilocks_t), intent(inout) :: a(n)
+     integer(i4),        intent(in)    :: n
++    type(goldilocks_t), intent(inout) :: a(n)
+     integer(c_int32_t), intent(out)   :: status
+     type(goldilocks_t) :: omega, n_inv
+     integer(i8) :: root_pow
+@@ -333,8 +333,8 @@
+ 
+   !> Bit-reverse permutation
+   pure subroutine bit_reverse_permute(a, n)
+-    type(goldilocks_t), intent(inout) :: a(n)
+     integer(i4),        intent(in)    :: n
++    type(goldilocks_t), intent(inout) :: a(n)
+     type(goldilocks_t) :: tmp
+     integer(i4) :: i, j, k, bits
+     bits = 0; k = n
+--- a/src/bob_hamiltonian.f90
++++ b/src/bob_hamiltonian.f90
+@@ -39,16 +39,19 @@
+     contains
+         procedure, public :: init => ham_init
+         procedure, public :: destroy => ham_destroy
+-        procedure, public :: add_term => ham_add_term
++        procedure, private :: add_term_single => ham_add_term
++        procedure, private :: add_term_multi => ham_add_multi
++        generic, public :: add_term => add_term_single, add_term_multi
+         procedure, public :: build_matrix => ham_build_matrix
+         procedure, public :: expectation => ham_expectation
++        procedure, public :: apply_to_state => ham_apply
+         procedure, public :: ground_state => ham_ground_state
+     end type bob_hamiltonian_operator
+ 
+ contains
+ 
+     !> Get Pauli matrix by name
+-    pure function bob_pauli_matrix(name) result(mat)
++    function bob_pauli_matrix(name) result(mat)
+         character(*), intent(in) :: name
+         complex(cwp) :: mat(2,2)
+         select case (name)
+@@ -131,11 +134,44 @@
+         integer(i8), intent(in) :: qubits(:)
+         character(*), intent(in), optional :: term_name
+         complex(cwp), allocatable :: full_op(:,:)
++        if (size(qubits) /= 1 .or. any(shape(op_matrix) /= [2,2])) then
++            call bob_set_error(BOB_ERROR_DIMENSION_MISMATCH, "Single Pauli term mismatch", "ham_add_term")
++            return
++        end if
+         full_op = bob_tensor_product(reshape(op_matrix, [2,2,1]), qubits, this%num_qubits)
+         this%matrix = this%matrix + coeff * full_op
+         if (allocated(full_op)) deallocate(full_op)
+     end subroutine ham_add_term
+ 
++    subroutine ham_add_multi(this, operators, coeff, qubits, term_name)
++        class(bob_hamiltonian_operator), intent(inout) :: this
++        complex(cwp), intent(in) :: operators(:,:,:)
++        real(wp), intent(in) :: coeff
++        integer(i8), intent(in) :: qubits(:)
++        character(*), intent(in), optional :: term_name
++        complex(cwp), allocatable :: full_op(:,:)
++        if (size(operators,1) /= 2 .or. size(operators,2) /= 2 .or. size(operators,3) /= size(qubits)) then
++            call bob_set_error(BOB_ERROR_DIMENSION_MISMATCH, "Multi-Pauli term mismatch", "ham_add_multi")
++            return
++        end if
++        full_op = bob_tensor_product(operators, qubits, this%num_qubits)
++        this%matrix = this%matrix + coeff * full_op
++    end subroutine ham_add_multi
++
++    subroutine ham_apply(this,state,result)
++        class(bob_hamiltonian_operator), intent(in) :: this
++        type(bob_quantum_state), intent(in) :: state
++        type(bob_quantum_state), intent(inout) :: result
++        if (.not. state%is_valid .or. .not. allocated(this%matrix) .or. state%dim /= this%dim) then
++            call bob_set_error(BOB_ERROR_DIMENSION_MISMATCH,"State/H dim mismatch","ham_apply")
++            return
++        end if
++        call result%allocate(state%dim)
++        if (.not. result%is_valid) return
++        result%amplitudes=matmul(this%matrix,state%amplitudes)
++        result%is_normalized=.false.
++    end subroutine ham_apply
++
+     function ham_build_matrix(this) result(H)
+         class(bob_hamiltonian_operator), intent(in) :: this
+         complex(cwp), allocatable :: H(:,:)
+@@ -153,7 +189,7 @@
+         end if
+         allocate(Hpsi(state%dim))
+         Hpsi = matmul(this%matrix, state%amplitudes)
+-        expval = real(dot_product(conjg(state%amplitudes), Hpsi))
++        expval = real(dot_product(state%amplitudes, Hpsi))
+     end function ham_expectation
+ 
+     function bob_variance(H, state) result(var)
+@@ -165,8 +201,8 @@
+         allocate(Hpsi(state%dim), H2psi(state%dim))
+         Hpsi = matmul(H, state%amplitudes)
+         H2psi = matmul(H, Hpsi)
+-        e1 = real(dot_product(conjg(state%amplitudes), Hpsi))
+-        e2 = real(dot_product(conjg(state%amplitudes), H2psi))
++        e1 = real(dot_product(state%amplitudes, Hpsi))
++        e2 = real(dot_product(state%amplitudes, H2psi))
+         var = e2 - e1*e1
+     end function bob_variance
+ 
+@@ -181,15 +217,17 @@
+         complex(cwp), allocatable :: psi(:), psi_new(:)
+         real(wp) :: norm, overlap
+         dim = size(H,1)
+-        call ground%init(int(log(real(dim))/log(TWO)))
++        call ground%allocate(dim)
++        if (.not. ground%is_valid) return
++        ground%amplitudes = cmplx(1.0_wp/sqrt(real(dim,wp)),0.0_wp,kind=cwp)
+         max_i = 1000; if (present(max_iter)) max_i = max_iter
+         tol_v = 1.0e-10_wp; if (present(tol)) tol_v = tol
+         psi = ground%amplitudes
+         do iter = 1, max_i
+             psi_new = matmul(H, psi)
+-            norm = sqrt(real(dot_product(conjg(psi_new), psi_new)))
++            norm = sqrt(real(dot_product(psi_new, psi_new)))
+             if (norm > ZERO) psi_new = psi_new / norm
+-            overlap = abs(dot_product(conjg(psi), psi_new))
++            overlap = abs(dot_product(psi, psi_new))
+             psi = psi_new
+             if (abs(overlap - ONE) < tol_v) exit
+         end do
+@@ -197,19 +235,19 @@
+     end function bob_ground_state
+ 
+     !> Transverse Field Ising Model: H = -J Σ Z_i Z_{i+1} - h Σ X_i
+-    function bob_tfim_hamiltonian(num_qubits, J, h) result(H)
++    function bob_tfim_hamiltonian(num_qubits, J, h) result(ham)
+         integer(i8), intent(in) :: num_qubits
+         real(wp), intent(in) :: J, h
+-        type(bob_hamiltonian_operator) :: H
++        type(bob_hamiltonian_operator) :: ham
+         integer(i8) :: i
+         complex(cwp), allocatable :: ZZ(:,:,:)
+-        call H%init(num_qubits, "TFIM")
++        call ham%init(num_qubits, "TFIM")
+         allocate(ZZ(2,2,2)); ZZ(:,:,1) = PAULI_Z; ZZ(:,:,2) = PAULI_Z
+         do i = 1, num_qubits - 1
+-            call H%add_term(ZZ, -J, [i, i+1])
++            call ham%add_term(ZZ, -J, [i, i+1])
+         end do
+         do i = 1, num_qubits
+-            call H%add_term(PAULI_X, -h, [i])
++            call ham%add_term(PAULI_X, -h, [i])
+         end do
+     end function bob_tfim_hamiltonian
+ 
+@@ -232,24 +270,42 @@
+     end function bob_heisenberg_hamiltonian
+ 
+     !> XY Model: H = J Σ (X_i X_{i+1} + Y_i Y_{i+1}) + h Σ Z_i
+-    function bob_xy_hamiltonian(num_qubits, J, h) result(H)
++    function bob_xy_hamiltonian(num_qubits, J, h) result(ham)
+         integer(i8), intent(in) :: num_qubits
+         real(wp), intent(in) :: J, h
+-        type(bob_hamiltonian_operator) :: H
++        type(bob_hamiltonian_operator) :: ham
+         integer(i8) :: i
+         complex(cwp), allocatable :: XX(:,:,:), YY(:,:,:)
+-        call H%init(num_qubits, "XY")
++        call ham%init(num_qubits, "XY")
+         allocate(XX(2,2,2)); XX(:,:,1)=PAULI_X; XX(:,:,2)=PAULI_X
+         allocate(YY(2,2,2)); YY(:,:,1)=PAULI_Y; YY(:,:,2)=PAULI_Y
+         do i = 1, num_qubits - 1
+-            call H%add_term(XX, J, [i, i+1])
+-            call H%add_term(YY, J, [i, i+1])
++            call ham%add_term(XX, J, [i, i+1])
++            call ham%add_term(YY, J, [i, i+1])
+         end do
+         do i = 1, num_qubits
+-            call H%add_term(PAULI_Z, h, [i])
++            call ham%add_term(PAULI_Z, h, [i])
+         end do
+     end function bob_xy_hamiltonian
+ 
++    function bob_ising_hamiltonian(num_qubits, J) result(ham)
++        integer(i8), intent(in) :: num_qubits
++        real(wp), intent(in) :: J
++        type(bob_hamiltonian_operator) :: ham
++        ham = bob_tfim_hamiltonian(num_qubits,J,0.0_wp)
++    end function bob_ising_hamiltonian
++
++    function bob_expectation(H, state) result(expval)
++        complex(cwp), intent(in) :: H(:,:)
++        type(bob_quantum_state), intent(in) :: state
++        real(wp) :: expval
++        if (.not. state%is_valid .or. any(shape(H) /= [state%dim,state%dim])) then
++            call bob_set_error(BOB_ERROR_DIMENSION_MISMATCH, "State/H dim mismatch", "bob_expectation")
++            expval = ZERO; return
++        end if
++        expval = real(dot_product(state%amplitudes,matmul(H,state%amplitudes)),wp)
++    end function bob_expectation
++
+     function ham_ground_state(this, max_iter, tol) result(ground)
+         class(bob_hamiltonian_operator), intent(in) :: this
+         integer, intent(in), optional :: max_iter
+--- a/src/bob_metrics.f90
++++ b/src/bob_metrics.f90
+@@ -67,7 +67,7 @@
+         if (present(H)) then
+             allocate(Hpsi(dim))
+             Hpsi = matmul(H, state%amplitudes)
+-            this%energy = real(dot_product(conjg(state%amplitudes), Hpsi))
++            this%energy = real(dot_product(state%amplitudes, Hpsi))
+         end if
+         this%von_neumann_entropy = compute_von_neumann_entropy(state)
+         this%renyi_entropy_2     = compute_renyi_entropy(state, 2)
+@@ -155,7 +155,7 @@
+         if (.not. state1%is_valid .or. .not. state2%is_valid .or. state1%dim /= state2%dim) then
+             F = ZERO; return
+         end if
+-        inner = dot_product(conjg(state1%amplitudes), state2%amplitudes)
++        inner = dot_product(state1%amplitudes, state2%amplitudes)
+         F = real(inner * conjg(inner))
+     end function compute_fidelity
+ 
+@@ -177,7 +177,7 @@
+         if (.not. state%is_valid) then; expval = ZERO; return; end if
+         allocate(Opsi(state%dim))
+         Opsi = matmul(O, state%amplitudes)
+-        expval = real(dot_product(conjg(state%amplitudes), Opsi))
++        expval = real(dot_product(state%amplitudes, Opsi))
+     end function compute_expectation
+ 
+     !> Variance Var(O) = ⟨O²⟩ - ⟨O⟩²
+@@ -191,8 +191,8 @@
+         allocate(Opsi(state%dim), O2psi(state%dim))
+         Opsi  = matmul(O, state%amplitudes)
+         O2psi = matmul(O, Opsi)
+-        e1 = real(dot_product(conjg(state%amplitudes), Opsi))
+-        e2 = real(dot_product(conjg(state%amplitudes), O2psi))
++        e1 = real(dot_product(state%amplitudes, Opsi))
++        e2 = real(dot_product(state%amplitudes, O2psi))
+         var = e2 - e1*e1
+     end function compute_variance
+ 
+@@ -216,7 +216,7 @@
+         class(bob_quantum_metrics), intent(inout) :: this
+         type(bob_quantum_state), intent(in) :: state
+         integer(i8), intent(in) :: qubits(:)
+-        call bob_set_error(BOB_ERROR_CONVERGENCE, "Partial trace not yet implemented", "met_compute_subsystem")
++        call bob_set_error(BOB_ERROR_NOT_IMPLEMENTED, "Partial trace not yet implemented", "met_compute_subsystem")
+     end subroutine met_compute_subsystem
+ 
+ end module bob_metrics
+--- a/src/bob_worm.f90
++++ b/src/bob_worm.f90
+@@ -154,8 +154,8 @@
+ 
+   subroutine blake3_update(state, input, in_len)
+     type(bob_blake3_state), intent(inout) :: state
+-    integer(i8), intent(in) :: input(in_len)
+     integer(i8), intent(in) :: in_len
++    integer(i8), intent(in) :: input(in_len)
+     integer(i8) :: i, pos
+     if (.not. state%initialized) call blake3_init(state)
+     pos = state%block_len + 1_i8
+@@ -196,8 +196,8 @@
+ 
+   subroutine blake3_finalize(state, out, out_len)
+     type(bob_blake3_state), intent(inout) :: state
+-    integer(i8), intent(out) :: out(out_len)
+     integer(i8), intent(in) :: out_len
++    integer(i8), intent(out) :: out(out_len)
+     integer(i8) :: block_words(16), output(8)
+     integer(i4)  :: i, j
+     ! Pad remaining block to 64 bytes
+@@ -225,8 +225,8 @@
+ 
+   !> Hash a byte array, return 32-byte digest
+   subroutine blake3_hash_bytes(input, in_len, digest)
+-    integer(i8), intent(in)  :: input(in_len)
+     integer(i8), intent(in) :: in_len
++    integer(i8), intent(in)  :: input(in_len)
+     integer(i8), intent(out) :: digest(32)
+     type(bob_blake3_state) :: state
+     call blake3_init(state)
+--- a/src/sov_monster_kernel.f90
++++ b/src/sov_monster_kernel.f90
+@@ -5,7 +5,7 @@
+ ! ABI: matches Lean @[extern] c_name="sov_*" declarations
+ !=====================================================================
+ module sov_monster_kernel
+-  use, intrinsic :: iso_c_binding, only: c_int64_t, c_ptr, c_f_pointer, c_size_t, c_loc
++  use, intrinsic :: iso_c_binding, only: c_int64_t, c_ptr, c_f_pointer, c_size_t, c_loc, c_bool
+   use, intrinsic :: iso_fortran_env, only: int64, real64, int8, error_unit
+   implicit none
+   private
+@@ -53,8 +53,8 @@
+        bind(C, name="sov_plasma_verify") result(ok)
+     type(c_ptr),        intent(in), value :: shape_ptr, hash_ptr, buffer_ptr
+     integer(c_int64_t), intent(in), value :: rank, buffer_bytes
+-    logical,            intent(in), value :: herm, trace_one
+-    logical :: ok
++    logical(c_bool), intent(in), value :: herm, trace_one
++    logical(c_bool) :: ok
+     integer(c_int64_t), pointer :: shape(:)
+     integer(c_int64_t) :: i
+     ok = .false.
+@@ -100,7 +100,7 @@
+        bind(C, name="sov_bifrost_verify") result(ok)
+     type(c_ptr),       intent(in), value :: payload_ptr, sig_ptr, pk_ptr
+     integer(c_size_t), intent(in), value :: payload_len
+-    logical :: ok
++    logical(c_bool) :: ok
+     integer(i8), pointer :: payload(:), sig(:), pk(:)
+     integer(i8)  :: R_enc(32), s_bytes(32), pk_bytes(32), h_ram(64), check_enc(32)
+     integer(i8) :: s_sc(10), hram_sc(10), Rx(10),Ry(10),Rz(10),Rt(10)
+@@ -129,10 +129,10 @@
+   subroutine sov_apl_step_zgemm_fused(H, ldH, rho, ldr, dt, &
+        sk, pk, out_rho, out_hash, out_sig) &
+        bind(C, name="sov_apl_step_zgemm_fused")
+-    complex(dp), intent(in),    dimension(ldH,*) :: H
+     integer(c_int64_t), intent(in), value :: ldH
+-    complex(dp), intent(in),    dimension(ldr,*) :: rho
++    complex(dp), intent(in),    dimension(ldH,*) :: H
+     integer(c_int64_t), intent(in), value :: ldr
++    complex(dp), intent(in),    dimension(ldr,*) :: rho
+     real(dp),    intent(in),    value :: dt
+     type(c_ptr), intent(in),    value :: sk, pk
+     complex(dp), intent(out),   dimension(ldr,*) :: out_rho
+@@ -174,10 +174,10 @@
+   subroutine sov_apl_evolve_sequence(H, ldH, rho, ldr, steps, dt, &
+        sk, pk, out_receipts, out_receipts_len) &
+        bind(C, name="sov_apl_evolve_sequence")
+-    complex(dp), intent(in),    dimension(ldH,*) :: H
+     integer(c_int64_t), intent(in), value :: ldH
+-    complex(dp), intent(inout), dimension(ldr,*) :: rho
++    complex(dp), intent(in),    dimension(ldH,*) :: H
+     integer(c_int64_t), intent(in), value :: ldr, steps
++    complex(dp), intent(inout), dimension(ldr,*) :: rho
+     real(dp),    intent(in),    value :: dt
+     type(c_ptr), intent(in),    value :: sk, pk, out_receipts
+     integer(c_int64_t), intent(in), value :: out_receipts_len
+@@ -204,8 +204,8 @@
+   ! 5. MATRIX EXPONENTIAL: PADE 13 + SCALING & SQUARING (Higham 2005)
+   !══════════════════════════════════════════════════════════════════
+   subroutine sov_zmexp_scaling_squaring(A, n)
+-    complex(dp), intent(inout), dimension(n,n) :: A
+     integer, intent(in) :: n
++    complex(dp), intent(inout), dimension(n,n) :: A
+     real(dp), parameter :: THETA13 = 5.371920351148152_dp
+     integer :: m, i, j
+     real(dp) :: norm, row_sum
+@@ -256,8 +256,8 @@
+   ! 6. LU FACTORIZATION & TRIANGULAR SOLVE (pure Fortran, no LAPACK)
+   !══════════════════════════════════════════════════════════════════
+   subroutine sov_zgetrf(A, n)
+-    complex(dp), intent(inout), dimension(n,n) :: A
+     integer, intent(in) :: n
++    complex(dp), intent(inout), dimension(n,n) :: A
+     integer :: i, j, k, piv
+     complex(dp) :: row(n), fac
+     real(dp) :: mx
+@@ -277,8 +277,8 @@
+   end subroutine
+ 
+   subroutine sov_zgetrs(LU, n, B)
+-    complex(dp), intent(in),    dimension(n,n) :: LU
+     integer,     intent(in)    :: n
++    complex(dp), intent(in),    dimension(n,n) :: LU
+     complex(dp), intent(inout), dimension(n,n) :: B
+     integer :: i, j, k
+     complex(dp) :: s
+@@ -293,8 +293,8 @@
+   end subroutine
+ 
+   function sov_is_hermitian_matrix(A, n) result(ok)
+-    complex(dp), intent(in), dimension(n,n) :: A
+     integer(c_int64_t), intent(in) :: n
++    complex(dp), intent(in), dimension(n,n) :: A
+     logical :: ok
+     integer :: i, j
+     real(dp) :: tol
+@@ -308,8 +308,8 @@
+   end function
+ 
+   function sov_is_density_matrix(rho, n) result(ok)
+-    complex(dp), intent(in), dimension(n,n) :: rho
+     integer(c_int64_t), intent(in) :: n
++    complex(dp), intent(in), dimension(n,n) :: rho
+     logical :: ok
+     real(dp) :: tr, tol
+     integer :: i
+@@ -415,8 +415,8 @@
+   end function
+ 
+   subroutine sov_blake3_hash_matrix(mat, n, hash_ptr)
+-    complex(dp), intent(in), dimension(n,n) :: mat
+     integer, intent(in) :: n
++    complex(dp), intent(in), dimension(n,n) :: mat
+     type(c_ptr), intent(in), value :: hash_ptr
+     integer(i8), pointer :: hash_bytes(:)
+     type(blake3_state) :: state
