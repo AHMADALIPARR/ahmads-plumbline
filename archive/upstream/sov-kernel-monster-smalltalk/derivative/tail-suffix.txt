@@ -1,0 +1,5 @@
+ |
+    arr := Array new: rows.
+    1 to: rows do: [ :r | arr at: r put: (self at: r at: c) ].
+    ^ arr
+]

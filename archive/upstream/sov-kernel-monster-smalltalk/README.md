@@ -15,12 +15,13 @@ All five tracked files under upstream `smalltalk/` and all four root license fil
 ## Qualification ledger
 
 - Upstream source and license Git blobs: 9/9 exact destination object identities at recovery.
-- GNU Smalltalk, Pharo and Squeak executables not found in the attached environment; original source execution **not performed**.
+- GNU Smalltalk 3.2.5 recovered from the official Debian archive into isolated temporary storage; positive control passed. Four original Smalltalk files each produced load diagnostics (all exit 0 despite errors). A separate pure math derivative passed six checks; see `derivative/REPLAY.md`. Pharo and Squeak remain unavailable.
 - No BOB native ABI invocation, VM image restoration, physics claim, agent training, authorization, or World Tick credit.
 - No changes to Plumbline's existing panic FSM, Vortex runtime or frozen learning baseline.
 
 ## Source-review obligations for a separate derivative
 
+- `BobQuantum.st` ends mid-method in `Matrix >> column: c [\n    | arr`; exact original tail preserved. A separately inferred suffix completes it, but the original dialect remains incompatible with GNU Smalltalk.
 - The upstream CMake target only depends on `bob_quantum`, and installs only `BobQuantum.st`; it does not validate or install the three Vortex/Watson classes.
 - The Vortex and Watson classes call `BobRNG new seed:`, `integerFrom:to:`, `uniform` and `normal`; the recovered RNG exposes `initializeWithSeed:`, `nextIntegerInRange:to:`, `nextDouble`, `nextGaussianWithMean:sigma:` instead. Reconcile against the real ABI, not a mock FFI.
 - VortexLattice allocates a two-dimensional array while accepting three dimensions and adding z-direction neighbor offsets; its accessor ignores z. It also calls an `energy:` setter absent from QuantumVortex. These are source-review findings, not executed failures.
