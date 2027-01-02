@@ -29,3 +29,24 @@ Static review: the pasted header lacks its opening comment delimiter and the tra
 Policy review: priority orders verdict classes, not all distinct payloads. Same-priority non-human verdicts retain the first payload; combine is not generally commutative. The empty policy list returns approve by default; human-required IDs can be discarded when escalation dominates. The critical-task predicate is only an exact string membership check, not a mandatory authorization mechanism. Do not use this original as an operational authority or bypass the existing PUEIR/ERRANT admission boundary. Boolean action predicates are supplied inputs, not evidence that real-world claims are true or lawful.
 
 Proposed qualification: exhaustive 128 Boolean action assignments; 25 verdict-class pairs with distinct payload controls; empty/singleton/tie/ordering tests; all nine critical names and unknown-name controls; closed proof assumptions; actual OCaml extraction, compilation and parity; independent human-gate enforcement with fail-closed handling of missing policy/evidence and separate retained obligations. No source modification, runtime activation, World Tick commitment or learning credit.
+
+## Intake 003 — sov-kernel-monster Haskell recovery inventory
+
+- Upstream: [Haskell subtree at 67714b4](https://github.com/SNAPKITTYWEST/sov-kernel-monster/tree/67714b41708660edd69647498f1a7f8a20b96067/haskell).
+- Upstream commit: 67714b41708660edd69647498f1a7f8a20b96067; subtree Git tree: f6fbccdfdfffe211bc0468a71460d825f146eeba.
+- Source lock: references/sov-kernel-monster-haskell/source-lock.tsv (blob 04a56b5e7ab326db46d234d79bb0bbf15f631e6a).
+- 57 subtree files, including 49 .hs files, 520389 bytes in total, plus four license file identities. Compared against all blob IDs in Plumbline main 93cb5d6bea16d8528416defdef3782913d3ac727; zero byte-identical matches. Both Git trees reported untruncated. This is not proof of semantic novelty.
+- Status: INVENTORY / SELECTIVE STATIC REVIEW ONLY. No source copied or compiled.
+
+| Candidate | Existing destination / experiment | Qualification boundary |
+|---|---|---|
+| AToKio, AToKioMonad, AToKioLinear | Existing orchestrator budget and resource accounting | Monadic invariant checks; actual linearity, bounded retries, overflow, and queue tests needed. Cabal declares time, linear-base, vector, bytestring as applicable; no new packages authorized. |
+| AgentGoals, AgentMemory, SimulationStep, ProductionSimulatorLite | Existing objective selection and episodic replay | Goal-selection semantics need comparison; AgentMemory imports Data.Hashable and wall time, not sufficient evidence for cryptographic WORM or canonical replay. Reuse existing SHA and QA5 admission; audit RNG and cost accounting. |
+| LiquidLean/Jacobian/Theorem3Kernel, MoraLocal, SingularityAnalysis | Exact rational bivariate polynomial arithmetic, local normal forms, symbolic regression | Polynomial arithmetic useful independently of Jacobian conjecture claims. Branch count explicitly TODO; no general termination, genus result or conjecture proof credited. Cabal library disabled; qualify isolated arithmetic under existing dependency policy. |
+| ManifoldGeometry, RelativityModule, QuantumModule | Existing physics and CERN kinematic reference candidates | Validate dimensions, metric signature, numerical boundaries, Lorentz and amplitude normalization independently. Simulated entropy is not automatically entanglement entropy. |
+| LiquidLean/AdaptiveVerifiedRuntime | Historical rewrite policy design | callLean returns VR_Proven "rfl" unconditionally; invariantId uses length of shown invariant. Never admit these as proof or integrity evidence. No activation. |
+| ConsensusVoting, ConsensusTypes | Agreement diagnostics | Consensus is not proof or authorization; retain independent verification. |
+| SovKangarooShake | Separate hash experiment | No standard-conformance or cryptographic credit without independent known-answer tests. Existing hash-integrity path remains unchanged. |
+| LiquidLean/QuantumPiper and Jacobian quantum bridges | Later dependency/FFI review | Inventory only, not qualified for hardware or external services. |
+
+The upstream root LICENSE is Sovereign Source License v3.0; section 14 explicitly restricts AI/ML training, fine-tuning, evaluation and benchmarking, including derivatives. It separately describes public-domain substrate rights. The scope of those provisions and alternate license files has not been resolved. No inference of permission to incorporate the formed works into learning workloads; require explicit applicable rights-holder authorization or a documented applicable license grant before copying or executing for that purpose. Preserve attribution and license identity. No new dependencies, no baseline changes, no proof credit.
