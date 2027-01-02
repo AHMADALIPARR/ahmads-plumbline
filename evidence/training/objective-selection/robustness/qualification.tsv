@@ -1,0 +1,40 @@
+contract	result
+baseline_sources_and_evidence_locked	14/14
+independent_candidate_streams	32/32
+paired_lane_executions_first	96/96
+paired_lane_executions_fresh	96/96
+candidate_native_matching_rows_first	10752/10752
+candidate_native_matching_rows_fresh	10752/10752
+budget_and_admission_decisions_first	4608/4608
+budget_and_admission_decisions_fresh	4608/4608
+fresh_lane_core_restorations	192/192
+canonical_artifact_parity	800/800
+heldout_trajectories_per_lane	4136
+heldout_cells_per_lane	66176
+wrong_cells_all_first_lanes	0
+wrong_cells_all_fresh_lanes	0
+seed_coverage_wins_vs_uniform	32/32
+seed_coverage_wins_vs_fixed	32/32
+seed_budget_normalized_coverage_wins_vs_uniform	32/32
+seed_budget_normalized_coverage_wins_vs_fixed	32/32
+synthetic_counterexamples_first	32
+synthetic_counterexamples_fresh	32
+go_test_exit	0
+go_vet_exit	0
+world_tick_commitments	0
+admitted_unique_positive_frames_first	10028
+admitted_unique_positive_frames_fresh	10028
+rejected_invalid_seed	3/3
+rejected_short_prior	1/1
+rejected_missing_baseline_anchor	1/1
+native_toolchain	GHC 9.6.6; Go 1.24.4; SBCL 2.5.2.debian; Perl 5.40.1 Digest::SHA 6.04
+execution_host	Linux x86_64 Intel Xeon Platinum 8573C
+qualification_concurrency	4 workers
+benchmark_affinity	CPU 0, sequential
+pinned_cpu_benchmark_seed_replays	3/3
+benchmark_cold_restore_invocations	9/9
+benchmark_resident_timed_batches	45/45
+benchmark_resident_query_output_comparisons	5769/5769
+benchmark_make_exit	0
+private_archive_manifest_files_restored	9777/9777
+private_archive_first_seed_actual_cores_restored	3/3
