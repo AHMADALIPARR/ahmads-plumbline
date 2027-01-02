@@ -1,0 +1,11 @@
+original_panic_checks	27/27
+nonnormal_drain	WITHHELD
+original_smalltalk_blobs	9
+original_BOB_blobs	12
+RNG_parity	1024/1024
+cognitive_controls	8/8
+FSM_events	10/10
+checkpoint_cuts	10/10
+tampered_image	REJECTED
+malformed_event	REJECTED
+world_ticks	0

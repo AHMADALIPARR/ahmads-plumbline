@@ -5,8 +5,13 @@ test: build check-pueir check-omega-go check-panic check-knowledge check-inhibit
 	cabal test native-circuits --offline
 check-worlds:
 	sh kernel/knowledge/world-restoration/check-worlds.sh all
-check-panic:
+check-panic: check-panic-cognitive
 	sh runtime/panic/build.sh
+
+COGNITIVE_PANIC_OUT ?= /tmp/plumbline-panic-cognitive
+.PHONY: check-panic-cognitive
+check-panic-cognitive:
+	sh runtime/vortex/upstream-cognitive/replay.sh "$(COGNITIVE_PANIC_OUT)"
 check-plumbline-001: check-knowledge
 check-plumbline-001-worlds: check-worlds
 
