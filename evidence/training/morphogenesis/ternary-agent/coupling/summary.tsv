@@ -1,0 +1,4 @@
+lane	transitions	state_changes	ties	abstentions	nonminimum_holds	strict_decreases	total_energy_drop	final_neutral	final_cells	zero_coupling_parity
+0	2776	155	1852	1852	560	155	3146	252	694	0
+1	2776	1183	1852	0	0	295	5704	117	694	0
+2	2776	578	440	0	0	367	8896	86	694	428
