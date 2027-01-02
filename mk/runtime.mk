@@ -129,3 +129,7 @@ check-selfplay-persistence:
 	sh research/go-selfplay/persistence/replay.sh "$(SELFPLAY_ADMISSION_DIR)" "$(SELFPLAY_PERSIST_OUT)"
 check-semantic-observations:
 	sh research/bio-semantics/replay.sh "$(BIO_SEMANTICS_UPSTREAM)" "$(BIO_SEMANTICS_OUT)"
+
+.PHONY: check-objective-selection
+check-objective-selection:
+	sh runtime/orchestrator/training/objective-selection/replay.sh "$(OBJECTIVE_UPSTREAM)" "$(OBJECTIVE_OUT)"
