@@ -60,6 +60,12 @@ func main() {
 		}
 		return
 	}
+	if len(os.Args) > 1 && (os.Args[1] == "--photon-admit" || os.Args[1] == "--photon-check") {
+		if err := runPhoton(os.Args[2:], os.Args[1]); err != nil {
+			failf("%v", err)
+		}
+		return
+	}
 	if len(os.Args) > 1 && (os.Args[1] == "--tensor-admit" || os.Args[1] == "--tensor-check") {
 		if err := runTensor(os.Args[2:], os.Args[1]); err != nil {
 			failf("%v", err)

@@ -143,3 +143,7 @@ check-sta005-levy:
 check-sta005-levy-formal:
 	@test -n "$(STA005_FORMAL_OUT)" || { echo "set fresh STA005_FORMAL_OUT"; exit 1; }
 	sh runtime/orchestrator/training/sta005-levy/formal/revised/check.sh "$(STA005_FORMAL_OUT)"
+
+.PHONY: check-photon-sterilization
+check-photon-sterilization:
+	sh quantum/photon/curation/sterilization/replay.sh "$(PHOTON_OLD)" "$(PHOTON_FRESH)" "$(PHOTON_STERILE_OUT)"

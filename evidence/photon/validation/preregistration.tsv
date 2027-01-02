@@ -1,0 +1,20 @@
+field	frozen_value
+ID	PHOTON-002
+DEVELOPMENT_BASELINE	PHOTON-001 selected educational events and published ATLAS mass/limits; no NanoAOD event distributions inspected
+ALGEBRA	phi^2=phi+1; positive reciprocal r=phi-1 satisfies r^2+r=1; use existing OmegaResonance phiShadow/phiApprox arithmetic
+PHYSICAL_HYPOTHESIS	Candidate (not entailed by algebra): selected prompt diphoton transverse momentum ratios q=min(pT1,pT2)/max(pT1,pT2) show an excess near r relative to matched background
+PRIMARY_OBSERVABLE	q (unitless); energy ratio and opening angle descriptive only
+PRIMARY_WINDOW	abs(q-r)<0.02; fixed width 0.04, not a measured resolution
+NEGATIVE_CONTROL_WINDOWS	q in [r-0.10,r-0.06) and [r+0.06,r+0.10); no scanning
+DATASET	CMS DoubleEG Run2016H UL16 NanoAODv9; CERN 30554; certified full-validation run/lumi mask mandatory
+PROMPT_MC	CMS 34121 DiPhotonJetsBox_MGG-80toInf Sherpa UL16 NanoAODSIM; prompt background component only
+FILE_ASSIGNMENT	Sort URI lexicographically ascending within dataset; first file development, second held-out; 50000 starting entries per file, no replacement or event reordering; disjoint file IDs and deduplicated event IDs
+SELECTION	Exactly two highest-pT passing photons; pT>=75 GeV each, abs(eta)<2.5 excluding 1.4442<abs(eta)<1.566, cutBased>=2, electronVeto true, HLT_DoublePhoton60 true, 150<=m_gg<500 GeV; identical reco cuts for data and prompt MC; data certified lumi only
+CALIBRATION	NanoAODv9 stored Photon_pt; record source global tags and Photon_energyErr; no additional correction or smearing without documented calibration; no inferred detector resolution
+PRIMARY_EFFECT	Difference of target-window fractions (collision minus prompt MC); signed generator weights for MC; descriptive uncertainty only until matched full background, efficiencies and resolution established
+NULL_CONTROLS	Fixed off-target windows and cyclic subleading-photon reassignment within development selection, after reapplying selection; permutation is diagnostic not Standard Model
+MULTIPLE_TESTING	One primary held-out window; diagnostic controls are not discovery tests. No exploratory window search. If future calibrated test family includes three windows, use Holm adjustment at alpha=0.05
+DETECTOR_SYSTEMATICS	Sensitivity vary q using propagated Photon_energyErr in fixed direction +/-1 sigma; retain uncertainties; no significance without energy scale/smearing, trigger, pileup and ID efficiency systematics
+SM_LIMITATION	Prompt MC not full SM; gamma+jet and jet fakes, luminosity/trigger/pileup/ID weights and calibration required before inferential claims
+REPLICATION	ATLAS HEPData 126305 and 126295 report masses and limits, not q; no direct test of q, no inferred cross-section or arbitrary unit conversion
+STOP_RULE	Failure of transport, certification or required branches blocks the corresponding dataset; report accessible measured records only; no synthetic substitution
