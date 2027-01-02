@@ -148,3 +148,7 @@ bench-adaptive-objective-robustness:
 .PHONY: check-ternary-bifurcation
 check-ternary-bifurcation:
 	sh verify/ternary-agent/replay.sh "$(TERNARY_OUT)"
+
+.PHONY: check-ternary-coupling
+check-ternary-coupling:
+	sh verify/ternary-agent/coupling-replay.sh "$(COUPLING_OUT)"
