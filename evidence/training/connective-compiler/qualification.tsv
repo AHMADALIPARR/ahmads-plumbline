@@ -1,0 +1,13 @@
+original_source_blobs=102
+repaired_source_files=32
+haskell_objects=49
+fortran_objects=38
+circuit_fixtures=6
+hamiltonian_checks=6
+polynomial_checks=874
+atokio_checks=28
+parser_checks=13
+hspec_examples=20
+fortran_haskell_ffi_fixtures=5
+physical_quantum_credit=0
+world_ticks=0

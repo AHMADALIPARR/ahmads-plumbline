@@ -1,0 +1,7 @@
+main=01cc3df780f3eebc7db077b5cbbfe30435c505dd
+composition_canonical_match=1
+learning_baseline_canonical_match=1
+fortran_algorithm_canonical_match=1
+janet_canonical_match=1
+go_test_and_vet_exit=0
+compiler_rebuild_exit=0

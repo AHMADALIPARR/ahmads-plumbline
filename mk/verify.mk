@@ -176,3 +176,9 @@ JANET_REPAIRED_OUT ?= /tmp/plumbline-janet-repaired
 .PHONY: check-janet-repaired
 check-janet-repaired:
 	sh runtime/janet/repaired/replay.sh "$(JANET_REPAIRED_OUT)"
+
+# Exact recovered-source compiler repair and linked native replay.
+CONNECTIVE_OUT ?= /tmp/plumbline-connective-compiler
+.PHONY: check-connective-compiler
+check-connective-compiler:
+	sh research/learning-math-intake/derivative/connective-compiler/replay.sh "$(CONNECTIVE_OUT)"
