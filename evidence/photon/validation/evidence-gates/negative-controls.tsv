@@ -1,0 +1,15 @@
+control	status	reason
+count	REJECTED	REJECT: selected count mismatch
+ratio	REJECTED	REJECT: ratio disagreement
+budget	REJECTED	REJECT: count/budget invariant
+cert	REJECTED	REJECT: uncertified selected collision
+heldout	REJECTED	REJECT: heldout/nondevelopment forbidden
+missing	REJECTED	REJECT: selected count mismatch
+duplicate_source	REJECTED	REJECT: duplicated source
+receipt_drop	REJECTED	REJECT: receipt count
+receipt_duplicate	REJECTED	REJECT: duplicate scanned ID
+receipt_status	REJECTED	REJECT: receipt classification
+receipt_binding	REJECTED	REJECT: selected receipt binding
+missing_receipts	REJECTED	REJECT: new acquisition missing full entry receipts
+unfrozen_source	REJECTED	REJECT: unfrozen extension
+cert_digest	REJECTED	GATE=REJECTED_CERTIFICATION_SOURCE

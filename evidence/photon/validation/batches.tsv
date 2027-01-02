@@ -1,0 +1,5 @@
+dataset	split	uri	checksum	size_bytes
+CMS30554	development	root://eospublic.cern.ch//eos/opendata/cms/Run2016H/DoubleEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/100000/2AD46B56-E1CA-CD44-B30D-C57FE1C35D15.root	adler32:cf23b5ce	838222582
+CMS30554	heldout	root://eospublic.cern.ch//eos/opendata/cms/Run2016H/DoubleEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/100000/61906161-574B-F749-859E-EF41556352AF.root	adler32:84267460	1059296401
+CMS34121	development	root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/DiPhotonJetsBox_MGG-80toInf_13TeV-sherpa/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2520000/07491F29-61C8-884A-BF90-DF5E730E0FF5.root	adler32:39ec3eab	34237878
+CMS34121	heldout	root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/DiPhotonJetsBox_MGG-80toInf_13TeV-sherpa/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2520000/26D0475E-BAF1-4D4C-AF33-74037DDAF017.root	adler32:aff6afac	681508226

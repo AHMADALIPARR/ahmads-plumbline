@@ -1,0 +1,9 @@
+dataset	file	scanned	lumi_reject	trigger_reject	pair_reject	mass_reject	selected	entry_receipts	whole_root_checksum	selected_sha256	primary_hits	boundary_ambiguous
+CMS30554	https://opendata.cern.ch/eos/opendata/cms/Run2016H/DoubleEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/260000/03134293-A338-1B48-B693-08C3F6B6CEE8.root	50000	0	46251	3735	2	12	PASS_ALL_50000	PUBLISHED_METADATA_ONLY	6c085e2ed70fda76e366f3e52dc4eca0e7c36e782b632074f1a257c258394c15	0	0
+TOTAL	CMS30554	files=1	scanned=50000	cert=50000	triggered=3749	paired=14	selected=12	hits=0	ambiguous=0	receipt_files=1	range=35304943
+SIGNED_WEIGHTS	CMS30554	exact_sum=12	positive=12	negative_abs=0	target_sum=0	target_fraction=0	effective_n=12
+COLLECTIVE_GATE	PASS_SELECTED_DEVELOPMENT_ID_UNIQUENESS_AND_COUNT_RECONCILIATION
+PHYSICAL_ENTROPY	NOT_MEASURED
+PHYSICAL_PLASMA	NOT_MEASURED
+PHYSICAL_SIGNIFICANCE	WITHHELD_FULL_BACKGROUND_AND_NUISANCE_MODEL
+HOLDOUT	NOT_ACCESSED

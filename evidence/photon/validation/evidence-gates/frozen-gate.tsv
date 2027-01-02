@@ -1,0 +1,10 @@
+field	value
+SCOPE	DEVELOPMENT_ONLY; next unused lexicographic CMS30554 file; first min(50000,tree_entries) entries; NO holdout access
+SELECTION	Original PHOTON-002 preregistration unchanged; no ratio-dependent selection
+TRANSPORT	Full source file if received with expected byte count and published Adler32; else original checked HTTPS range (128 MiB per file)
+CONSERVATION	Each scanned entry exactly one terminal classification; total input equals all reject classes plus selected; exact counts and unique IDs
+RETENTION	Selected original decimal values and source identity, all scanned entry receipts and rejection classes retained; raw source externally reproducible, no claim of thermodynamic heat
+COLLECTIVE	No duplicates within or across selected development sets; per-file ledger reconciliation; invalid inputs quarantine; any missing required gate blocks inference
+KINEMATICS	Independent Lorentz invariant mass and ratio agreement with frozen 1e-9 relative/absolute comparison; not full event energy balance
+RESONANCE	Unchanged target q = phi - 1 with strict absolute deviation < 0.02; all eligible rows retained, never choose by target outcome
+INFERENCE	No significance or physical correspondence until complete background, nuisance calibration, independent holdout and power plan qualified

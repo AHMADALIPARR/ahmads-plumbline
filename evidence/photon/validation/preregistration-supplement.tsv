@@ -1,0 +1,9 @@
+field	value
+PARENT_PREREG_SHA256	e5e88ebb6fd84f022ccbbdc11d2a1a243b66226e5e2b66110465201c9e549c93
+WINDOW_AND_PRIMARY_SELECTION	UNCHANGED
+ISOLATION	Photon_cutBased >= 2 encodes medium cut-based photon ID including isolation; no separate isolation threshold added post hoc; explicit photon isolation value retained where available; no unsupported claim of trigger plateau
+TRIGGER_DIAGNOSTIC	HLT_DoublePhoton85 true and both pT>=100 GeV among primary-selected events, if branch available; diagnostic only
+MOMENTUM_DIAGNOSTIC	Compare primary selected events with subleading pT in [75,100) vs >=100 GeV; diagnostic only
+KNOWN_CONFOUNDERS	Asymmetric 30/18, 36/22, 42/25 threshold ratios near candidate; primary symmetric DoublePhoton60 reduces but does not exclude trigger shaping; efficiency and turn-on needed
+INFERENCE	No inferential test on prompt-only MC. Future matched complete SM test: preregister one-sided excess in fixed window, alpha 0.05 using profile likelihood with calibrated nuisance models and efficiency weights fixed on development; no discovery claim; diagnostic cuts not primary tests
+STATUS	Frozen before heldout event reading; no change to algebra, window, split, or primary selection

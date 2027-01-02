@@ -1,0 +1,19 @@
+center	0.618033988750
+events	46
+root_parity	92/92
+weight_sum	46.000000000000
+negative_weights	0
+effective_weighted_events	46.000000000000
+collision_target_hits	0
+collision_target_wilson95	0.000000000000	0.077073563086
+control	weighted_fraction	descriptive_se
+target	0.000000000000	0.000000000000
+off_low	0.000000000000	0.000000000000
+off_high	0.043478260870	0.030068003253
+momentum_75_to_100	0.000000000000	0.000000000000
+momentum_ge_100	0.000000000000	0.000000000000
+trigger85_ge_100	0.000000000000	0.000000000000
+energyErr_opposite_plus	0.021739130435	0.021501537176
+energyErr_opposite_minus	0.000000000000	0.000000000000
+cyclic_development_only	0.034482758621	0.033883012720
+SIGNIFICANCE=WITHHELD_FULL_BACKGROUND_AND_CALIBRATION
