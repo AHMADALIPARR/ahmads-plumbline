@@ -160,3 +160,7 @@ check-ternary-symbolic-life:
 .PHONY: check-ternary-proof-learning
 check-ternary-proof-learning:
 	sh verify/ternary-agent/reverse-replay.sh "$(REVERSE_OUT)"
+
+.PHONY: check-ternary-cellular-grammar
+check-ternary-cellular-grammar:
+	sh verify/ternary-agent/cellular-replay.sh "$(CELLULAR_OUT)"

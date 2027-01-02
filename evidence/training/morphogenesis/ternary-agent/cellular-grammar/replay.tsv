@@ -1,0 +1,12 @@
+baseline_commit	3c878af1eb35706f3d850cda20987ff0f3409203
+first_make_exit	0
+fresh_make_exit	0
+canonical_artifacts_matched	53
+c_compiler	cc (Debian 14.2.0-19) 14.2.0
+fortran_compiler	GNU Fortran (Debian 14.2.0-19) 14.2.0
+ghc	9.6.6
+coq	The Coq Proof Assistant, version 8.20.1
+go	go version go1.24.4 linux/amd64
+sbcl	SBCL 2.5.2.debian
+perl	v5.40.1
+original_reference_sha256	e79aeba673324f441e9d811615de829347b393abb0ebd75aac94e2389250767a
