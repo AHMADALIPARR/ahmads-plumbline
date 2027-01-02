@@ -50,3 +50,25 @@ Proposed qualification: exhaustive 128 Boolean action assignments; 25 verdict-cl
 | LiquidLean/QuantumPiper and Jacobian quantum bridges | Later dependency/FFI review | Inventory only, not qualified for hardware or external services. |
 
 The upstream root LICENSE is Sovereign Source License v3.0; section 14 explicitly restricts AI/ML training, fine-tuning, evaluation and benchmarking, including derivatives. It separately describes public-domain substrate rights. The scope of those provisions and alternate license files has not been resolved. No inference of permission to incorporate the formed works into learning workloads; require explicit applicable rights-holder authorization or a documented applicable license grant before copying or executing for that purpose. Preserve attribution and license identity. No new dependencies, no baseline changes, no proof credit.
+
+## Intake 004 — sov-kernel-monster Fortran connective architecture
+
+- Upstream: [sov-kernel-monster at 67714b4](https://github.com/SNAPKITTYWEST/sov-kernel-monster/tree/67714b41708660edd69647498f1a7f8a20b96067).
+- 38 Fortran files, 518241 bytes: src/ 33, tests/ 3, rtx/ 1, verified-physics/ 1. There is no top-level fortran/ subtree at this revision.
+- Compared blob IDs against untruncated Plumbline main tree a566608da8ec04d6e8a074ac344c24965e96125e: zero byte-identical matches; zero internal duplicates in these 38 paths. Semantic overlap remains to be audited.
+- Source lock: references/sov-kernel-monster-fortran/source-lock.tsv, blob a7a110ed1f458c215160b9453fe69a21cbbc135e, 42 paths including four interface/build files.
+- Status: INVENTORY / SELECTIVE STATIC REVIEW ONLY. No original code copied, native execution, training, proof or performance credit.
+
+| Existing connection | Evidence in upstream implementation | Qualification boundary |
+|---|---|---|
+| Haskell exact polynomial engine ↔ Fortran | src/fortran_haskell_bridge.f90, src/fortran_quantum_interface.f90, src/bob_abi_theorem3_wrapper.f90, haskell/LiquidLean/Jacobian/QuantumFortranBridge.hs | C ABI status, string, precision, length, ownership and real linked-symbol checks; parser wrapper TODO returns zero coefficients; status is not a proof; counterexample status is not an exact genus. |
+| Matrix evolution → loss → adjoint → optimizer | src/jordan_block.f90, src/training_adjoint.f90, src/sov_monster_kernel.f90 | Matrix exponential, density positivity, trace, independent gradient finite differences, layer-stride/contiguity checks, complex ADAM and numerical domain checks. bures_loss implements squared Frobenius norm, not Bures distance. Layer slices with layer-first array layout passed via c_loc need ABI/stride verification; in-place Hermitian projection requires an independent race-free reference. |
+| Context → knowledge retrieval → temperature | src/sov_knowledge.f90, src/measurement_head.f90 | Character/bigram hashed embedding, cosine ranking, phi-decay temperature with floor; provenance/integrity separate from semantic verification; no evidence of improved learning. |
+| Context → knowledge penalty → gradient | src/training_adjoint.f90 calls sov_knowledge search and verify | A scalar gradient rescaling heuristic; double-counted unverified flags are possible; validate count domains and compare against unmodified optimization. |
+| Boolean ↔ spectral representation | src/boolean_spectral_lens.f90, src/spe_encoder.f90 | Frame learning has placeholder unit eigenvalues; no trained frame, inverse or lossless transform credit. |
+| Physical dynamics ↔ native receipt | src/bob_phdae.f90, src/bob_worm.f90, src/bob_abi.f90 | WORM checkpoint/restore and knowledge cold rebuild incomplete; no production integrity authority. Use existing Plumbline admission and replay path. |
+| IR ↔ native kernels | src/mlir_forge_kernels.f90 | External C ABI and adapter placeholders; no new compiler or dependency authorized. |
+| Transformer operations | rtx/src/fortran/transformer_kernel.f90 | Native RMSNorm, SiLU, RoPE, paged attention entry points are candidates only; hash/signature hooks are stubs; no cryptographic or inference credit. |
+| Runtime boundary | src/runtime_stubs.f90 | Empty bind(C) routines are not implementations; must never count as successful invariant checks or signature verification. |
+
+Candidate experimental split: first establish pure mathematical parity on small bounded fixtures (including invalid shape and normalization cases), then verify the local ABI and immutable evidence. Only after documented rights-holder authorization for applicable use, compare knowledge-conditioned sampling, gradient scaling and retry strategy selection as separate ablations with matched end-to-end budgets. Keep frozen composition baseline, existing hash implementation and human authorization untouched. SSL v3.0 restrictions and prior intake licensing review still apply. No new dependencies.
