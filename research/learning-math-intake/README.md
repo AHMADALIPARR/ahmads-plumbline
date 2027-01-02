@@ -15,3 +15,17 @@ Arithmetic review: the specified nine Hodge entries sum to 24. The normalized di
 The existing proof script and its hardcoded print messages remain unmodified. Require a fresh HOL Light replay, explicit theorem-type and tactic checks, and actual theorem binding verification before assigning proof credit. The Hodge distribution entropy is not by itself a quantum-randomness test, a NISQ noise guarantee, or evidence of improved learning.
 
 Future additions belong on this same draft branch, with distinct source paths and qualification status. No execution credit from ingestion alone.
+
+## Intake 002 — SovereignJudge (Coq / OCaml)
+
+- Original: original/coq/SovereignJudge.v
+- Source: Ahmad Ali Parr, SnapKitty Collective, 2026, supplied in conversation.
+- Git blob: 0e517954400074e8471d919ed191b95e72bdacd3 (read-back text matched the submitted source, final LF).
+- Status: PRESERVED / COQ REPLAY AND OCAML EXTRACTION NOT RUN.
+- Contains five operational verdict constructors, three moral verdict constructors, seven Boolean action fields, a policy fold, nine critical task names, and 15 theorem declarations. Referenced Lean, Prolog, SnaklTalk, ERRANT and BOB interfaces are not independently qualified here.
+
+Static review: the pasted header lacks its opening comment delimiter and the trailing usage comment lacks its closing delimiter. Preserve both in the original. A separate derivative must check recursive list equality syntax, list/string scope and length resolution, omega availability, all theorem scripts, output filename and extraction type mappings (in particular Coq string representation versus native OCaml string and bounded native int versus unbounded nat). Extraction is not proof of arbitrary runtime behavior.
+
+Policy review: priority orders verdict classes, not all distinct payloads. Same-priority non-human verdicts retain the first payload; combine is not generally commutative. The empty policy list returns approve by default; human-required IDs can be discarded when escalation dominates. The critical-task predicate is only an exact string membership check, not a mandatory authorization mechanism. Do not use this original as an operational authority or bypass the existing PUEIR/ERRANT admission boundary. Boolean action predicates are supplied inputs, not evidence that real-world claims are true or lawful.
+
+Proposed qualification: exhaustive 128 Boolean action assignments; 25 verdict-class pairs with distinct payload controls; empty/singleton/tie/ordering tests; all nine critical names and unknown-name controls; closed proof assumptions; actual OCaml extraction, compilation and parity; independent human-gate enforcement with fail-closed handling of missing policy/evidence and separate retained obligations. No source modification, runtime activation, World Tick commitment or learning credit.
