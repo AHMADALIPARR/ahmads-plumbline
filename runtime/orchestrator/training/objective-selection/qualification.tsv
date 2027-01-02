@@ -1,0 +1,13 @@
+upstream_blobs	26/26
+plan_epochs	64
+candidate_objectives	2048
+native_transition_parity	1984/1984
+positive_readback	1984
+separate_counterexample	1
+reference_rank_budget_parity	64/64
+selected_local_objectives	34
+no_candidate_refill_epochs	30
+restored_local_observations	34/34
+qa5_retrieval	34/34
+altered_plan_rejected	1/1
+world_ticks_committed	0
