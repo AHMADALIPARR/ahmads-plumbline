@@ -1,0 +1,53 @@
+//
+// Copyright (c) 2026 BEL ESPRIT D ACCORD TRUST HOLDINGS INC
+// All rights reserved.
+
+// ==========================================================================
+// Generic 7nm FinFET Calibre SVRF Skeleton for Marlborg-Wormhole
+// Note: Actual TSMC N7FFC decks are NDA-protected and must be obtained
+// directly from TSMC under foundry agreement.
+// ==========================================================================
+
+LAYOUT SYSTEM GDSII
+LAYOUT PATH "marlborg_core.gds"
+LAYOUT PRIMARY "marlborg_core"
+DRC RESULTS DATABASE "marlborg_core.drc.db"
+
+// Include Foundry Encrypted Decks (Requires TSMC NDA)
+INCLUDE "$TSMC_N7_PDK/calibre/drc/tsmc_n7_main.svrf"
+INCLUDE "$TSMC_N7_PDK/calibre/drc/tsmc_n7_antenna.svrf"
+
+// FinFET-Specific Constraints (Generic equivalents)
+
+// 1. Fin Grid Alignment
+// Fins must strictly align to the quantized grid.
+FIN_GRID_CHECK {
+    @ Fins off-grid detected. Fin pitch must match foundry grid exactly.
+    FIN_LAYER NOT_ALIGNED_TO FIN_GRID_BASE
+}
+
+// 2. Metal 1 Self-Aligned Double Patterning (SADP) Spacing
+M1_SADP_SPACING {
+    @ M1 spacing violates minimum requirement for SADP color balancing.
+    EXT M1 < 0.036 ABUT < 90 SINGULAR
+}
+
+// 3. Via Enclosure (M1-V1)
+M1_V1_ENCLOSURE {
+    @ M1 enclosure of V1 insufficient.
+    ENCLOSE V1 M1 < 0.005
+}
+
+// 4. Poly Gate Width (FinFET minimum)
+POLY_MIN_WIDTH {
+    @ Poly gate width below minimum for 7nm FinFET.
+    INT POLY < 0.020
+}
+
+// 5. Crypto Block Isolation Ring
+// Ensure guard ring around crypto hard macros per SDC dont_touch constraints.
+CRYPTO_GUARD_RING {
+    @ Missing guard ring around crypto isolation block.
+    NOT (RING_CHECK worm_chain_crypto_block)
+    NOT (RING_CHECK icp_auth_guard_block)
+}
