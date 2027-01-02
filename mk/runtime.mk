@@ -144,3 +144,7 @@ check-adaptive-objective-robustness:
 
 bench-adaptive-objective-robustness:
 	sh runtime/orchestrator/training/objective-selection/evaluation/benchmark.sh "$(OBJECTIVE_PRIOR)" "$(ROBUSTNESS_OUT)"
+
+.PHONY: check-ternary-bifurcation
+check-ternary-bifurcation:
+	sh verify/ternary-agent/replay.sh "$(TERNARY_OUT)"
