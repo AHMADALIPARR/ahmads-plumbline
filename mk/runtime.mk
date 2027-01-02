@@ -152,3 +152,7 @@ check-ternary-bifurcation:
 .PHONY: check-ternary-coupling
 check-ternary-coupling:
 	sh verify/ternary-agent/coupling-replay.sh "$(COUPLING_OUT)"
+
+.PHONY: check-ternary-symbolic-life
+check-ternary-symbolic-life:
+	sh verify/ternary-agent/life-replay.sh "$(SYMBOLIC_LIFE_OUT)"

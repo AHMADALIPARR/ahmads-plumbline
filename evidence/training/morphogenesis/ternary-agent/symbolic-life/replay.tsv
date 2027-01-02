@@ -1,0 +1,8 @@
+contract	result
+first_clean_make_exit	0
+fresh_clean_make_exit	0
+fresh_canonical_artifacts	70/70
+fresh_actual_core_restores	2/2
+initial_wrapper_failure	corrected POSIX shell function syntax; excluded from two clean replays
+private_archive_integrity	261/261
+private_archive_actual_core_restores	2/2
