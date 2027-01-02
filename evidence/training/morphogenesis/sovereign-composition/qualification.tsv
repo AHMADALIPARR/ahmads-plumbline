@@ -1,0 +1,13 @@
+words=59049
+life=512
+affine_unique_minima=512
+wrong_branch_rejections=512
+proofs=11
+pueir_positive=512
+pueir_negative=1
+qa_batch_rows=512
+qa_active_facts=2
+qa_commit_denied=1
+worm_records=21
+worm_controls=5
+world_ticks=0

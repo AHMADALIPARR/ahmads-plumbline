@@ -147,3 +147,9 @@ check-sta005-levy-formal:
 .PHONY: check-photon-sterilization
 check-photon-sterilization:
 	sh quantum/photon/curation/sterilization/replay.sh "$(PHOTON_OLD)" "$(PHOTON_FRESH)" "$(PHOTON_STERILE_OUT)"
+
+# Connected bounded symbolic Life composition; fresh output directory required.
+COMPOSITION_OUT ?= /tmp/plumbline-composition
+.PHONY: check-sovereign-composition
+check-sovereign-composition:
+	sh runtime/orchestrator/training/morphogenesis/ternary-agent/composition/replay.sh "$(COMPOSITION_OUT)"
