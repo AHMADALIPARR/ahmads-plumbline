@@ -7,3 +7,6 @@ a2bd0c3bbeba59588e826200c010aeaf588fa9d6	quantum-piper/kernels/fortran/src/bob_a
 4944991badfbabedd1ac73fb97ef67441166dc9a	quantum-piper/kernels/fortran/src/bob_kinds.f90
 57c805eb5ae5e5b51047e433ec97e0f208d8f446	quantum-piper/kernels/fortran/src/bob_rng.f90
 df53e9c38b584fa6f09989278a75406cf7bc9a27	quantum-piper/kernels/fortran/src/bob_state.f90
+29700f2c05be551802ae143e5dca3475659a3152	quantum-piper/kernels/fortran/src/bob_measurement.f90
+6e02fd5cc6ae8440f76d494a4ccd91ee9f21d3a4	quantum-piper/kernels/fortran/src/bob_lattice.f90
+245610c3c7dcc656b50e4c49ddec0de9c1652abf	quantum-piper/kernels/fortran/src/bob_hamiltonian.f90

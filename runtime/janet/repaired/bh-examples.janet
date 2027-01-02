@@ -1,0 +1,6 @@
+(import ./bh_arrays :as bh)
+(bh/use-fortran (get (dyn :args) 1))
+(bh/example-schwarzschild)
+(bh/example-kerr)
+(assert (string? (bh/example-coq-export)))
+(print "bh_examples=3")

@@ -1,0 +1,11 @@
+native_reference_replayed=1
+repaired_bob_checked_and_opt=2
+rng_checkpoint_values=160
+metric_inverse=256
+entropy_crosschecks=256
+first_law_checks=256
+coq_compile_exit=0
+cmake_build_exit=0
+cmake_install_files=2
+unsupported_density_entropy=explicit_rejection
+world_ticks=0

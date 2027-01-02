@@ -165,3 +165,8 @@ JANET_OUT ?= /tmp/plumbline-janet
 .PHONY: check-janet-bob
 check-janet-bob:
 	sh runtime/janet/bob-reference/replay.sh "$(JANET_OUT)"
+
+JANET_REPAIRED_OUT ?= /tmp/plumbline-janet-repaired
+.PHONY: check-janet-repaired
+check-janet-repaired:
+	sh runtime/janet/repaired/replay.sh "$(JANET_REPAIRED_OUT)"

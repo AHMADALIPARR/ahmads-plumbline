@@ -24,3 +24,10 @@ complete functions from this supplied source, normalizes comment syntax,
 restricts the first law check to Schwarzschild and tests the thermodynamic
 subset separately. No original source modified or assumed licensed by a
 different upstream. The exact supplied FFI remains unqualified.
+
+## Executable repair
+The supplied code is the source of truth; active complete derivatives now
+live in runtime/janet/repaired/. The original files retain their original
+names and bytes. No source definition was credited to BOB IDE in place of
+the supplied code. Run check-janet-repaired for the executable repaired
+entry points, native reference adapter, Coq emission and CMake install.

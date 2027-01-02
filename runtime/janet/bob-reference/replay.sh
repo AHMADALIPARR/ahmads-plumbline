@@ -18,10 +18,10 @@ count=0;tab=$(printf '\t')
 while IFS="$tab" read -r blob path;do
  test "$(git hash-object "$a/original/$path")" = "$blob";count=$((count+1))
 done < "$a/source-lock.tsv"
-test "$count" = 9
-printf 'supplied_artifacts=3\nbob_ide_original_blobs=9\n' > "$out/qualification.tsv"
+test "$count" = 12
+printf 'supplied_artifacts=3\nbob_ide_original_blobs=12\n' > "$out/qualification.tsv"
 "$janet" -v > "$out/janet-version.tsv"
-for file in bob_quantum.janet bh_arrays.janet.fragment;do
+for file in bob_quantum.janet bh_arrays.janet;do
  rc=0;"$janet" "$u/original/$file" > "$out/original-$file.log" 2>&1||rc=$?
  test "$rc" -ne 0;grep -q 'splice can only be used' "$out/original-$file.log"
  printf '%s\t%s\n' "$file" "$rc" >> "$out/original-exits.tsv"

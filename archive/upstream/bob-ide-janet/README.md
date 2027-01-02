@@ -20,3 +20,9 @@ RNG intentionally compiled with explicit -fwrapv to model modulo-2^64
 arithmetic on this GNU Fortran backend. No general lattice/Hamiltonian/ABI
 qualification. No mixing with existing PUEIR admission, QA5 authority or
 Marlborg mutable runtime. All original files remain unchanged.
+
+The executable repair additionally recovers the original lattice, measurement
+and Hamiltonian module blobs (twelve original blobs total). The measurement
+build copy changes the incompatible default logical literal to LOGICAL(lk).
+The bounded state/RNG/lattice/diagonal-Hamiltonian adapter is documented under
+runtime/janet/repaired; the original supplied ABI is still not inferred.
